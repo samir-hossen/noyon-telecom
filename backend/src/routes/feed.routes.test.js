@@ -18,13 +18,13 @@ function product(overrides = {}) {
 }
 
 test('buildMerchantFeedXml', async (t) => {
-  await t.test('an out-of-stock product still appears in the feed, marked out_of_stock', () => {
+  await t.test('a zero-stock product still appears in the feed, marked preorder (stock 0 means "ask us", never sold out)', () => {
     // Regression test: the route used to query with `stock: { gt: 0 }`,
-    // which silently dropped every out-of-stock product before this
-    // function ever ran — the out_of_stock branch below was unreachable.
+    // which silently dropped every zero-stock product before this
+    // function ever ran.
     const xml = buildMerchantFeedXml({ products: [product({ stock: 0 })], siteUrl: 'https://example.com' });
     assert.match(xml, /<g:id>p1<\/g:id>/);
-    assert.match(xml, /<g:availability>out_of_stock<\/g:availability>/);
+    assert.match(xml, /<g:availability>preorder<\/g:availability>/);
   });
 
   await t.test('an in-stock product is marked in_stock', () => {

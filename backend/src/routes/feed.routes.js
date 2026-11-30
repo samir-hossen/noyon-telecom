@@ -14,15 +14,15 @@ const router = Router();
 // price is what's correct to submit here — Ads/Shopping will always show
 // the same price a first-time visitor sees on the site.
 // Pure and DB-free (rows passed in) so it's unit-testable without a
-// database — see feed.routes.test.js. Deliberately keeps out-of-stock
-// products IN the feed (marked `out_of_stock`) rather than dropping them —
+// database — see feed.routes.test.js. Deliberately keeps zero-stock
+// products IN the feed (marked `preorder`) rather than dropping them —
 // a previous `stock: { gt: 0 }` filter on the query below silently excluded
-// every out-of-stock product before this code ever ran, making the
-// `g:availability` ternary's "out_of_stock" branch unreachable dead code.
-// That meant a product selling out made it vanish from Merchant Center
-// entirely instead of correctly showing as temporarily unavailable — Google
-// treats a listing disappearing and reappearing as a worse signal than one
-// that stays present with accurate availability.
+// every zero-stock product before this code ever ran.
+// Stock 0 here means "ask us" (stock isn't tracked), never sold out —
+// the part is available to order, so it is `preorder`, matching the
+// PreOrder availability in the product page JSON-LD (seo/pages.js).
+// Submitting it as `out_of_stock` would contradict the page and tell
+// Google the part can't be bought.
 export function buildMerchantFeedXml({ products, siteUrl }) {
   // `sku` is our stock code; `brand` is the compatible PHONE brand, not the
   // manufacturer of this replacement part. Neither proves an MPN/GTIN or
@@ -48,7 +48,7 @@ export function buildMerchantFeedXml({ products, siteUrl }) {
       <description>${escapeXml(p.desc || p.name)}</description>
       <link>${escapeXml(link)}</link>
       <g:image_link>${escapeXml(image)}</g:image_link>
-      <g:availability>${p.stock > 0 ? 'in_stock' : 'out_of_stock'}</g:availability>
+      <g:availability>${p.stock > 0 ? 'in_stock' : 'preorder'}</g:availability>
       <g:price>${p.price.toFixed(2)} BDT</g:price>
       <g:condition>new</g:condition>
       <g:product_type>${escapeXml(p.category)}</g:product_type>
