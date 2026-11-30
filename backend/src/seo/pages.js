@@ -195,10 +195,55 @@ async function productPage(slug) {
             : { '@type': 'Offer', price: grades[0]?.price ?? row.price }),
           url: absoluteUrl(path),
           priceCurrency: 'BDT',
-          // Stock 0 means "ask us" (not tracked), never sold out — so no availability claim then.
-          ...(row.stock > 0 ? { availability: 'https://schema.org/InStock' } : {}),
+          // Stock 0 means "ask us" (not tracked), never sold out — the part
+          // is available to order, so claim PreOrder rather than leaving
+          // availability out (Google Merchant listings require it).
+          availability: row.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
           itemCondition: 'https://schema.org/NewCondition',
           eligibleQuantity: { '@type': 'QuantitativeValue', minValue: row.moq || 1 },
+          // Matches the refund policy (noyontelecom.com/refund-policy):
+          // 7-day testing warranty, return unused/uninstalled parts within
+          // 7 days by mail, return shipping is the customer's unless the
+          // store made the error.
+          hasMerchantReturnPolicy: {
+            '@type': 'MerchantReturnPolicy',
+            applicableCountry: 'BD',
+            returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+            merchantReturnDays: 7,
+            returnMethod: 'https://schema.org/ReturnByMail',
+            returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
+            returnPolicyUrl: absoluteUrl('/refund-policy'),
+          },
+          // Matches Merchant Center shipping (Inside Dhaka 100 BDT,
+          // Outside Dhaka 120 BDT, 2–3 business days, order cut-off 2 PM).
+          // The UI has no Dhaka-vs-rest picker, so both rates are listed
+          // and named; delivery time is 2–3 business days either way.
+          shippingDetails: [
+            {
+              '@type': 'OfferShippingDetails',
+              name: 'Inside Dhaka',
+              shippingRate: { '@type': 'MonetaryAmount', value: 100, currency: 'BDT' },
+              shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'BD' },
+              deliveryTime: {
+                '@type': 'ShippingDeliveryTime',
+                handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 1, unitCode: 'DAY' },
+                transitTime: { '@type': 'QuantitativeValue', minValue: 2, maxValue: 3, unitCode: 'DAY' },
+                businessDays: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Saturday', 'Sunday'] },
+              },
+            },
+            {
+              '@type': 'OfferShippingDetails',
+              name: 'Outside Dhaka',
+              shippingRate: { '@type': 'MonetaryAmount', value: 120, currency: 'BDT' },
+              shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'BD' },
+              deliveryTime: {
+                '@type': 'ShippingDeliveryTime',
+                handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 1, unitCode: 'DAY' },
+                transitTime: { '@type': 'QuantitativeValue', minValue: 2, maxValue: 3, unitCode: 'DAY' },
+                businessDays: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Saturday', 'Sunday'] },
+              },
+            },
+          ],
           seller: {
             '@type': 'MobilePhoneStore',
             '@id': `${SITE_URL}/#store`,
@@ -419,6 +464,65 @@ async function modelPage(slug) {
     page: 1,
     basePath: path,
     jsonLd: [breadcrumbLd(crumbs), collectionLd(head.h1, path, items), faqLd(faq)],
+  };
+}
+
+// ---------- shop (all products) ----------
+// /shop was served as the empty SPA shell (no server-rendered content),
+// so Google saw no H1 or products there. Server-render it like the
+// category pages: first page of the whole catalog + category links.
+export async function shopPage(page) {
+  const where = buildProductWhere({ status: 'published', storefront: true });
+  const list = await listProducts(where, page);
+  if (list.total === 0 || page > list.totalPages) return notFound();
+  const path = '/shop';
+  const crumbs = [{ name: 'Home', path: '/' }, { name: 'Shop', path }];
+  const categories = ALL_CATEGORIES.filter((c) => !isDisabledCategory(c)).map((c) => ({ name: c, path: `/category/${slugify(c)}` }));
+  return {
+    status: 200,
+    kind: 'shop',
+    head: { title: 'Shop All Wholesale Mobile Phone Spare Parts | Noyon Telecom', description: 'Browse all wholesale mobile phone spare parts at Noyon Telecom, Gulistan, Dhaka — displays, back glass, cameras, charging logic, SIM trays and more for every model, with wholesale prices.', canonical: withPage(path, page) },
+    h1: 'Shop All Mobile Phone Spare Parts',
+    intro: 'Wholesale mobile phone spare parts for repair shops and dealers across Bangladesh — displays for all models, back glass, cameras, charging logic, SIM trays, speakers and frames, pre-tested before dispatch with a 7-day testing warranty.',
+    breadcrumb: crumbs,
+    categories,
+    ...list,
+    page,
+    basePath: path,
+    jsonLd: [breadcrumbLd(crumbs), collectionLd('Shop All Mobile Phone Spare Parts', withPage(path, page), list.products)],
+  };
+}
+
+// ---------- contact ----------
+// /contact was also just the empty SPA shell. Server-render the real
+// business details so Google and visitors see them without JavaScript.
+export function contactPage() {
+  const path = '/contact';
+  const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path }];
+  return {
+    status: 200,
+    kind: 'contact',
+    head: { title: 'Contact Noyon Telecom | Wholesale Mobile Phone Spare Parts, Gulistan, Dhaka', description: 'Contact Noyon Telecom — wholesale mobile phone spare parts, 4/181 (5th Floor), Gulistan Shopping Complex, 2 B.B Avenue, Gulistan, Dhaka 1000. Call 01560-047377. Open Saturday to Thursday 09:00–20:00, closed Friday.', canonical: path },
+    h1: 'Contact Noyon Telecom',
+    breadcrumb: crumbs,
+    jsonLd: [
+      breadcrumbLd(crumbs),
+      {
+        id: 'store',
+        data: {
+          '@context': 'https://schema.org',
+          '@type': 'MobilePhoneStore',
+          '@id': `${SITE_URL}/#store`,
+          name: 'Noyon Telecom',
+          url: SITE_URL,
+          telephone: '+8801560047377',
+          address: { '@type': 'PostalAddress', streetAddress: '4/181 (5th Floor), Gulistan Shopping Complex, 2 B.B Avenue, Gulistan', addressLocality: 'Dhaka', postalCode: '1000', addressCountry: 'BD' },
+          geo: { '@type': 'GeoCoordinates', latitude: 23.7246412, longitude: 90.4116309 },
+          openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Saturday', 'Sunday'], opens: '09:00', closes: '20:00' },
+          sameAs: ['https://www.facebook.com/NoyonTelecomBD'],
+        },
+      },
+    ],
   };
 }
 

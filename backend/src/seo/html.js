@@ -153,6 +153,9 @@ ${related}
 
 function listingBody(model) {
   const links = [];
+  if (model.kind === 'shop' && model.categories?.length) {
+    links.push(`<section><h2>Parts by type</h2><ul class="ssr-link-list">${model.categories.map((c) => `<li><a href="${escapeHtml(c.path)}">${escapeHtml(c.name)}</a></li>`).join('')}</ul></section>`);
+  }
   if (model.kind === 'category' && model.brands?.length) {
     links.push(`<section><h2>${escapeHtml(model.h1.replace(/ Wholesale.*$/, ''))} by brand</h2><ul class="ssr-link-list">${model.brands.map((b) => `<li><a href="${escapeHtml(b.path)}">${escapeHtml(b.name)}</a></li>`).join('')}</ul></section>`);
   }
@@ -169,6 +172,21 @@ ${productListHtml(model.products || [])}
 ${paginationHtml(model)}
 ${links.join('\n')}
 ${faqHtml(model.faq)}
+</div>`;
+}
+
+function contactBody() {
+  return `<div class="container">
+${breadcrumbHtml([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }])}
+<div class="page-header"><h1 class="page-title">Contact Noyon Telecom</h1><p>Wholesale mobile phone spare parts — visit the shop, call, or message us on WhatsApp.</p></div>
+<div class="pd-specs">
+<div><span>Address</span><strong>4/181 (5th Floor), Gulistan Shopping Complex, 2 B.B Avenue, Gulistan, Dhaka 1000, Bangladesh</strong></div>
+<div><span>Phone / Hotline</span><strong><a href="tel:+8801560047377">01560-047377</a></strong></div>
+<div><span>Hours</span><strong>Saturday – Thursday, 09:00 – 20:00 (Friday closed)</strong></div>
+<div><span>Website</span><strong><a href="https://noyontelecom.com/">noyontelecom.com</a></strong></div>
+<div><span>Facebook</span><strong><a href="https://www.facebook.com/NoyonTelecomBD">NoyonTelecomBD</a></strong></div>
+</div>
+<p><a class="btn" href="/request-quote">Request a Quote →</a></p>
 </div>`;
 }
 
@@ -218,6 +236,6 @@ export function renderPage(shell, model, { whatsappNumber = WHATSAPP_NUMBER } = 
   for (const block of model.jsonLd || []) extra.push(jsonLdTag(block));
   html = html.replace(/<meta name="robots" content="[^"]*" \/>\n?/i, ''); // the page's own robots tag (if any) replaces the default
   html = html.replace('</head>', () => `    ${extra.join('\n    ')}\n  </head>`);
-  const body = model.kind === 'product' ? productBody(model, whatsappNumber) : model.kind === 'not-found' ? notFoundBody() : listingBody(model);
+  const body = model.kind === 'product' ? productBody(model, whatsappNumber) : model.kind === 'contact' ? contactBody() : model.kind === 'not-found' ? notFoundBody() : listingBody(model);
   return html.replace(/<div id="root">\s*<\/div>/, () => `<div id="root">${body}</div>`);
 }
