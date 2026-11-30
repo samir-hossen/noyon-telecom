@@ -539,7 +539,7 @@ export async function resolvePage(pathname, { page } = {}) {
   }
   const [kind] = parts;
   if (!['product', 'category', 'brand', 'model'].includes(kind)
-    || parts.length < 2 || parts.length > (kind === 'brand' ? 3 : 2)
+    || parts.length < 2 || parts.length > 3
     || parts.some((part) => part.includes('/') || part.includes('\\') || [...part].some((char) => char.charCodeAt(0) < 32))) return notFound();
   // These routes have one page; tracking/pagination variants must share
   // the same cached model instead of causing duplicate database work.
@@ -557,7 +557,17 @@ export async function resolvePage(pathname, { page } = {}) {
       return { status: 301, location: `/brand/${a}/charging-logic` };
     }
     if (kind === 'product' && a && !b) return productPage(a);
-    if (kind === 'category' && a && !b) return categoryPage(a, p);
+    if (kind === 'category' && a && !b) {
+      // /category/<brand> was never a category — send it to the brand page.
+      if (brandFromSlug(a)) return { status: 301, location: `/brand/${a}` };
+      return categoryPage(a, p);
+    }
+    if (kind === 'category' && a && b) {
+      // /category/<part>/<brand> (e.g. /category/display/apple) was a 404 —
+      // the real URL is /brand/<brand>/<part>.
+      if (categoryFromSlug(a) && brandFromSlug(b)) return { status: 301, location: `/brand/${b}/${a}` };
+      return notFound();
+    }
     if (kind === 'brand' && a && !b) return brandPage(a, p);
     if (kind === 'brand' && a && b) return brandCategoryPage(a, b, p);
     if (kind === 'model' && a && !b) return modelPage(a);
