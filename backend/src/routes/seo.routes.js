@@ -10,7 +10,7 @@ import { getWhatsappNumber } from '../utils/settings.js';
 // JSON-LD without running JavaScript; the React app then loads on top.
 export const seoHtmlRouter = Router();
 
-seoHtmlRouter.get(['/product/:a', '/category/:a', '/brand/:a', '/brand/:a/:b', '/model/:a'], async (req, res, next) => {
+seoHtmlRouter.get(['/product/:a', '/category/:a', '/category/:a/:b', '/brand/:a', '/brand/:a/:b', '/model/:a'], async (req, res, next) => {
   try {
     const model = await resolvePage(req.path, { page: req.query.page });
     res.removeHeader('Content-Security-Policy');
