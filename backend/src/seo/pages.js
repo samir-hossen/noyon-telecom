@@ -47,7 +47,7 @@ export function productSeo(p) {
   const grades = publicPrice ? normalizeQualityOptions(p.qualityOptions) : [];
   return {
     title: buildProductTitle(p.name),
-    description: buildProductMetaDescription(p.name, grades[0]?.price ?? publicPrice, { from: grades.length > 1 }),
+    description: buildProductMetaDescription(p.name, grades[0]?.price ?? publicPrice, { from: grades.length > 1, lcd: slugify(p.category) === 'display' }),
     h1: buildProductH1(p.name),
   };
 }

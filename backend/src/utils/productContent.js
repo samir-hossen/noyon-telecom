@@ -37,11 +37,17 @@ export function buildProductH1(name) {
 }
 
 // `from`: the product comes in several grades and publicPrice is the cheapest.
-export function buildProductMetaDescription(name, publicPrice, { from = false } = {}) {
+// `lcd` is true for Display parts: people search "lcd" as often as
+// "display" ("oppo a5x lcd", "tecno spark 40 pro lcd" are top queries),
+// so the meta description names the part an LCD screen too. The title
+// and H1 keep the exact "Display Price in Bangladesh" phrase — that is
+// what the "display price in bangladesh" queries match.
+export function buildProductMetaDescription(name, publicPrice, { from = false, lcd = false } = {}) {
+  const displayName = lcd ? `${name} (LCD)` : name;
   if (publicPrice > 0) {
-    return `Wholesale ${name} for repair shops and dealers in Bangladesh ${from ? 'from' : 'at'} ${formatTaka(publicPrice)}. Pre-tested, 7-day testing warranty, fast delivery across Bangladesh. Order online or on WhatsApp.`;
+    return `Wholesale ${displayName} for repair shops and dealers in Bangladesh ${from ? 'from' : 'at'} ${formatTaka(publicPrice)}. Pre-tested, 7-day testing warranty, fast delivery across Bangladesh. Order online or on WhatsApp.`;
   }
-  return `Wholesale ${name} for repair shops and dealers in Bangladesh. Pre-tested, 7-day testing warranty, fast delivery across Bangladesh. Ask price on WhatsApp.`;
+  return `Wholesale ${displayName} for repair shops and dealers in Bangladesh. Pre-tested, 7-day testing warranty, fast delivery across Bangladesh. Ask price on WhatsApp.`;
 }
 
 // Supplier quality labels -> the honest grade names used on our pages.
@@ -80,7 +86,7 @@ export const PART_TYPES = {
     label: 'Display',
     category: 'Display',
     bn: 'ডিসপ্লে',
-    intro: (n) => `The ${n} is a complete replacement display (screen).`,
+    intro: (n) => `The ${n} is a complete replacement LCD display (screen).`,
     detail: (grades) => [
       grades.length > 1
         ? `It is available in ${grades.length} grades — ${listText(grades)} — which differ in brightness, colour and price. Tell us which grade your customer needs and we will confirm today's stock.`
