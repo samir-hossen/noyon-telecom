@@ -275,14 +275,64 @@ export default function ProductDetail() {
                       ? { '@type': 'AggregateOffer', lowPrice: priceRange(product).min, highPrice: priceRange(product).max, offerCount: qualityOptions(product).length }
                       : { '@type': 'Offer', price: product.price }),
                     priceCurrency: 'BDT',
-                    // Stock 0 = "ask us", not sold out: no availability claim then.
-                    ...(product.stock > 0 ? { availability: 'https://schema.org/InStock' } : {}),
+                    // Stock 0 = "ask us", not sold out: the part is available
+                    // to order, so claim PreOrder — same as the server-
+                    // rendered page (backend/src/seo/pages.js). This block
+                    // OVERWRITES the SSR Product JSON-LD in the DOM (same
+                    // script id 'product'), so it must carry the same
+                    // fields or Google's rendered view loses them — that is
+                    // why hasMerchantReturnPolicy / shippingDetails /
+                    // availability kept failing validation even though the
+                    // SSR markup had them.
+                    availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
                     itemCondition: 'https://schema.org/NewCondition',
                     eligibleQuantity: {
                       '@type': 'QuantitativeValue',
                       minValue: product.moq || 1,
                       unitCode: 'C62',
                     },
+                    // Matches the refund policy (noyontelecom.com/refund-policy):
+                    // 7-day testing warranty, return unused/uninstalled parts
+                    // within 7 days by mail, return shipping is the customer's
+                    // unless the store made the error.
+                    hasMerchantReturnPolicy: {
+                      '@type': 'MerchantReturnPolicy',
+                      applicableCountry: 'BD',
+                      returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+                      merchantReturnDays: 7,
+                      returnMethod: 'https://schema.org/ReturnByMail',
+                      returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
+                      returnPolicyUrl: 'https://noyontelecom.com/refund-policy',
+                    },
+                    // Matches Merchant Center shipping (Inside Dhaka 100 BDT,
+                    // Outside Dhaka 120 BDT, 2–3 business days, order cut-off
+                    // 2 PM Dhaka).
+                    shippingDetails: [
+                      {
+                        '@type': 'OfferShippingDetails',
+                        name: 'Inside Dhaka',
+                        shippingRate: { '@type': 'MonetaryAmount', value: 100, currency: 'BDT' },
+                        shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'BD' },
+                        deliveryTime: {
+                          '@type': 'ShippingDeliveryTime',
+                          handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 1, unitCode: 'DAY' },
+                          transitTime: { '@type': 'QuantitativeValue', minValue: 2, maxValue: 3, unitCode: 'DAY' },
+                          businessDays: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Saturday', 'Sunday'] },
+                        },
+                      },
+                      {
+                        '@type': 'OfferShippingDetails',
+                        name: 'Outside Dhaka',
+                        shippingRate: { '@type': 'MonetaryAmount', value: 120, currency: 'BDT' },
+                        shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'BD' },
+                        deliveryTime: {
+                          '@type': 'ShippingDeliveryTime',
+                          handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 1, unitCode: 'DAY' },
+                          transitTime: { '@type': 'QuantitativeValue', minValue: 2, maxValue: 3, unitCode: 'DAY' },
+                          businessDays: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Saturday', 'Sunday'] },
+                        },
+                      },
+                    ],
                     seller: { '@id': 'https://noyontelecom.com/#store' },
                     url: `${window.location.origin}${productUrl(product)}`,
                   },
