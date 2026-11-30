@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import SupportWidget from './components/SupportWidget.jsx';
@@ -119,6 +119,12 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/shop" element={<Shop />} />
+          {/* Legacy short URL: /display was never a route (it served the
+              empty SPA shell with a 200), so redirect it to the real
+              category page. A Render redirect rule for the same path is
+              documented in render.yaml so the redirect also happens
+              server-side once applied in the dashboard. */}
+          <Route path="/display" element={<Navigate to="/category/display" replace />} />
           {/* Clean path-based category/brand URLs — Shop.jsx resolves
               :categorySlug/:brandSlug back to the real filter name (see
               utils/taxonomy.js) and renders the exact same product grid as

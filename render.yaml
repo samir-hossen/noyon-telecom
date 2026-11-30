@@ -147,7 +147,10 @@ services:
     #   8. rewrite /sitemap-products.xml -> https://noyon-telecom-api.onrender.com/api/sitemap-products.xml
     #   9. rewrite /sitemap-models.xml   -> https://noyon-telecom-api.onrender.com/api/sitemap-models.xml
     #  10. redirect /google-merchant.xml -> https://noyon-telecom-api.onrender.com/api/google-merchant.xml (unchanged)
-    #  11. rewrite /* -> /index.html (catch-all, last)
+    #  11. redirect /display -> https://noyontelecom.com/category/display (301 — /display was never a route, it served the empty SPA shell)
+    #  12. rewrite /shop    -> https://noyon-telecom-api.onrender.com/seo/shop (server-rendered, backend seo.routes.js)
+    #  13. rewrite /contact -> https://noyon-telecom-api.onrender.com/seo/contact (server-rendered, backend seo.routes.js)
+    #  14. rewrite /* -> /index.html (catch-all, last)
     routes:
       - type: rewrite
         source: /product/*
@@ -179,6 +182,15 @@ services:
       - type: redirect
         source: /google-merchant.xml
         destination: https://noyon-telecom-api.onrender.com/api/google-merchant.xml
+      - type: redirect
+        source: /display
+        destination: https://noyontelecom.com/category/display
+      - type: rewrite
+        source: /shop
+        destination: https://noyon-telecom-api.onrender.com/seo/shop
+      - type: rewrite
+        source: /contact
+        destination: https://noyon-telecom-api.onrender.com/seo/contact
       - type: rewrite
         source: /*
         destination: /index.html

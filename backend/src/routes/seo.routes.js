@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { resolvePage } from '../seo/pages.js';
+import { resolvePage, shopPage, contactPage } from '../seo/pages.js';
 import { getShell, renderPage } from '../seo/html.js';
 import { STOREFRONT_HEADERS } from '../config/storefront.js';
 import { getWhatsappNumber } from '../utils/settings.js';
@@ -20,6 +20,25 @@ seoHtmlRouter.get(['/product/:a', '/category/:a', '/brand/:a', '/brand/:a/:b', '
       res.set('Cache-Control', 'public, max-age=3600');
       return res.redirect(301, model.location);
     }
+    const html = renderPage(await getShell(), model, { whatsappNumber: await getWhatsappNumber() });
+    res.set('Cache-Control', model.status === 200 ? 'public, max-age=300' : 'no-store');
+    res.status(model.status).type('html').send(html);
+  } catch (err) {
+    next(err);
+  }
+});
+
+// /shop and /contact were served as the empty SPA shell (no H1, no
+// content for Google). Server-render them here; the Render rewrite rules
+// for /shop and /contact (documented in render.yaml) proxy these paths to
+// /seo/shop and /seo/contact on this backend.
+seoHtmlRouter.get(['/shop', '/contact'], async (req, res, next) => {
+  try {
+    const page = Number(req.query.page) || 1;
+    const model = req.path === '/shop' ? await shopPage(page) : contactPage();
+    res.removeHeader('Content-Security-Policy');
+    res.removeHeader('Cross-Origin-Embedder-Policy');
+    res.set(STOREFRONT_HEADERS);
     const html = renderPage(await getShell(), model, { whatsappNumber: await getWhatsappNumber() });
     res.set('Cache-Control', model.status === 200 ? 'public, max-age=300' : 'no-store');
     res.status(model.status).type('html').send(html);
