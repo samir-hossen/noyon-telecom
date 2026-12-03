@@ -10,6 +10,15 @@ import { getWhatsappNumber } from '../utils/settings.js';
 // JSON-LD without running JavaScript; the React app then loads on top.
 export const seoHtmlRouter = Router();
 
+// The global cors() middleware adds `Vary: Origin`, and Cloudflare refuses
+// to cache responses that vary on Origin — every SEO page was cf-cache
+// BYPASS (the s-maxage headers alone did not fix it), so every visitor and
+// Googlebot hit went to the free-tier API. These pages are never fetched
+// cross-origin by the SPA, so drop the Origin variation here and keep only
+// Accept-Encoding. The /api/seo/page JSON router below keeps CORS (the SPA
+// calls it cross-origin).
+seoHtmlRouter.use((req, res, next) => { res.set('Vary', 'Accept-Encoding'); next(); });
+
 seoHtmlRouter.get(['/product/:a', '/category/:a', '/category/:a/:b', '/brand/:a', '/brand/:a/:b', '/model/:a'], async (req, res, next) => {
   try {
     const model = await resolvePage(req.path, { page: req.query.page });
