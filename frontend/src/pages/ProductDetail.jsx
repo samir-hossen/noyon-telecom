@@ -13,7 +13,6 @@ import ProductCard from '../components/ProductCard.jsx';
 import FAQAccordion from '../components/FAQAccordion.jsx';
 import PartTile from '../components/PartTile.jsx';
 import { trackViewItem, trackRequestQuote, trackWhatsappClick } from '../ecommerce.js';
-import { getPostForCategory } from '../content/blogPosts';
 import { productUrl } from '../utils/slug';
 import { categoryUrl, brandUrl, brandCategoryUrl, brandFromSlug } from '../utils/taxonomy';
 import { slugify } from '../utils/slug';
@@ -93,6 +92,7 @@ export default function ProductDetail() {
   const [related, setRelated] = useState([]);
   const [reviews, setReviews] = useState([]);
   const [faq, setFaq] = useState([]);
+  const [guide, setGuide] = useState(null);
   const [reviewForm, setReviewForm] = useState({ rating: 5, comment: '' });
   const [reviewError, setReviewError] = useState('');
   const [reviewBusy, setReviewBusy] = useState(false);
@@ -204,6 +204,7 @@ export default function ProductDetail() {
     setRelated([]);
     setReviews([]);
     setFaq([]);
+    setGuide(null);
     setRecentlyViewed([]);
     setModelParts({ model: null, products: [] });
     // These sections are below the buy box. Start their requests when the
@@ -215,9 +216,9 @@ export default function ProductDetail() {
         if (!cancelled) setRelated(d.products.filter((p) => p.id !== product.id).slice(0, 4));
       }).catch(() => {});
       api.get(`/products/${product.id}/reviews`).then((d) => { if (!cancelled) setReviews(d.reviews); }).catch(() => {});
-      // Same source as the server-rendered page: the product FAQ
-      // (backend/src/seo/pages.js) — rendered below the related products.
-      api.get(`/seo/page?path=${encodeURIComponent(`/product/${product.slug}`)}`).then((d) => { if (!cancelled) setFaq(d.faq || []); }).catch(() => {});
+      // Same source as the server-rendered page: the product FAQ and buying
+      // guide (backend/src/seo/pages.js) — rendered below the related products.
+      api.get(`/seo/page?path=${encodeURIComponent(`/product/${product.slug}`)}`).then((d) => { if (!cancelled) { setFaq(d.faq || []); setGuide(d.guide || null); } }).catch(() => {});
       const modelSlug = product.modelSlugs?.[0];
       if (modelSlug) {
         api.get(`/products/model/${encodeURIComponent(modelSlug)}?exclude=${encodeURIComponent(product.id)}&limit=12&card=1`)
@@ -783,6 +784,7 @@ export default function ProductDetail() {
             <p key={i}>{para.trim()}</p>
           ))}
         </div>
+        <p className="pd-shop">Available at our wholesale shop — <Link to="/contact">Gulistan Shopping Complex, Dhaka</Link></p>
 
         {product.compatibleModels?.length > 0 && (
           <div className="pd-compat">
@@ -812,14 +814,6 @@ export default function ProductDetail() {
           </div>
         )}
 
-        {(() => {
-          const guide = getPostForCategory(product.category);
-          return guide ? (
-            <p style={{ fontSize: '0.85rem' }}>
-              📘 <Link to={`/blog/${guide.slug}/`}>{guide.title}</Link>
-            </p>
-          ) : null;
-        })()}
       </section>
 
       <section className="section" style={{ borderTop: '1px solid var(--line)', maxWidth: 700 }}>
@@ -956,6 +950,13 @@ export default function ProductDetail() {
               <ProductCard key={p.id} product={p} onAdd={handleAddRelated} />
             ))}
           </div>
+        </section>
+      )}
+
+      {guide && (
+        <section className="section pd-guide">
+          <h2 className="section-title">Buying guide</h2>
+          <p>Not sure which one to buy? Read our guide: <Link to={guide.path}>{guide.title}</Link></p>
         </section>
       )}
 

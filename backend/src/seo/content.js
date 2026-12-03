@@ -320,3 +320,25 @@ export function productFaq(row) {
     },
   ];
 }
+
+// ---------- buying guides (AI visibility) ----------
+// The Bengali buying guide to link from a product page, chosen by the
+// product's category slug. Slugs + titles verified against
+// frontend/src/content/blogPosts.js (the storefront's getPostForCategory
+// links the same guides client-side). Every category gets a guide — the
+// general wholesale guide is the fallback — so no product page is left
+// without a citable guide link.
+const GUIDE_BY_CATEGORY = {
+  display: { path: '/blog/oled-vs-lcd-display-kena-guide/', title: 'OLED নাকি LCD ডিসপ্লে — পাইকারি কেনার আগে যা জানা জরুরি' },
+  oled: { path: '/blog/oled-vs-lcd-display-kena-guide/', title: 'OLED নাকি LCD ডিসপ্লে — পাইকারি কেনার আগে যা জানা জরুরি' },
+  lcd: { path: '/blog/oled-vs-lcd-display-kena-guide/', title: 'OLED নাকি LCD ডিসপ্লে — পাইকারি কেনার আগে যা জানা জরুরি' },
+  touch: { path: '/blog/oled-vs-lcd-display-kena-guide/', title: 'OLED নাকি LCD ডিসপ্লে — পাইকারি কেনার আগে যা জানা জরুরি' },
+  'charging-logic': { path: '/blog/charging-logic-board-kenar-guide/', title: 'মোবাইল Charging Logic কেনার আগে মডেল ও ভ্যারিয়েন্ট মিলাবেন যেভাবে' },
+  'back-glass': { path: '/blog/mobile-back-glass-model-color-guide/', title: 'মোবাইল Back Glass কেনার আগে Model, Color ও Camera Cutout যাচাই' },
+  speaker: { path: '/blog/loudspeaker-vs-ear-speaker-difference/', title: 'Loudspeaker ও Ear Speaker-এর পার্থক্য এবং সঠিক পার্টস চেনার উপায়' },
+};
+const GUIDE_DEFAULT = { path: '/blog/paikari-mobile-parts-kenar-age-7-bishoy/', title: 'পাইকারি দামে মোবাইল পার্টস কেনার আগে ৭টি বিষয় যাচাই করুন' };
+
+export function productGuide(categorySlug) {
+  return GUIDE_BY_CATEGORY[(categorySlug || '').toLowerCase()] || GUIDE_DEFAULT;
+}

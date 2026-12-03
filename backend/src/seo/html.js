@@ -128,8 +128,14 @@ function productBody(model, whatsappNumber = WHATSAPP_NUMBER) {
     ? `<ul class="pd-grade-list">${grades.map((g) => `<li><span>${escapeHtml(g.label)}</span> <strong>${formatTaka(g.price)}</strong></li>`).join('')}</ul>`
     : '';
   const related = model.related?.length
-    ? `<section class="section"><h2>Other parts for ${escapeHtml(model.model?.name || 'this model')}</h2>${productListHtml(model.related)}${model.model ? `<p><a href="${escapeHtml(model.model.path)}">All ${escapeHtml(model.model.name)} parts →</a></p>` : ''}</section>`
+    ? `<section class="section"><h2>${escapeHtml(model.relatedHeading || `Other parts for ${model.model?.name || 'this model'}`)}</h2>${productListHtml(model.related)}${model.model && !model.relatedHeading ? `<p><a href="${escapeHtml(model.model.path)}">All ${escapeHtml(model.model.name)} parts →</a></p>` : ''}</section>`
     : '';
+  // Buying guide for this product's category (AI visibility) + a quotable
+  // "where to buy in Dhaka" line — both render-time, no DB change.
+  const guide = model.guide?.path
+    ? `<section class="section pd-guide"><h2>Buying guide</h2><p>Not sure which one to buy? Read our guide: <a href="${escapeHtml(model.guide.path)}">${escapeHtml(model.guide.title)}</a></p></section>`
+    : '';
+  const shopLine = `<p class="pd-shop">Available at our wholesale shop — <a href="/contact">Gulistan Shopping Complex, Dhaka</a></p>`;
   return `<div class="container">
 ${breadcrumbHtml(model.breadcrumb)}
 <div class="pd-grid">
@@ -147,7 +153,9 @@ ${gradeList}
 <div class="pd-desc">${paragraphs(p.desc)}</div>
 ${p.compatibleModels.length ? `<div class="pd-compat"><span class="pd-compat-label">Compatibility</span> ${escapeHtml(p.compatibleModels.join(', '))}</div>` : ''}
 </section>
+${shopLine}
 ${related}
+${guide}
 ${faqHtml(model.faq)}
 </div>`;
 }
@@ -159,6 +167,9 @@ function listingBody(model) {
   }
   if (model.kind === 'category' && model.brands?.length) {
     links.push(`<section><h2>${escapeHtml(model.h1.replace(/ Wholesale.*$/, ''))} by brand</h2><ul class="ssr-link-list">${model.brands.map((b) => `<li><a href="${escapeHtml(b.path)}">${escapeHtml(b.name)}</a></li>`).join('')}</ul></section>`);
+  }
+  if (model.kind === 'category' && model.categories?.length) {
+    links.push(`<section><h2>Parts by type</h2><ul class="ssr-link-list">${model.categories.map((c) => `<li><a href="${escapeHtml(c.path)}">${escapeHtml(c.name)}</a></li>`).join('')}</ul></section>`);
   }
   if (model.kind === 'brand' && model.categories?.length) {
     links.push(`<section><h2>Parts by type</h2><ul class="ssr-link-list">${model.categories.map((c) => `<li><a href="${escapeHtml(c.path)}">${escapeHtml(c.name)} (${c.count})</a></li>`).join('')}</ul></section>`);
