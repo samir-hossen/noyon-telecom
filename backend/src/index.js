@@ -78,3 +78,15 @@ import('./backfillReadyToSell.js')
     if (fixed > 0) console.log(`Boot: recomputed readyToSell for ${fixed} product(s).`);
   })
   .catch((err) => console.error('Boot: backfillReadyToSell failed (non-fatal):', err.message));
+
+// Same reasoning again: moves stored image URLs from the old Cloudinary
+// account (deactivated Dec 8, 2026) and the hotlinked seller-CDN images to
+// Cloudflare R2 (img.noyontelecom.com). The images were bulk-uploaded to
+// R2 keeping the original Cloudinary public_id, so this is a pure URL
+// swap. Idempotent — a no-op once no stored URL references the old hosts.
+import('./migrateImageUrlsToR2.js')
+  .then(({ migrateImageUrlsToR2 }) => migrateImageUrlsToR2())
+  .then((fixed) => {
+    if (fixed > 0) console.log(`Boot: moved image URLs to R2 for ${fixed} row(s).`);
+  })
+  .catch((err) => console.error('Boot: migrateImageUrlsToR2 failed (non-fatal):', err.message));
