@@ -7,26 +7,41 @@
 // exactly this "notify one phone number" use case, not for messaging
 // customers, so this only ever sends to the admin's own WhatsApp.
 //
-// Setup (one-time, ~1 minute):
+// The number the alerts go to is the shop's WhatsApp number as set ON THE
+// WEBSITE (Admin → Settings → WhatsApp number), not a separate setting:
+// the admin changes it on the website and the alerts follow it.
+// WHATSAPP_ADMIN_PHONE (env) still overrides it when set, e.g. to send
+// alerts to a different phone than the public shop number.
+//
+// Setup for the sending itself (one-time, ~1 minute):
 //   1. Save +34 613 01 49 37 as a contact on the phone that should receive
 //      order alerts (this is CallMeBot's bot number, the same for everyone).
 //   2. From that phone, WhatsApp message "I allow callmebot to send me
 //      messages" to that number.
 //   3. CallMeBot replies with your API key.
-//   4. Set WHATSAPP_ADMIN_PHONE (that same phone, in international format,
-//      e.g. 8801XXXXXXXXX) and CALLMEBOT_API_KEY in .env.
-// Until both are set, sendWhatsApp() just logs to the console (same
+//   4. Set CALLMEBOT_API_KEY in .env.
+// Until the key is set, sendWhatsApp() just logs to the console (same
 // fallback pattern as utils/sms.js and utils/mailer.js) so local dev keeps
 // working without an account.
 
-function isConfigured() {
-  return Boolean(process.env.WHATSAPP_ADMIN_PHONE && process.env.CALLMEBOT_API_KEY);
+import { getWhatsappNumber } from './settings.js';
+
+// The alert number: env override first, otherwise the number set on the
+// website (Admin → Settings). Falls back to null when neither is available.
+async function adminPhone() {
+  if (process.env.WHATSAPP_ADMIN_PHONE) return process.env.WHATSAPP_ADMIN_PHONE;
+  return (await getWhatsappNumber().catch(() => null)) || null;
+}
+
+function isConfigured(phone) {
+  return Boolean(phone && process.env.CALLMEBOT_API_KEY);
 }
 
 // Fire-and-forget by convention at the call site (checkout) — a down/
 // misconfigured WhatsApp notifier should never block or fail an order.
 export async function sendWhatsApp(message) {
-  if (!isConfigured()) {
+  const phone = await adminPhone();
+  if (!isConfigured(phone)) {
     console.log('\n----- 💬 WhatsApp (CallMeBot not configured, logging instead) -----');
     console.log('Message:', message);
     console.log('---------------------------------------------------------------------\n');
@@ -34,7 +49,7 @@ export async function sendWhatsApp(message) {
   }
 
   const params = new URLSearchParams({
-    phone: process.env.WHATSAPP_ADMIN_PHONE,
+    phone,
     text: message,
     apikey: process.env.CALLMEBOT_API_KEY,
   });

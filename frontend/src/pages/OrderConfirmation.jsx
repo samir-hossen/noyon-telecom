@@ -6,6 +6,8 @@ import { formatPrice } from '../utils/currency';
 import { usePageMeta } from '../hooks/usePageTitle';
 import { trackPurchase } from '../ecommerce.js';
 import { useLanguage } from '../context/LanguageContext';
+import { usePublicSettings } from '../context/PublicSettingsContext.jsx';
+import { whatsappLink } from '../utils/whatsapp';
 import GoogleReviewPrompt from '../components/GoogleReviewPrompt.jsx';
 
 export default function OrderConfirmation() {
@@ -18,6 +20,9 @@ export default function OrderConfirmation() {
   // already flips to "paid" once the gateway confirms it.
   const paymentIssue = searchParams.get('payment');
   const { t } = useLanguage();
+  // The shop's WhatsApp number as set on the website (Admin → Settings) —
+  // the order goes to that number on WhatsApp, no API key needed.
+  const { whatsappNumber } = usePublicSettings();
 
   // noindex: one customer's order detail, not content that should ever rank.
   usePageMeta(t('orderConf.pageTitle'), t('orderConf.pageMeta'), undefined, undefined, undefined, true);
@@ -100,6 +105,19 @@ export default function OrderConfirmation() {
   // told to expect as "their order number".
   const shortOrderId = order.id.slice(-8).toUpperCase();
 
+  // Pre-filled WhatsApp message to the shop with this order's details —
+  // the customer taps once and the order lands on the shop's WhatsApp.
+  const whatsappOrderText = [
+    `Hello Noyon Telecom, I just placed order #${shortOrderId} on the website.`,
+    '',
+    ...order.items.map((i) => `- ${i.name} x${i.qty}`),
+    '',
+    `Total: ${formatPrice(order.total)}`,
+    order.shipping?.name ? `Name: ${order.shipping.name}` : '',
+    order.shipping?.phone ? `Phone: ${order.shipping.phone}` : '',
+  ].filter(Boolean).join('\n');
+  const whatsappOrderLink = whatsappLink(whatsappOrderText, whatsappNumber);
+
   return (
     <div className="container" style={{ padding: '60px 28px 100px' }}>
       <div className="form-panel" style={{ maxWidth: 600, textAlign: 'center' }}>
@@ -163,6 +181,7 @@ export default function OrderConfirmation() {
         )}
 
         <div style={{ display: 'flex', gap: 12, marginTop: 26, justifyContent: 'center', flexWrap: 'wrap' }}>
+          <a href={whatsappOrderLink} target="_blank" rel="noreferrer" className="btn btn-primary">💬 {t('orderConf.sendOnWhatsApp')}</a>
           <Link to="/shop" className="btn btn-outline">{t('orderConf.continueShopping')}</Link>
           <Link
             to={`/invoice/${order.id}${searchParams.get('email') ? `?email=${encodeURIComponent(searchParams.get('email'))}` : ''}`}
