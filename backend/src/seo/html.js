@@ -250,5 +250,12 @@ export function renderPage(shell, model, { whatsappNumber = WHATSAPP_NUMBER } = 
   html = html.replace(/<meta name="robots" content="[^"]*" \/>\n?/i, ''); // the page's own robots tag (if any) replaces the default
   html = html.replace('</head>', () => `    ${extra.join('\n    ')}\n  </head>`);
   const body = model.kind === 'product' ? productBody(model, whatsappNumber) : model.kind === 'home' ? homeBody(model) : model.kind === 'contact' ? contactBody() : model.kind === 'not-found' ? notFoundBody() : listingBody(model);
-  return html.replace(/<div id="root">\s*<\/div>/, () => `<div id="root">${body}</div>`);
+  // The shell's #root now carries the static homepage SEO content between
+  // <!--ssr-root--> markers (frontend/index.html) instead of being empty,
+  // because Render's static hosting never applies a "/" rewrite, so the
+  // homepage is served as the shell itself. Swap that marked block for
+  // this page's body; fall back to the old empty-#root replace for shells
+  // without the markers (e.g. the minimal fallback shell).
+  const marked = html.replace(/<!--ssr-root-->[\s\S]*?<!--\/ssr-root-->/, () => body);
+  return marked !== html ? marked : html.replace(/<div id="root">\s*<\/div>/, () => `<div id="root">${body}</div>`);
 }
