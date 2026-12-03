@@ -140,6 +140,27 @@ const ROUND4_SLUGS = [
   'xiaomi-redmi-a1-camera-glass',
   'xiaomi-redmi-k20-back-camera',
   'xiaomi-redmi-k40-gaming-back-camera',
+  // Round 4 verification round 2 (2026-12-03): 18 more uncertain photos
+  // visually approved (see downloaded/ROUND4-verify-log.md); the other 158
+  // uncertain were rejected (generic modules, wrong model, watermarks).
+  'honor-magic-6-camera-glass',
+  'honor-play5-youth-camera-glass',
+  'honor-x7b-5g-50-mp-back-camera',
+  'huawei-nova-y72s-back-camera',
+  'infinix-note-40s-back-camera',
+  'motorola-moto-g64-camera-glass',
+  'oppo-a6-max-back-camera',
+  'oppo-reno12-china-back-camera',
+  'realme-12x-india-front-camera',
+  'samsung-galaxy-m05-front-camera',
+  'vivo-iqoo-neo10-pro-china-back-camera',
+  'vivo-y200-gt-front-camera',
+  'vivo-y33s-5g-front-camera',
+  'vivo-y50-china-front-camera',
+  'vivo-z1pro-front-camera',
+  'xiaomi-pad-7-ultra-front-camera',
+  'xiaomi-pad-7s-pro-12-5-front-camera',
+  'xiaomi-poco-m7-front-camera',
 ];
 
 export async function migrateImageUrlsToR2() {

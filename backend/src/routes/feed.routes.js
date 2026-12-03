@@ -7,6 +7,12 @@ import { storefrontWhere } from '../utils/productQuery.js';
 
 const router = Router();
 
+// Same `Vary: Origin` problem as the SEO HTML routes (see seo.routes.js):
+// the global cors() middleware makes Cloudflare refuse to cache this
+// crawler-only feed (cf-cache BYPASS). The Merchant feed is never fetched
+// cross-origin by the SPA, so keep only Accept-Encoding here.
+router.use((req, res, next) => { res.set('Vary', 'Accept-Encoding'); next(); });
+
 // Google Merchant Center feed spec: https://support.google.com/merchants/answer/7052112
 // Wholesale note: Merchant Center is built for consumer retail pricing.
 // Since this storefront's public price is the retail/MRP price (dealer
