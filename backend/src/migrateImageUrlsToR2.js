@@ -199,7 +199,8 @@ const ROUND5_SLUGS = [
 // verified (no watermark, correct model + part) and uploaded to R2:
 // - asus-zenfone-12-ultra-middle-frame (dt24h.com, standalone black frame)
 // - realme-12-4g-camera-glass (dt24h.com, circular glass marked "108MP AI CAMERA")
-// - honor-200-5g-back-camera (repairfully.com, standalone single-lens module)
+// - honor-200-back-camera (repairfully.com, standalone single-lens module;
+//   NOTE: the site's slug is honor-200-back-camera, NOT honor-200-5g-back-camera)
 // The other 9 leads stayed blocked: Sparexo Cloudflare Turnstile (4 slugs),
 // RepairFully "Image not available" (3), whole-back-cover only (vivo-x100-ultra),
 // wrong part photo (huawei-gr3-2017-flex), PhoneTech site not identifiable.
@@ -207,7 +208,7 @@ const ROUND5_SLUGS = [
 const ROUND6_SLUGS = [
   'asus-zenfone-12-ultra-middle-frame',
   'realme-12-4g-camera-glass',
-  'honor-200-5g-back-camera',
+  'honor-200-back-camera',
 ];
 
 // Main-photo corrections: the product's current main photo is wrong or
