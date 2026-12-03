@@ -163,6 +163,16 @@ const ROUND4_SLUGS = [
   'xiaomi-poco-m7-front-camera',
 ];
 
+// Main-photo corrections: the product's current main photo is wrong or
+// misleading (not just missing). Each value is a visually verified correct
+// photo already uploaded to R2 under the slug key. The old photos are kept
+// as gallery extras. First entry 2026-12-03: iphone-x-display's main photo
+// was a flex-cable close-up (and its other 2 gallery photos were 404);
+// the replacement is a verified front+back iPhone X OLED assembly shot.
+const PHOTO_CORRECTIONS = {
+  'iphone-x-display': `${R2_PUBLIC_URL}/noyontelecom-products/iphone-x-display.jpg`,
+};
+
 export async function migrateImageUrlsToR2() {
   let fixed = 0;
 
@@ -224,6 +234,20 @@ export async function migrateImageUrlsToR2() {
     const img = mapUrl(o.img, null);
     if (img !== o.img) {
       await prisma.orderItem.update({ where: { id: o.id }, data: { img } });
+      fixed += 1;
+    }
+  }
+
+  // Phase 3 — photo corrections (see PHOTO_CORRECTIONS above). Unlike
+  // Phase 2, this OVERWRITES img: the listed photo is a verified-correct
+  // replacement, and it becomes images[0] while the old photos stay as
+  // gallery extras (deduped). Idempotent: a second run changes nothing.
+  for (const [slug, url] of Object.entries(PHOTO_CORRECTIONS)) {
+    const p = await prisma.product.findUnique({ where: { slug }, select: { id: true, img: true, images: true } });
+    if (!p) continue;
+    const images = [url, ...((Array.isArray(p.images) ? p.images : []).filter((u) => u && u !== url))];
+    if (p.img !== url || listsDiffer(images, p.images)) {
+      await prisma.product.update({ where: { id: p.id }, data: { img: url, images } });
       fixed += 1;
     }
   }
