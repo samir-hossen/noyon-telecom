@@ -7,6 +7,12 @@ import { productPath, slugify } from '../utils/slug.js';
 import { isDisabledCategory, DISABLED_CATEGORIES_LOWER } from '../config/catalog.js';
 
 const router = Router();
+
+// Same `Vary: Origin` problem as the SEO HTML routes (see seo.routes.js):
+// the global cors() middleware makes Cloudflare refuse to cache these
+// crawler-only responses (cf-cache BYPASS). Sitemaps are never fetched
+// cross-origin by the SPA, so keep only Accept-Encoding here.
+router.use((req, res, next) => { res.set('Vary', 'Accept-Encoding'); next(); });
 // Set SITE_URL in the backend .env to your real storefront domain in production.
 // In production, a missing SITE_URL previously fell back to a placeholder
 // domain (https://www.yourdomain.com) and silently shipped it to Google in
