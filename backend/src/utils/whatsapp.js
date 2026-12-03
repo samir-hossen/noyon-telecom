@@ -51,6 +51,29 @@ export async function sendWhatsApp(message) {
   return { sent: true, response: body };
 }
 
+// Builds the quote-request alert: who asked, for how many items, and the
+// first few items — the full list lives in the Admin panel.
+export function buildQuoteWhatsAppMessage(quote) {
+  const items = Array.isArray(quote.items) ? quote.items : [];
+  const shown = items.slice(0, 3).map((i) => `- ${i.name} x${i.qty}`).join('\n');
+  return [
+    `📋 New quote request from ${quote.name}${quote.businessName ? ` (${quote.businessName})` : ''}`,
+    `Phone: ${quote.phone || '-'}`,
+    `Items: ${items.length}${shown ? `\n${shown}${items.length > 3 ? `\n… +${items.length - 3} more` : ''}` : ''}`,
+    quote.message ? `Message: ${String(quote.message).slice(0, 200)}` : '',
+  ].filter(Boolean).join('\n');
+}
+
+// Builds the contact-message alert: who wrote and what they said.
+export function buildContactWhatsAppMessage({ name, email, phone, message }) {
+  return [
+    `✉️ New contact message from ${name}`,
+    `Phone: ${phone || '-'}`,
+    email ? `Email: ${email}` : '',
+    '',
+    String(message || '').slice(0, 300),
+  ].filter(Boolean).join('\n');
+}
 // Builds the order-alert message text: who ordered, their contact/address,
 // what they ordered, and the total — everything an admin needs to start
 // fulfilling the order without opening the Admin panel first.

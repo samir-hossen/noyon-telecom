@@ -4,6 +4,7 @@ import prisma from '../prismaClient.js';
 import { optionalAuth, requireAuth } from '../middleware/auth.js';
 import { requireCsrf } from '../middleware/csrf.js';
 import { sendMail } from '../utils/mailer.js';
+import { sendWhatsApp, buildQuoteWhatsAppMessage } from '../utils/whatsapp.js';
 import { verifyTurnstile } from '../utils/turnstile.js';
 import { DEFAULT_WHATSAPP_NUMBER, getWhatsappNumber } from '../utils/settings.js';
 
@@ -84,6 +85,13 @@ router.post('/', quoteLimiter, optionalAuth, requireCsrf, async (req, res, next)
         .map((i) => `- ${i.name} x${i.qty}${i.sku ? ` [${i.sku}]` : ''}`)
         .join('\n')}\n\nMessage: ${quote.message || '(none)'}`,
     }).catch(() => {});
+
+    // Admin WhatsApp alert — same free CallMeBot channel as the order
+    // alert (see utils/whatsapp.js). Fire-and-forget: a down notifier
+    // must never block the RFQ response.
+    sendWhatsApp(buildQuoteWhatsAppMessage(quote)).catch((err) =>
+      console.error('Failed to send quote WhatsApp alert:', quote.id, err.message)
+    );
 
     // Confirms receipt to the person who requested it — previously only the
     // admin was ever notified, so a customer had no record that their RFQ

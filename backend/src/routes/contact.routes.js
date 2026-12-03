@@ -3,6 +3,7 @@ import rateLimit from 'express-rate-limit';
 import prisma from '../prismaClient.js';
 import { requireCsrf } from '../middleware/csrf.js';
 import { sendMail } from '../utils/mailer.js';
+import { sendWhatsApp, buildContactWhatsAppMessage } from '../utils/whatsapp.js';
 import { verifyRecaptcha } from '../utils/recaptcha.js';
 import { DEFAULT_WHATSAPP_NUMBER, getWhatsappNumber } from '../utils/settings.js';
 
@@ -43,6 +44,12 @@ router.post('/', contactLimiter, requireCsrf, async (req, res, next) => {
       subject: `New contact message from ${name}`,
       text: `From: ${name} <${email}>, ${phone}\n\n${message}`,
     }).catch(() => {});
+
+    // Admin WhatsApp alert — same free CallMeBot channel as the order
+    // alert (see utils/whatsapp.js). Fire-and-forget, like the email above.
+    sendWhatsApp(buildContactWhatsAppMessage({ name, email, phone, message })).catch((err) =>
+      console.error('Failed to send contact WhatsApp alert:', err.message)
+    );
 
     // Confirms receipt so the visitor isn't left wondering whether their
     // message actually went through — previously only the admin was ever
