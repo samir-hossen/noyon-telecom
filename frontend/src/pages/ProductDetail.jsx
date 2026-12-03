@@ -10,6 +10,7 @@ import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
 import { usePageMeta } from '../hooks/usePageTitle';
 import ProductCard from '../components/ProductCard.jsx';
+import FAQAccordion from '../components/FAQAccordion.jsx';
 import PartTile from '../components/PartTile.jsx';
 import { trackViewItem, trackRequestQuote, trackWhatsappClick } from '../ecommerce.js';
 import { getPostForCategory } from '../content/blogPosts';
@@ -91,6 +92,7 @@ export default function ProductDetail() {
   const [missingProduct, setMissingProduct] = useState(false);
   const [related, setRelated] = useState([]);
   const [reviews, setReviews] = useState([]);
+  const [faq, setFaq] = useState([]);
   const [reviewForm, setReviewForm] = useState({ rating: 5, comment: '' });
   const [reviewError, setReviewError] = useState('');
   const [reviewBusy, setReviewBusy] = useState(false);
@@ -201,6 +203,7 @@ export default function ProductDetail() {
     trackViewItem(product);
     setRelated([]);
     setReviews([]);
+    setFaq([]);
     setRecentlyViewed([]);
     setModelParts({ model: null, products: [] });
     // These sections are below the buy box. Start their requests when the
@@ -212,6 +215,9 @@ export default function ProductDetail() {
         if (!cancelled) setRelated(d.products.filter((p) => p.id !== product.id).slice(0, 4));
       }).catch(() => {});
       api.get(`/products/${product.id}/reviews`).then((d) => { if (!cancelled) setReviews(d.reviews); }).catch(() => {});
+      // Same source as the server-rendered page: the product FAQ
+      // (backend/src/seo/pages.js) — rendered below the related products.
+      api.get(`/seo/page?path=${encodeURIComponent(`/product/${product.slug}`)}`).then((d) => { if (!cancelled) setFaq(d.faq || []); }).catch(() => {});
       const modelSlug = product.modelSlugs?.[0];
       if (modelSlug) {
         api.get(`/products/model/${encodeURIComponent(modelSlug)}?exclude=${encodeURIComponent(product.id)}&limit=12&card=1`)
@@ -951,6 +957,10 @@ export default function ProductDetail() {
             ))}
           </div>
         </section>
+      )}
+
+      {faq.length > 0 && (
+        <FAQAccordion items={faq} />
       )}
 
       {recentlyViewed.length > 0 && (

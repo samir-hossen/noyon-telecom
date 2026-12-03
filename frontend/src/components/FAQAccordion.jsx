@@ -12,9 +12,15 @@ export const FAQS = [
   { qKey: 'faq5.q', aKey: 'faq5.a' },
 ];
 
-export default function FAQAccordion() {
+export default function FAQAccordion({ items } = {}) {
   const { t } = useLanguage();
   const [open, setOpen] = useState(0);
+
+  // items: plain { q, a } pairs (e.g. a product page's FAQ from
+  // GET /api/seo/page). Without them, the fixed home-page FAQ (i18n keys).
+  const entries = items?.length
+    ? items.map((f) => ({ q: f.q, a: f.a }))
+    : FAQS.map((f) => ({ q: t(f.qKey), a: t(f.aKey) }));
 
   return (
     <section className="section container">
@@ -22,8 +28,8 @@ export default function FAQAccordion() {
         <h2 className="section-title">{t('home.faq')}</h2>
       </div>
       <div className="faq-list">
-        {FAQS.map((f, i) => (
-          <div className={`faq-item ${open === i ? 'open' : ''}`} key={f.qKey}>
+        {entries.map((f, i) => (
+          <div className={`faq-item ${open === i ? 'open' : ''}`} key={i}>
             <button
               className="faq-question"
               onClick={() => setOpen(open === i ? -1 : i)}
@@ -31,12 +37,12 @@ export default function FAQAccordion() {
               aria-controls={`faq-answer-${i}`}
               id={`faq-question-${i}`}
             >
-              {t(f.qKey)}
+              {f.q}
               <span className="faq-toggle" aria-hidden="true">{open === i ? '−' : '+'}</span>
             </button>
             {open === i && (
               <div className="faq-answer" id={`faq-answer-${i}`} role="region" aria-labelledby={`faq-question-${i}`}>
-                {t(f.aKey)}
+                {f.a}
               </div>
             )}
           </div>

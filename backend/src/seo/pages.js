@@ -160,6 +160,7 @@ async function productPage(slug) {
     })
     : [];
   const images = realImages(row);
+  const faq = content.productFaq(row);
   // Home › Samsung › Samsung Display › Galaxy A15 Display — links the
   // brand and brand+part pages (Shop › Display when the brand isn't listed).
   const brandName = row.brand ? brandFromSlug(slugify(row.brand)) : null;
@@ -281,10 +282,11 @@ async function productPage(slug) {
     },
     model: modelSlug && modelName ? { slug: modelSlug, name: modelName, path: `/model/${modelSlug}` } : null,
     related: relatedRows.map(listItem),
+    faq,
     // Product markup only with a published price: Google treats a Product
     // without offers/reviews as an invalid item (thousands of Search Console
     // errors); the price-on-WhatsApp pages keep their breadcrumb.
-    jsonLd: [published ? { id: 'product', data: productLd } : null, breadcrumbLd(crumbs)].filter(Boolean),
+    jsonLd: [published ? { id: 'product', data: productLd } : null, breadcrumbLd(crumbs), faqLd(faq)].filter(Boolean),
   };
 }
 
