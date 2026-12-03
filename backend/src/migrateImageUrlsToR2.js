@@ -163,6 +163,37 @@ const ROUND4_SLUGS = [
   'xiaomi-poco-m7-front-camera',
 ];
 
+// Round 5 (2026-12-04, SEO coordinator Track 2): 19 more photos found for
+// the 491 products that still had no photo anywhere (see
+// downloaded/ROUND5-log.md + ROUND5-approved.txt); each was visually
+// verified and uploaded to R2 under its slug key. This includes the last 3
+// Google-failed "Missing field 'image'" URLs that Round 4 could not find:
+// infinix-smart-9-hd-front-camera, tecno-spark-40-pro-plus-back-camera and
+// vivo-iqoo-z9-turbo-plus-back-camera. Only vivo-iqoo-z10-front-camera of
+// the 10 failed examples still has no photo (its candidate was rejected
+// for bad cropping). 472 products still have no photo anywhere.
+const ROUND5_SLUGS = [
+  'infinix-smart-9-hd-front-camera',
+  'tecno-spark-40-pro-plus-back-camera',
+  'vivo-iqoo-z9-turbo-plus-back-camera',
+  'honor-magic7-rsr-porsche-design-back-camera',
+  'honor-play-5t-pro-front-camera',
+  'huawei-nova-12s-front-camera',
+  'oppo-a55s-back-camera',
+  'oppo-reno14-front-camera',
+  'xiaomi-redmi-a5-4g-back-camera',
+  'honor-x7b-5g-50-mp-camera-glass',
+  'honor-view40-camera-glass',
+  'oneplus-nord-n200-camera-glass',
+  'realme-narzo-50-pro-camera-glass',
+  'tecno-camon-i4-camera-glass',
+  'vivo-iqoo-z9x-camera-glass',
+  'infinix-hot-12-play-nfc-back-glass',
+  'oneplus-ace-back-glass',
+  'samsung-t530-galaxy-tab-4-10-1-back-glass',
+  'iphone-se-2016-back-glass',
+];
+
 // Main-photo corrections: the product's current main photo is wrong or
 // misleading (not just missing). Each value is a visually verified correct
 // photo already uploaded to R2 under the slug key. The old photos are kept
@@ -176,8 +207,9 @@ const PHOTO_CORRECTIONS = {
 export async function migrateImageUrlsToR2() {
   let fixed = 0;
 
-  // Phase 2 — assign the Round 4 photos (see ROUND4_SLUGS above).
-  for (const slug of ROUND4_SLUGS) {
+  // Phase 2 — assign the Round 4 + Round 5 photos (see ROUND4_SLUGS and
+  // ROUND5_SLUGS above).
+  for (const slug of [...ROUND4_SLUGS, ...ROUND5_SLUGS]) {
     const url = `${R2_PUBLIC_URL}/noyontelecom-products/${slug}.jpg`;
     const p = await prisma.product.findUnique({ where: { slug }, select: { id: true, img: true } });
     if (!p) continue;
