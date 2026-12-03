@@ -148,6 +148,7 @@ ${gradeList}
 ${p.compatibleModels.length ? `<div class="pd-compat"><span class="pd-compat-label">Compatibility</span> ${escapeHtml(p.compatibleModels.join(', '))}</div>` : ''}
 </section>
 ${related}
+${faqHtml(model.faq)}
 </div>`;
 }
 

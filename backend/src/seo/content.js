@@ -281,3 +281,42 @@ export function modelFaq(model, parts = []) {
     },
   ];
 }
+
+// ---------- product pages ----------
+export function productFaq(row) {
+  const part = (row.category || 'part').toLowerCase();
+  const models = (row.compatibleModels || []).filter(Boolean);
+  const grades = Array.isArray(row.qualityOptions) ? row.qualityOptions.filter((g) => g?.label) : [];
+  return [
+    {
+      q: `Is this ${row.name} compatible with my phone?`,
+      a: models.length
+        ? `Yes — this ${part} is listed for ${listText(models.slice(0, 5))}${models.length > 5 ? ' and other listed models' : ''}. Check the Compatibility section on this page and match your model number in Settings → About phone.`
+        : `This ${part} is listed for the model named on this page. Check the Compatibility section and match your model number in Settings → About phone; if in doubt, send us a photo of the old part on WhatsApp.`,
+    },
+    {
+      q: `What is the price of this ${row.name}?`,
+      a: 'The price shown on this page is today\'s wholesale price for this part. Prices change with stock and quality grade; where no price is shown, message us on WhatsApp with the model and quantity and we will reply with today\'s price.',
+    },
+    ...(grades.length > 1
+      ? [{
+        q: `Why are there different prices for this ${part}?`,
+        a: `This part is available in ${grades.length} quality grades — ${listText(grades.map((g) => g.label))}. The grade prices are listed on this page; message us on WhatsApp if you are not sure which grade you need.`,
+      }]
+      : []),
+    {
+      q: 'What is the minimum order quantity?',
+      a: row.moq > 1
+        ? `The minimum order for this part is ${row.moq} units. Bulk orders get better rates — send your list on WhatsApp for a bulk quotation.`
+        : 'Most parts start from 1 piece — the MOQ is shown on this product page — and bulk orders get better rates.',
+    },
+    {
+      q: 'Does it come with a warranty?',
+      a: 'Yes. Every part is pre-tested before dispatch and has a 7-day testing warranty from delivery — please test it before final fitting.',
+    },
+    {
+      q: 'How fast is delivery?',
+      a: 'We deliver within 24–48 hours inside Dhaka and by courier to every district of Bangladesh, usually in 2–4 days.',
+    },
+  ];
+}
