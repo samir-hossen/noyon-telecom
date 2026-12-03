@@ -150,7 +150,8 @@ services:
     #  11. redirect /display -> https://noyontelecom.com/category/display (301 — /display was never a route, it served the empty SPA shell)
     #  12. rewrite /shop    -> https://noyon-telecom-api.onrender.com/seo/shop (server-rendered, backend seo.routes.js)
     #  13. rewrite /contact -> https://noyon-telecom-api.onrender.com/seo/contact (server-rendered, backend seo.routes.js)
-    #  14. rewrite /* -> /index.html (catch-all, last)
+    #  14. rewrite /        -> https://noyon-telecom-api.onrender.com/seo/home (server-rendered homepage, backend seo.routes.js — the shell's /index.html is still fetched directly by the backend for its #root, so this rule does not recurse)
+    #  15. rewrite /* -> /index.html (catch-all, last)
     routes:
       - type: rewrite
         source: /product/*
