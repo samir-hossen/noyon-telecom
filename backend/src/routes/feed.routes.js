@@ -75,7 +75,9 @@ router.get('/google-merchant.xml', async (req, res, next) => {
     // cache spares a full-catalog query on repeat/overlapping crawl hits.
     // Caches the fully-rendered XML (no per-request variation), same
     // invalidateProductCache() as the storefront/sitemap caches.
-    res.set('Cache-Control', 'public, max-age=300');
+    // s-maxage=3600: same as the sitemaps — without an explicit edge TTL,
+    // Cloudflare does not cache the XML and every crawl hit re-queries.
+    res.set('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400');
     const xml = await getOrSet('feed:google-merchant-xml', 3600, async () => {
       // Merchant Center needs a real price, so only products whose price the
       // owner has published go in — never a hidden draft or ৳0.

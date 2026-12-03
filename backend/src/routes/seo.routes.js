@@ -21,7 +21,13 @@ seoHtmlRouter.get(['/product/:a', '/category/:a', '/category/:a/:b', '/brand/:a'
       return res.redirect(301, model.location);
     }
     const html = renderPage(await getShell(), model, { whatsappNumber: await getWhatsappNumber() });
-    res.set('Cache-Control', model.status === 200 ? 'public, max-age=300' : 'no-store');
+    // s-maxage: Cloudflare's default (Standard) cache level does not cache
+    // HTML, so without an explicit edge TTL every product/category page was
+    // cf-cache BYPASS and every visitor hit the free-tier API. s-maxage=900
+    // matches the 15-minute in-process page-model cache; stale-while-revalidate
+    // and stale-if-error keep pages serving from the edge while the API
+    // re-renders or is briefly down (cold start / deploy).
+    res.set('Cache-Control', model.status === 200 ? 'public, max-age=300, s-maxage=900, stale-while-revalidate=86400, stale-if-error=86400' : 'no-store');
     res.status(model.status).type('html').send(html);
   } catch (err) {
     next(err);
@@ -40,7 +46,7 @@ seoHtmlRouter.get(['/shop', '/contact', '/home'], async (req, res, next) => {
     res.removeHeader('Cross-Origin-Embedder-Policy');
     res.set(STOREFRONT_HEADERS);
     const html = renderPage(await getShell(), model, { whatsappNumber: await getWhatsappNumber() });
-    res.set('Cache-Control', model.status === 200 ? 'public, max-age=300' : 'no-store');
+    res.set('Cache-Control', model.status === 200 ? 'public, max-age=300, s-maxage=900, stale-while-revalidate=86400, stale-if-error=86400' : 'no-store');
     res.status(model.status).type('html').send(html);
   } catch (err) {
     next(err);
