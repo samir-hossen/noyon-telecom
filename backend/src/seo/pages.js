@@ -159,6 +159,22 @@ async function productPage(slug) {
       select: LIST_SELECT,
     })
     : [];
+  // Fallback (SEO P1): a model with a single part in the catalogue gets ZERO
+  // product-to-product links from the exact-model query above (e.g.
+  // infinix-hot-60-pro-plus-display, the #2 traffic page). Fall back to the
+  // same brand + same category, most popular first, so every product page
+  // has at least one product link. The section heading changes to match.
+  let relatedFallback = false;
+  let finalRelatedRows = relatedRows;
+  if (relatedRows.length === 0 && row.brand) {
+    finalRelatedRows = await prisma.product.findMany({
+      where: storefrontWhere({ brand: row.brand, categories: { array_contains: row.category }, id: { not: row.id } }),
+      orderBy: buildProductOrderBy('popular'),
+      take: 8,
+      select: LIST_SELECT,
+    });
+    relatedFallback = finalRelatedRows.length > 0;
+  }
   const images = realImages(row);
   const faq = content.productFaq(row);
   // Home › Samsung › Samsung Display › Galaxy A15 Display — links the
@@ -281,7 +297,11 @@ async function productPage(slug) {
       qualityOptions: grades,
     },
     model: modelSlug && modelName ? { slug: modelSlug, name: modelName, path: `/model/${modelSlug}` } : null,
-    related: relatedRows.map(listItem),
+    related: finalRelatedRows.map(listItem),
+    relatedHeading: relatedFallback ? `Other ${row.brand} ${row.category}` : null,
+    // Buying guide for this product's category (AI visibility) — the
+    // storefront renders the same link from GET /api/seo/page.
+    guide: content.productGuide(slugify(row.category)),
     faq,
     // Product markup only with a published price: Google treats a Product
     // without offers/reviews as an invalid item (thousands of Search Console
@@ -360,6 +380,9 @@ async function categoryPage(slug, page) {
     faq,
     breadcrumb: crumbs,
     brands: brands.map((b) => ({ name: b, path: `/brand/${slugify(b)}/${slug}` })),
+    // Sibling categories ("Parts by type") — the category pages previously
+    // linked no other category (SEO P3); the shop page already carries this list.
+    categories: ALL_CATEGORIES.filter((c) => !isDisabledCategory(c)).map((c) => ({ name: c, path: `/category/${slugify(c)}` })),
     ...list,
     page,
     basePath: path,
@@ -554,7 +577,7 @@ export async function homePage() {
     kind: 'home',
     head: { title: 'Wholesale Mobile Phone Spare Parts in Bangladesh — Noyon Telecom', description: 'Noyon Telecom supplies repair shops, service centres and dealers in Bangladesh with wholesale mobile phone spare parts — displays, back glass, cameras, charging logic, SIM trays and speakers for Apple, Samsung, Xiaomi, Oppo, Vivo, Realme, Tecno and Infinix models. Wholesale prices, pre-tested before dispatch, 7-day testing warranty.', canonical: '/' },
     h1: 'Noyon Telecom — Wholesale Mobile Phone Spare Parts in Bangladesh',
-    intro: 'Wholesale mobile phone spare parts for repair shops, service centres and dealers across Bangladesh — displays for all models, back glass, cameras, charging logic, SIM trays, speakers and frames, pre-tested before dispatch with a 7-day testing warranty.',
+    intro: 'Wholesale mobile phone spare parts for repair shops, service centres and dealers across Bangladesh — displays for all models, back glass, cameras, charging logic, SIM trays, speakers and frames from our shop at Gulistan Shopping Complex, Dhaka, pre-tested before dispatch with a 7-day testing warranty.',
     categories,
     brands,
     products: list.products,

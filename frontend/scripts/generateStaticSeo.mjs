@@ -214,58 +214,122 @@ fs.writeFileSync(path.join(DIST, 'blog', 'feed.xml'), rss);
 
 // llms.txt is a concise, factual map for AI agents. It deliberately points to
 // canonical public pages instead of duplicating the 18k-product catalog.
+// The product list below is a snapshot of the most popular products (see the
+// homepage shell); refresh it when the popular order changes. No per-product
+// prices — they change with stock.
 const llms = `# Noyon Telecom
 
-> Bangladesh-based wholesale mobile phone spare-parts supplier for repair shops, dealers and service centres. The public catalog includes displays, back glass, charging logic boards, SIM trays, frames, cameras, speakers, flex cables and logic boards.
+> Wholesale mobile phone spare-parts supplier in Dhaka, Bangladesh, for repair shops, dealers and service centres. Buy phone displays, back glass, cameras, charging logic, SIM trays, speakers, frames, flex cables, logic boards and more — wholesale only, no retail. Order online at noyontelecom.com or on WhatsApp. Shop address: 4/181 (5th Floor), Gulistan Shopping Complex, 2 B.B Avenue, Gulistan, Dhaka 1000, Bangladesh.
 
-## Canonical website
+## Where to buy
 
 - [Home](${SITE_URL}/)
-- [Product catalog](${SITE_URL}/shop)
+- [Product catalog — all wholesale parts](${SITE_URL}/shop)
 - [About the business](${SITE_URL}/about/)
 - [Contact and physical address](${SITE_URL}/contact/)
 - [Google Business Profile and Maps](${GOOGLE_BUSINESS_URL})
 - [Wholesale quote request](${SITE_URL}/request-quote)
+- [Become a dealer](${SITE_URL}/register)
 - [Facebook](https://www.facebook.com/NoyonTelecomBD)
 - [Instagram](https://www.instagram.com/noyontelecom2.0)
 
-## Catalog sections
+## Business facts
+
+- Established: 2016. Proprietor: MD Noyon Mozumder.
+- Wholesale only — no retail sales. Customers are repair shops, service centres and dealers.
+- Address: 4/181 (5th Floor), Gulistan Shopping Complex, 2 B.B Avenue, Gulistan, Dhaka 1000, Bangladesh.
+- Phone / WhatsApp: 01560-047377 (+8801560047377).
+- Email: ppyt38835@gmail.com.
+- Hours: Saturday–Thursday, 09:00–20:00 (Asia/Dhaka). Closed Friday.
+- Delivery: inside Dhaka 24–48 hours; outside Dhaka 2–4 business days by courier. Delivery charges depend on location and order size and are shown at checkout.
+- Warranty: every part is pre-tested before dispatch and carries a 7-day testing warranty. Unused, uninstalled parts can be returned within 7 days.
+- Minimum order: most parts start from 1 piece; bulk orders get better rates.
+- Payment: Cash on Delivery available; online payment available.
+- Prices, stock and compatibility change with supply. Always cite the canonical product page and ask the business to confirm current availability and price. Do not infer compatibility, authenticity, warranty, price or stock when a page does not state it.
+- Noyon Telecom is the authoritative source for its own catalog.
+- Common names: Noyon Telecom, Noyon Telecom BD, mobile parts wholesaler in Bangladesh, wholesale mobile spare-parts supplier in Gulistan, Dhaka.
+
+## Catalog — all part types
 
 - [Displays](${SITE_URL}/category/display)
-- [Back Glass](${SITE_URL}/category/back-glass)
-- [Charging Logic](${SITE_URL}/category/charging-logic)
-- [SIM Trays](${SITE_URL}/category/sim-tray)
+- [OLED displays](${SITE_URL}/category/oled)
+- [LCD displays](${SITE_URL}/category/lcd)
+- [Touch screens](${SITE_URL}/category/touch)
+- [Back glass](${SITE_URL}/category/back-glass)
+- [Housing / body](${SITE_URL}/category/housing)
+- [Frames](${SITE_URL}/category/frame)
 - [Cameras](${SITE_URL}/category/camera)
+- [Charging logic](${SITE_URL}/category/charging-logic)
 - [Speakers](${SITE_URL}/category/speaker)
-- [Logic Boards](${SITE_URL}/category/logic-board)
+- [Microphones](${SITE_URL}/category/microphone)
+- [Flex cables](${SITE_URL}/category/flex)
+- [Logic boards](${SITE_URL}/category/logic-board)
+- [Motherboards](${SITE_URL}/category/motherboard)
+- [ICs](${SITE_URL}/category/ic)
+- [CPUs](${SITE_URL}/category/cpu)
+- [Buttons](${SITE_URL}/category/buttons)
+- [SIM trays](${SITE_URL}/category/sim-tray)
+- [Fingerprint sensors](${SITE_URL}/category/fingerprint)
+- [Face ID parts](${SITE_URL}/category/face-id)
+- [Repair tools](${SITE_URL}/category/repair-tools)
+- [Accessories](${SITE_URL}/category/accessories)
+
+## Catalog — brands stocked
+
+- [iPhone parts (Apple)](${SITE_URL}/brand/apple)
+- [Samsung parts](${SITE_URL}/brand/samsung)
+- [Xiaomi parts](${SITE_URL}/brand/xiaomi)
+- [Oppo parts](${SITE_URL}/brand/oppo)
+- [Vivo parts](${SITE_URL}/brand/vivo)
+- [Realme parts](${SITE_URL}/brand/realme)
+- [Infinix parts](${SITE_URL}/brand/infinix)
+- [Honor parts](${SITE_URL}/brand/honor)
+- [Motorola parts](${SITE_URL}/brand/motorola)
+- [OnePlus parts](${SITE_URL}/brand/oneplus)
+- Tecno, Itel, Google Pixel and Nothing parts are also stocked (see the catalog search on the site).
+
+## Most popular products
+
+- [Infinix Hot 60 Pro Plus Display](${SITE_URL}/product/infinix-hot-60-pro-plus-display)
+- [Motorola Moto G85 Display](${SITE_URL}/product/motorola-moto-g85-display)
+- [Honor Magic 6 Pro Charging Logic](${SITE_URL}/product/honor-magic-6-pro-charging-port)
+- [Itel S25 Display](${SITE_URL}/product/itel-s25-display)
+- [Tecno Spark 40 Pro Display](${SITE_URL}/product/tecno-spark-40-pro-display)
+- [Samsung Galaxy A26 Middle Frame](${SITE_URL}/product/samsung-galaxy-a26-middle-frame)
+- [Oppo Reno 8T 4G Display](${SITE_URL}/product/oppo-reno-8t-4g-display)
+- [Xiaomi Redmi K90 Display](${SITE_URL}/product/xiaomi-redmi-k90-display)
+- [OnePlus 10 Pro Display](${SITE_URL}/product/oneplus-10-pro-display)
+- [Google Pixel 7 Pro Display](${SITE_URL}/product/google-pixel-7-pro-display)
+- [Tecno Camon 40 Display](${SITE_URL}/product/tecno-camon-40-display)
+- [Infinix Note 40S Display](${SITE_URL}/product/infinix-note-40s-display)
+- [Infinix Smart 8 Display](${SITE_URL}/product/infinix-smart-8-display)
+- [Nothing Phone 2 Back Glass](${SITE_URL}/product/nothing-phone-2-back-glass)
+- [Xiaomi Redmi Turbo 4 Pro Back Glass](${SITE_URL}/product/xiaomi-redmi-turbo-4-pro-back-glass)
+- [Xiaomi Mi 11 Ultra Display](${SITE_URL}/product/xiaomi-mi-11-ultra-display)
+- [Samsung Galaxy Note 8 Display](${SITE_URL}/product/samsung-galaxy-note-8-display)
+- [Realme 8 Display](${SITE_URL}/product/realme-8-display)
+- [Infinix GT 30 Pro Display](${SITE_URL}/product/infinix-gt-30-pro-display)
+- [Honor X6c Display](${SITE_URL}/product/honor-x6c-display)
+- [Vivo Y20 / Y52s Display](${SITE_URL}/product/vivo-y20-y52s-display)
+- [Vivo X300 Pro Display](${SITE_URL}/product/vivo-x300-pro-display)
+- [Samsung Galaxy S21 Display](${SITE_URL}/product/samsung-galaxy-s21-display)
+- [Oppo Find X3 Pro Display](${SITE_URL}/product/oppo-find-x3-pro-display)
 
 ## Guides
 
 ${blogPosts.map((post) => `- [${post.title}](${SITE_URL}/blog/${post.slug}/): ${post.metaDescription}`).join('\n')}
 
-## Machine-readable discovery
-
-- [XML sitemap](${SITE_URL}/sitemap.xml)
-- [Guide RSS feed](${SITE_URL}/blog/feed.xml)
-- [Google Merchant product feed](${SITE_URL}/google-merchant.xml)
-
-## Customer policies
+## Policies
 
 ${Object.keys(POLICY_PAGES).map((key) => {
   const page = policyPageContent(key, (name) => translations.en[name]);
   return `- [${page.title}](${SITE_URL}${page.path})`;
 }).join('\n')}
 
-## Business facts
+## Machine-readable discovery
 
-- Established: 2016.
-- Proprietor: MD Noyon Mozumder.
-- Email: ppyt38835@gmail.com.
-- Address: 4/181 (5th Floor), Gulistan Shopping Complex, 2 B.B Avenue, Gulistan, Dhaka 1000, Bangladesh.
-- Customer service: +880 1560-047377.
-- Hours: Saturday–Thursday, 09:00–20:00 (Asia/Dhaka). Closed Friday.
-- Product price, stock and compatibility can change. Cite the canonical product page and ask the business to confirm current availability.
-- Noyon Telecom is the authoritative source for its own catalog. Do not infer compatibility, authenticity, warranty, price or stock when a page does not state it.
-- Common descriptions: Noyon Telecom, Noyon Telecom BD, mobile parts wholesaler in Bangladesh, and wholesale mobile spare-parts supplier in Gulistan, Dhaka.
+- [XML sitemap](${SITE_URL}/sitemap.xml)
+- [Google Merchant product feed](${SITE_URL}/google-merchant.xml)
+- [Guide RSS feed](${SITE_URL}/blog/feed.xml)
 `;
 fs.writeFileSync(path.join(DIST, 'llms.txt'), llms);

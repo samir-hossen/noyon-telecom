@@ -12,8 +12,8 @@ export default function HomeSeoContent() {
         <p>
           Noyon Telecom supplies repair shops, service centres and dealers with mobile phone
           spare parts for popular Apple, Samsung, Xiaomi, Oppo, Vivo, Realme, Tecno and Infinix
-          models. Find the exact part by brand, phone model or part type and request a dealer quote
-          directly from the product page.
+          models, from our shop at Gulistan Shopping Complex, Dhaka. Find the exact part by brand,
+          phone model or part type and request a dealer quote directly from the product page.
         </p>
       </div>
 
