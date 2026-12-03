@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { resolvePage, shopPage, contactPage } from '../seo/pages.js';
+import { resolvePage, shopPage, contactPage, homePage } from '../seo/pages.js';
 import { getShell, renderPage } from '../seo/html.js';
 import { STOREFRONT_HEADERS } from '../config/storefront.js';
 import { getWhatsappNumber } from '../utils/settings.js';
@@ -28,14 +28,14 @@ seoHtmlRouter.get(['/product/:a', '/category/:a', '/category/:a/:b', '/brand/:a'
   }
 });
 
-// /shop and /contact were served as the empty SPA shell (no H1, no
+// /shop, /contact and /home were served as the empty SPA shell (no H1, no
 // content for Google). Server-render them here; the Render rewrite rules
-// for /shop and /contact (documented in render.yaml) proxy these paths to
-// /seo/shop and /seo/contact on this backend.
-seoHtmlRouter.get(['/shop', '/contact'], async (req, res, next) => {
+// for /shop, /contact and / (documented in render.yaml) proxy these paths to
+// /seo/shop, /seo/contact and /seo/home on this backend.
+seoHtmlRouter.get(['/shop', '/contact', '/home'], async (req, res, next) => {
   try {
     const page = Number(req.query.page) || 1;
-    const model = req.path === '/shop' ? await shopPage(page) : contactPage();
+    const model = req.path === '/shop' ? await shopPage(page) : req.path === '/contact' ? contactPage() : await homePage();
     res.removeHeader('Content-Security-Policy');
     res.removeHeader('Cross-Origin-Embedder-Policy');
     res.set(STOREFRONT_HEADERS);

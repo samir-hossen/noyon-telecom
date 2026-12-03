@@ -526,6 +526,43 @@ export function contactPage() {
   };
 }
 
+// ---------- home ----------
+// The homepage was served as the empty SPA shell (no H1, no product or
+// category links in the raw HTML) even though it is the most-visited page
+// (157 clicks, position 5.2). Server-render it like /shop: the same H1,
+// intro and link sections the storefront already shows in HomeSeoContent
+// (same words, so crawlers and visitors see one consistent page), plus
+// the most popular products with links and prices. The Organization and
+// WebSite JSON-LD already live in the shell (index.html), so this model
+// adds only the product collection block.
+export async function homePage() {
+  const where = buildProductWhere({ status: 'published', storefront: true });
+  const list = await listProducts(where, 1);
+  const categories = ALL_CATEGORIES.filter((c) => !isDisabledCategory(c)).map((c) => ({ name: c, path: `/category/${slugify(c)}` }));
+  const brands = [
+    { name: 'iPhone parts', path: '/brand/apple' },
+    { name: 'Samsung parts', path: '/brand/samsung' },
+    { name: 'Xiaomi parts', path: '/brand/xiaomi' },
+    { name: 'Oppo parts', path: '/brand/oppo' },
+    { name: 'Vivo parts', path: '/brand/vivo' },
+    { name: 'Realme parts', path: '/brand/realme' },
+  ];
+  return {
+    status: 200,
+    kind: 'home',
+    head: { title: 'Wholesale Mobile Phone Spare Parts in Bangladesh — Noyon Telecom', description: 'Noyon Telecom supplies repair shops, service centres and dealers in Bangladesh with wholesale mobile phone spare parts — displays, back glass, cameras, charging logic, SIM trays and speakers for Apple, Samsung, Xiaomi, Oppo, Vivo, Realme, Tecno and Infinix models. Wholesale prices, pre-tested before dispatch, 7-day testing warranty.', canonical: '/' },
+    h1: 'Noyon Telecom — Wholesale Mobile Phone Spare Parts in Bangladesh',
+    intro: 'Wholesale mobile phone spare parts for repair shops, service centres and dealers across Bangladesh — displays for all models, back glass, cameras, charging logic, SIM trays, speakers and frames, pre-tested before dispatch with a 7-day testing warranty.',
+    categories,
+    brands,
+    products: list.products,
+    totalPages: 1,
+    page: 1,
+    basePath: '/',
+    jsonLd: [collectionLd('Most popular mobile phone spare parts', '/', list.products)],
+  };
+}
+
 // Route a public path ("/category/display", "/product/vivo-y21-display")
 // to its page model. Cached briefly; admin product edits clear the cache.
 export async function resolvePage(pathname, { page } = {}) {

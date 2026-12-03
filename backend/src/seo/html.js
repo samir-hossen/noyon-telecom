@@ -175,6 +175,19 @@ ${faqHtml(model.faq)}
 </div>`;
 }
 
+function homeBody(model) {
+  const brandLinks = (model.brands || []).map((b) => `<li><a href="${escapeHtml(b.path)}">${escapeHtml(b.name)}</a></li>`).join('');
+  const categoryLinks = (model.categories || []).map((c) => `<li><a href="${escapeHtml(c.path)}">${escapeHtml(c.name)}</a></li>`).join('');
+  return `<div class="container">
+<div class="page-header"><h1 class="page-title">${escapeHtml(model.h1)}</h1>${model.intro ? `<p>${escapeHtml(model.intro)}</p>` : ''}</div>
+<section><h2>Wholesale mobile phone spare parts in Bangladesh</h2><p>Noyon Telecom supplies repair shops, service centres and dealers with mobile phone spare parts for popular Apple, Samsung, Xiaomi, Oppo, Vivo, Realme, Tecno and Infinix models. Find the exact part by brand, phone model or part type and request a dealer quote directly from the product page.</p></section>
+<section><h2>Most popular spare parts</h2>${productListHtml(model.products || [])}<p><a href="/shop">Browse all parts →</a></p></section>
+<section><h2>Parts by type</h2><ul class="ssr-link-list">${categoryLinks}</ul></section>
+<section><h2>Parts for leading phone brands</h2><p>Use a brand page to reach its available models and every compatible part faster.</p><ul class="ssr-link-list">${brandLinks}</ul></section>
+<section><h2>Built for repair businesses</h2><p>Products are checked before dispatch, with delivery across Bangladesh and support for bulk requirements. New dealers can create an account or contact us before ordering.</p><ul class="ssr-link-list"><li><a href="/register">Become a dealer</a></li><li><a href="/delivery-policy/">Delivery information</a></li><li><a href="/warranty-policy/">Warranty policy</a></li><li><a href="/contact/">Contact Noyon Telecom</a></li></ul></section>
+</div>`;
+}
+
 function contactBody() {
   return `<div class="container">
 ${breadcrumbHtml([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }])}
@@ -236,6 +249,6 @@ export function renderPage(shell, model, { whatsappNumber = WHATSAPP_NUMBER } = 
   for (const block of model.jsonLd || []) extra.push(jsonLdTag(block));
   html = html.replace(/<meta name="robots" content="[^"]*" \/>\n?/i, ''); // the page's own robots tag (if any) replaces the default
   html = html.replace('</head>', () => `    ${extra.join('\n    ')}\n  </head>`);
-  const body = model.kind === 'product' ? productBody(model, whatsappNumber) : model.kind === 'contact' ? contactBody() : model.kind === 'not-found' ? notFoundBody() : listingBody(model);
+  const body = model.kind === 'product' ? productBody(model, whatsappNumber) : model.kind === 'home' ? homeBody(model) : model.kind === 'contact' ? contactBody() : model.kind === 'not-found' ? notFoundBody() : listingBody(model);
   return html.replace(/<div id="root">\s*<\/div>/, () => `<div id="root">${body}</div>`);
 }
