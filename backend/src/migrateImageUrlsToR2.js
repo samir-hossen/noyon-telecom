@@ -194,6 +194,22 @@ const ROUND5_SLUGS = [
   'iphone-se-2016-back-glass',
 ];
 
+// Round 6 (2026-12-04): the live-browser-only leads from the SEO
+// coordinator's report — photos curl/scripts could not fetch. All 3 visually
+// verified (no watermark, correct model + part) and uploaded to R2:
+// - asus-zenfone-12-ultra-middle-frame (dt24h.com, standalone black frame)
+// - realme-12-4g-camera-glass (dt24h.com, circular glass marked "108MP AI CAMERA")
+// - honor-200-5g-back-camera (repairfully.com, standalone single-lens module)
+// The other 9 leads stayed blocked: Sparexo Cloudflare Turnstile (4 slugs),
+// RepairFully "Image not available" (3), whole-back-cover only (vivo-x100-ultra),
+// wrong part photo (huawei-gr3-2017-flex), PhoneTech site not identifiable.
+// 469 products still have no photo anywhere (472 - 3).
+const ROUND6_SLUGS = [
+  'asus-zenfone-12-ultra-middle-frame',
+  'realme-12-4g-camera-glass',
+  'honor-200-5g-back-camera',
+];
+
 // Main-photo corrections: the product's current main photo is wrong or
 // misleading (not just missing). Each value is a visually verified correct
 // photo already uploaded to R2 under the slug key. The old photos are kept
@@ -207,9 +223,9 @@ const PHOTO_CORRECTIONS = {
 export async function migrateImageUrlsToR2() {
   let fixed = 0;
 
-  // Phase 2 — assign the Round 4 + Round 5 photos (see ROUND4_SLUGS and
-  // ROUND5_SLUGS above).
-  for (const slug of [...ROUND4_SLUGS, ...ROUND5_SLUGS]) {
+  // Phase 2 — assign the Round 4 + Round 5 + Round 6 photos (see ROUND4_SLUGS,
+  // ROUND5_SLUGS and ROUND6_SLUGS above).
+  for (const slug of [...ROUND4_SLUGS, ...ROUND5_SLUGS, ...ROUND6_SLUGS]) {
     const url = `${R2_PUBLIC_URL}/noyontelecom-products/${slug}.jpg`;
     const p = await prisma.product.findUnique({ where: { slug }, select: { id: true, img: true } });
     if (!p) continue;
