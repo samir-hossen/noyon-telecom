@@ -425,6 +425,7 @@ const translations = {
     'orderConf.continueShopping': 'Continue shopping',
     'orderConf.printInvoice': 'Print Invoice',
     'orderConf.viewMyOrders': 'View my orders',
+    'orderConf.sendOnWhatsApp': 'Send order on WhatsApp',
     'orderConf.courierTitle': 'Parcel booked with Steadfast Courier',
     'orderConf.courierTrackingCode': 'Tracking code: {{code}}',
 
@@ -1376,6 +1377,7 @@ const translations = {
     'orderConf.continueShopping': 'কেনাকাটা চালিয়ে যান',
     'orderConf.printInvoice': 'ইনভয়েস প্রিন্ট করুন',
     'orderConf.viewMyOrders': 'আমার অর্ডারসমূহ দেখুন',
+    'orderConf.sendOnWhatsApp': 'হোয়াটসঅ্যাপে অর্ডার পাঠান',
     'orderConf.courierTitle': 'স্টেডফাস্ট কুরিয়ারে পার্সেল বুক করা হয়েছে',
     'orderConf.courierTrackingCode': 'ট্র্যাকিং কোড: {{code}}',
 
