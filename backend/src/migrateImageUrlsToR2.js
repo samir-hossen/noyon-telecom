@@ -211,6 +211,59 @@ const ROUND6_SLUGS = [
   'honor-200-back-camera',
 ];
 
+// Round 7 (2026-12-04): fresh searches for the 469 still-missing products,
+// new sources and query angles (UnionRepair, InjuredGadgets, Witrigs,
+// ETradeSupply, MobileSentrix, Cellspare, Sunsky, TVCMall, FixShop, Mobilax,
+// Shopee, eBay; Maxbhi most productive for glass). 32 approved, all visually
+// verified (no watermark, correct model + part) and uploaded to R2:
+// - oppo-reno13-f-4g-front-camera was NOT in the coordinator's 31 — the
+//   parent approved it separately: the dienthoaivui image is a genuine
+//   standalone front module, and the 4G/5G share the identical 32MP f/2.4
+//   front camera and identical body (GSMArena: "nearly the same device,
+//   except for the different chipsets").
+// - xiaomi-mi-4s-camera-glass: single ring matches the Mi 4S single camera,
+//   listing names Mi 4S exactly (Round 5's "generic ring" rejection set aside).
+// - realme-gt5-240w-ear-speaker: genuine earpiece, model evidence is the
+//   filename + search match.
+// 437 products still have no photo anywhere (469 - 32). Charging-port,
+// frame, other, loudspeaker, sim-tray and display found zero this round;
+// the pool is now mostly very new 2025-26 models whose parts aren't listed
+// as standalone parts yet.
+const ROUND7_SLUGS = [
+  'honor-play5-5g-camera-glass',
+  'honor-tablet-gt-back-glass',
+  'honor-x50-front-camera',
+  'honor-x70i-back-camera',
+  'honor-x7d-4g-back-glass',
+  'honor-x8c-front-camera',
+  'huawei-mediapad-10-link-s-10-201-back-glass',
+  'huawei-nova-2-lite-front-camera',
+  'huawei-pura-70-pro-plus-back-glass',
+  'infinix-hot-20-play-camera-glass',
+  'motorola-moto-g57-power-back-glass',
+  'oneplus-nord-ce4-lite-india-back-glass',
+  'oneplus-pad-pro-back-glass',
+  'oppo-a12s-back-camera',
+  'oppo-a5-2018-front-camera',
+  'oppo-a6-pro-china-back-glass',
+  'oppo-k7-5g-front-camera',
+  'oppo-reno13-f-4g-front-camera',
+  'realme-gt5-240w-ear-speaker',
+  'realme-narzo-50a-camera-glass',
+  'samsung-galaxy-f34-camera-glass',
+  'samsung-galaxy-m06-back-camera',
+  'samsung-galaxy-tab-pro-8-4-sm-t320-back-glass',
+  'vivo-iqoo-z7x-camera-glass',
+  'vivo-iqoo-z9-turbo-plus-back-glass',
+  'vivo-y500-china-back-glass',
+  'xiaomi-12-lite-camera-glass',
+  'xiaomi-mi-4s-camera-glass',
+  'xiaomi-poco-c55-camera-glass',
+  'xiaomi-redmi-4-prime-camera-glass',
+  'xiaomi-redmi-a3x-camera-glass',
+  'xiaomi-redmi-k50-ultra-camera-glass',
+];
+
 // Main-photo corrections: the product's current main photo is wrong or
 // misleading (not just missing). Each value is a visually verified correct
 // photo already uploaded to R2 under the slug key. The old photos are kept
@@ -224,9 +277,9 @@ const PHOTO_CORRECTIONS = {
 export async function migrateImageUrlsToR2() {
   let fixed = 0;
 
-  // Phase 2 — assign the Round 4 + Round 5 + Round 6 photos (see ROUND4_SLUGS,
-  // ROUND5_SLUGS and ROUND6_SLUGS above).
-  for (const slug of [...ROUND4_SLUGS, ...ROUND5_SLUGS, ...ROUND6_SLUGS]) {
+  // Phase 2 — assign the Round 4 + Round 5 + Round 6 + Round 7 photos (see
+  // ROUND4_SLUGS, ROUND5_SLUGS, ROUND6_SLUGS and ROUND7_SLUGS above).
+  for (const slug of [...ROUND4_SLUGS, ...ROUND5_SLUGS, ...ROUND6_SLUGS, ...ROUND7_SLUGS]) {
     const url = `${R2_PUBLIC_URL}/noyontelecom-products/${slug}.jpg`;
     const p = await prisma.product.findUnique({ where: { slug }, select: { id: true, img: true } });
     if (!p) continue;
