@@ -159,21 +159,25 @@ async function productPage(slug) {
       select: LIST_SELECT,
     })
     : [];
-  // Fallback (SEO P1): a model with a single part in the catalogue gets ZERO
+  // Fallback (SEO P1 + padding): a model with a single part in the catalogue gets ZERO
   // product-to-product links from the exact-model query above (e.g.
   // infinix-hot-60-pro-plus-display, the #2 traffic page). Fall back to the
   // same brand + same category, most popular first, so every product page
   // has at least one product link. The section heading changes to match.
+  // Padding: when the exact-model query returns fewer than 8 rows, pad the
+  // list with same-brand + same-category products (most popular first) so
+  // every product page shows up to 8 related links.
   let relatedFallback = false;
   let finalRelatedRows = relatedRows;
-  if (relatedRows.length === 0 && row.brand) {
-    finalRelatedRows = await prisma.product.findMany({
-      where: storefrontWhere({ brand: row.brand, categories: { array_contains: row.category }, id: { not: row.id } }),
+  if (relatedRows.length < 8 && row.brand) {
+    const padRows = await prisma.product.findMany({
+      where: storefrontWhere({ brand: row.brand, categories: { array_contains: row.category }, id: { notIn: [row.id, ...relatedRows.map((r) => r.id)] } }),
       orderBy: buildProductOrderBy('popular'),
-      take: 8,
+      take: 8 - relatedRows.length,
       select: LIST_SELECT,
     });
-    relatedFallback = finalRelatedRows.length > 0;
+    finalRelatedRows = [...relatedRows, ...padRows];
+    relatedFallback = relatedRows.length === 0 && finalRelatedRows.length > 0;
   }
   const images = realImages(row);
   const faq = content.productFaq(row);
