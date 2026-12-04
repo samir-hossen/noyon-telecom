@@ -264,6 +264,11 @@ const ROUND7_SLUGS = [
   'xiaomi-redmi-k50-ultra-camera-glass',
 ];
 
+const ROUND8_SLUGS = [
+  'honor-magic-5-back-camera',
+  'infinix-hot-20-ear-speaker',
+];
+
 // Main-photo corrections: the product's current main photo is wrong or
 // misleading (not just missing). Each value is a visually verified correct
 // photo already uploaded to R2 under the slug key. The old photos are kept
@@ -277,9 +282,9 @@ const PHOTO_CORRECTIONS = {
 export async function migrateImageUrlsToR2() {
   let fixed = 0;
 
-  // Phase 2 — assign the Round 4 + Round 5 + Round 6 + Round 7 photos (see
-  // ROUND4_SLUGS, ROUND5_SLUGS, ROUND6_SLUGS and ROUND7_SLUGS above).
-  for (const slug of [...ROUND4_SLUGS, ...ROUND5_SLUGS, ...ROUND6_SLUGS, ...ROUND7_SLUGS]) {
+  // Phase 2 — assign the Round 4 + Round 5 + Round 6 + Round 7 + Round 8 photos (see
+  // ROUND4_SLUGS, ROUND5_SLUGS, ROUND6_SLUGS, ROUND7_SLUGS and ROUND8_SLUGS above).
+  for (const slug of [...ROUND4_SLUGS, ...ROUND5_SLUGS, ...ROUND6_SLUGS, ...ROUND7_SLUGS, ...ROUND8_SLUGS]) {
     const url = `${R2_PUBLIC_URL}/noyontelecom-products/${slug}.jpg`;
     const p = await prisma.product.findUnique({ where: { slug }, select: { id: true, img: true } });
     if (!p) continue;
