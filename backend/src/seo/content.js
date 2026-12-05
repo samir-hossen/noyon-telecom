@@ -3,6 +3,9 @@
 // rule: everything Google reads is English; Bangla only in the UI).
 // One source for both the server-rendered pages (seo/pages.js) and the
 // storefront, which reads it from GET /api/seo/page.
+import { isPricePublished } from '../utils/serialize.js';
+import { normalizeQualityOptions } from '../utils/qualityOptions.js';
+import { detectPanelType, partOfProduct, formatTaka } from '../utils/productContent.js';
 
 const SITE = 'Noyon Telecom';
 const TITLE_MAX = 65;
@@ -181,9 +184,19 @@ export function brandHead(brand, categories = [], page = 1) {
   };
 }
 
-export function brandIntro(brand, categories = [], modelCount = 0) {
+export function brandIntro(brand, categories = [], modelCount = 0, display = null) {
   const range = categories.slice(0, 6).map((c) => `${pluralCategory(c.name)} (${c.count})`);
+  // Display paragraph, first: the brand's Display range in the words buyers
+  // search ("{Brand} display in Bangladesh"), with the cheapest published
+  // Display price and sample models — all from the brand's own data. The
+  // LCD/original wording appears only when the range genuinely includes
+  // those (an IPS grade / an Original grade); a brand with neither just
+  // says "displays".
+  const displayLine = display && display.cheapestPrice > 0
+    ? `Looking for ${/^[aeiou]/i.test(brand) && !/^one/i.test(brand) ? 'an' : 'a'} ${brand} display in Bangladesh? Noyon Telecom supplies ${brand} ${display.hasLcd && display.hasOriginal ? 'LCD and original ' : display.hasLcd ? 'LCD ' : display.hasOriginal ? 'original ' : ''}displays wholesale${display.sampleModels?.length ? ` — including the ${listText(display.sampleModels.map((m) => `${m} display`))}` : ''} — from ${formatTaka(display.cheapestPrice)}. Every ${brand} display is pre-tested with a 7-day testing warranty, with delivery in 24–48 hours in Dhaka and by courier across Bangladesh.`
+    : '';
   return [
+    displayLine,
     `Noyon Telecom supplies ${brand} spare parts at wholesale rates to mobile repair shops, service centers and dealers across Bangladesh.`,
     range.length ? `Our ${brand} range covers ${modelCount ? `${modelCount} phone models, with ` : ''}${listText(range)}.` : '',
     'Every listing names the exact model it fits, so you can order the right part the first time.',
@@ -286,7 +299,28 @@ export function modelFaq(model, parts = []) {
 export function productFaq(row) {
   const part = (row.category || 'part').toLowerCase();
   const models = (row.compatibleModels || []).filter(Boolean);
-  const grades = Array.isArray(row.qualityOptions) ? row.qualityOptions.filter((g) => g?.label) : [];
+  const grades = normalizeQualityOptions(row.qualityOptions);
+  const published = isPricePublished(row);
+  const isDisplay = String(row.category || '').toLowerCase() === 'display';
+  const { modelLabel } = partOfProduct(row.name, row.category);
+  const panel = isDisplay ? detectPanelType({ name: row.name, categories: row.categories, qualityOptions: row.qualityOptions }) : 'unknown';
+  const lowest = grades[0]?.price ?? (published ? row.price : null);
+  const hasIpsGrade = grades.some((g) => g.label === 'IPS');
+  // The price question, rewritten to STATE the price — the old answer never
+  // did ("the price shown on this page is today's wholesale price") — and
+  // to carry the exact query phrase "{Model} display price in Bangladesh".
+  // An unpublished price, or a non-display part, keeps the old question.
+  const priceFaq = isDisplay && published && lowest > 0
+    ? {
+      q: `What is the ${modelLabel} display price in Bangladesh?`,
+      a: grades.length > 1
+        ? `The ${modelLabel} display price in Bangladesh starts at ${formatTaka(lowest)}${grades[0].label === 'IPS' ? ' (IPS LCD)' : ''} at Noyon Telecom; ${listText(grades.slice(1).map((g) => `${g.label} ${formatTaka(g.price)}`))}. All grades are pre-tested with a 7-day testing warranty.`
+        : `The ${modelLabel} display price in Bangladesh is ${formatTaka(lowest)} at Noyon Telecom (wholesale, Gulistan, Dhaka), pre-tested with a 7-day testing warranty.`,
+    }
+    : {
+      q: `What is the price of this ${row.name}?`,
+      a: 'The price shown on this page is today\'s wholesale price for this part. Prices change with stock and quality grade; where no price is shown, message us on WhatsApp with the model and quantity and we will reply with today\'s price.',
+    };
   return [
     {
       q: `Is this ${row.name} compatible with my phone?`,
@@ -294,10 +328,18 @@ export function productFaq(row) {
         ? `Yes — this ${part} is listed for ${listText(models.slice(0, 5))}${models.length > 5 ? ' and other listed models' : ''}. Check the Compatibility section on this page and match your model number in Settings → About phone.`
         : `This ${part} is listed for the model named on this page. Check the Compatibility section and match your model number in Settings → About phone; if in doubt, send us a photo of the old part on WhatsApp.`,
     },
-    {
-      q: `What is the price of this ${row.name}?`,
-      a: 'The price shown on this page is today\'s wholesale price for this part. Prices change with stock and quality grade; where no price is shown, message us on WhatsApp with the model and quantity and we will reply with today\'s price.',
-    },
+    priceFaq,
+    // The LCD question only where the panel really is LCD. For a multi-grade
+    // product whose LCD-ness is only the budget IPS grade, the answer says
+    // so instead of claiming the whole product is an LCD.
+    ...(panel === 'lcd'
+      ? [{
+        q: `Is this the ${modelLabel} LCD?`,
+        a: hasIpsGrade && grades.length > 1
+          ? `Yes — the budget IPS grade is the ${modelLabel} LCD (complete display with touch). Higher grades fit the same phone — see the grade prices on this page.`
+          : `Yes — this is the ${modelLabel} LCD (complete display with touch), also listed as the ${modelLabel} display.`,
+      }]
+      : []),
     ...(grades.length > 1
       ? [{
         q: `Why are there different prices for this ${part}?`,

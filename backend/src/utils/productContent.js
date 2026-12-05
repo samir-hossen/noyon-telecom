@@ -4,9 +4,10 @@
 // short line at the end of each description.
 //
 // Used by the server-rendered SEO pages (routes/seo.routes.js) and by the
-// bulk-import builder (scripts/noyonUpgrade). The frontend mirrors
-// buildProductTitle/buildProductMetaDescription in
-// frontend/src/utils/productSeo.js — keep the two in sync by hand.
+// bulk-import builder (scripts/noyonUpgrade). The storefront does NOT keep
+// its own copy of these templates — it reads title/meta from the backend
+// (GET /api/products/:id returns product.seo, built by seo/pages.js), so a
+// change here reaches the SSR page and the SPA together.
 
 const SITE_NAME = 'Noyon Telecom';
 const TITLE_MAX = 65;
@@ -15,15 +16,65 @@ export function formatTaka(amount) {
   return `৳${Math.round(Number(amount) || 0).toLocaleString('en-US')}`;
 }
 
+// Panel type, from the product's own data only — never guessed from the
+// model name. The catalogue has no panel-type field; the only signals are
+// "OLED"/"AMOLED" in the name or categories, "LCD"/"IPS" in the name or
+// categories, and an "IPS" quality grade (an IPS grade is an LCD panel).
+//   - "oled": the name/categories say OLED/AMOLED — never call it an LCD.
+//   - "lcd": an LCD variant is genuinely sold (an IPS grade, or LCD in the
+//     name/categories) — the "(LCD)" synonym is accurate for this product.
+//   - "unknown": neither signal (most single-grade budget displays, e.g.
+//     Samsung Galaxy M12). We do NOT claim LCD in the title or meta for
+//     these — the LCD synonym appears only as a search fact in the body
+//     ("Many buyers search for this part as the {Model} LCD"), which is
+//     verifiable from Search Console and mislabels nothing.
+export function detectPanelType({ name = '', categories = [], qualityOptions = [] } = {}) {
+  const haystack = [name, ...(Array.isArray(categories) ? categories : [categories])].join(' ').toLowerCase();
+  if (/amoled|oled/.test(haystack)) return 'oled';
+  // iPhones: Apple moved the main line to OLED with iPhone X, so the model
+  // name alone determines the panel — the LCD exceptions are the pre-X
+  // models, XR, 11 (non-Pro) and the SE line (2020/2022, LCD). This is the
+  // one family where the name is conclusive; other brands stay "unknown"
+  // unless the data itself says LCD/OLED. If Apple ever ships an OLED SE,
+  // fix the exception here, in one place.
+  const iphone = String(name || '').match(/iphone\s+(.+)/i)?.[1] || '';
+  if (/iphone/i.test(String(name || ''))) {
+    if (/\bse\b/i.test(iphone)) return 'lcd';
+    if (/\bxr\b/i.test(iphone)) return 'lcd';
+    if (/\bxs\b/i.test(iphone) || /^\s*x\b/i.test(iphone)) return 'oled';
+    const num = iphone.match(/^(\d+)/);
+    if (num) {
+      const n = Number(num[1]);
+      if (n >= 12) return 'oled';
+      if (n === 11) return /\bpro\b/i.test(iphone) ? 'oled' : 'lcd';
+      return 'lcd';
+    }
+  }
+  const labels = (Array.isArray(qualityOptions) ? qualityOptions : []).map((o) => String(o?.label || '').trim().toLowerCase());
+  if (/\b(ips|lcd)\b/.test(haystack) || labels.includes('ips')) return 'lcd';
+  return 'unknown';
+}
+
+// The model label from a product name: the name without its trailing part
+// ("Samsung Galaxy M12 Display" -> "Samsung Galaxy M12"). Names that do
+// not end in a display suffix come back unchanged.
+function displayModelLabel(name) {
+  return String(name || '').replace(/\s+display(\s+assembly)?$/i, '');
+}
+
 // "{Brand} {Model} {Part} Wholesale Price in Bangladesh | Noyon Telecom",
 // shortened step by step when it runs past ~65 characters (Google cuts
-// longer titles off in results anyway).
-export function buildProductTitle(name) {
+// longer titles off in results anyway). `panel` is detectPanelType():
+// "(LCD)" is added only where the data proves an LCD variant is sold —
+// never for OLED panels, and never as a blanket label for panels whose
+// type the data does not distinguish.
+export function buildProductTitle(name, panel = 'unknown') {
+  const displayName = panel === 'lcd' ? `${name} (LCD)` : name;
   const candidates = [
-    `${name} Wholesale Price in Bangladesh | ${SITE_NAME}`,
-    `${name} Wholesale Price in Bangladesh`,
-    `${name} Wholesale Price in BD`,
-    `${name} Wholesale Price`,
+    `${displayName} Wholesale Price in Bangladesh | ${SITE_NAME}`,
+    `${displayName} Wholesale Price in Bangladesh`,
+    `${displayName} Wholesale Price in BD`,
+    `${displayName} Wholesale Price`,
   ];
   return candidates.find((c) => c.length <= TITLE_MAX) || name;
 }
@@ -37,17 +88,34 @@ export function buildProductH1(name) {
 }
 
 // `from`: the product comes in several grades and publicPrice is the cheapest.
-// `lcd` is true for Display parts: people search "lcd" as often as
-// "display" ("oppo a5x lcd", "tecno spark 40 pro lcd" are top queries),
-// so the meta description names the part an LCD screen too. The title
-// and H1 keep the exact "Display Price in Bangladesh" phrase — that is
-// what the "display price in bangladesh" queries match.
-export function buildProductMetaDescription(name, publicPrice, { from = false, lcd = false } = {}) {
-  const displayName = lcd ? `${name} (LCD)` : name;
-  if (publicPrice > 0) {
-    return `Wholesale ${displayName} for repair shops and dealers in Bangladesh ${from ? 'from' : 'at'} ${formatTaka(publicPrice)}. Pre-tested, 7-day testing warranty, fast delivery across Bangladesh. Order online or on WhatsApp.`;
+// `originalPrice`: the Original grade's price, stated in the meta when there
+// is one (never a generic "Original & High Quality grades" claim — a
+// single-grade product has no grades to claim). `isDisplay`: whether the
+// product is a display (defaults to the name ending in " Display"); other
+// part types keep the older wholesale wording below, unchanged.
+// The meta names the exact query phrases buyers use — "{Model} display at
+// wholesale price in Bangladesh" — and states the price instead of hiding
+// it behind "today's price". "(LCD)" follows the same panel rule as the
+// title: only where an LCD variant is proven, never for OLED panels and
+// never for panels whose type the data does not distinguish.
+export function buildProductMetaDescription(name, publicPrice, { from = false, panel = 'unknown', originalPrice = null, isDisplay = null } = {}) {
+  const display = isDisplay ?? / display(\s+assembly)?$/i.test(name);
+  if (!display) {
+    if (publicPrice > 0) {
+      return `Wholesale ${name} for repair shops and dealers in Bangladesh ${from ? 'from' : 'at'} ${formatTaka(publicPrice)}. Pre-tested, 7-day testing warranty, fast delivery across Bangladesh. Order online or on WhatsApp.`;
+    }
+    return `Wholesale ${name} for repair shops and dealers in Bangladesh. Pre-tested, 7-day testing warranty, fast delivery across Bangladesh. Ask price on WhatsApp.`;
   }
-  return `Wholesale ${displayName} for repair shops and dealers in Bangladesh. Pre-tested, 7-day testing warranty, fast delivery across Bangladesh. Ask price on WhatsApp.`;
+  const model = displayModelLabel(name);
+  const hasDisplaySuffix = model !== name;
+  const displayName = hasDisplaySuffix
+    ? (panel === 'lcd' ? `${model} display (LCD)` : `${model} display`)
+    : (panel === 'lcd' ? `${name} (LCD)` : name);
+  if (publicPrice > 0) {
+    const original = originalPrice > 0 ? `, Original ${formatTaka(originalPrice)}` : '';
+    return `Buy the ${displayName} at wholesale price in Bangladesh — ${from ? 'from ' : ''}${formatTaka(publicPrice)}${original}. Pre-tested, 7-day testing warranty, delivery in 24–48h in Dhaka. Noyon Telecom, Gulistan.`;
+  }
+  return `Buy the ${displayName} at wholesale price in Bangladesh — ask for today's price on WhatsApp. Pre-tested, 7-day testing warranty. Noyon Telecom, Gulistan.`;
 }
 
 // Supplier quality labels -> the honest grade names used on our pages.
@@ -86,7 +154,11 @@ export const PART_TYPES = {
     label: 'Display',
     category: 'Display',
     bn: 'ডিসপ্লে',
-    intro: (n) => `The ${n} is a complete replacement LCD display (screen).`,
+    // No "LCD" in the stored intro: the panel varies by model (an iPhone
+    // display is OLED, a budget Android display is LCD), and the stored
+    // text cannot know which. The serve-time price sentence below adds the
+    // LCD wording only where the product's own data proves an LCD variant.
+    intro: (n) => `The ${n} is a complete replacement display (screen).`,
     detail: (grades) => [
       grades.length > 1
         ? `It is available in ${grades.length} grades — ${listText(grades)} — which differ in brightness, colour and price. Tell us which grade your customer needs and we will confirm today's stock.`
@@ -254,6 +326,46 @@ export function buildProductDescription({ name, partKey, modelLabel, models = []
   if (models.length > 1) paragraphs.push(`Fits: ${models.join(', ')}.`);
   paragraphs.push(`${modelLabel} এর ${part.bn} পাইকারি দামে — টেস্ট করা, ৭ দিনের ওয়ারেন্টি; দাম জানতে WhatsApp করুন।`);
   return paragraphs.join('\n\n');
+}
+
+// The price sentence added to the first paragraph of a display product's
+// description at SERVE time (seo/pages.js and the public product endpoint),
+// never stored: prices change, and a stored sentence would go stale the
+// day the owner re-prices. It closes the three 0-mention gaps Search
+// Console showed for pages at positions 10–20 — "{Model} LCD", "{Model}
+// display price in Bangladesh" and (where there is one) "Original {Model}
+// display price in Bangladesh" — using only the product's own published
+// price data. No published price, no sentence; a description that already
+// carries the phrase is left alone, so the sentence can never double up.
+// `cheapestLabel` is the cheapest grade's label ("IPS" adds the "(IPS LCD)"
+// qualifier, so the LCD claim stays scoped to the grade that really is one).
+export function augmentProductDescription(desc, { name = '', panel = 'unknown', lowestPrice = null, originalPrice = null, multiGrade = false, cheapestLabel = null } = {}) {
+  if (!lowestPrice || lowestPrice <= 0) return desc;
+  const text = String(desc || '');
+  if (!text.trim()) return text;
+  if (text.includes('display price in Bangladesh')) return text;
+  const model = displayModelLabel(name) || name;
+  const pricePart = multiGrade
+    ? `starts at ${formatTaka(lowestPrice)}${String(cheapestLabel || '').toLowerCase() === 'ips' ? ' (IPS LCD)' : ' (wholesale)'}`
+    : `is ${formatTaka(lowestPrice)} (wholesale)`;
+  const originalPart = originalPrice > 0 ? ` Original ${model} display price in Bangladesh: ${formatTaka(originalPrice)}.` : '';
+  let lead;
+  if (panel === 'lcd') {
+    lead = `Looking for the ${model} LCD? The ${model} display price in Bangladesh ${pricePart} at Noyon Telecom — pre-tested, with a 7-day testing warranty.${originalPart}`;
+  } else if (panel === 'oled') {
+    lead = `Looking for the ${model} display? The ${model} display price in Bangladesh ${pricePart} at Noyon Telecom — pre-tested, with a 7-day testing warranty.${originalPart}`;
+  } else {
+    // Panel unproven by the data: state the search fact, not a panel claim.
+    // ("Many buyers search for this part as the … LCD" is verifiable from
+    // Search Console — the queries exist — and mislabels nothing.)
+    lead = `Many buyers search for this part as the ${model} LCD. The ${model} display price in Bangladesh ${pricePart} at Noyon Telecom — pre-tested, with a 7-day testing warranty.${originalPart}`;
+  }
+  // OLED models: a stored description written by the older template may
+  // still call the part an LCD — strip that claim when serving an OLED panel.
+  const clean = panel === 'oled' ? text.replace('complete replacement LCD display', 'complete replacement display') : text;
+  const parts = clean.split(/\n\s*\n/);
+  parts[0] = `${parts[0].trim()} ${lead}`;
+  return parts.join('\n\n');
 }
 
 // ---------- Products added in the admin panel ----------
