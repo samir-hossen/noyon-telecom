@@ -7,7 +7,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { BUSINESS_HOURS } from '../content/businessHours.js';
 import { usePublicSettings } from '../context/PublicSettingsContext.jsx';
 import { whatsappLink } from '../utils/whatsapp';
-import { BUSINESS_ADDRESS_EN, BUSINESS_ADDRESS_BN, GOOGLE_BUSINESS_URL, businessPageJsonLd } from '../content/businessInfo.js';
+import { BUSINESS_ADDRESS_EN, BUSINESS_ADDRESS_BN, GOOGLE_BUSINESS_URL, GOOGLE_BUSINESS_GEO, businessPageJsonLd } from '../content/businessInfo.js';
 
 // `facebookUrl` is null until the settings fetch below resolves (or stays
 // null forever if it's not configured) — sameAs is only included once it's
@@ -57,11 +57,13 @@ function buildLocalBusinessJsonLd(facebookUrl, whatsappNumber) {
         postalCode: '1000',
         addressCountry: 'BD',
       },
+      // Geo comes from GOOGLE_BUSINESS_GEO — the GBP pin Google itself
+      // publishes for this shop (see businessInfo.js), never a guess, so
+      // this block matches the SSR contact page and the homepage shell.
+      geo: { '@type': 'GeoCoordinates', latitude: GOOGLE_BUSINESS_GEO.latitude, longitude: GOOGLE_BUSINESS_GEO.longitude },
       // Sourced from content/businessHours.js — same single source of truth
       // as the navbar hotline line and homepage trust strip, so this
       // structured data can never drift from what's actually displayed.
-      // Never invent geo-coordinates Google can't verify against the
-      // storefront itself.
       openingHoursSpecification: {
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: BUSINESS_HOURS.days,
