@@ -1,0 +1,89 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { productFaq, brandIntro } from './content.js';
+
+// Rows shaped like the live products (api.noyontelecom.com, 2026-12-05):
+// real names, grades and prices — no price invented here.
+function row(overrides) {
+  return {
+    name: 'Samsung Galaxy M12 Display', category: 'Display', categories: ['Display'],
+    compatibleModels: ['Samsung Galaxy M12'], qualityOptions: [], price: 999,
+    priceStatus: 'published', moq: 1, ...overrides,
+  };
+}
+const M12 = row({});
+const PIXEL_7_PRO = row({
+  name: 'Google Pixel 7 Pro Display', compatibleModels: ['Google Pixel 7 Pro'],
+  qualityOptions: [{ label: 'IPS', price: 2399 }, { label: 'High Quality', price: 3689 }, { label: 'Original', price: 17099 }],
+  price: 2399,
+});
+const IPHONE_17_PRO_MAX = row({
+  name: 'iPhone 17 Pro Max Display', compatibleModels: ['iPhone 17 Pro Max'],
+  qualityOptions: [{ label: 'High Quality', price: 16299 }, { label: 'Original', price: 39299 }],
+  price: 16299,
+});
+
+test('product FAQ states the price in the exact query phrase', () => {
+  const faq = productFaq(M12);
+  const price = faq.find((f) => f.q === 'What is the Samsung Galaxy M12 display price in Bangladesh?');
+  assert.ok(price, 'price question uses the searched phrase');
+  assert.match(price.a, /The Samsung Galaxy M12 display price in Bangladesh is ৳999 at Noyon Telecom/);
+  // The old never-states-a-price question is gone for published displays.
+  assert.equal(faq.some((f) => f.q === 'What is the price of this Samsung Galaxy M12 Display?'), false);
+
+  const pixel = productFaq(PIXEL_7_PRO);
+  const pixelPrice = pixel.find((f) => f.q === 'What is the Google Pixel 7 Pro display price in Bangladesh?');
+  assert.match(pixelPrice.a, /starts at ৳2,399 \(IPS LCD\) at Noyon Telecom; High Quality ৳3,689 and Original ৳17,099/);
+});
+
+test('LCD FAQ only where the panel really is LCD, scoped to the IPS grade', () => {
+  const pixel = productFaq(PIXEL_7_PRO);
+  const lcd = pixel.find((f) => f.q === 'Is this the Google Pixel 7 Pro LCD?');
+  assert.ok(lcd, 'IPS-grade product gets the LCD question');
+  assert.match(lcd.a, /the budget IPS grade is the Google Pixel 7 Pro LCD/);
+
+  // Unknown panel (M12) and OLED (iPhone 17 Pro Max): no LCD question.
+  assert.equal(productFaq(M12).some((f) => /LCD/.test(f.q + f.a)), false);
+  const iphone = productFaq(IPHONE_17_PRO_MAX);
+  assert.equal(iphone.some((f) => /LCD/.test(f.q + f.a)), false);
+  assert.ok(iphone.find((f) => f.q === 'What is the iPhone 17 Pro Max display price in Bangladesh?'));
+  assert.match(iphone.find((f) => f.q.includes('display price in Bangladesh')).a, /starts at ৳16,299 at Noyon Telecom; Original ৳39,299/);
+});
+
+test('unpublished price and non-display parts keep the old price question', () => {
+  const draft = productFaq(row({ priceStatus: 'draft', price: 999 }));
+  assert.ok(draft.find((f) => f.q === 'What is the price of this Samsung Galaxy M12 Display?'));
+  assert.equal(draft.some((f) => /৳999/.test(f.a)), false, 'a draft price is never stated');
+
+  const glass = productFaq(row({ name: 'Vivo Y21 Back Glass', category: 'Back Glass', categories: ['Back Glass'], price: 499 }));
+  assert.ok(glass.find((f) => f.q === 'What is the price of this Vivo Y21 Back Glass?'));
+  assert.equal(glass.some((f) => f.q.includes('display price in Bangladesh')), false);
+});
+
+const OPPO_CATS = [
+  { name: 'Camera', count: 469 }, { name: 'Speaker', count: 347 }, { name: 'Display', count: 232 },
+  { name: 'Back Glass', count: 221 }, { name: 'Charging Logic', count: 198 }, { name: 'SIM Tray', count: 195 },
+];
+
+test('brand intro gains a display paragraph from the brand data (Oppo, live)', () => {
+  // Live Oppo range (api.noyontelecom.com, 2026-12-05): 232 displays,
+  // cheapest ৳949 (Oppo A71 2018 / A37), 46 IPS-grade and 135
+  // Original-grade displays in the first 200 rows.
+  const intro = brandIntro('Oppo', OPPO_CATS, 276, {
+    cheapestPrice: 949, hasLcd: true, hasOriginal: true,
+    sampleModels: ['Oppo Reno 4', 'Oppo A16', 'Oppo A3s'],
+  });
+  assert.match(intro, /Looking for an Oppo display in Bangladesh\? Noyon Telecom supplies Oppo LCD and original displays wholesale — including the Oppo Reno 4 display, Oppo A16 display and Oppo A3s display — from ৳949\./);
+  assert.match(intro, /Every Oppo display is pre-tested with a 7-day testing warranty, with delivery in 24–48 hours in Dhaka and by courier across Bangladesh\./);
+  // The old intro text is still there, after the new paragraph.
+  assert.match(intro, /Noyon Telecom supplies Oppo spare parts at wholesale rates/);
+});
+
+test('brand intro without display data, and without LCD/Original grades, stays honest', () => {
+  assert.doesNotMatch(brandIntro('Oppo', OPPO_CATS, 276), /Looking for an Oppo display/);
+  const noFlags = brandIntro('Samsung', OPPO_CATS, 100, { cheapestPrice: 899, hasLcd: false, hasOriginal: false, sampleModels: [] });
+  assert.match(noFlags, /Looking for a Samsung display in Bangladesh\? Noyon Telecom supplies Samsung displays wholesale — from ৳899\./);
+  assert.doesNotMatch(noFlags, /LCD|original displays/);
+  const lcdOnly = brandIntro('Xiaomi', OPPO_CATS, 100, { cheapestPrice: 1049, hasLcd: true, hasOriginal: false, sampleModels: ['Xiaomi Redmi 8A'] });
+  assert.match(lcdOnly, /supplies Xiaomi LCD displays wholesale — including the Xiaomi Redmi 8A display — from ৳1,049\./);
+});
