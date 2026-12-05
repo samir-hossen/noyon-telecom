@@ -548,9 +548,13 @@ export function contactPage() {
           url: SITE_URL,
           telephone: '+8801560047377',
           address: { '@type': 'PostalAddress', streetAddress: '4/181 (5th Floor), Gulistan Shopping Complex, 2 B.B Avenue, Gulistan', addressLocality: 'Dhaka', postalCode: '1000', addressCountry: 'BD' },
-          geo: { '@type': 'GeoCoordinates', latitude: 23.7246412, longitude: 90.4116309 },
+          // GBP pin, verified 2026-12-05 against the public Maps listing
+          // (place_id 2596205877564379, cid 13875304182215759800) — the
+          // same pin the homepage shell and SPA contact page now use.
+          geo: { '@type': 'GeoCoordinates', latitude: 23.724682, longitude: 90.411516 },
+          hasMap: 'https://www.google.com/maps?cid=13875304182215759800',
           openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Saturday', 'Sunday'], opens: '09:00', closes: '20:00' },
-          sameAs: ['https://www.facebook.com/NoyonTelecomBD'],
+          sameAs: ['https://www.google.com/maps?cid=13875304182215759800', 'https://www.facebook.com/NoyonTelecomBD', 'https://www.instagram.com/noyontelecom2.0'],
         },
       },
     ],

@@ -204,7 +204,7 @@ export default function ProductDetail() {
     setRelated([]);
     setReviews([]);
     setFaq([]);
-    setGuide(null);
+    setGuides([]);
     setRecentlyViewed([]);
     setModelParts({ model: null, products: [] });
     // These sections are below the buy box. Start their requests when the

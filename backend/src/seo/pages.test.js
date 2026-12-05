@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { resolvePage } from './pages.js';
+import { resolvePage, contactPage } from './pages.js';
 
 test('invalid crawl URLs return a noindex 404 before any database lookup', async () => {
   for (const [path, page] of [
@@ -25,4 +25,22 @@ test('existing charging-port category links still redirect permanently', async (
   ]) {
     assert.deepEqual(await resolvePage(path), { status: 301, location });
   }
+});
+
+test('contact store JSON-LD matches the GBP listing (NAP + pin + Maps link)', () => {
+  const page = contactPage();
+  const store = page.jsonLd.find((b) => b.id === 'store');
+  assert.ok(store, 'contact page carries the #store block');
+  assert.equal(store.data.telephone, '+8801560047377');
+  assert.equal(store.data.address.streetAddress, '4/181 (5th Floor), Gulistan Shopping Complex, 2 B.B Avenue, Gulistan');
+  // GBP pin (place_id 2596205877564379, cid 13875304182215759800), verified
+  // 2026-12-05 against the public Maps listing — same pin as the homepage
+  // shell and the SPA contact page.
+  assert.deepEqual(store.data.geo, { '@type': 'GeoCoordinates', latitude: 23.724682, longitude: 90.411516 });
+  assert.equal(store.data.hasMap, 'https://www.google.com/maps?cid=13875304182215759800');
+  assert.deepEqual(store.data.sameAs, [
+    'https://www.google.com/maps?cid=13875304182215759800',
+    'https://www.facebook.com/NoyonTelecomBD',
+    'https://www.instagram.com/noyontelecom2.0',
+  ]);
 });
