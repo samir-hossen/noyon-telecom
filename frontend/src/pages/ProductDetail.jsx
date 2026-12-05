@@ -92,7 +92,7 @@ export default function ProductDetail() {
   const [related, setRelated] = useState([]);
   const [reviews, setReviews] = useState([]);
   const [faq, setFaq] = useState([]);
-  const [guide, setGuide] = useState(null);
+  const [guides, setGuides] = useState([]);
   const [reviewForm, setReviewForm] = useState({ rating: 5, comment: '' });
   const [reviewError, setReviewError] = useState('');
   const [reviewBusy, setReviewBusy] = useState(false);
@@ -218,7 +218,7 @@ export default function ProductDetail() {
       api.get(`/products/${product.id}/reviews`).then((d) => { if (!cancelled) setReviews(d.reviews); }).catch(() => {});
       // Same source as the server-rendered page: the product FAQ and buying
       // guide (backend/src/seo/pages.js) — rendered below the related products.
-      api.get(`/seo/page?path=${encodeURIComponent(`/product/${product.slug}`)}`).then((d) => { if (!cancelled) { setFaq(d.faq || []); setGuide(d.guide || null); } }).catch(() => {});
+      api.get(`/seo/page?path=${encodeURIComponent(`/product/${product.slug}`)}`).then((d) => { if (!cancelled) { setFaq(d.faq || []); setGuides(d.guides?.length ? d.guides : (d.guide ? [d.guide] : [])); } }).catch(() => {});
       const modelSlug = product.modelSlugs?.[0];
       if (modelSlug) {
         api.get(`/products/model/${encodeURIComponent(modelSlug)}?exclude=${encodeURIComponent(product.id)}&limit=12&card=1`)
@@ -953,10 +953,14 @@ export default function ProductDetail() {
         </section>
       )}
 
-      {guide && (
+      {guides.length > 0 && (
         <section className="section pd-guide">
-          <h2 className="section-title">Buying guide</h2>
-          <p>Not sure which one to buy? Read our guide: <Link to={guide.path}>{guide.title}</Link></p>
+          <h2 className="section-title">Buying guides</h2>
+          <ul>
+            {guides.map((g) => (
+              <li key={g.path}><Link to={g.path}>{g.title}</Link></li>
+            ))}
+          </ul>
         </section>
       )}
 

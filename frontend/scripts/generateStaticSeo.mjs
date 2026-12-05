@@ -28,6 +28,18 @@ function escapeXml(value) {
   return String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[char]));
 }
 
+// Put a route's static body inside #root. The shell's #root holds the
+// homepage SSR content between <!--ssr-root--> markers (added Dec 2026),
+// so the old empty-`<div id="root"></div>` replace silently matched
+// nothing after that and every static page shipped the homepage body
+// instead of its own article/policy text. Replace the whole #root content,
+// falling back to the empty-root form if the markers ever disappear.
+function setRoot(html, body) {
+  const withMarkers = html.replace(/<div id="root">[\s\S]*?<!--\/ssr-root--><\/div>/, `<div id="root">${body}</div>`);
+  if (withMarkers !== html) return withMarkers;
+  return html.replace(/<div id="root">\s*<\/div>/, `<div id="root">${body}</div>`);
+}
+
 function setMeta(html, attr, name, content) {
   const escapedName = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const tag = `<meta ${attr}="${name}" content="${escapeHtml(content)}" />`;
@@ -57,6 +69,10 @@ function buildHead(base, { title, description, canonical, type = 'article', json
 function blockHtml(block) {
   if (block.type === 'h2') return `<h2>${escapeHtml(block.text)}</h2>`;
   if (block.type === 'ul') return `<ul>${block.items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
+  // Linked product list — same prices as the SPA renders (copied from the
+  // live product page when the guide was written; the product page is the
+  // current price).
+  if (block.type === 'products') return `<ul>${block.items.map((item) => `<li><a href="${SITE_URL}/product/${escapeHtml(item.slug)}">${escapeHtml(item.name)}</a> — ${escapeHtml(item.price)}</li>`).join('')}</ul>`;
   return `<p>${escapeHtml(block.text)}</p>`;
 }
 
@@ -142,7 +158,7 @@ for (const page of ['about', 'contact']) {
     title: `${title} — Noyon Telecom`, description, canonical: `${SITE_URL}/${page}/`, type: 'website',
     jsonLd: [businessPageJsonLd(page, title, description)],
   });
-  html = html.replace(/<div id="root">\s*<\/div>/, `<div id="root"><main class="container" style="padding:24px 0 60px">${businessNav}${businessBodies[page]}</main></div>`);
+  html = setRoot(html, `<main class="container" style="padding:24px 0 60px">${businessNav}${businessBodies[page]}</main>`);
   writeRoute(`/${page}`, html);
 }
 
@@ -160,7 +176,7 @@ for (const key of Object.keys(POLICY_PAGES)) {
     title: `${page.title} — Noyon Telecom`, description: page.description,
     canonical: `${SITE_URL}${page.path}`, type: 'website', jsonLd: [policyPageJsonLd(page)],
   });
-  html = html.replace(/<div id="root">\s*<\/div>/, `<div id="root"><main class="container" style="padding:24px 0 60px">${businessNav}<header class="page-header"><span class="eyebrow">${t('terms.legal')}</span><h1 class="page-title">${escapeHtml(page.title)}</h1></header><div class="legal-content"><p><em>${escapeHtml(page.updated)}</em></p>${sections}</div></main></div>`);
+  html = setRoot(html, `<main class="container" style="padding:24px 0 60px">${businessNav}<header class="page-header"><span class="eyebrow">${t('terms.legal')}</span><h1 class="page-title">${escapeHtml(page.title)}</h1></header><div class="legal-content"><p><em>${escapeHtml(page.updated)}</em></p>${sections}</div></main>`);
   writeRoute(page.path, html);
 }
 
@@ -172,7 +188,7 @@ for (const post of blogPosts) {
     canonical,
     jsonLd: [articleLd(post), breadcrumbLd(post)],
   });
-  html = html.replace(/<div id="root">\s*<\/div>/, `<div id="root">${articleBody(post)}</div>`);
+  html = setRoot(html, articleBody(post));
   writeRoute(`/blog/${post.slug}`, html);
 }
 
@@ -180,7 +196,7 @@ const blogDescription = BLOG_PAGE.description;
 const blogUrl = `${SITE_URL}/blog/`;
 const sortedPosts = [...blogPosts].sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
 let blogHtml = buildHead(shell, { title: `${BLOG_PAGE.title} — Noyon Telecom`, description: blogDescription, canonical: blogUrl, type: 'website', jsonLd: [blogIndexJsonLd(sortedPosts)] });
-blogHtml = blogHtml.replace(/<div id="root">\s*<\/div>/, `<div id="root"><main class="container" style="padding-bottom:60px"><header class="page-header"><h1 class="page-title">${escapeHtml(BLOG_PAGE.title)}</h1><p>${escapeHtml(blogDescription)}</p></header><ul class="ssr-product-list">${sortedPosts.map((post) => `<li><h2><a href="/blog/${escapeHtml(post.slug)}/">${escapeHtml(post.title)}</a></h2><p>${escapeHtml(post.excerpt)}</p></li>`).join('')}</ul></main></div>`);
+blogHtml = setRoot(blogHtml, `<main class="container" style="padding-bottom:60px"><header class="page-header"><h1 class="page-title">${escapeHtml(BLOG_PAGE.title)}</h1><p>${escapeHtml(blogDescription)}</p></header><ul class="ssr-product-list">${sortedPosts.map((post) => `<li><h2><a href="/blog/${escapeHtml(post.slug)}/">${escapeHtml(post.title)}</a></h2><p>${escapeHtml(post.excerpt)}</p></li>`).join('')}</ul></main>`);
 writeRoute('/blog', blogHtml);
 
 // RSS gives search/answer engines and legitimate aggregators a lightweight,
@@ -188,7 +204,7 @@ writeRoute('/blog', blogHtml);
 // feed directories without exposing private catalog or account data.
 const rssItems = blogPosts.map((post) => {
   const url = `${SITE_URL}/blog/${post.slug}/`;
-  const plainText = post.content.map((block) => block.text || block.items?.join(' ') || '').join(' ');
+  const plainText = post.content.map((block) => block.text || block.items?.map((item) => (typeof item === 'string' ? item : `${item.name} ${item.price}`)).join(' ') || '').join(' ');
   return `    <item>
       <title>${escapeXml(post.title)}</title>
       <link>${url}</link>

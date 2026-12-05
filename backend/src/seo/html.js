@@ -130,10 +130,11 @@ function productBody(model, whatsappNumber = WHATSAPP_NUMBER) {
   const related = model.related?.length
     ? `<section class="section"><h2>${escapeHtml(model.relatedHeading || `Other parts for ${model.model?.name || 'this model'}`)}</h2>${productListHtml(model.related)}${model.model && !model.relatedHeading ? `<p><a href="${escapeHtml(model.model.path)}">All ${escapeHtml(model.model.name)} parts →</a></p>` : ''}</section>`
     : '';
-  // Buying guide for this product's category (AI visibility) + a quotable
+  // Buying guides for this product's category (AI visibility) + a quotable
   // "where to buy in Dhaka" line — both render-time, no DB change.
-  const guide = model.guide?.path
-    ? `<section class="section pd-guide"><h2>Buying guide</h2><p>Not sure which one to buy? Read our guide: <a href="${escapeHtml(model.guide.path)}">${escapeHtml(model.guide.title)}</a></p></section>`
+  const guides = model.guides?.length ? model.guides : (model.guide?.path ? [model.guide] : []);
+  const guide = guides.length
+    ? `<section class="section pd-guide"><h2>Buying guides</h2><p>Not sure which one to buy? Read our guides:</p><ul>${guides.map((g) => `<li><a href="${escapeHtml(g.path)}">${escapeHtml(g.title)}</a></li>`).join('')}</ul></section>`
     : '';
   const shopLine = `<p class="pd-shop">Available at our wholesale shop — <a href="/contact">Gulistan Shopping Complex, Dhaka</a></p>`;
   return `<div class="container">

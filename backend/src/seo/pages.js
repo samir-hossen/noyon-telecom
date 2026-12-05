@@ -303,9 +303,11 @@ async function productPage(slug) {
     model: modelSlug && modelName ? { slug: modelSlug, name: modelName, path: `/model/${modelSlug}` } : null,
     related: finalRelatedRows.map(listItem),
     relatedHeading: relatedFallback ? `Other ${row.brand} ${row.category}` : null,
-    // Buying guide for this product's category (AI visibility) — the
-    // storefront renders the same link from GET /api/seo/page.
+    // Buying guides for this product's category (AI visibility) — the
+    // storefront renders the same links from GET /api/seo/page. `guide`
+    // stays as the first guide for older clients.
     guide: content.productGuide(slugify(row.category)),
+    guides: content.productGuides(slugify(row.category)),
     faq,
     // Product markup only with a published price: Google treats a Product
     // without offers/reviews as an invalid item (thousands of Search Console

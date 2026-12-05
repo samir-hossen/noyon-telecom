@@ -322,23 +322,38 @@ export function productFaq(row) {
 }
 
 // ---------- buying guides (AI visibility) ----------
-// The Bengali buying guide to link from a product page, chosen by the
+// The Bengali buying guides to link from a product page, chosen by the
 // product's category slug. Slugs + titles verified against
-// frontend/src/content/blogPosts.js (the storefront's getPostForCategory
-// links the same guides client-side). Every category gets a guide — the
-// general wholesale guide is the fallback — so no product page is left
-// without a citable guide link.
-const GUIDE_BY_CATEGORY = {
-  display: { path: '/blog/oled-vs-lcd-display-kena-guide/', title: 'OLED নাকি LCD ডিসপ্লে — পাইকারি কেনার আগে যা জানা জরুরি' },
-  oled: { path: '/blog/oled-vs-lcd-display-kena-guide/', title: 'OLED নাকি LCD ডিসপ্লে — পাইকারি কেনার আগে যা জানা জরুরি' },
-  lcd: { path: '/blog/oled-vs-lcd-display-kena-guide/', title: 'OLED নাকি LCD ডিসপ্লে — পাইকারি কেনার আগে যা জানা জরুরি' },
-  touch: { path: '/blog/oled-vs-lcd-display-kena-guide/', title: 'OLED নাকি LCD ডিসপ্লে — পাইকারি কেনার আগে যা জানা জরুরি' },
-  'charging-logic': { path: '/blog/charging-logic-board-kenar-guide/', title: 'মোবাইল Charging Logic কেনার আগে মডেল ও ভ্যারিয়েন্ট মিলাবেন যেভাবে' },
-  'back-glass': { path: '/blog/mobile-back-glass-model-color-guide/', title: 'মোবাইল Back Glass কেনার আগে Model, Color ও Camera Cutout যাচাই' },
-  speaker: { path: '/blog/loudspeaker-vs-ear-speaker-difference/', title: 'Loudspeaker ও Ear Speaker-এর পার্থক্য এবং সঠিক পার্টস চেনার উপায়' },
+// frontend/src/content/blogPosts.js (the storefront renders the same links
+// from GET /api/seo/page). A category gets every guide that answers a
+// question its buyers actually ask — the general wholesale guide is the
+// fallback — so no product page is left without a citable guide link and
+// a new guide is linked from every relevant product page the day it ships.
+const GUIDE_OLED_VS_LCD = { path: '/blog/oled-vs-lcd-display-kena-guide/', title: 'OLED নাকি LCD ডিসপ্লে — পাইকারি কেনার আগে যা জানা জরুরি' };
+const GUIDE_ORIGINAL_VS_COPY_DISPLAY = { path: '/blog/original-vs-copy-display-chenar-upay/', title: 'অরিজিনাল vs কপি মোবাইল ডিসপ্লে চেনার উপায়' };
+const GUIDE_IPHONE_SAMSUNG_PRICE = { path: '/blog/iphone-samsung-display-dam-guide/', title: 'iPhone ও Samsung ডিসপ্লের পাইকারি দাম — ২০২৬ গাইড' };
+const GUIDE_DISPLAY_TROUBLESHOOT = { path: '/blog/display-laganor-por-touch-alo-somossha/', title: 'ডিসপ্লে লাগানোর পর টাচ কাজ না করলে বা আলো কমে গেলে যা করবেন' };
+const GUIDE_CHARGING_LOGIC = { path: '/blog/charging-logic-board-kenar-guide/', title: 'মোবাইল Charging Logic কেনার আগে মডেল ও ভ্যারিয়েন্ট মিলাবেন যেভাবে' };
+const GUIDE_CHARGING_PORT = { path: '/blog/charging-port-noshto-hoyar-karon/', title: 'চার্জিং পোর্ট নষ্ট হওয়ার প্রধান কারণ ও সমাধান' };
+const GUIDE_BACK_GLASS = { path: '/blog/mobile-back-glass-model-color-guide/', title: 'মোবাইল Back Glass কেনার আগে Model, Color ও Camera Cutout যাচাই' };
+const GUIDE_SPEAKER = { path: '/blog/loudspeaker-vs-ear-speaker-difference/', title: 'Loudspeaker ও Ear Speaker-এর পার্থক্য এবং সঠিক পার্টস চেনার উপায়' };
+const GUIDE_WHOLESALE_7 = { path: '/blog/paikari-mobile-parts-kenar-age-7-bishoy/', title: 'পাইকারি দামে মোবাইল পার্টস কেনার আগে ৭টি বিষয় যাচাই করুন' };
+const GUIDE_GULISTAN_DELIVERY = { path: '/blog/gulistan-theke-paikari-mobile-parts-kena-delivery-guide/', title: 'গুলিস্তান থেকে পাইকারি মোবাইল পার্টস কেনা ও সারাদেশে ডেলিভারি গাইড' };
+const GUIDES_BY_CATEGORY = {
+  display: [GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_DISPLAY_TROUBLESHOOT],
+  oled: [GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_DISPLAY_TROUBLESHOOT],
+  lcd: [GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_DISPLAY_TROUBLESHOOT],
+  touch: [GUIDE_DISPLAY_TROUBLESHOOT, GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY],
+  'charging-logic': [GUIDE_CHARGING_LOGIC, GUIDE_CHARGING_PORT],
+  'back-glass': [GUIDE_BACK_GLASS],
+  speaker: [GUIDE_SPEAKER],
 };
-const GUIDE_DEFAULT = { path: '/blog/paikari-mobile-parts-kenar-age-7-bishoy/', title: 'পাইকারি দামে মোবাইল পার্টস কেনার আগে ৭টি বিষয় যাচাই করুন' };
+const GUIDES_DEFAULT = [GUIDE_WHOLESALE_7, GUIDE_GULISTAN_DELIVERY];
+
+export function productGuides(categorySlug) {
+  return GUIDES_BY_CATEGORY[(categorySlug || '').toLowerCase()] || GUIDES_DEFAULT;
+}
 
 export function productGuide(categorySlug) {
-  return GUIDE_BY_CATEGORY[(categorySlug || '').toLowerCase()] || GUIDE_DEFAULT;
+  return productGuides(categorySlug)[0];
 }

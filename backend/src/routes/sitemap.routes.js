@@ -86,6 +86,10 @@ const BLOG_SLUGS = [
   'charging-logic-board-kenar-guide',
   'mobile-back-glass-model-color-guide',
   'loudspeaker-vs-ear-speaker-difference',
+  'original-vs-copy-display-chenar-upay',
+  'iphone-samsung-display-dam-guide',
+  'display-laganor-por-touch-alo-somossha',
+  'gulistan-theke-paikari-mobile-parts-kena-delivery-guide',
 ];
 
 export function buildPagesSitemapXml({ siteUrl, categories: allCategories, brands, brandCategoryPairs: allPairs = [], lastmod = {} }) {
