@@ -30,6 +30,18 @@ it('builds readable canonical policy pages and guide links without a catalog ser
     expect(article.querySelector('header a[href="/about/"]').textContent).toBe('Noyon Telecom');
     expect(article.querySelector('article a[href="/category/charging-logic"]')).not.toBeNull();
     expect(article.querySelector('time').getAttribute('datetime')).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+
+    // The live shell's #root holds the homepage SSR content between
+    // <!--ssr-root--> markers — a static page must still get its own body,
+    // not the homepage body (regression: the old empty-root replace
+    // silently matched nothing once the markers existed).
+    writeFileSync(join(directory, 'dist/index.html'), '<!doctype html><html><head><title>Home</title></head><body><div id="root"><!--ssr-root--><div class="container"><h1>Homepage SSR</h1></div><!--/ssr-root--></div></body></html>');
+    execFileSync(process.execPath, [resolve('scripts/generateStaticSeo.mjs')], { cwd: directory });
+    const priceGuide = new JSDOM(readFileSync(join(directory, 'dist/blog/iphone-samsung-display-dam-guide/index.html'), 'utf8')).window.document;
+    expect(priceGuide.querySelector('h1').textContent).toContain('iPhone ও Samsung ডিসপ্লের পাইকারি দাম');
+    expect(priceGuide.querySelector('article a[href="https://noyontelecom.com/product/iphone-16-pro-display"]')).not.toBeNull();
+    expect(priceGuide.querySelector('#root').textContent).not.toContain('Homepage SSR');
+    expect(priceGuide.querySelector('#root').textContent).toContain('৳11,299');
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }

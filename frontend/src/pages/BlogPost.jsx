@@ -12,6 +12,20 @@ function ContentBlock({ block, i }) {
       </ul>
     );
   }
+  // Linked product list with the price copied from the live product page
+  // when the guide was written (the guide text says when it was checked —
+  // the product page itself is the current price).
+  if (block.type === 'products') {
+    return (
+      <ul key={i} style={{ lineHeight: 1.8, color: '#4a413c', paddingLeft: 22, marginBottom: 14 }}>
+        {block.items.map((item, j) => (
+          <li key={j}>
+            <Link to={`/product/${item.slug}`}>{item.name}</Link> — {item.price}
+          </li>
+        ))}
+      </ul>
+    );
+  }
   return <p key={i} style={{ lineHeight: 1.8, color: '#4a413c', marginBottom: 14 }}>{block.text}</p>;
 }
 
