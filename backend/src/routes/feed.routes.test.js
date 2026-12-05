@@ -75,4 +75,15 @@ test('buildMerchantFeedXml', async (t) => {
     });
     assert.match(absolute, /<g:image_link>https:\/\/res\.cloudinary\.com\/x\.jpg<\/g:image_link>/);
   });
+
+  await t.test('the channel carries a lastBuildDate so feed freshness is visible in the feed itself', () => {
+    const fixed = new Date('2026-12-05T11:00:00.000Z');
+    const xml = buildMerchantFeedXml({ products: [product()], siteUrl: 'https://example.com', generatedAt: fixed });
+    assert.match(xml, /<lastBuildDate>Sat, 05 Dec 2026 11:00:00 GMT<\/lastBuildDate>/);
+
+    const def = buildMerchantFeedXml({ products: [product()], siteUrl: 'https://example.com' });
+    const m = def.match(/<lastBuildDate>([^<]+)<\/lastBuildDate>/);
+    assert.ok(m, 'lastBuildDate present by default');
+    assert.ok(!Number.isNaN(Date.parse(m[1])), 'lastBuildDate parses as a date');
+  });
 });

@@ -29,7 +29,7 @@ router.use((req, res, next) => { res.set('Vary', 'Accept-Encoding'); next(); });
 // PreOrder availability in the product page JSON-LD (seo/pages.js).
 // Submitting it as `out_of_stock` would contradict the page and tell
 // Google the part can't be bought.
-export function buildMerchantFeedXml({ products, siteUrl }) {
+export function buildMerchantFeedXml({ products, siteUrl, generatedAt = new Date() }) {
   // `sku` is our stock code; `brand` is the compatible PHONE brand, not the
   // manufacturer of this replacement part. Neither proves an MPN/GTIN or
   // manufacturer brand. Omit unknown identifiers rather than inventing them
@@ -63,12 +63,18 @@ export function buildMerchantFeedXml({ products, siteUrl }) {
     })
     .join('\n');
 
+  // lastBuildDate: the feed previously carried no date at all, so its
+  // freshness could only be guessed from HTTP headers. The rendered XML
+  // is cached for an hour (see the route below), so this is the last
+  // render time — honest, and it lets Merchant Center / a human reader
+  // see at a glance that the feed is current.
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">
   <channel>
     <title>Noyon Telecom — Wholesale Mobile Phone Spare Parts</title>
     <link>${siteUrl}</link>
     <description>Wholesale mobile phone spare parts catalog for Google Merchant Center.</description>
+    <lastBuildDate>${generatedAt.toUTCString()}</lastBuildDate>
 ${items}
   </channel>
 </rss>`;
@@ -92,7 +98,7 @@ router.get('/google-merchant.xml', async (req, res, next) => {
         select: { id: true, slug: true, name: true, desc: true, img: true,
           stock: true, price: true, brand: true, sku: true, category: true },
       });
-      return buildMerchantFeedXml({ products, siteUrl: SITE_URL });
+      return buildMerchantFeedXml({ products, siteUrl: SITE_URL, generatedAt: new Date() });
     });
 
     res.set('Content-Type', 'application/xml');
