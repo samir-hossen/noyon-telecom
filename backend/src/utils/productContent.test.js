@@ -1,0 +1,116 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  detectPanelType,
+  buildProductTitle,
+  buildProductMetaDescription,
+  buildProductDescription,
+  augmentProductDescription,
+} from './productContent.js';
+
+// Fixtures are the live products (api.noyontelecom.com, 2026-12-05): real
+// names, categories, grades and prices — no price invented here.
+const M12 = {
+  name: 'Samsung Galaxy M12 Display', categories: ['Display'], qualityOptions: [],
+  desc: 'The Samsung Galaxy M12 Display is a complete replacement display (screen).\n\nSimilar-looking models often use different panels, so check the model number in Settings → About phone before a bulk order.\n\nWe supply it at wholesale rates to repair shops, service centers and dealers across Bangladesh — orders from 1 piece, with better rates for bulk quantities. Pre-tested before dispatch and covered by a 7-day testing warranty. Delivery within 24–48 hours in Dhaka and by courier across Bangladesh. Ask on WhatsApp for today\'s price and stock.',
+};
+const PIXEL_7_PRO = {
+  name: 'Google Pixel 7 Pro Display', categories: ['Display'],
+  qualityOptions: [{ label: 'IPS', price: 2399 }, { label: 'High Quality', price: 3689 }, { label: 'Original', price: 17099 }],
+  desc: 'The Google Pixel 7 Pro Display is a complete replacement display (screen).\n\nIt is available in 3 grades — IPS LCD (budget), High copy and Original / OEM — which differ in brightness, colour and price. Tell us which grade your customer needs and we will confirm today\'s stock.',
+};
+const IPHONE_17_PRO_MAX = {
+  name: 'iPhone 17 Pro Max Display', categories: ['Display'],
+  qualityOptions: [{ label: 'High Quality', price: 16299 }, { label: 'Original', price: 39299 }],
+  desc: 'The iPhone 17 Pro Max Display is a complete replacement display (screen).\n\nIt is available in 2 grades — High copy and Original / OEM — which differ in brightness, colour and price. Tell us which grade your customer needs and we will confirm today\'s stock.',
+};
+
+test('panel detection uses only the product data — no guessing from the model name', () => {
+  // An IPS grade proves an LCD variant is sold.
+  assert.equal(detectPanelType(PIXEL_7_PRO), 'lcd');
+  // No signal at all: most single-grade budget displays.
+  assert.equal(detectPanelType(M12), 'unknown');
+  // iPhones: the model name alone determines the panel (OLED from X on,
+  // except the LCD XR / 11 / SE lines and pre-X models).
+  assert.equal(detectPanelType(IPHONE_17_PRO_MAX), 'oled');
+  assert.equal(detectPanelType({ name: 'iPhone 12 Display', categories: ['Display'], qualityOptions: [] }), 'oled');
+  assert.equal(detectPanelType({ name: 'iPhone 11 Display', categories: ['Display'], qualityOptions: [] }), 'lcd');
+  assert.equal(detectPanelType({ name: 'iPhone 11 Pro Display', categories: ['Display'], qualityOptions: [] }), 'oled');
+  assert.equal(detectPanelType({ name: 'iPhone XR Display', categories: ['Display'], qualityOptions: [] }), 'lcd');
+  assert.equal(detectPanelType({ name: 'iPhone SE 2022 Display', categories: ['Display'], qualityOptions: [] }), 'lcd');
+  assert.equal(detectPanelType({ name: 'iPhone 8 Plus Display', categories: ['Display'], qualityOptions: [] }), 'lcd');
+  assert.equal(detectPanelType({ name: 'iPhone X Display', categories: ['Display'], qualityOptions: [] }), 'oled');
+  // OLED named in the product itself.
+  assert.equal(detectPanelType({ name: 'Samsung Galaxy S23 Ultra Super AMOLED Display', categories: ['Display'], qualityOptions: [] }), 'oled');
+  assert.equal(detectPanelType({ name: 'Y03T OLED Display', categories: ['Display', 'OLED'], qualityOptions: [] }), 'oled');
+});
+
+test('title adds (LCD) only where an LCD variant is proven', () => {
+  assert.equal(buildProductTitle('Google Pixel 7 Pro Display', 'lcd'), 'Google Pixel 7 Pro Display (LCD) Wholesale Price in Bangladesh');
+  assert.equal(buildProductTitle('Samsung Galaxy M12 Display', 'unknown'), 'Samsung Galaxy M12 Display Wholesale Price in Bangladesh');
+  assert.equal(buildProductTitle('iPhone 17 Pro Max Display', 'oled'), 'iPhone 17 Pro Max Display Wholesale Price in Bangladesh');
+  // The 65-character ladder still applies (suffix dropped when it no longer fits).
+  assert.equal(buildProductTitle('Vivo Y21 Display'), 'Vivo Y21 Display Wholesale Price in Bangladesh | Noyon Telecom');
+  assert.equal(buildProductTitle('Xiaomi Redmi 8 / 8A / 8A Dual Charging Logic'), 'Xiaomi Redmi 8 / 8A / 8A Dual Charging Logic Wholesale Price');
+});
+
+test('meta states the price and the exact query phrases, (LCD) only for LCD panels', () => {
+  assert.equal(
+    buildProductMetaDescription('Samsung Galaxy M12 Display', 999, { panel: 'unknown', isDisplay: true }),
+    'Buy the Samsung Galaxy M12 display at wholesale price in Bangladesh — ৳999. Pre-tested, 7-day testing warranty, delivery in 24–48h in Dhaka. Noyon Telecom, Gulistan.',
+  );
+  assert.equal(
+    buildProductMetaDescription('Google Pixel 7 Pro Display', 2399, { from: true, panel: 'lcd', originalPrice: 17099, isDisplay: true }),
+    'Buy the Google Pixel 7 Pro display (LCD) at wholesale price in Bangladesh — from ৳2,399, Original ৳17,099. Pre-tested, 7-day testing warranty, delivery in 24–48h in Dhaka. Noyon Telecom, Gulistan.',
+  );
+  const iphoneMeta = buildProductMetaDescription('iPhone 17 Pro Max Display', 16299, { from: true, panel: 'oled', originalPrice: 39299, isDisplay: true });
+  assert.doesNotMatch(iphoneMeta, /LCD/);
+  assert.match(iphoneMeta, /from ৳16,299, Original ৳39,299/);
+  // No published price: no price stated, no ৳0.
+  assert.match(buildProductMetaDescription('Vivo Y21 Display', null), /ask for today's price on WhatsApp/);
+  assert.doesNotMatch(buildProductMetaDescription('Vivo Y21 Display', null), /৳0/);
+  // Non-display parts keep the older wholesale wording, unchanged.
+  assert.equal(
+    buildProductMetaDescription('Vivo Y21 Back Glass', 499),
+    'Wholesale Vivo Y21 Back Glass for repair shops and dealers in Bangladesh at ৳499. Pre-tested, 7-day testing warranty, fast delivery across Bangladesh. Order online or on WhatsApp.',
+  );
+});
+
+test('new-product display intro never claims LCD (the panel varies by model)', () => {
+  const desc = buildProductDescription({ name: 'Test Model Display', partKey: 'display', modelLabel: 'Test Model', models: ['Test Model'], grades: [], moq: 1 });
+  assert.equal(desc.split('\n\n')[0], 'The Test Model Display is a complete replacement display (screen).');
+});
+
+test('first-paragraph price sentence: LCD wording only where proven', () => {
+  const m12 = augmentProductDescription(M12.desc, { name: M12.name, panel: 'unknown', lowestPrice: 999 });
+  assert.match(m12, /Many buyers search for this part as the Samsung Galaxy M12 LCD\./);
+  assert.match(m12, /The Samsung Galaxy M12 display price in Bangladesh is ৳999 \(wholesale\) at Noyon Telecom/);
+  assert.doesNotMatch(m12.split('\n\n')[0], /Looking for the Samsung Galaxy M12 LCD\?/);
+
+  const pixel = augmentProductDescription(PIXEL_7_PRO.desc, { name: PIXEL_7_PRO.name, panel: 'lcd', lowestPrice: 2399, originalPrice: 17099, multiGrade: true, cheapestLabel: 'IPS' });
+  assert.match(pixel, /Looking for the Google Pixel 7 Pro LCD\? The Google Pixel 7 Pro display price in Bangladesh starts at ৳2,399 \(IPS LCD\) at Noyon Telecom/);
+  assert.match(pixel, /Original Google Pixel 7 Pro display price in Bangladesh: ৳17,099\./);
+});
+
+test('OLED models: no LCD anywhere in the served description', () => {
+  // Even a stored description written by the older template ("complete
+  // replacement LCD display") is corrected at serve time for OLED panels.
+  const oldDesc = 'The iPhone 17 Pro Max Display is a complete replacement LCD display (screen).\n\nSecond paragraph.';
+  const out = augmentProductDescription(oldDesc, { name: IPHONE_17_PRO_MAX.name, panel: 'oled', lowestPrice: 16299, originalPrice: 39299, multiGrade: true, cheapestLabel: 'High Quality' });
+  assert.doesNotMatch(out, /LCD/);
+  assert.match(out, /Looking for the iPhone 17 Pro Max display\? The iPhone 17 Pro Max display price in Bangladesh starts at ৳16,299 \(wholesale\) at Noyon Telecom/);
+  assert.match(out, /Original iPhone 17 Pro Max display price in Bangladesh: ৳39,299\./);
+
+  const live = augmentProductDescription(IPHONE_17_PRO_MAX.desc, { name: IPHONE_17_PRO_MAX.name, panel: 'oled', lowestPrice: 16299, originalPrice: 39299, multiGrade: true, cheapestLabel: 'High Quality' });
+  assert.doesNotMatch(live, /LCD/);
+});
+
+test('augmentation never invents a price and never doubles up', () => {
+  // No published price: description untouched.
+  assert.equal(augmentProductDescription(M12.desc, { name: M12.name, panel: 'unknown', lowestPrice: null }), M12.desc);
+  assert.equal(augmentProductDescription(M12.desc, { name: M12.name, panel: 'unknown', lowestPrice: 0 }), M12.desc);
+  // Already carries the phrase (e.g. baked in by a later import): untouched.
+  const once = augmentProductDescription(M12.desc, { name: M12.name, panel: 'unknown', lowestPrice: 999 });
+  assert.equal(augmentProductDescription(once, { name: M12.name, panel: 'unknown', lowestPrice: 999 }), once);
+  assert.equal((once.match(/display price in Bangladesh/g) || []).length, 1);
+});

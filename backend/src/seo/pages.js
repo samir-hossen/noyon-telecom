@@ -8,7 +8,7 @@ import { ALL_CATEGORIES, ALL_BRANDS, isDisabledCategory, findDisabledCategory, D
 import { slugify, productPath } from '../utils/slug.js';
 import { buildProductWhere, buildProductOrderBy, storefrontWhere } from '../utils/productQuery.js';
 import { isPricePublished } from '../utils/serialize.js';
-import { buildProductTitle, buildProductMetaDescription, buildProductH1, PART_TYPES } from '../utils/productContent.js';
+import { buildProductTitle, buildProductMetaDescription, buildProductH1, PART_TYPES, detectPanelType, augmentProductDescription, partOfProduct } from '../utils/productContent.js';
 import { normalizeQualityOptions } from '../utils/qualityOptions.js';
 import { modelSlugsFor } from '../utils/modelSlugs.js';
 import { getOrSet } from '../utils/cache.js';
@@ -42,12 +42,16 @@ function firstParagraph(text) {
 
 // Title + meta for one product — also sent to the storefront with the
 // product (GET /api/products/:id), so the page head matches either way.
+// The panel rule lives in productContent.js: "(LCD)" only where the data
+// proves an LCD variant, never for OLED panels or unproven panels.
 export function productSeo(p) {
   const publicPrice = isPricePublished(p) ? p.price : null;
   const grades = publicPrice ? normalizeQualityOptions(p.qualityOptions) : [];
+  const panel = detectPanelType({ name: p.name, categories: p.categories, qualityOptions: p.qualityOptions });
+  const original = grades.find((g) => g.label === 'Original') || null;
   return {
-    title: buildProductTitle(p.name),
-    description: buildProductMetaDescription(p.name, grades[0]?.price ?? publicPrice, { from: grades.length > 1, lcd: slugify(p.category) === 'display' }),
+    title: buildProductTitle(p.name, panel),
+    description: buildProductMetaDescription(p.name, grades[0]?.price ?? publicPrice, { from: grades.length > 1, panel, originalPrice: original?.price ?? null, isDisplay: slugify(p.category) === 'display' }),
     h1: buildProductH1(p.name),
   };
 }
@@ -149,6 +153,15 @@ async function productPage(slug) {
   const path = productPath(row);
   const published = isPricePublished(row);
   const grades = published ? normalizeQualityOptions(row.qualityOptions) : [];
+  // Serve-time price sentence in the first paragraph (template-level, never
+  // stored — see augmentProductDescription in utils/productContent.js). The
+  // Product JSON-LD description below uses the same augmented first
+  // paragraph, so crawlers and the visible page agree.
+  const panel = detectPanelType({ name: row.name, categories: row.categories, qualityOptions: row.qualityOptions });
+  const originalGrade = grades.find((g) => g.label === 'Original') || null;
+  const desc = slugify(row.category) === 'display'
+    ? augmentProductDescription(row.desc, { name: row.name, panel, lowestPrice: published ? (grades[0]?.price ?? row.price) : null, originalPrice: originalGrade?.price ?? null, multiGrade: grades.length > 1, cheapestLabel: grades[0]?.label ?? null })
+    : row.desc;
   const modelSlug = (row.modelSlugs || [])[0] || null;
   const modelName = modelSlug ? (row.compatibleModels || []).find((m) => modelSlugsFor([m])[0] === modelSlug) || null : null;
   const relatedRows = modelSlug
@@ -201,7 +214,7 @@ async function productPage(slug) {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: row.name,
-    description: firstParagraph(row.desc) || row.name,
+    description: firstParagraph(desc) || row.name,
     sku: row.sku || undefined,
     additionalProperty: row.brand ? [{ '@type': 'PropertyValue', name: 'Compatible phone brand', value: row.brand }] : undefined,
     category: `Mobile Phone Parts > ${row.category}`,
@@ -290,7 +303,7 @@ async function productPage(slug) {
       sku: row.sku,
       brand: row.brand,
       category: row.category,
-      desc: row.desc,
+      desc,
       img: row.img || '',
       images,
       moq: row.moq || 1,
@@ -341,6 +354,29 @@ async function categoriesForBrand(brand) {
       AND NOT EXISTS (SELECT 1 FROM jsonb_array_elements_text(categories) c WHERE lower(c) = ANY(${DISABLED_CATEGORIES_LOWER}))
     GROUP BY cat ORDER BY count DESC`;
   return rows.filter((r) => ALL_CATEGORIES.includes(r.name) && !isDisabledCategory(r.name));
+}
+
+// The three facts the brand intro states about the brand's Display range:
+// the cheapest published Display price, and whether the range includes an
+// LCD variant (an IPS grade) and an Original grade. One cheapest-first
+// lookup plus one EXISTS probe; brand pages are cached 900s, so this runs
+// rarely. Returns null when the brand sells no Display with a published price.
+async function brandDisplayInfo(brand) {
+  const where = buildProductWhere({ brand, category: 'Display', status: 'published', priceStatus: 'published', storefront: true });
+  const [cheapest, flags] = await Promise.all([
+    prisma.product.findFirst({ where, orderBy: [{ price: 'asc' }, { createdAt: 'desc' }], select: { price: true } }),
+    prisma.$queryRaw`
+      SELECT
+        EXISTS(SELECT 1 FROM "Product" p, jsonb_array_elements(p."qualityOptions") o
+          WHERE p.published = true AND p.brand = ${brand} AND p.categories @> ${JSON.stringify(['Display'])}::jsonb
+            AND lower(o->>'label') = 'ips') AS "hasLcd",
+        EXISTS(SELECT 1 FROM "Product" p, jsonb_array_elements(p."qualityOptions") o
+          WHERE p.published = true AND p.brand = ${brand} AND p.categories @> ${JSON.stringify(['Display'])}::jsonb
+            AND lower(o->>'label') = 'original') AS "hasOriginal"`,
+  ]);
+  if (!cheapest) return null;
+  const flag = Array.isArray(flags) ? flags[0] : flags;
+  return { cheapestPrice: cheapest.price, hasLcd: Boolean(flag?.hasLcd), hasOriginal: Boolean(flag?.hasOriginal) };
 }
 
 // Model hubs for one brand (optionally one category): slug, name, parts count.
@@ -402,21 +438,27 @@ async function brandPage(brandSlug, page) {
   if (!brand) return notFound();
   const path = `/brand/${brandSlug}`;
   const where = buildProductWhere({ brand, status: 'published', storefront: true });
-  const [list, categories, models] = await Promise.all([
+  const [list, categories, models, display] = await Promise.all([
     listProducts(where, page),
     getOrSet(`seo:cats-for:${brand}`, 300, () => categoriesForBrand(brand)),
     getOrSet(`seo:models-for:${brand}`, 300, () => modelsForBrand(brand)),
+    getOrSet(`seo:display-for:${brand}`, 900, () => brandDisplayInfo(brand)),
   ]);
   if (list.total === 0 || page > list.totalPages) return notFound();
   const head = content.brandHead(brand, categories, page);
   const faq = content.brandFaq(brand, categories);
+  // Sample display models for the intro, from this page's most popular
+  // Display listings — real model names, never invented.
+  const displaySamples = display
+    ? list.products.filter((p) => p.category === 'Display').slice(0, 3).map((p) => partOfProduct(p.name, p.category).modelLabel)
+    : [];
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }, { name: brand, path }];
   return {
     status: 200,
     kind: 'brand',
     head: { title: head.title, description: head.description, canonical: withPage(path, page) },
     h1: head.h1,
-    intro: content.brandIntro(brand, categories, models.length),
+    intro: content.brandIntro(brand, categories, models.length, display ? { ...display, sampleModels: displaySamples } : null),
     faq,
     breadcrumb: crumbs,
     categories: categories.map((c) => ({ ...c, path: `/brand/${brandSlug}/${slugify(c.name)}` })),

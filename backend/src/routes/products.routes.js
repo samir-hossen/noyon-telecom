@@ -4,7 +4,10 @@ import { recordProductView } from '../utils/productViews.js';
 import prisma from '../prismaClient.js';
 import { requireAuth, optionalAuth } from '../middleware/auth.js';
 import { requireCsrf } from '../middleware/csrf.js';
-import { serializeProduct, serializeProductCard, serializeReview, withViewerPricing, PRODUCT_CARD_SELECT } from '../utils/serialize.js';
+import { serializeProduct, serializeProductCard, serializeReview, withViewerPricing, isPricePublished, PRODUCT_CARD_SELECT } from '../utils/serialize.js';
+import { normalizeQualityOptions } from '../utils/qualityOptions.js';
+import { slugify } from '../utils/slug.js';
+import { detectPanelType, augmentProductDescription } from '../utils/productContent.js';
 import { upload, storeUploadedFile } from '../utils/upload.js';
 import { buildProductWhere, buildProductOrderBy, parsePagination, getActiveCategories, getActiveBrands, storefrontWhere } from '../utils/productQuery.js';
 import { ALL_CATEGORIES, ALL_BRANDS, DISABLED_CATEGORIES_LOWER, findDisabledCategory } from '../config/catalog.js';
@@ -299,7 +302,25 @@ router.get('/:id', optionalAuth, async (req, res, next) => {
       return res.status(404).json({ error: 'Product not found' });
     }
     // Page title + meta from the same templates as the server-rendered page.
-    res.json({ product: { ...withViewerPricing(serializeProduct(product), req.user), seo: productSeo(product) } });
+    const serialized = withViewerPricing(serializeProduct(product), req.user);
+    // The storefront renders this desc, so it carries the same serve-time
+    // price sentence as the server-rendered page (seo/pages.js) — one
+    // template, two readers. Admin edits never read this endpoint (they use
+    // /api/admin/products/*), so the sentence can never be saved back into
+    // the stored description.
+    if (isPricePublished(product) && slugify(product.category) === 'display') {
+      const grades = normalizeQualityOptions(product.qualityOptions);
+      const original = grades.find((g) => g.label === 'Original') || null;
+      serialized.desc = augmentProductDescription(serialized.desc, {
+        name: product.name,
+        panel: detectPanelType({ name: product.name, categories: product.categories, qualityOptions: product.qualityOptions }),
+        lowestPrice: grades[0]?.price ?? product.price,
+        originalPrice: original?.price ?? null,
+        multiGrade: grades.length > 1,
+        cheapestLabel: grades[0]?.label ?? null,
+      });
+    }
+    res.json({ product: { ...serialized, seo: productSeo(product) } });
   } catch (err) {
     next(err);
   }
