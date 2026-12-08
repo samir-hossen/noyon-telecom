@@ -126,9 +126,37 @@ function listText(items) {
 }
 
 // ---------- category pages ----------
-export function categoryHead(category, page = 1) {
+// Grade words for the Display range: "LCD, OLED and original". LCD and
+// original appear only when the range genuinely includes them (an IPS grade
+// / an Original grade, from the live range data); OLED is in the range per
+// the category's own grade list.
+function displayGrades(display) {
+  const parts = [];
+  if (display?.hasLcd) parts.push('LCD');
+  parts.push('OLED');
+  if (display?.hasOriginal) parts.push('original');
+  return listText(parts);
+}
+
+export function categoryHead(category, page = 1, display = null) {
   const seo = CATEGORY_SEO[key(category)];
   const base = seo ? seo.title : `${category} Wholesale in Bangladesh`;
+  // Display category: the exact query phrase "display price in Bangladesh"
+  // appears nowhere in the title/meta (GSC last 7 days 30 Nov–6 Dec 2026:
+  // 10 clicks at avg position 9.2 — the worst of the top 10 pages). With
+  // live range data, lead with the price phrase and the cheapest published
+  // price. Other categories keep their existing title/meta.
+  if (key(category) === 'display' && display?.cheapestPrice > 0) {
+    return {
+      title: pageTitle('Mobile Display Price in Bangladesh — Wholesale', page),
+      description: fitDescription([
+        `Mobile display price in Bangladesh — wholesale ${displayGrades(display)} displays from ${formatTaka(display.cheapestPrice)}. Pre-tested, 7-day testing warranty, Gulistan, Dhaka.`,
+        `Mobile display price in Bangladesh — wholesale ${displayGrades(display)} displays from ${formatTaka(display.cheapestPrice)}. Pre-tested, 7-day testing warranty.`,
+        `Wholesale mobile displays in Bangladesh from ${formatTaka(display.cheapestPrice)}. Pre-tested, 7-day testing warranty.`,
+      ], page),
+      h1: seo ? seo.h1 : base,
+    };
+  }
   return {
     title: pageTitle(base, page),
     description: fitDescription([
@@ -140,20 +168,32 @@ export function categoryHead(category, page = 1) {
   };
 }
 
-export function categoryIntro(category) {
-  return CATEGORY_INTRO[key(category)] || `Noyon Telecom supplies ${pluralCategory(category)} at wholesale rates to repair shops, service centers and dealers across Bangladesh. Every listing names the exact phone model it fits. Parts are pre-tested before dispatch, carry a 7-day testing warranty and are delivered within 24–48 hours inside Dhaka and by courier across Bangladesh.`;
+export function categoryIntro(category, display = null) {
+  const base = CATEGORY_INTRO[key(category)] || `Noyon Telecom supplies ${pluralCategory(category)} at wholesale rates to repair shops, service centers and dealers across Bangladesh. Every listing names the exact phone model it fits. Parts are pre-tested before dispatch, carry a 7-day testing warranty and are delivered within 24–48 hours inside Dhaka and by courier across Bangladesh.`;
+  // Display category: lead with the price sentence buyers search for, with
+  // the cheapest published Display price from the live range data.
+  if (key(category) === 'display' && display?.cheapestPrice > 0) {
+    return `The mobile display price in Bangladesh starts at ${formatTaka(display.cheapestPrice)} at Noyon Telecom (wholesale, Gulistan, Dhaka) — ${displayGrades(display)} displays, pre-tested with a 7-day testing warranty. ${base}`;
+  }
+  return base;
 }
 
-export function categoryFaq(category, brands = []) {
+export function categoryFaq(category, brands = [], display = null) {
   const parts = pluralCategory(category);
+  // Display category: the price question states the price, using the exact
+  // query phrase and the cheapest published Display price from live data.
+  // Other categories keep the generic wholesale-price question.
+  const isDisplayPriced = key(category) === 'display' && display?.cheapestPrice > 0;
   return [
     {
       q: `Which phone models do you have ${parts} for?`,
       a: `${brands.length ? `We list ${parts} for ${listText(brands.slice(0, 8))}${brands.length > 8 ? ' and more brands' : ''}. ` : ''}Each product page names the exact model it fits. If you can't find your model, message us on WhatsApp with the model number.`,
     },
     {
-      q: `What is the wholesale price of ${parts}?`,
-      a: 'Prices depend on the model and quality grade and change with stock. Where a price is not shown, message us on WhatsApp with the model and quantity and we will reply with today\'s wholesale price.',
+      q: isDisplayPriced ? 'What is the mobile display price in Bangladesh?' : `What is the wholesale price of ${parts}?`,
+      a: isDisplayPriced
+        ? `The mobile display price in Bangladesh starts at ${formatTaka(display.cheapestPrice)} at Noyon Telecom (wholesale, Gulistan, Dhaka). Prices depend on the model and quality grade and change with stock — message us on WhatsApp with the model and quantity for today's wholesale price.`
+        : 'Prices depend on the model and quality grade and change with stock. Where a price is not shown, message us on WhatsApp with the model and quantity and we will reply with today\'s wholesale price.',
     },
     {
       q: 'What is the minimum order quantity (MOQ)?',
