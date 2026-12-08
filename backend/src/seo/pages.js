@@ -379,6 +379,29 @@ async function brandDisplayInfo(brand) {
   return { cheapestPrice: cheapest.price, hasLcd: Boolean(flag?.hasLcd), hasOriginal: Boolean(flag?.hasOriginal) };
 }
 
+// The three facts the Display category intro states: the cheapest published
+// Display price, and whether the range includes an LCD variant (an IPS
+// grade) and an Original grade. Same shape as brandDisplayInfo; the
+// category page is cached 900s, so this runs rarely. Returns null when the
+// category sells no Display with a published price.
+async function categoryDisplayInfo() {
+  const where = buildProductWhere({ category: 'Display', status: 'published', priceStatus: 'published', storefront: true });
+  const [cheapest, flags] = await Promise.all([
+    prisma.product.findFirst({ where, orderBy: [{ price: 'asc' }, { createdAt: 'desc' }], select: { price: true } }),
+    prisma.$queryRaw`
+      SELECT
+        EXISTS(SELECT 1 FROM "Product" p, jsonb_array_elements(p."qualityOptions") o
+          WHERE p.published = true AND p.categories @> ${JSON.stringify(['Display'])}::jsonb
+            AND lower(o->>'label') = 'ips') AS "hasLcd",
+        EXISTS(SELECT 1 FROM "Product" p, jsonb_array_elements(p."qualityOptions") o
+          WHERE p.published = true AND p.categories @> ${JSON.stringify(['Display'])}::jsonb
+            AND lower(o->>'label') = 'original') AS "hasOriginal"`,
+  ]);
+  if (!cheapest) return null;
+  const flag = Array.isArray(flags) ? flags[0] : flags;
+  return { cheapestPrice: cheapest.price, hasLcd: Boolean(flag?.hasLcd), hasOriginal: Boolean(flag?.hasOriginal) };
+}
+
 // Model hubs for one brand (optionally one category): slug, name, parts count.
 async function modelsForBrand(brand, category = null) {
   const rows = category
@@ -408,17 +431,24 @@ async function categoryPage(slug, page) {
   if (isDisabledCategory(category)) return { status: 301, location: '/shop' };
   const path = `/category/${slug}`;
   const where = buildProductWhere({ category, status: 'published', storefront: true });
-  const [list, brands] = await Promise.all([listProducts(where, page), getOrSet(`seo:brands-in:${category}`, 300, () => brandsInCategory(category))]);
+  const isDisplay = slugify(category) === 'display';
+  const [list, brands, display] = await Promise.all([
+    listProducts(where, page),
+    getOrSet(`seo:brands-in:${category}`, 300, () => brandsInCategory(category)),
+    // Display range facts for the price-led title/intro/FAQ (see
+    // categoryDisplayInfo); other categories don't use them.
+    isDisplay ? getOrSet('seo:display-for:category', 900, () => categoryDisplayInfo()) : null,
+  ]);
   if (list.total === 0 || page > list.totalPages) return notFound();
-  const head = content.categoryHead(category, page);
-  const faq = content.categoryFaq(category, brands);
+  const head = content.categoryHead(category, page, display);
+  const faq = content.categoryFaq(category, brands, display);
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }, { name: category, path }];
   return {
     status: 200,
     kind: 'category',
     head: { title: head.title, description: head.description, canonical: withPage(path, page) },
     h1: head.h1,
-    intro: content.categoryIntro(category),
+    intro: content.categoryIntro(category, display),
     faq,
     breadcrumb: crumbs,
     brands: brands.map((b) => ({ name: b, path: `/brand/${slugify(b)}/${slug}` })),
