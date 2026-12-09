@@ -283,7 +283,7 @@ export default function ProductDetail() {
                       : { '@type': 'Offer', price: product.price }),
                     priceCurrency: 'BDT',
                     // Stock 0 = "ask us", not sold out: the part is available
-                    // to order, so claim PreOrder — same as the server-
+                    // to order, so claim InStock — same as the server-
                     // rendered page (backend/src/seo/pages.js). This block
                     // OVERWRITES the SSR Product JSON-LD in the DOM (same
                     // script id 'product'), so it must carry the same
@@ -291,7 +291,7 @@ export default function ProductDetail() {
                     // why hasMerchantReturnPolicy / shippingDetails /
                     // availability kept failing validation even though the
                     // SSR markup had them.
-                    availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
+                    availability: 'https://schema.org/InStock',
                     itemCondition: 'https://schema.org/NewCondition',
                     eligibleQuantity: {
                       '@type': 'QuantitativeValue',

@@ -230,9 +230,15 @@ async function productPage(slug) {
           url: absoluteUrl(path),
           priceCurrency: 'BDT',
           // Stock 0 means "ask us" (not tracked), never sold out — the part
-          // is available to order, so claim PreOrder rather than leaving
-          // availability out (Google Merchant listings require it).
-          availability: row.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
+          // is available to order, deliverable in 24–48h in Dhaka, so
+          // claim InStock. It used to be PreOrder for stock 0, but Google
+          // requires an availability date for preorder and the data has
+          // no genuine one — that got all 8,917 zero-stock products
+          // rejected in Merchant Center ("Missing attribute
+          // [availability_date]", Dec 2026). Must match the Merchant
+          // feed (backend/src/routes/feed.routes.js) — Google flagged
+          // the contradiction the last time they disagreed (see 93f5630).
+          availability: 'https://schema.org/InStock',
           itemCondition: 'https://schema.org/NewCondition',
           eligibleQuantity: { '@type': 'QuantitativeValue', minValue: row.moq || 1 },
           // Matches the refund policy (noyontelecom.com/refund-policy):

@@ -18,13 +18,19 @@ function product(overrides = {}) {
 }
 
 test('buildMerchantFeedXml', async (t) => {
-  await t.test('a zero-stock product still appears in the feed, marked preorder (stock 0 means "ask us", never sold out)', () => {
+  await t.test('a zero-stock product still appears in the feed, marked in_stock (stock 0 means "ask us", never sold out)', () => {
     // Regression test: the route used to query with `stock: { gt: 0 }`,
     // which silently dropped every zero-stock product before this
     // function ever ran.
+    // in_stock, not preorder: Google requires <g:availability_date>
+    // for preorder and the data has no genuine availability date, so
+    // preorder got all 8,917 zero-stock products rejected in Merchant
+    // Center ("Missing attribute [availability_date]", Dec 2026).
+    // in_stock needs no date, so none is emitted.
     const xml = buildMerchantFeedXml({ products: [product({ stock: 0 })], siteUrl: 'https://example.com' });
     assert.match(xml, /<g:id>p1<\/g:id>/);
-    assert.match(xml, /<g:availability>preorder<\/g:availability>/);
+    assert.match(xml, /<g:availability>in_stock<\/g:availability>/);
+    assert.equal(xml.includes('availability_date'), false);
   });
 
   await t.test('an in-stock product is marked in_stock', () => {

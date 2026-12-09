@@ -21,14 +21,26 @@ router.use((req, res, next) => { res.set('Vary', 'Accept-Encoding'); next(); });
 // the same price a first-time visitor sees on the site.
 // Pure and DB-free (rows passed in) so it's unit-testable without a
 // database — see feed.routes.test.js. Deliberately keeps zero-stock
-// products IN the feed (marked `preorder`) rather than dropping them —
-// a previous `stock: { gt: 0 }` filter on the query below silently excluded
+// products IN the feed rather than dropping them — a previous
+// `stock: { gt: 0 }` filter on the query below silently excluded
 // every zero-stock product before this code ever ran.
 // Stock 0 here means "ask us" (stock isn't tracked), never sold out —
-// the part is available to order, so it is `preorder`, matching the
-// PreOrder availability in the product page JSON-LD (seo/pages.js).
-// Submitting it as `out_of_stock` would contradict the page and tell
-// Google the part can't be bought.
+// the part is available to order, deliverable in 24–48h in Dhaka (the
+// product descriptions promise exactly that), so it is `in_stock`.
+// It used to be `preorder`, matching the PreOrder availability in the
+// product page JSON-LD — but Google requires <g:availability_date>
+// for preorder, and the data has no genuine availability/restock date
+// anywhere (the Product model has no such field; createdAt/updatedAt
+// are not availability dates, and inventing one would be a fabricated
+// product fact). Submitting preorder without the date got all 8,917
+// zero-stock products rejected in Merchant Center ("Missing attribute
+// [availability_date]", Dec 2026) — the reason Shopping clicks were 0.
+// `in_stock` needs no date and matches the page JSON-LD (seo/pages.js
+// and ProductDetail.jsx were changed in the same commit, so feed and
+// page still agree — Google flagged the contradiction the last time
+// they disagreed, see 93f5630). If real stock tracking is ever
+// introduced, this must become stock-driven again, and a genuinely
+// sold-out part must be `out_of_stock`, never preorder without a date.
 export function buildMerchantFeedXml({ products, siteUrl, generatedAt = new Date() }) {
   // `sku` is our stock code; `brand` is the compatible PHONE brand, not the
   // manufacturer of this replacement part. Neither proves an MPN/GTIN or
@@ -54,7 +66,7 @@ export function buildMerchantFeedXml({ products, siteUrl, generatedAt = new Date
       <description>${escapeXml(p.desc || p.name)}</description>
       <link>${escapeXml(link)}</link>
       <g:image_link>${escapeXml(image)}</g:image_link>
-      <g:availability>${p.stock > 0 ? 'in_stock' : 'preorder'}</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>${p.price.toFixed(2)} BDT</g:price>
       <g:condition>new</g:condition>
       <g:product_type>${escapeXml(p.category)}</g:product_type>
