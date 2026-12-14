@@ -250,6 +250,9 @@ services:
       - path: /register
         name: X-Robots-Tag
         value: noindex
+      - path: /admin
+        name: X-Robots-Tag
+        value: noindex
       - path: /admin/*
         name: X-Robots-Tag
         value: noindex
@@ -265,7 +268,13 @@ services:
       - path: /track-order
         name: X-Robots-Tag
         value: noindex
+      - path: /invoice
+        name: X-Robots-Tag
+        value: noindex
       - path: /invoice/*
+        name: X-Robots-Tag
+        value: noindex
+      - path: /order-confirmation
         name: X-Robots-Tag
         value: noindex
       - path: /order-confirmation/*
