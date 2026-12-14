@@ -204,7 +204,7 @@ function homeBody(model) {
 function contactBody() {
   return `<div class="container">
 ${breadcrumbHtml([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }])}
-<div class="page-header"><h1 class="page-title">Contact Noyon Telecom</h1><p>Wholesale mobile phone spare parts — visit the shop, call, or message us on WhatsApp.</p></div>
+<div class="page-header"><h1 class="page-title">Contact Noyon Telecom</h1><p>Wholesale & retail mobile phone spare parts — visit the shop, call, or message us on WhatsApp. Single pieces available for retail customers.</p></div>
 <div class="pd-specs">
 <div><span>Address</span><strong>4/181 (5th Floor), Gulistan Shopping Complex, 2 B.B Avenue, Gulistan, Dhaka 1000, Bangladesh</strong></div>
 <div><span>Phone / Hotline</span><strong><a href="tel:+8801560047377">01560-047377</a></strong></div>

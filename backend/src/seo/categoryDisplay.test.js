@@ -55,7 +55,7 @@ test('display category intro leads with the price sentence from live data', () =
   const intro = categoryIntro('Display', DISPLAY);
   assert.match(intro, /^The mobile display price in Bangladesh starts at ৳549 at Noyon Telecom \(wholesale, Gulistan, Dhaka\) — LCD, OLED and original displays, pre-tested with a 7-day testing warranty\./);
   // The existing intro text is kept after the new sentence.
-  assert.match(intro, /Noyon Telecom imports and stocks mobile phone display assemblies at wholesale prices/);
+  assert.match(intro, /buy a single display at retail/);
   const noData = categoryIntro('Display');
   assert.doesNotMatch(noData, /display price in Bangladesh/);
   assert.match(noData, /^Noyon Telecom imports and stocks mobile phone display assemblies/);

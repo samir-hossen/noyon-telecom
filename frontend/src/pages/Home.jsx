@@ -50,8 +50,8 @@ export default function Home() {
   // Bangla stays in the UI only. Kept in sync with the static tags in
   // index.html, which non-JS crawlers see first.
   usePageMeta(
-    'Wholesale Mobile Phone Spare Parts in Bangladesh',
-    'Wholesale mobile phone spare parts for repair shops and dealers in Bangladesh — displays, back glass, charging logic, SIM trays and more.',
+    'Wholesale & Retail Mobile Phone Spare Parts in Bangladesh',
+    'Wholesale & retail (পাইকারি ও খুচরা) mobile phone spare parts in Bangladesh — single displays and parts for retail customers, wholesale rates for repair shops and dealers.',
     undefined,
     undefined,
     [
@@ -74,8 +74,8 @@ export default function Home() {
           '@type': 'WebPage',
           '@id': `${window.location.origin}/#webpage`,
           url: `${window.location.origin}/`,
-          name: 'Wholesale Mobile Phone Spare Parts in Bangladesh',
-          description: 'Wholesale mobile phone spare parts for repair shops and dealers in Bangladesh — displays, back glass, charging logic, SIM trays and more.',
+          name: 'Wholesale & Retail Mobile Phone Spare Parts in Bangladesh',
+          description: 'Wholesale & retail (পাইকারি ও খুচরা) mobile phone spare parts in Bangladesh — single displays and parts for retail customers, wholesale rates for repair shops and dealers.',
           isPartOf: { '@id': `${window.location.origin}/#website` },
           about: { '@id': `${window.location.origin}/#store` },
           primaryImageOfPage: {

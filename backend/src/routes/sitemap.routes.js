@@ -90,6 +90,7 @@ const BLOG_SLUGS = [
   'iphone-samsung-display-dam-guide',
   'display-laganor-por-touch-alo-somossha',
   'gulistan-theke-paikari-mobile-parts-kena-delivery-guide',
+  'ek-pis-display-parts-khucra-kena-guide',
 ];
 
 export function buildPagesSitemapXml({ siteUrl, categories: allCategories, brands, brandCategoryPairs: allPairs = [], lastmod = {} }) {
