@@ -85,7 +85,7 @@ const blogPosts = [
   {
     slug: 'mobile-servicing-business-suru-korte-parts-stock',
     relatedCategories: ['Display', 'Charging Logic', 'Back Glass', 'Speaker'],
-    relatedSlugs: ['paikari-mobile-parts-kenar-age-7-bishoy'],
+    relatedSlugs: ['paikari-mobile-parts-kenar-age-7-bishoy', 'gulistan-theke-paikari-mobile-parts-kena-delivery-guide'],
     title: 'মোবাইল সার্ভিসিং ব্যবসা শুরু করতে যেসব পার্টস স্টকে রাখা জরুরি',
     metaDescription: 'নতুন মোবাইল সার্ভিসিং সেন্টার বা দোকান শুরু করার সময় কোন কোন পার্টস প্রথমে স্টক করা উচিত — একটা প্র্যাকটিক্যাল চেকলিস্ট।',
     publishedDate: '2026-08-25',
@@ -107,7 +107,7 @@ const blogPosts = [
   {
     slug: 'paikari-mobile-parts-kenar-age-7-bishoy',
     relatedCategories: [],
-    relatedSlugs: ['mobile-servicing-business-suru-korte-parts-stock', 'oled-vs-lcd-display-kena-guide'],
+    relatedSlugs: ['mobile-servicing-business-suru-korte-parts-stock', 'oled-vs-lcd-display-kena-guide', 'gulistan-theke-paikari-mobile-parts-kena-delivery-guide'],
     title: 'পাইকারি দামে মোবাইল পার্টস কেনার আগে ৭টি বিষয় যাচাই করুন',
     metaDescription: 'মোবাইল পার্টসের পাইকারি সাপ্লায়ার বাছাই করার সময় দাম ছাড়াও যে বিষয়গুলো যাচাই করা উচিত, তার একটা সম্পূর্ণ চেকলিস্ট।',
     publishedDate: '2026-09-02',
@@ -154,7 +154,7 @@ const blogPosts = [
   {
     slug: 'mobile-back-glass-model-color-guide',
     relatedCategories: ['Back Glass', 'Frame'],
-    relatedSlugs: ['paikari-mobile-parts-kenar-age-7-bishoy', 'mobile-servicing-business-suru-korte-parts-stock'],
+    relatedSlugs: ['paikari-mobile-parts-kenar-age-7-bishoy', 'mobile-servicing-business-suru-korte-parts-stock', 'gulistan-theke-paikari-mobile-parts-kena-delivery-guide'],
     title: 'মোবাইল Back Glass কেনার আগে Model, Color ও Camera Cutout যাচাই',
     metaDescription: 'মোবাইল Back Glass পাইকারি কেনার আগে exact model, color, camera cutout, logo ও adhesive quality মিলিয়ে ভুল পার্টস এড়ানোর গাইড।',
     publishedDate: '2026-11-09',
