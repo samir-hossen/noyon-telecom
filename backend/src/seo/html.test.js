@@ -13,6 +13,8 @@ const SHELL = `<!doctype html>
       content="home description"
     />
     <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://noyontelecom.com/" />
+    <meta property="og:url" content="https://noyontelecom.com/" />
     <meta property="og:title" content="home" />
     <meta
       property="og:description"
@@ -58,6 +60,9 @@ test('server-rendered product page', async (t) => {
     assert.match(html, /<meta property="og:type" content="product" \/>/);
     assert.equal((html.match(/<title>/g) || []).length, 1);
     assert.equal((html.match(/name="description"/g) || []).length, 1);
+    // The shell's homepage canonical/og:url must not survive into SSR pages.
+    assert.equal((html.match(/rel="canonical"/g) || []).length, 1);
+    assert.equal((html.match(/property="og:url"/g) || []).length, 1);
   });
 
   await t.test('prioritizes the product photo instead of the homepage hero', () => {

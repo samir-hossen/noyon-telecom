@@ -5,7 +5,7 @@ import { buildProductWhere } from '../utils/productQuery.js';
 
 test('battery section is OFF', async (t) => {
   await t.test('Battery and Upper Glass are switched off and not active', () => {
-    assert.deepEqual(DISABLED_CATEGORIES, ['Battery', 'Upper Glass']);
+    assert.deepEqual(DISABLED_CATEGORIES, ['Battery', 'Upper Glass', 'Accessories', 'Buttons', 'CPU', 'Face ID', 'Fingerprint', 'Housing', 'IC', 'LCD', 'Microphone', 'Motherboard', 'OLED', 'Repair Tools', 'Touch']);
     assert.equal(ACTIVE_CATEGORIES.includes('Battery'), false);
     assert.equal(ACTIVE_CATEGORIES.includes('Upper Glass'), false);
     assert.equal(ACTIVE_CATEGORIES.includes('Back Glass'), true);
@@ -29,14 +29,15 @@ test('battery section is OFF', async (t) => {
   await t.test('storefront listing queries exclude it; admin queries do not', () => {
     const storefront = buildProductWhere({ status: 'published', storefront: true });
     assert.deepEqual(storefront.AND, notInDisabledCategories());
-    assert.deepEqual(storefront.AND, [{ NOT: { categories: { array_contains: 'Battery' } } }, { NOT: { categories: { array_contains: 'Upper Glass' } } }]);
+    assert.equal(storefront.AND.length, DISABLED_CATEGORIES.length);
+    assert.deepEqual(storefront.AND[0], { NOT: { categories: { array_contains: 'Battery' } } });
     assert.equal('AND' in buildProductWhere({ status: 'all' }), false);
   });
 
   await t.test('search words and the category exclusion combine', () => {
     const where = buildProductWhere({ status: 'published', storefront: true, search: 'vivo y21' });
-    assert.equal(where.AND.length, 4); // two words + two switched-off categories
-    assert.deepEqual(where.AND.slice(2), [{ NOT: { categories: { array_contains: 'Battery' } } }, { NOT: { categories: { array_contains: 'Upper Glass' } } }]);
+    assert.equal(where.AND.length, 2 + DISABLED_CATEGORIES.length); // two words + switched-off categories
+    assert.deepEqual(where.AND.slice(2), notInDisabledCategories());
   });
 });
 

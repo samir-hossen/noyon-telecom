@@ -10,7 +10,7 @@ import { GOOGLE_BUSINESS_URL, BUSINESS_ADDRESS_EN, businessPageJsonLd } from '..
 import { BUSINESS_HOURS } from '../src/content/businessHours.js';
 import translations from '../src/i18n/translations.js';
 import { POLICY_PAGES, policyPageContent, policyPageJsonLd } from '../src/content/policyPages.js';
-import { categoryUrl, isDisabledCategory } from '../src/utils/taxonomy.js';
+import { categoryUrl, isDisabledCategory, ACTIVE_CATEGORIES } from '../src/utils/taxonomy.js';
 
 const SITE_URL = 'https://noyontelecom.com';
 const DIST = path.resolve('dist');
@@ -228,6 +228,15 @@ ${rssItems}
 fs.mkdirSync(path.join(DIST, 'blog'), { recursive: true });
 fs.writeFileSync(path.join(DIST, 'blog', 'feed.xml'), rss);
 
+const LLMS_CATEGORY_LABELS = {
+  Display: 'Displays', 'Back Glass': 'Back glass', Frame: 'Frames', Camera: 'Cameras',
+  'Charging Logic': 'Charging logic', Speaker: 'Speakers', Flex: 'Flex cables',
+  'Logic Board': 'Logic boards', 'SIM Tray': 'SIM trays',
+};
+const llmsCatalogLinks = ACTIVE_CATEGORIES
+  .map((name) => `- [${LLMS_CATEGORY_LABELS[name] || name}](${SITE_URL}${categoryUrl(name)})`)
+  .join('\n');
+
 // llms.txt is a concise, factual map for AI agents. It deliberately points to
 // canonical public pages instead of duplicating the 18k-product catalog.
 // The product list below is a snapshot of the most popular products (see the
@@ -267,28 +276,7 @@ const llms = `# Noyon Telecom
 
 ## Catalog — all part types
 
-- [Displays](${SITE_URL}/category/display)
-- [OLED displays](${SITE_URL}/category/oled)
-- [LCD displays](${SITE_URL}/category/lcd)
-- [Touch screens](${SITE_URL}/category/touch)
-- [Back glass](${SITE_URL}/category/back-glass)
-- [Housing / body](${SITE_URL}/category/housing)
-- [Frames](${SITE_URL}/category/frame)
-- [Cameras](${SITE_URL}/category/camera)
-- [Charging logic](${SITE_URL}/category/charging-logic)
-- [Speakers](${SITE_URL}/category/speaker)
-- [Microphones](${SITE_URL}/category/microphone)
-- [Flex cables](${SITE_URL}/category/flex)
-- [Logic boards](${SITE_URL}/category/logic-board)
-- [Motherboards](${SITE_URL}/category/motherboard)
-- [ICs](${SITE_URL}/category/ic)
-- [CPUs](${SITE_URL}/category/cpu)
-- [Buttons](${SITE_URL}/category/buttons)
-- [SIM trays](${SITE_URL}/category/sim-tray)
-- [Fingerprint sensors](${SITE_URL}/category/fingerprint)
-- [Face ID parts](${SITE_URL}/category/face-id)
-- [Repair tools](${SITE_URL}/category/repair-tools)
-- [Accessories](${SITE_URL}/category/accessories)
+${llmsCatalogLinks}
 
 ## Catalog — brands stocked
 
@@ -349,3 +337,19 @@ ${Object.keys(POLICY_PAGES).map((key) => {
 - [Guide RSS feed](${SITE_URL}/blog/feed.xml)
 `;
 fs.writeFileSync(path.join(DIST, 'llms.txt'), llms);
+
+// Homepage canonical: Render never applies a rewrite rule to the domain
+// root (a resource exists there), so the / -> /seo/home rule is inert and
+// dist/index.html IS the homepage. Give that file the homepage canonical +
+// og:url, and write the untouched shell as dist/app.html for the SPA
+// catch-all rewrite (/* -> /app.html) so utility/SPA routes don't inherit
+// a wrong homepage canonical in their raw HTML. Backend SSR fetches
+// /index.html as its template and strips this canonical before injecting
+// each page's own (backend/src/seo/html.js); buildHead above does the same
+// for the static pages.
+const homepageHtml = shell.replace(
+  '</head>',
+  `    <link rel="canonical" href="${SITE_URL}/" />\n    <meta property="og:url" content="${SITE_URL}/" />\n  </head>`,
+);
+fs.writeFileSync(path.join(DIST, 'app.html'), shell);
+fs.writeFileSync(path.join(DIST, 'index.html'), homepageHtml);

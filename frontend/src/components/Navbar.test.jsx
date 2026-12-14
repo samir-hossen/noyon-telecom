@@ -41,8 +41,13 @@ describe('Navbar mega menu — crawlability', () => {
     //
     // A category that only ever appeared inside the mega menu (not in the
     // always-visible catbar/mobile menu, which already covered a handful).
-    const oledLink = await screen.findByRole('menuitem', { name: 'OLED', hidden: true });
-    expect(oledLink).toHaveAttribute('href', '/category/oled');
+    const logicBoardLink = await screen.findByRole('menuitem', { name: 'Logic Board', hidden: true });
+    expect(logicBoardLink).toHaveAttribute('href', '/category/logic-board');
+    // Empty categories (no products) must not be linked at all — their
+    // /category/<slug> pages 404'd while the mega menu linked to them.
+    for (const slug of ['accessories', 'buttons', 'cpu', 'face-id', 'fingerprint', 'housing', 'ic', 'lcd', 'microphone', 'motherboard', 'oled', 'repair-tools', 'touch']) {
+      expect(document.querySelectorAll(`a[href="/category/${slug}"]`).length).toBe(0);
+    }
 
     // A brand — the mega menu is the only always-should-be-crawlable place
     // that lists brands other than the homepage's BrandStrip.

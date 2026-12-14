@@ -18,11 +18,13 @@ export const ALL_BRANDS = [
 ];
 
 // Categories switched off store-wide (owner's decisions: the battery section
-// is OFF, Oct 2026; "we don't sell glass" — Upper Glass OFF, 12 Oct 2026). Products in them are hidden from every
+// is OFF, Oct 2026; "we don't sell glass" — Upper Glass OFF, 12 Oct 2026;
+// Dec 2026: the 13 categories with no products at all are OFF too, so menus
+// stop linking to empty category pages that 404). Products in them are hidden from every
 // customer-facing page, list, feed and sitemap, can't be created or edited
 // into them, and /category/<slug> redirects to /shop. Remove a name here
 // (and in the frontend mirror) to switch a category back on.
-export const DISABLED_CATEGORIES = ['Battery', 'Upper Glass'];
+export const DISABLED_CATEGORIES = ['Battery', 'Upper Glass', 'Accessories', 'Buttons', 'CPU', 'Face ID', 'Fingerprint', 'Housing', 'IC', 'LCD', 'Microphone', 'Motherboard', 'OLED', 'Repair Tools', 'Touch'];
 
 const disabledLower = new Set(DISABLED_CATEGORIES.map((c) => c.toLowerCase()));
 
