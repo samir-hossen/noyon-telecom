@@ -71,6 +71,17 @@ test('buildMerchantFeedXml', async (t) => {
     assert.match(xml, /<title>Cable &amp; Connector &quot;Pro&quot;<\/title>/);
   });
 
+  await t.test('channel title/description escape & so the feed is well-formed XML (PR #44 regression)', () => {
+    const xml = buildMerchantFeedXml({
+      products: [product({ name: 'Cable & Connector', desc: 'A & B <test>' })],
+      siteUrl: 'https://example.com',
+    });
+    assert.match(xml, /<title>Noyon Telecom — Wholesale &amp; Retail Mobile Phone Spare Parts<\/title>/);
+    assert.match(xml, /<description>Wholesale &amp; retail/);
+    // No bare & anywhere: every & must start a valid XML entity.
+    assert.equal(/&(?!(amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)/.test(xml), false);
+  });
+
   await t.test('relative image paths are resolved against siteUrl; absolute ones are left alone', () => {
     const relative = buildMerchantFeedXml({ products: [product({ img: '/uploads/x.jpg' })], siteUrl: 'https://example.com' });
     assert.match(relative, /<g:image_link>https:\/\/example\.com\/uploads\/x\.jpg<\/g:image_link>/);
