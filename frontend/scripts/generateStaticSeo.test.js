@@ -42,6 +42,21 @@ it('builds readable canonical policy pages and guide links without a catalog ser
     expect(priceGuide.querySelector('article a[href="https://noyontelecom.com/product/iphone-16-pro-display"]')).not.toBeNull();
     expect(priceGuide.querySelector('#root').textContent).not.toContain('Homepage SSR');
     expect(priceGuide.querySelector('#root').textContent).toContain('৳11,299');
+
+    // Homepage: dist/index.html carries the homepage canonical + og:url
+    // (Render serves it as-is at /), while dist/app.html keeps the bare
+    // shell for the SPA catch-all so other routes don't inherit it.
+    const home = readFileSync(join(directory, 'dist/index.html'), 'utf8');
+    expect(home).toContain('<link rel="canonical" href="https://noyontelecom.com/" />');
+    expect(home).toContain('<meta property="og:url" content="https://noyontelecom.com/" />');
+    const appShell = readFileSync(join(directory, 'dist/app.html'), 'utf8');
+    expect(appShell).not.toContain('rel="canonical"');
+    // llms.txt links only categories that actually have products.
+    const llms = readFileSync(join(directory, 'dist/llms.txt'), 'utf8');
+    expect(llms).toContain('/category/display');
+    for (const slug of ['accessories', 'buttons', 'cpu', 'face-id', 'fingerprint', 'housing', 'ic', 'lcd', 'microphone', 'motherboard', 'oled', 'repair-tools', 'touch']) {
+      expect(llms).not.toContain(`/category/${slug}`);
+    }
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }

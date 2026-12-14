@@ -24,11 +24,12 @@ describe('categoryFromSlug / brandFromSlug', () => {
 describe('switched-off categories (battery section is OFF)', () => {
   it('Battery is off, still resolvable from its old URL (so it can redirect), and not active', async () => {
     const { isDisabledCategory, ACTIVE_CATEGORIES, DISABLED_CATEGORIES } = await import('./taxonomy.js');
-    expect(DISABLED_CATEGORIES).toEqual(['Battery', 'Upper Glass']);
+    expect(DISABLED_CATEGORIES).toEqual(['Battery', 'Upper Glass', 'Accessories', 'Buttons', 'CPU', 'Face ID', 'Fingerprint', 'Housing', 'IC', 'LCD', 'Microphone', 'Motherboard', 'OLED', 'Repair Tools', 'Touch']);
     expect(isDisabledCategory('upper glass')).toBe(true);
     expect(isDisabledCategory('battery')).toBe(true);
     expect(isDisabledCategory('Display')).toBe(false);
     expect(categoryFromSlug('battery')).toBe('Battery');
     expect(ACTIVE_CATEGORIES).not.toContain('Battery');
+    expect(ACTIVE_CATEGORIES).toEqual(['Display', 'Back Glass', 'Frame', 'Camera', 'Charging Logic', 'Speaker', 'Flex', 'Logic Board', 'SIM Tray']);
   });
 });

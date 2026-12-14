@@ -253,6 +253,11 @@ export function renderPage(shell, model, { whatsappNumber = WHATSAPP_NUMBER } = 
       html = setMeta(html, 'name', 'twitter:data1', grades.length > 1 ? `From ${formatTaka(lowestPrice)}` : formatTaka(lowestPrice));
     }
   }
+  // The shell (dist/index.html) now carries the homepage canonical + og:url
+  // because Render serves it as-is at the domain root. Strip those before
+  // injecting this page's own, or SSR pages would ship two canonicals.
+  html = html.replace(/<link\s+rel="canonical"[^>]*>\s*/gi, '');
+  html = html.replace(/<meta\s+property="og:url"[^>]*>\s*/gi, '');
   const extra = [];
   if (head.canonical) {
     extra.push(`<link rel="canonical" href="${escapeHtml(absoluteUrl(head.canonical))}" />`);

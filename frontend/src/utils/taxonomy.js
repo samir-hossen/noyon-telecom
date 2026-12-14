@@ -27,10 +27,12 @@ export const MENU_BRANDS = [
 ];
 
 // Mirrors backend/src/config/catalog.js: categories switched off store-wide
-// (owner's decision, Oct 2026: the battery section is OFF). They're left out
-// of every menu, list and filter, and /category/<slug> redirects to /shop.
+// (owner's decisions, Oct 2026: battery and upper glass are OFF; Dec 2026:
+// the 13 categories with no products at all are OFF too, so menus stop
+// linking to empty /category/<slug> pages that 404). They're left out of
+// every menu, list and filter, and /category/<slug> redirects to /shop.
 // Remove a name here (and in the backend) to switch it back on.
-export const DISABLED_CATEGORIES = ['Battery', 'Upper Glass']; // owner: no batteries, no glass (12 Oct 2026)
+export const DISABLED_CATEGORIES = ['Battery', 'Upper Glass', 'Accessories', 'Buttons', 'CPU', 'Face ID', 'Fingerprint', 'Housing', 'IC', 'LCD', 'Microphone', 'Motherboard', 'OLED', 'Repair Tools', 'Touch'];
 
 export function isDisabledCategory(name) {
   return DISABLED_CATEGORIES.some((c) => c.toLowerCase() === String(name || '').trim().toLowerCase());

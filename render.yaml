@@ -150,8 +150,14 @@ services:
     #  11. redirect /display -> https://noyontelecom.com/category/display (301 — /display was never a route, it served the empty SPA shell)
     #  12. rewrite /shop    -> https://noyon-telecom-api.onrender.com/seo/shop (server-rendered, backend seo.routes.js)
     #  13. rewrite /contact -> https://noyon-telecom-api.onrender.com/seo/contact (server-rendered, backend seo.routes.js)
-    #  14. rewrite /        -> https://noyon-telecom-api.onrender.com/seo/home (server-rendered homepage, backend seo.routes.js — the shell's /index.html is still fetched directly by the backend for its #root, so this rule does not recurse)
-    #  15. rewrite /* -> /index.html (catch-all, last)
+    #  14. rewrite /        -> https://noyon-telecom-api.onrender.com/seo/home
+    #      NOTE: Render never applies redirect/rewrite rules to the domain
+    #      root (a resource exists there), so this rule is INERT — verified
+    #      live Dec 2026: / serves dist/index.html, not the SSR homepage.
+    #      The homepage canonical therefore ships in dist/index.html itself
+    #      (frontend/scripts/generateStaticSeo.mjs), and the SPA catch-all
+    #      points at dist/app.html (the bare shell, no canonical) instead.
+    #  15. rewrite /* -> /app.html (catch-all, last)
     routes:
       - type: rewrite
         source: /product/*
@@ -189,12 +195,22 @@ services:
       - type: rewrite
         source: /shop
         destination: https://noyon-telecom-api.onrender.com/seo/shop
+      - type: redirect
+        source: /about
+        destination: https://noyontelecom.com/about/
+      - type: redirect
+        source: /contact
+        destination: https://noyontelecom.com/contact/
       - type: rewrite
         source: /contact
         destination: https://noyon-telecom-api.onrender.com/seo/contact
+      # Inert on Render (domain root) — kept to document intent; see above.
+      - type: rewrite
+        source: /
+        destination: https://noyon-telecom-api.onrender.com/seo/home
       - type: rewrite
         source: /*
-        destination: /index.html
+        destination: /app.html
     # Security response headers — like `routes` above, applied live via the
     # API/dashboard (this service predates Blueprint auto-sync), documented
     # here for reference. helmet() on the backend (see backend/src/app.js)
@@ -216,6 +232,54 @@ services:
       - path: /index.html
         name: Cache-Control
         value: 'no-cache, must-revalidate'
+      - path: /app.html
+        name: Cache-Control
+        value: 'no-cache, must-revalidate'
+      # Utility/account routes: keep them out of the index. Their raw HTML
+      # is the SPA shell (index,follow), so the header is the signal that
+      # works before JS runs. Applied live via the Render API Dec 2026.
+      - path: /cart
+        name: X-Robots-Tag
+        value: noindex
+      - path: /checkout
+        name: X-Robots-Tag
+        value: noindex
+      - path: /login
+        name: X-Robots-Tag
+        value: noindex
+      - path: /register
+        name: X-Robots-Tag
+        value: noindex
+      - path: /admin/*
+        name: X-Robots-Tag
+        value: noindex
+      - path: /dealer
+        name: X-Robots-Tag
+        value: noindex
+      - path: /orders
+        name: X-Robots-Tag
+        value: noindex
+      - path: /wishlist
+        name: X-Robots-Tag
+        value: noindex
+      - path: /track-order
+        name: X-Robots-Tag
+        value: noindex
+      - path: /invoice/*
+        name: X-Robots-Tag
+        value: noindex
+      - path: /order-confirmation/*
+        name: X-Robots-Tag
+        value: noindex
+      - path: /forgot-password
+        name: X-Robots-Tag
+        value: noindex
+      - path: /reset-password
+        name: X-Robots-Tag
+        value: noindex
+      - path: /verify-email
+        name: X-Robots-Tag
+        value: noindex
       - path: /assets/*
         name: Cache-Control
         value: 'public, max-age=31536000, immutable'
