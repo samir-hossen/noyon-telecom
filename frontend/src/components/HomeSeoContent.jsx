@@ -8,12 +8,14 @@ export default function HomeSeoContent() {
   return (
     <section className="section container home-seo-content" aria-labelledby="home-seo-heading">
       <div className="home-seo-copy">
-        <h2 id="home-seo-heading">Wholesale mobile phone spare parts in Bangladesh</h2>
+        <h2 id="home-seo-heading">Wholesale & retail mobile phone spare parts in Bangladesh</h2>
         <p>
-          Noyon Telecom supplies repair shops, service centres and dealers with mobile phone
-          spare parts for popular Apple, Samsung, Xiaomi, Oppo, Vivo, Realme, Tecno and Infinix
-          models, from our shop at Gulistan Shopping Complex, Dhaka. Find the exact part by brand,
-          phone model or part type and request a dealer quote directly from the product page.
+          Noyon Telecom sells both wholesale (পাইকারি) and retail (খুচরা): individual customers
+          can buy a single display or part, and repair shops, service centres and dealers get
+          wholesale rates. Spare parts for popular Apple, Samsung, Xiaomi, Oppo, Vivo, Realme,
+          Tecno and Infinix models, from our shop at Gulistan Shopping Complex, Dhaka. Find the
+          exact part by brand, phone model or part type and order online, or request a wholesale
+          quote directly from the product page.
         </p>
       </div>
 
@@ -45,10 +47,11 @@ export default function HomeSeoContent() {
         </div>
 
         <div>
-          <h3>Built for repair businesses</h3>
+          <h3>For retail customers and repair businesses</h3>
           <p>
-            Products are checked before dispatch, with delivery across Bangladesh and support for
-            bulk requirements. New dealers can create an account or contact us before ordering.
+            Retail customers can order a single piece with cash on delivery. Products are checked
+            before dispatch, with delivery across Bangladesh and wholesale support for bulk
+            requirements.
           </p>
           <nav aria-label="Dealer and customer information">
             <Link to="/register">Become a dealer</Link>

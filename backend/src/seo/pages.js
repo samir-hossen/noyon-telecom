@@ -116,7 +116,7 @@ function notFound() {
   return {
     status: 404,
     kind: 'not-found',
-    head: { title: 'Page not found | Noyon Telecom', description: 'This page does not exist. Browse all wholesale mobile phone spare parts at Noyon Telecom.', robots: 'noindex, nofollow' },
+    head: { title: 'Page not found | Noyon Telecom', description: 'This page does not exist. Browse all wholesale & retail mobile phone spare parts at Noyon Telecom.', robots: 'noindex, nofollow' },
     h1: 'Page not found',
     breadcrumb: [{ name: 'Home', path: '/' }],
     jsonLd: [],
@@ -590,7 +590,7 @@ export async function shopPage(page) {
   return {
     status: 200,
     kind: 'shop',
-    head: { title: 'Shop All Wholesale Mobile Phone Spare Parts | Noyon Telecom', description: 'Browse all wholesale mobile phone spare parts at Noyon Telecom, Gulistan, Dhaka — displays, back glass, cameras, charging logic, SIM trays and more for every model, with wholesale prices.', canonical: withPage(path, page) },
+    head: { title: 'Shop Mobile Phone Spare Parts — Wholesale & Retail | Noyon Telecom', description: 'Browse all mobile phone spare parts at Noyon Telecom, Gulistan, Dhaka — displays, back glass, cameras, charging logic, SIM trays and more. Retail single-piece orders (খুচরা) and wholesale prices for repair shops and dealers.', canonical: withPage(path, page) },
     h1: 'Shop All Mobile Phone Spare Parts',
     intro: 'Wholesale mobile phone spare parts for repair shops and dealers across Bangladesh — displays for all models, back glass, cameras, charging logic, SIM trays, speakers and frames, pre-tested before dispatch with a 7-day testing warranty.',
     breadcrumb: crumbs,
@@ -611,7 +611,7 @@ export function contactPage() {
   return {
     status: 200,
     kind: 'contact',
-    head: { title: 'Contact Noyon Telecom | Wholesale Mobile Phone Spare Parts, Gulistan, Dhaka', description: 'Contact Noyon Telecom — wholesale mobile phone spare parts, 4/181 (5th Floor), Gulistan Shopping Complex, 2 B.B Avenue, Gulistan, Dhaka 1000. Call 01560-047377. Open Saturday to Thursday 09:00–20:00, closed Friday.', canonical: path },
+    head: { title: 'Contact Noyon Telecom | Wholesale & Retail Mobile Parts, Gulistan, Dhaka', description: 'Contact Noyon Telecom — wholesale & retail mobile phone spare parts, 4/181 (5th Floor), Gulistan Shopping Complex, 2 B.B Avenue, Gulistan, Dhaka 1000. Call 01560-047377. Open Saturday to Thursday 09:00–20:00, closed Friday.', canonical: path },
     h1: 'Contact Noyon Telecom',
     breadcrumb: crumbs,
     jsonLd: [
@@ -663,9 +663,9 @@ export async function homePage() {
   return {
     status: 200,
     kind: 'home',
-    head: { title: 'Wholesale Mobile Phone Spare Parts in Bangladesh — Noyon Telecom', description: 'Noyon Telecom supplies repair shops, service centres and dealers in Bangladesh with wholesale mobile phone spare parts — displays, back glass, cameras, charging logic, SIM trays and speakers for Apple, Samsung, Xiaomi, Oppo, Vivo, Realme, Tecno and Infinix models. Wholesale prices, pre-tested before dispatch, 7-day testing warranty.', canonical: '/' },
-    h1: 'Noyon Telecom — Wholesale Mobile Phone Spare Parts in Bangladesh',
-    intro: 'Wholesale mobile phone spare parts for repair shops, service centres and dealers across Bangladesh — displays for all models, back glass, cameras, charging logic, SIM trays, speakers and frames from our shop at Gulistan Shopping Complex, Dhaka, pre-tested before dispatch with a 7-day testing warranty.',
+    head: { title: 'Wholesale & Retail Mobile Phone Spare Parts in Bangladesh — Noyon Telecom', description: 'Noyon Telecom sells wholesale & retail (পাইকারি ও খুচরা) mobile phone spare parts in Bangladesh — single displays and parts for retail customers, wholesale rates for repair shops, service centres and dealers. Pre-tested before dispatch, 7-day testing warranty.', canonical: '/' },
+    h1: 'Noyon Telecom — Wholesale & Retail Mobile Phone Spare Parts in Bangladesh',
+    intro: 'Wholesale & retail (পাইকারি ও খুচরা) mobile phone spare parts across Bangladesh — single pieces for retail customers, wholesale rates for repair shops, service centres and dealers — displays for all models, back glass, cameras, charging logic, SIM trays, speakers and frames from our shop at Gulistan Shopping Complex, Dhaka, pre-tested before dispatch with a 7-day testing warranty.',
     categories,
     brands,
     products: list.products,
