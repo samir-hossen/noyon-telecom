@@ -46,33 +46,33 @@ test('panel detection uses only the product data — no guessing from the model 
 });
 
 test('title adds (LCD) only where an LCD variant is proven', () => {
-  assert.equal(buildProductTitle('Google Pixel 7 Pro Display', 'lcd'), 'Google Pixel 7 Pro Display (LCD) Wholesale Price in Bangladesh');
-  assert.equal(buildProductTitle('Samsung Galaxy M12 Display', 'unknown'), 'Samsung Galaxy M12 Display Wholesale Price in Bangladesh');
-  assert.equal(buildProductTitle('iPhone 17 Pro Max Display', 'oled'), 'iPhone 17 Pro Max Display Wholesale Price in Bangladesh');
+  assert.equal(buildProductTitle('Google Pixel 7 Pro Display', 'lcd'), 'Google Pixel 7 Pro Display (LCD) Wholesale & Retail Price in BD');
+  assert.equal(buildProductTitle('Samsung Galaxy M12 Display', 'unknown'), 'Samsung Galaxy M12 Display Wholesale & Retail Price in BD');
+  assert.equal(buildProductTitle('iPhone 17 Pro Max Display', 'oled'), 'iPhone 17 Pro Max Display Wholesale & Retail Price in BD');
   // The 65-character ladder still applies (suffix dropped when it no longer fits).
-  assert.equal(buildProductTitle('Vivo Y21 Display'), 'Vivo Y21 Display Wholesale Price in Bangladesh | Noyon Telecom');
-  assert.equal(buildProductTitle('Xiaomi Redmi 8 / 8A / 8A Dual Charging Logic'), 'Xiaomi Redmi 8 / 8A / 8A Dual Charging Logic Wholesale Price');
+  assert.equal(buildProductTitle('Vivo Y21 Display'), 'Vivo Y21 Display Price in Bangladesh — Wholesale & Retail');
+  assert.equal(buildProductTitle('Xiaomi Redmi 8 / 8A / 8A Dual Charging Logic'), 'Xiaomi Redmi 8 / 8A / 8A Dual Charging Logic Price in Bangladesh');
 });
 
 test('meta states the price and the exact query phrases, (LCD) only for LCD panels', () => {
   assert.equal(
     buildProductMetaDescription('Samsung Galaxy M12 Display', 999, { panel: 'unknown', isDisplay: true }),
-    'Buy the Samsung Galaxy M12 display at wholesale price in Bangladesh — ৳999. Pre-tested, 7-day testing warranty, delivery in 24–48h in Dhaka. Noyon Telecom, Gulistan.',
+    'Buy the Samsung Galaxy M12 display in Bangladesh — wholesale & retail, ৳999. Single piece available. Pre-tested, 7-day testing warranty, delivery in 24–48h in Dhaka.',
   );
   assert.equal(
     buildProductMetaDescription('Google Pixel 7 Pro Display', 2399, { from: true, panel: 'lcd', originalPrice: 17099, isDisplay: true }),
-    'Buy the Google Pixel 7 Pro display (LCD) at wholesale price in Bangladesh — from ৳2,399, Original ৳17,099. Pre-tested, 7-day testing warranty, delivery in 24–48h in Dhaka. Noyon Telecom, Gulistan.',
+    'Buy the Google Pixel 7 Pro display (LCD) in Bangladesh — wholesale & retail, from ৳2,399, Original ৳17,099. Single piece available. Pre-tested, 7-day testing warranty, delivery in 24–48h in Dhaka.',
   );
   const iphoneMeta = buildProductMetaDescription('iPhone 17 Pro Max Display', 16299, { from: true, panel: 'oled', originalPrice: 39299, isDisplay: true });
   assert.doesNotMatch(iphoneMeta, /LCD/);
   assert.match(iphoneMeta, /from ৳16,299, Original ৳39,299/);
   // No published price: no price stated, no ৳0.
-  assert.match(buildProductMetaDescription('Vivo Y21 Display', null), /ask for today's price on WhatsApp/);
+  assert.match(buildProductMetaDescription('Vivo Y21 Display', null), /Ask for today's price on WhatsApp/);
   assert.doesNotMatch(buildProductMetaDescription('Vivo Y21 Display', null), /৳0/);
   // Non-display parts keep the older wholesale wording, unchanged.
   assert.equal(
     buildProductMetaDescription('Vivo Y21 Back Glass', 499),
-    'Wholesale Vivo Y21 Back Glass for repair shops and dealers in Bangladesh at ৳499. Pre-tested, 7-day testing warranty, fast delivery across Bangladesh. Order online or on WhatsApp.',
+    'Wholesale & retail Vivo Y21 Back Glass in Bangladesh at ৳499 — single piece available. Pre-tested, 7-day testing warranty, fast delivery. Order online or on WhatsApp.',
   );
 });
 
@@ -84,7 +84,7 @@ test('new-product display intro never claims LCD (the panel varies by model)', (
 test('first-paragraph price sentence: LCD wording only where proven', () => {
   const m12 = augmentProductDescription(M12.desc, { name: M12.name, panel: 'unknown', lowestPrice: 999 });
   assert.match(m12, /Many buyers search for this part as the Samsung Galaxy M12 LCD\./);
-  assert.match(m12, /The Samsung Galaxy M12 display price in Bangladesh is ৳999 \(wholesale\) at Noyon Telecom/);
+  assert.match(m12, /The Samsung Galaxy M12 display price in Bangladesh is ৳999 \(wholesale & retail\) at Noyon Telecom/);
   assert.doesNotMatch(m12.split('\n\n')[0], /Looking for the Samsung Galaxy M12 LCD\?/);
 
   const pixel = augmentProductDescription(PIXEL_7_PRO.desc, { name: PIXEL_7_PRO.name, panel: 'lcd', lowestPrice: 2399, originalPrice: 17099, multiGrade: true, cheapestLabel: 'IPS' });
@@ -98,7 +98,7 @@ test('OLED models: no LCD anywhere in the served description', () => {
   const oldDesc = 'The iPhone 17 Pro Max Display is a complete replacement LCD display (screen).\n\nSecond paragraph.';
   const out = augmentProductDescription(oldDesc, { name: IPHONE_17_PRO_MAX.name, panel: 'oled', lowestPrice: 16299, originalPrice: 39299, multiGrade: true, cheapestLabel: 'High Quality' });
   assert.doesNotMatch(out, /LCD/);
-  assert.match(out, /Looking for the iPhone 17 Pro Max display\? The iPhone 17 Pro Max display price in Bangladesh starts at ৳16,299 \(wholesale\) at Noyon Telecom/);
+  assert.match(out, /Looking for the iPhone 17 Pro Max display\? The iPhone 17 Pro Max display price in Bangladesh starts at ৳16,299 \(wholesale & retail\) at Noyon Telecom/);
   assert.match(out, /Original iPhone 17 Pro Max display price in Bangladesh: ৳39,299\./);
 
   const live = augmentProductDescription(IPHONE_17_PRO_MAX.desc, { name: IPHONE_17_PRO_MAX.name, panel: 'oled', lowestPrice: 16299, originalPrice: 39299, multiGrade: true, cheapestLabel: 'High Quality' });

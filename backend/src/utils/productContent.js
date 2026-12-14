@@ -71,10 +71,11 @@ function displayModelLabel(name) {
 export function buildProductTitle(name, panel = 'unknown') {
   const displayName = panel === 'lcd' ? `${name} (LCD)` : name;
   const candidates = [
-    `${displayName} Wholesale Price in Bangladesh | ${SITE_NAME}`,
-    `${displayName} Wholesale Price in Bangladesh`,
-    `${displayName} Wholesale Price in BD`,
-    `${displayName} Wholesale Price`,
+    `${displayName} Price in Bangladesh — Wholesale & Retail | ${SITE_NAME}`,
+    `${displayName} Price in Bangladesh — Wholesale & Retail`,
+    `${displayName} Wholesale & Retail Price in BD`,
+    `${displayName} Price in Bangladesh`,
+    `${displayName} Price in BD`,
   ];
   return candidates.find((c) => c.length <= TITLE_MAX) || name;
 }
@@ -102,9 +103,9 @@ export function buildProductMetaDescription(name, publicPrice, { from = false, p
   const display = isDisplay ?? / display(\s+assembly)?$/i.test(name);
   if (!display) {
     if (publicPrice > 0) {
-      return `Wholesale ${name} for repair shops and dealers in Bangladesh ${from ? 'from' : 'at'} ${formatTaka(publicPrice)}. Pre-tested, 7-day testing warranty, fast delivery across Bangladesh. Order online or on WhatsApp.`;
+      return `Wholesale & retail ${name} in Bangladesh ${from ? 'from' : 'at'} ${formatTaka(publicPrice)} — single piece available. Pre-tested, 7-day testing warranty, fast delivery. Order online or on WhatsApp.`;
     }
-    return `Wholesale ${name} for repair shops and dealers in Bangladesh. Pre-tested, 7-day testing warranty, fast delivery across Bangladesh. Ask price on WhatsApp.`;
+    return `Wholesale & retail ${name} in Bangladesh — single piece available. Pre-tested, 7-day testing warranty, fast delivery. Ask price on WhatsApp.`;
   }
   const model = displayModelLabel(name);
   const hasDisplaySuffix = model !== name;
@@ -113,9 +114,9 @@ export function buildProductMetaDescription(name, publicPrice, { from = false, p
     : (panel === 'lcd' ? `${name} (LCD)` : name);
   if (publicPrice > 0) {
     const original = originalPrice > 0 ? `, Original ${formatTaka(originalPrice)}` : '';
-    return `Buy the ${displayName} at wholesale price in Bangladesh — ${from ? 'from ' : ''}${formatTaka(publicPrice)}${original}. Pre-tested, 7-day testing warranty, delivery in 24–48h in Dhaka. Noyon Telecom, Gulistan.`;
+    return `Buy the ${displayName} in Bangladesh — wholesale & retail, ${from ? 'from ' : ''}${formatTaka(publicPrice)}${original}. Single piece available. Pre-tested, 7-day testing warranty, delivery in 24–48h in Dhaka.`;
   }
-  return `Buy the ${displayName} at wholesale price in Bangladesh — ask for today's price on WhatsApp. Pre-tested, 7-day testing warranty. Noyon Telecom, Gulistan.`;
+  return `Buy the ${displayName} in Bangladesh — wholesale & retail, single piece available. Ask for today's price on WhatsApp. Pre-tested, 7-day testing warranty.`;
 }
 
 // Supplier quality labels -> the honest grade names used on our pages.
@@ -321,7 +322,7 @@ export function buildProductDescription({ name, partKey, modelLabel, models = []
   const paragraphs = [
     part.intro(name),
     part.detail(grades).join(' '),
-    `We supply it at wholesale rates to repair shops, service centers and dealers across Bangladesh — orders from ${moq} ${pieces}, with better rates for bulk quantities. Pre-tested before dispatch and covered by a 7-day testing warranty. Delivery within 24–48 hours in Dhaka and by courier across Bangladesh. Ask on WhatsApp for today's price and stock.`,
+    `We supply it wholesale & retail to retail customers, repair shops, service centers and dealers across Bangladesh — orders from ${moq} ${pieces}, with better rates for bulk quantities. Pre-tested before dispatch and covered by a 7-day testing warranty. Delivery within 24–48 hours in Dhaka and by courier across Bangladesh. Ask on WhatsApp for today's price and stock.`,
   ];
   if (models.length > 1) paragraphs.push(`Fits: ${models.join(', ')}.`);
   paragraphs.push(`${modelLabel} এর ${part.bn} পাইকারি দামে — টেস্ট করা, ৭ দিনের ওয়ারেন্টি; দাম জানতে WhatsApp করুন।`);
@@ -346,8 +347,8 @@ export function augmentProductDescription(desc, { name = '', panel = 'unknown', 
   if (text.includes('display price in Bangladesh')) return text;
   const model = displayModelLabel(name) || name;
   const pricePart = multiGrade
-    ? `starts at ${formatTaka(lowestPrice)}${String(cheapestLabel || '').toLowerCase() === 'ips' ? ' (IPS LCD)' : ' (wholesale)'}`
-    : `is ${formatTaka(lowestPrice)} (wholesale)`;
+    ? `starts at ${formatTaka(lowestPrice)}${String(cheapestLabel || '').toLowerCase() === 'ips' ? ' (IPS LCD)' : ' (wholesale & retail)'}`
+    : `is ${formatTaka(lowestPrice)} (wholesale & retail)`;
   const originalPart = originalPrice > 0 ? ` Original ${model} display price in Bangladesh: ${formatTaka(originalPrice)}.` : '';
   let lead;
   if (panel === 'lcd') {
@@ -390,7 +391,7 @@ export function describeNewProduct({ name, category, compatibleModels = [], moq 
   const { partKey, modelLabel } = partOfProduct(name, category);
   const clean = String(name || '').trim().replace(/\s+/g, ' ');
   if (!partKey || !PART_TYPES[partKey]) {
-    return `${clean} — wholesale for repair shops and dealers in Bangladesh. Pre-tested, 7-day testing warranty. Ask on WhatsApp for today's price and stock.`;
+    return `${clean} — wholesale & retail in Bangladesh, single piece available. Pre-tested, 7-day testing warranty. Ask on WhatsApp for today's price and stock.`;
   }
   const models = compatibleModels.length ? compatibleModels : [modelLabel];
   return buildProductDescription({ name: clean, partKey, modelLabel, models, grades: [], moq });

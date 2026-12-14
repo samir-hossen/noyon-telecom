@@ -219,6 +219,9 @@ services:
       - type: rewrite
         source: /contact
         destination: https://noyon-telecom-api.onrender.com/seo/contact
+      - type: rewrite
+        source: /request-quote
+        destination: https://noyon-telecom-api.onrender.com/seo/request-quote
       # Inert on Render (domain root) — kept to document intent; see above.
       - type: rewrite
         source: /

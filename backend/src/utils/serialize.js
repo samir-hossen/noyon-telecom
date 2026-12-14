@@ -9,6 +9,15 @@ export const PRODUCT_CARD_SELECT = Object.freeze(Object.fromEntries([
   'dealerPrice', 'bulkPricing',
 ].map((field) => [field, true])));
 
+// Full list reads (no card=1) keep every field serializeProduct exposes
+// EXCEPT the heavy desc/images — list views never render them (detail
+// reads fetch the full row). Keeps list payloads small at catalog scale.
+export const PRODUCT_LIST_SELECT = Object.freeze(Object.fromEntries([
+  ...Object.keys(PRODUCT_CARD_SELECT),
+  'categories', 'compatibleModels', 'modelSlugs', 'warranty', 'published',
+  'createdAt', 'updatedAt', 'draftPrice', 'referencePrice', 'priceNote',
+].map((field) => [field, true])));
+
 // Normalizes a Prisma Product row into the exact shape the frontend expects
 // (categories/images come back as JSON columns, but should be plain arrays).
 export function serializeProduct(p) {

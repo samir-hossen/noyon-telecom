@@ -541,7 +541,7 @@ async function modelPage(slug) {
     where: storefrontWhere({ modelSlugs: { has: slug } }),
     orderBy: [{ category: 'asc' }, { name: 'asc' }],
     take: 200,
-    select: { ...LIST_SELECT, brand: true, compatibleModels: true },
+    select: { ...LIST_SELECT, brand: true, compatibleModels: true, qualityOptions: true },
   });
   if (rows.length === 0) return notFound();
   const names = new Map();
@@ -554,19 +554,48 @@ async function modelPage(slug) {
   const brand = [...brands.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || null;
   const items = rows.map(listItem);
   const parts = [...new Set(items.map((p) => p.part))];
+  // Per-category counts + published price ranges from the model's own rows
+  // (grade prices included) — real catalog data for the intro/FAQ/sections,
+  // so 2,375 model hubs stop reading as thin duplicates.
+  const statMap = new Map();
+  for (const r of rows) {
+    const e = statMap.get(r.category) || { category: r.category, part: partLabelOf(r), count: 0, minPrice: null, maxPrice: null };
+    e.count += 1;
+    if (isPricePublished(r)) {
+      const grades = normalizeQualityOptions(r.qualityOptions);
+      const lo = grades[0]?.price ?? r.price;
+      const hi = grades.length ? grades[grades.length - 1].price : r.price;
+      e.minPrice = e.minPrice === null ? lo : Math.min(e.minPrice, lo);
+      e.maxPrice = e.maxPrice === null ? hi : Math.max(e.maxPrice, hi);
+    }
+    statMap.set(r.category, e);
+  }
+  const stats = [...statMap.values()].sort((a, b) => b.count - a.count);
+  const guideMap = new Map();
+  for (const st of stats) for (const g of content.productGuides(slugify(st.category))) guideMap.set(g.path, g);
   const path = `/model/${slug}`;
   const head = content.modelHead(name, parts);
-  const faq = content.modelFaq(name, parts);
+  const faq = content.modelFaq(name, parts, stats);
   const crumbs = [{ name: 'Home', path: '/' }, ...(brand ? [{ name: brand, path: `/brand/${slugify(brand)}` }] : []), { name, path }];
   return {
     status: 200,
     kind: 'model',
     head: { title: head.title, description: head.description, canonical: path },
     h1: head.h1,
-    intro: content.modelIntro(name, parts),
+    intro: content.modelIntro(name, parts, stats),
     faq,
     breadcrumb: crumbs,
     model: { slug, name, brand, path },
+    sections: stats.map((st) => ({
+      category: st.category,
+      part: st.part,
+      count: st.count,
+      minPrice: st.minPrice,
+      maxPrice: st.maxPrice,
+      categoryPath: `/category/${slugify(st.category)}`,
+      brandCategoryPath: brand ? `/brand/${slugify(brand)}/${slugify(st.category)}` : null,
+    })),
+    guides: [...guideMap.values()].slice(0, 4),
     products: items,
     total: items.length,
     totalPages: 1,
@@ -592,7 +621,7 @@ export async function shopPage(page) {
     kind: 'shop',
     head: { title: 'Shop Mobile Phone Spare Parts — Wholesale & Retail | Noyon Telecom', description: 'Browse all mobile phone spare parts at Noyon Telecom, Gulistan, Dhaka — displays, back glass, cameras, charging logic, SIM trays and more. Retail single-piece orders (খুচরা) and wholesale prices for repair shops and dealers.', canonical: withPage(path, page) },
     h1: 'Shop All Mobile Phone Spare Parts',
-    intro: 'Wholesale mobile phone spare parts for repair shops and dealers across Bangladesh — displays for all models, back glass, cameras, charging logic, SIM trays, speakers and frames, pre-tested before dispatch with a 7-day testing warranty.',
+    intro: 'Wholesale & retail mobile phone spare parts for retail customers, repair shops and dealers across Bangladesh — displays for all models, back glass, cameras, charging logic, SIM trays, speakers and frames, pre-tested before dispatch with a 7-day testing warranty.',
     breadcrumb: crumbs,
     categories,
     ...list,
@@ -606,7 +635,7 @@ export async function shopPage(page) {
 // /contact was also just the empty SPA shell. Server-render the real
 // business details so Google and visitors see them without JavaScript.
 export function contactPage() {
-  const path = '/contact';
+  const path = '/contact/';
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path }];
   return {
     status: 200,
@@ -636,6 +665,30 @@ export function contactPage() {
         },
       },
     ],
+  };
+}
+
+// ---------- request quote ----------
+// /request-quote was served as the homepage shell (wrong title, no
+// canonical). Server-render it like /contact so Google and AI crawlers get
+// the real title, description, canonical and quotable wholesale/retail text.
+export function requestQuotePage() {
+  const path = '/request-quote';
+  const crumbs = [{ name: 'Home', path: '/' }, { name: 'Request a Quote', path }];
+  const faq = [
+    { q: 'Who can request a quote?', a: 'Repair shops, dealers and service centres can request wholesale and bulk pricing. Retail customers can buy a single piece directly at the price shown on the product page — no quote needed.' },
+    { q: 'How fast will I get the quotation?', a: 'Send your parts list with models and quantities and we reply with today\'s wholesale price. For the fastest reply, message the same list on WhatsApp at 01560-047377.' },
+    { q: 'Do you deliver outside Dhaka?', a: 'Yes. Inside Dhaka delivery is 24–48 hours; outside Dhaka 2–4 business days by courier. Cash on delivery is available.' },
+  ];
+  return {
+    status: 200,
+    kind: 'request-quote',
+    head: { title: 'Request a Wholesale Quote | Noyon Telecom, Gulistan, Dhaka', description: 'Request wholesale and bulk pricing for mobile phone spare parts from Noyon Telecom, Gulistan, Dhaka. Retail single-piece orders are available directly on every product page. WhatsApp 01560-047377.', canonical: path },
+    h1: 'Request a Wholesale Quote',
+    intro: 'Send your parts list for wholesale and bulk pricing. Retail customers: every product page shows the single-piece price and accepts direct orders — no quote needed.',
+    faq,
+    breadcrumb: crumbs,
+    jsonLd: [breadcrumbLd(crumbs), faqLd(faq)],
   };
 }
 

@@ -75,7 +75,7 @@ test('M12 / Spark 5 Pro / Redmi 8A (unknown panel): price phrases, LCD only as a
     const { seo, desc, faq, html } = rendered(ROWS[key]);
     assert.doesNotMatch(seo.title, /LCD/, `${key}: title claims no panel`);
     assert.doesNotMatch(seo.description, /LCD/, `${key}: meta claims no panel`);
-    assert.match(desc, new RegExp(`display price in Bangladesh is ${price} \\(wholesale\\)`));
+    assert.match(desc, new RegExp(`display price in Bangladesh is ${price} \\(wholesale & retail\\)`));
     assert.match(desc, new RegExp(`Many buyers search for this part as the .* LCD\\.`));
     assert.ok(faq.find((f) => f.q.includes('display price in Bangladesh') && f.a.includes(price)));
     assert.equal(faq.some((f) => /LCD/.test(f.q)), false, `${key}: no LCD FAQ`);
@@ -86,8 +86,8 @@ test('M12 / Spark 5 Pro / Redmi 8A (unknown panel): price phrases, LCD only as a
 
 test('Pixel 7 Pro (IPS grade): (LCD) in title/meta, IPS-scoped LCD FAQ', () => {
   const { seo, desc, faq, html } = rendered(ROWS.pixel7pro);
-  assert.equal(seo.title, 'Google Pixel 7 Pro Display (LCD) Wholesale Price in Bangladesh');
-  assert.match(seo.description, /Buy the Google Pixel 7 Pro display \(LCD\) at wholesale price in Bangladesh — from ৳2,399, Original ৳17,099/);
+  assert.equal(seo.title, 'Google Pixel 7 Pro Display (LCD) Wholesale & Retail Price in BD');
+  assert.match(seo.description, /Buy the Google Pixel 7 Pro display \(LCD\) in Bangladesh — wholesale & retail, from ৳2,399, Original ৳17,099/);
   assert.match(desc, /Looking for the Google Pixel 7 Pro LCD\? The Google Pixel 7 Pro display price in Bangladesh starts at ৳2,399 \(IPS LCD\)/);
   assert.match(desc, /Original Google Pixel 7 Pro display price in Bangladesh: ৳17,099/);
   const lcd = faq.find((f) => f.q === 'Is this the Google Pixel 7 Pro LCD?');
@@ -100,8 +100,8 @@ test('iPhone 17 Pro Max (OLED): no LCD in title, meta, description or FAQ', () =
   for (const [label, text] of [['title', seo.title], ['meta', seo.description], ['description', desc], ['faq', JSON.stringify(faq)]]) {
     assert.doesNotMatch(text, /LCD/, `iPhone 17 Pro Max ${label} must not mention LCD`);
   }
-  assert.match(seo.description, /Buy the iPhone 17 Pro Max display at wholesale price in Bangladesh — from ৳16,299, Original ৳39,299/);
-  assert.match(desc, /Looking for the iPhone 17 Pro Max display\? The iPhone 17 Pro Max display price in Bangladesh starts at ৳16,299 \(wholesale\)/);
+  assert.match(seo.description, /Buy the iPhone 17 Pro Max display in Bangladesh — wholesale & retail, from ৳16,299, Original ৳39,299/);
+  assert.match(desc, /Looking for the iPhone 17 Pro Max display\? The iPhone 17 Pro Max display price in Bangladesh starts at ৳16,299 \(wholesale & retail\)/);
   assert.match(desc, /Original iPhone 17 Pro Max display price in Bangladesh: ৳39,299/);
   // The rendered page itself carries no LCD claim either. (The live page
   // also links the "OLED নাকি LCD ডিসপ্লে" buying guide — a generic guide
@@ -121,5 +121,5 @@ test('Oppo brand page intro carries the display paragraph from live brand data',
     breadcrumb: [{ name: 'Home', path: '/' }, { name: 'Oppo', path: '/brand/oppo' }],
     products: [], faq: [], jsonLd: [],
   });
-  assert.match(html, /<p>Looking for an Oppo display in Bangladesh\? Noyon Telecom supplies Oppo LCD and original displays wholesale — including the Oppo Reno 4 display, Oppo A16 display and Oppo A3s display — from ৳949\./);
+  assert.match(html, /<p>Looking for an Oppo display in Bangladesh\? Noyon Telecom supplies Oppo LCD and original displays wholesale &amp; retail — including the Oppo Reno 4 display, Oppo A16 display and Oppo A3s display — from ৳949\./);
 });

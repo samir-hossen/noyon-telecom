@@ -784,7 +784,7 @@ export default function ProductDetail() {
             <p key={i}>{para.trim()}</p>
           ))}
         </div>
-        <p className="pd-shop">Available at our wholesale shop — <Link to="/contact">Gulistan Shopping Complex, Dhaka</Link></p>
+        <p className="pd-shop">Available wholesale & retail at our shop — <Link to="/contact/">Gulistan Shopping Complex, Dhaka</Link></p>
 
         {product.compatibleModels?.length > 0 && (
           <div className="pd-compat">

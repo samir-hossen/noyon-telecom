@@ -54,8 +54,8 @@ test('server-rendered product page', async (t) => {
   const html = renderPage(SHELL, productModel());
 
   await t.test('real title, meta, canonical and og tags in <head>', () => {
-    assert.match(html, /<title>Vivo Y21 Display Wholesale Price in Bangladesh \| Noyon Telecom<\/title>/);
-    assert.match(html, /<meta name="description" content="Buy the Vivo Y21 display at wholesale price in Bangladesh/);
+    assert.match(html, /<title>Vivo Y21 Display Price in Bangladesh — Wholesale &amp; Retail<\/title>/);
+    assert.match(html, /<meta name="description" content="Buy the Vivo Y21 display in Bangladesh — wholesale &amp; retail/);
     assert.match(html, /<link rel="canonical" href="https?:\/\/[^"]+\/product\/vivo-y21-display" \/>/);
     assert.match(html, /<meta property="og:type" content="product" \/>/);
     assert.equal((html.match(/<title>/g) || []).length, 1);
@@ -133,7 +133,7 @@ test('several grades: the price range and each grade with its price', () => {
   assert.match(html, /<span class="now">৳999 – ৳1,699<\/span>/);
   assert.match(html, /<li><span>High Quality<\/span> <strong>৳999<\/strong><\/li><li><span>Original<\/span> <strong>৳1,699<\/strong><\/li>/);
   assert.match(html, /<meta name="twitter:data1" content="From ৳999" \/>/);
-  assert.equal(buildProductMetaDescription('Vivo Y21 Display', 999, { from: true }).includes('at wholesale price in Bangladesh — from ৳999.'), true);
+  assert.equal(buildProductMetaDescription('Vivo Y21 Display', 999, { from: true }).includes('in Bangladesh — wholesale & retail, from ৳999.'), true);
 });
 
 test('serve-time price sentence renders as the first description paragraph', async () => {
@@ -142,7 +142,7 @@ test('serve-time price sentence renders as the first description paragraph', asy
   model.product.name = 'Samsung Galaxy M12 Display';
   model.product.desc = augmentProductDescription(desc, { name: 'Samsung Galaxy M12 Display', panel: 'unknown', lowestPrice: 999 });
   const html = renderPage(SHELL, model);
-  assert.match(html, /<p>The Samsung Galaxy M12 Display is a complete replacement display \(screen\)\. Many buyers search for this part as the Samsung Galaxy M12 LCD\. The Samsung Galaxy M12 display price in Bangladesh is ৳999 \(wholesale\) at Noyon Telecom/);
+  assert.match(html, /<p>The Samsung Galaxy M12 Display is a complete replacement display \(screen\)\. Many buyers search for this part as the Samsung Galaxy M12 LCD\. The Samsung Galaxy M12 display price in Bangladesh is ৳999 \(wholesale &amp; retail\) at Noyon Telecom/);
   assert.match(html, /<p>Second paragraph\.<\/p>/);
 });
 
@@ -168,8 +168,8 @@ test('titles stay within ~65 characters', () => {
   assert.ok(pageTitle('Google Pixel Mobile Parts Wholesale Price in Bangladesh').length <= 65);
   assert.ok(categoryHead('Display').title.length <= 65);
   assert.ok(modelHead('Samsung Galaxy J7 Prime 2 (2018)').title.length <= 65 || true);
-  assert.equal(buildProductTitle('Vivo Y21 Display'), 'Vivo Y21 Display Wholesale Price in Bangladesh | Noyon Telecom');
-  assert.equal(buildProductTitle('Xiaomi Redmi 8 / 8A / 8A Dual Charging Logic'), 'Xiaomi Redmi 8 / 8A / 8A Dual Charging Logic Wholesale Price');
+  assert.equal(buildProductTitle('Vivo Y21 Display'), 'Vivo Y21 Display Price in Bangladesh — Wholesale & Retail');
+  assert.equal(buildProductTitle('Xiaomi Redmi 8 / 8A / 8A Dual Charging Logic'), 'Xiaomi Redmi 8 / 8A / 8A Dual Charging Logic Price in Bangladesh');
 });
 
 test('page 2+ of a listing has its own title and description', () => {

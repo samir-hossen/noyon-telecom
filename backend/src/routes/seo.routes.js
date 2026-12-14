@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { resolvePage, shopPage, contactPage, homePage } from '../seo/pages.js';
+import { resolvePage, shopPage, contactPage, homePage, requestQuotePage } from '../seo/pages.js';
 import { getShell, renderPage } from '../seo/html.js';
 import { STOREFRONT_HEADERS } from '../config/storefront.js';
 import { getWhatsappNumber } from '../utils/settings.js';
@@ -47,10 +47,10 @@ seoHtmlRouter.get(['/product/:a', '/category/:a', '/category/:a/:b', '/brand/:a'
 // content for Google). Server-render them here; the Render rewrite rules
 // for /shop, /contact and / (documented in render.yaml) proxy these paths to
 // /seo/shop, /seo/contact and /seo/home on this backend.
-seoHtmlRouter.get(['/shop', '/contact', '/home'], async (req, res, next) => {
+seoHtmlRouter.get(['/shop', '/contact', '/home', '/request-quote'], async (req, res, next) => {
   try {
     const page = Number(req.query.page) || 1;
-    const model = req.path === '/shop' ? await shopPage(page) : req.path === '/contact' ? contactPage() : await homePage();
+    const model = req.path === '/shop' ? await shopPage(page) : req.path === '/contact' ? contactPage() : req.path === '/request-quote' ? requestQuotePage() : await homePage();
     res.removeHeader('Content-Security-Policy');
     res.removeHeader('Cross-Origin-Embedder-Policy');
     res.set(STOREFRONT_HEADERS);
