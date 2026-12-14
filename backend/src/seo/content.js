@@ -445,17 +445,21 @@ const GUIDE_BACK_GLASS = { path: '/blog/mobile-back-glass-model-color-guide/', t
 const GUIDE_SPEAKER = { path: '/blog/loudspeaker-vs-ear-speaker-difference/', title: 'Loudspeaker ও Ear Speaker-এর পার্থক্য এবং সঠিক পার্টস চেনার উপায়' };
 const GUIDE_WHOLESALE_7 = { path: '/blog/paikari-mobile-parts-kenar-age-7-bishoy/', title: 'পাইকারি দামে মোবাইল পার্টস কেনার আগে ৭টি বিষয় যাচাই করুন' };
 const GUIDE_GULISTAN_DELIVERY = { path: '/blog/gulistan-theke-paikari-mobile-parts-kena-delivery-guide/', title: 'গুলিস্তান থেকে পাইকারি মোবাইল পার্টস কেনা ও সারাদেশে ডেলিভারি গাইড' };
+const GUIDE_BRAND_DISPLAY_PRICE = { path: '/blog/brand-onujayi-mobile-display-dam-guide/', title: 'বাংলাদেশে ব্র্যান্ড অনুযায়ী মোবাইল ডিসপ্লের দাম — ২০২৬ গাইড' };
+const GUIDE_CHARGING_PRICE = { path: '/blog/charging-logic-charging-port-dam-guide/', title: 'বাংলাদেশে চার্জিং লজিক ও চার্জিং পোর্টের দাম — ২০২৬ গাইড' };
+const GUIDE_CAMERA_PRICE = { path: '/blog/mobile-camera-dam-guide/', title: 'বাংলাদেশে মোবাইল ক্যামেরার দাম — ফ্রন্ট, ব্যাক ও লেন্স গ্লাস গাইড ২০২৬' };
+const GUIDE_RETAIL = { path: '/blog/ek-pis-display-parts-khucra-kena-guide/', title: 'এক পিস ডিসপ্লে বা পার্টস খুচরা কোথায় কিনবেন — Noyon Telecom গাইড' };
+const GUIDE_DELIVERY_WARRANTY = { path: '/blog/delivery-warranty-return-guide/', title: 'ডেলিভারি, ওয়ারেন্টি ও রিটার্ন — Noyon Telecom থেকে কেনার আগে যা জানবেন' };
 const GUIDES_BY_CATEGORY = {
-  display: [GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_DISPLAY_TROUBLESHOOT],
+  display: [GUIDE_BRAND_DISPLAY_PRICE, GUIDE_RETAIL, GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_DISPLAY_TROUBLESHOOT],
   oled: [GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_DISPLAY_TROUBLESHOOT],
   lcd: [GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_DISPLAY_TROUBLESHOOT],
   touch: [GUIDE_DISPLAY_TROUBLESHOOT, GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY],
-  'charging-logic': [GUIDE_CHARGING_LOGIC, GUIDE_CHARGING_PORT],
+  'charging-logic': [GUIDE_CHARGING_PRICE, GUIDE_CHARGING_LOGIC, GUIDE_CHARGING_PORT, GUIDE_DELIVERY_WARRANTY],
+  camera: [GUIDE_CAMERA_PRICE, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY],
   'back-glass': [GUIDE_BACK_GLASS],
   speaker: [GUIDE_SPEAKER],
 };
-const GUIDE_RETAIL = { path: '/blog/ek-pis-display-parts-khucra-kena-guide/', title: 'এক পিস ডিসপ্লে বা পার্টস খুচরা কোথায় কিনবেন — Noyon Telecom গাইড' };
-const GUIDE_DELIVERY_WARRANTY = { path: '/blog/delivery-warranty-return-guide/', title: 'ডেলিভারি, ওয়ারেন্টি ও রিটার্ন — Noyon Telecom থেকে কেনার আগে যা জানবেন' };
 const GUIDES_DEFAULT = [GUIDE_RETAIL, GUIDE_WHOLESALE_7, GUIDE_GULISTAN_DELIVERY, GUIDE_DELIVERY_WARRANTY];
 
 export function productGuides(categorySlug) {
