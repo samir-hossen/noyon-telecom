@@ -136,7 +136,7 @@ function productBody(model, whatsappNumber = WHATSAPP_NUMBER) {
   const guide = guides.length
     ? `<section class="section pd-guide"><h2>Buying guides</h2><p>Not sure which one to buy? Read our guides:</p><ul>${guides.map((g) => `<li><a href="${escapeHtml(g.path)}">${escapeHtml(g.title)}</a></li>`).join('')}</ul></section>`
     : '';
-  const shopLine = `<p class="pd-shop">Available at our wholesale shop — <a href="/contact">Gulistan Shopping Complex, Dhaka</a></p>`;
+  const shopLine = `<p class="pd-shop">Available wholesale & retail at our shop — <a href="/contact/">Gulistan Shopping Complex, Dhaka</a> · <a href="https://wa.me/8801560047377">WhatsApp 01560-047377</a></p>`;
   return `<div class="container">
 ${breadcrumbHtml(model.breadcrumb)}
 <div class="pd-grid">
@@ -167,13 +167,19 @@ function listingBody(model) {
     links.push(`<section><h2>Parts by type</h2><ul class="ssr-link-list">${model.categories.map((c) => `<li><a href="${escapeHtml(c.path)}">${escapeHtml(c.name)}</a></li>`).join('')}</ul></section>`);
   }
   if (model.kind === 'category' && model.brands?.length) {
-    links.push(`<section><h2>${escapeHtml(model.h1.replace(/ Wholesale.*$/, ''))} by brand</h2><ul class="ssr-link-list">${model.brands.map((b) => `<li><a href="${escapeHtml(b.path)}">${escapeHtml(b.name)}</a></li>`).join('')}</ul></section>`);
+    links.push(`<section><h2>${escapeHtml(model.h1.replace(/ — Wholesale.*$/, '').replace(/ Wholesale.*$/, ''))} by brand</h2><ul class="ssr-link-list">${model.brands.map((b) => `<li><a href="${escapeHtml(b.path)}">${escapeHtml(b.name)}</a></li>`).join('')}</ul></section>`);
   }
   if (model.kind === 'category' && model.categories?.length) {
     links.push(`<section><h2>Parts by type</h2><ul class="ssr-link-list">${model.categories.map((c) => `<li><a href="${escapeHtml(c.path)}">${escapeHtml(c.name)}</a></li>`).join('')}</ul></section>`);
   }
   if (model.kind === 'brand' && model.categories?.length) {
     links.push(`<section><h2>Parts by type</h2><ul class="ssr-link-list">${model.categories.map((c) => `<li><a href="${escapeHtml(c.path)}">${escapeHtml(c.name)} (${c.count})</a></li>`).join('')}</ul></section>`);
+  }
+  if (model.sections?.length) {
+    links.push(`<section><h2>${escapeHtml(model.model?.name || '')} parts by type — prices</h2><ul class="ssr-link-list">${model.sections.map((st) => `<li><a href="${escapeHtml(st.categoryPath)}">${escapeHtml(st.category)}</a> — ${st.count} listed${st.minPrice ? `, from ${formatTaka(st.minPrice)}${st.maxPrice > st.minPrice ? ` to ${formatTaka(st.maxPrice)}` : ''}` : ''}${st.brandCategoryPath ? ` · <a href="${escapeHtml(st.brandCategoryPath)}">all ${escapeHtml(model.model?.brand || '')} ${escapeHtml(st.category)}</a>` : ''}</li>`).join('')}</ul></section>`);
+  }
+  if (model.guides?.length) {
+    links.push(`<section><h2>Buying guides</h2><ul class="ssr-link-list">${model.guides.map((g) => `<li><a href="${escapeHtml(g.path)}">${escapeHtml(g.title)}</a></li>`).join('')}</ul></section>`);
   }
   if (model.models?.length) {
     links.push(`<section><h2>Parts by phone model</h2><ul class="ssr-link-list">${model.models.map((m) => `<li><a href="${escapeHtml(m.path)}">${escapeHtml(m.name)}</a></li>`).join('')}</ul></section>`);
@@ -193,7 +199,7 @@ function homeBody(model) {
   const categoryLinks = (model.categories || []).map((c) => `<li><a href="${escapeHtml(c.path)}">${escapeHtml(c.name)}</a></li>`).join('');
   return `<div class="container">
 <div class="page-header"><h1 class="page-title">${escapeHtml(model.h1)}</h1>${model.intro ? `<p>${escapeHtml(model.intro)}</p>` : ''}</div>
-<section><h2>Wholesale mobile phone spare parts in Bangladesh</h2><p>Noyon Telecom supplies repair shops, service centres and dealers with mobile phone spare parts for popular Apple, Samsung, Xiaomi, Oppo, Vivo, Realme, Tecno and Infinix models. Find the exact part by brand, phone model or part type and request a dealer quote directly from the product page.</p></section>
+<section><h2>Wholesale & retail mobile phone spare parts in Bangladesh</h2><p>Noyon Telecom supplies retail customers, repair shops, service centres and dealers with mobile phone spare parts for popular Apple, Samsung, Xiaomi, Oppo, Vivo, Realme, Tecno and Infinix models. Find the exact part by brand, phone model or part type and request a dealer quote directly from the product page.</p></section>
 <section><h2>Most popular spare parts</h2>${productListHtml(model.products || [])}<p><a href="/shop">Browse all parts →</a></p></section>
 <section><h2>Parts by type</h2><ul class="ssr-link-list">${categoryLinks}</ul></section>
 <section><h2>Parts for leading phone brands</h2><p>Use a brand page to reach its available models and every compatible part faster.</p><ul class="ssr-link-list">${brandLinks}</ul></section>
@@ -203,16 +209,29 @@ function homeBody(model) {
 
 function contactBody() {
   return `<div class="container">
-${breadcrumbHtml([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }])}
+${breadcrumbHtml([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }])}
 <div class="page-header"><h1 class="page-title">Contact Noyon Telecom</h1><p>Wholesale & retail mobile phone spare parts — visit the shop, call, or message us on WhatsApp. Single pieces available for retail customers.</p></div>
 <div class="pd-specs">
 <div><span>Address</span><strong>4/181 (5th Floor), Gulistan Shopping Complex, 2 B.B Avenue, Gulistan, Dhaka 1000, Bangladesh</strong></div>
 <div><span>Phone / Hotline</span><strong><a href="tel:+8801560047377">01560-047377</a></strong></div>
+<div><span>WhatsApp</span><strong><a href="https://wa.me/8801560047377">Chat on WhatsApp — 01560-047377</a></strong></div>
+<div><span>Delivery</span><strong>Inside Dhaka 24–48 hours; outside Dhaka 2–4 business days by courier. Cash on delivery available.</strong></div>
+<div><span>Warranty</span><strong>Every part pre-tested before dispatch, 7-day testing warranty.</strong></div>
 <div><span>Hours</span><strong>Saturday – Thursday, 09:00 – 20:00 (Friday closed)</strong></div>
 <div><span>Website</span><strong><a href="https://noyontelecom.com/">noyontelecom.com</a></strong></div>
 <div><span>Facebook</span><strong><a href="https://www.facebook.com/NoyonTelecomBD">NoyonTelecomBD</a></strong></div>
 </div>
 <p><a class="btn" href="/request-quote">Request a Quote →</a></p>
+</div>`;
+}
+
+function requestQuoteBody(model) {
+  return `<div class="container">
+${breadcrumbHtml(model.breadcrumb)}
+<div class="page-header"><h1 class="page-title">${escapeHtml(model.h1)}</h1><p>${escapeHtml(model.intro)}</p></div>
+<section><h2>Wholesale & bulk quotation</h2><p>Repair shops, dealers and service centres: send your parts list with models and quantities using the form below, or message it on <a href="https://wa.me/8801560047377">WhatsApp (01560-047377)</a> for today's wholesale price. Retail customers can order a single piece directly from any product page at the price shown — cash on delivery available, delivery inside Dhaka in 24–48 hours and across Bangladesh in 2–4 business days, every part pre-tested with a 7-day testing warranty.</p>
+<p><a class="btn" href="https://wa.me/8801560047377">💬 WhatsApp us your list</a> <a class="btn btn-outline" href="/shop">Browse parts</a> <a class="btn btn-outline" href="/contact/">Contact & address</a></p></section>
+${faqHtml(model.faq)}
 </div>`;
 }
 
@@ -267,7 +286,7 @@ export function renderPage(shell, model, { whatsappNumber = WHATSAPP_NUMBER } = 
   for (const block of model.jsonLd || []) extra.push(jsonLdTag(block));
   html = html.replace(/<meta name="robots" content="[^"]*" \/>\n?/i, ''); // the page's own robots tag (if any) replaces the default
   html = html.replace('</head>', () => `    ${extra.join('\n    ')}\n  </head>`);
-  const body = model.kind === 'product' ? productBody(model, whatsappNumber) : model.kind === 'home' ? homeBody(model) : model.kind === 'contact' ? contactBody() : model.kind === 'not-found' ? notFoundBody() : listingBody(model);
+  const body = model.kind === 'product' ? productBody(model, whatsappNumber) : model.kind === 'home' ? homeBody(model) : model.kind === 'contact' ? contactBody() : model.kind === 'request-quote' ? requestQuoteBody(model) : model.kind === 'not-found' ? notFoundBody() : listingBody(model);
   // The shell's #root now carries the static homepage SEO content between
   // <!--ssr-root--> markers (frontend/index.html) instead of being empty,
   // because Render's static hosting never applies a "/" rewrite, so the

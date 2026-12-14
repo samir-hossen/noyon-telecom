@@ -78,6 +78,9 @@ ${maps.map((m) => `  <sitemap>
 // a build-time sync for it.
 // The battery guide ('original-vs-copy-battery-chenar-upay') is left out on
 // purpose while the battery section is OFF — no battery URLs in the sitemap.
+// Bump when static pages/guides/templates change so crawlers recrawl them.
+const STATIC_CONTENT_LASTMOD = '2026-12-15T00:00:00.000Z';
+
 const BLOG_SLUGS = [
   'oled-vs-lcd-display-kena-guide',
   'charging-port-noshto-hoyar-karon',
@@ -91,6 +94,8 @@ const BLOG_SLUGS = [
   'display-laganor-por-touch-alo-somossha',
   'gulistan-theke-paikari-mobile-parts-kena-delivery-guide',
   'ek-pis-display-parts-khucra-kena-guide',
+  'delivery-warranty-return-guide',
+  'brand-onujayi-mobile-display-dam-guide',
 ];
 
 export function buildPagesSitemapXml({ siteUrl, categories: allCategories, brands, brandCategoryPairs: allPairs = [], lastmod = {} }) {
@@ -113,14 +118,14 @@ export function buildPagesSitemapXml({ siteUrl, categories: allCategories, brand
     // already existed and resolves fine, it just wasn't submitted anywhere,
     // so Google had no way to discover it on its own.
     ...brandCategoryPairs.map((p) => ({ loc: `${siteUrl}/brand/${slugify(p.brand)}/${slugify(p.category)}`, priority: '0.5', lastmod: at(p.lastmod) })),
-    { loc: `${siteUrl}/about/`, priority: '0.6' },
-    { loc: `${siteUrl}/blog/`, priority: '0.7', changefreq: 'weekly' },
-    ...BLOG_SLUGS.map((slug) => ({ loc: `${siteUrl}/blog/${slug}/`, priority: '0.6' })),
-    { loc: `${siteUrl}/request-quote`, priority: '0.6' },
+    { loc: `${siteUrl}/about/`, priority: '0.6', lastmod: at(lastmod.static) },
+    { loc: `${siteUrl}/blog/`, priority: '0.7', changefreq: 'weekly', lastmod: at(lastmod.static) },
+    ...BLOG_SLUGS.map((slug) => ({ loc: `${siteUrl}/blog/${slug}/`, priority: '0.6', lastmod: at(lastmod.static) })),
+    { loc: `${siteUrl}/request-quote`, priority: '0.6', lastmod: at(lastmod.static) },
     // NOT /register: it is an auth/signup utility page, not a search landing
     // page. The frontend gives it a noindex directive and the sitemap must
     // not contradict that by explicitly submitting it for indexing.
-    { loc: `${siteUrl}/contact/`, priority: '0.5' },
+    { loc: `${siteUrl}/contact/`, priority: '0.5', lastmod: at(lastmod.static) },
     ...['delivery-policy', 'warranty-policy', 'refund-policy', 'privacy-policy', 'terms']
       .map((slug) => ({ loc: `${siteUrl}/${slug}/`, priority: '0.3' })),
   ];
@@ -187,7 +192,7 @@ router.get('/sitemap-pages.xml', async (req, res, next) => {
         pageLastmods(),
       ]);
       const pairs = brandCategoryPairs.map((p) => ({ ...p, lastmod: lastmod.pair.get(`${p.brand}|${p.category}`) }));
-      return buildPagesSitemapXml({ siteUrl: SITE_URL, categories, brands, brandCategoryPairs: pairs, lastmod });
+      return buildPagesSitemapXml({ siteUrl: SITE_URL, categories, brands, brandCategoryPairs: pairs, lastmod: { ...lastmod, static: STATIC_CONTENT_LASTMOD } });
     });
     res.set('Content-Type', 'application/xml');
     res.send(xml);

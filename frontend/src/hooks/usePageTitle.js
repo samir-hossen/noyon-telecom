@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { trackPageview } from '../analytics.js';
 
 const SITE_NAME = 'Noyon Telecom';
-const DEFAULT_TITLE = SITE_NAME + ' — Wholesale Mobile Phone Spare Parts';
+const DEFAULT_TITLE = SITE_NAME + ' — Wholesale & Retail Mobile Phone Spare Parts';
 const DEFAULT_DESCRIPTION =
   "Bangladesh's trusted wholesale importer & distributor of mobile phone spare parts — displays, back glass, charging logic and more, for dealers, shops and service centers.";
 

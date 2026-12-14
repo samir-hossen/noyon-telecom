@@ -4,7 +4,7 @@ import { recordProductView } from '../utils/productViews.js';
 import prisma from '../prismaClient.js';
 import { requireAuth, optionalAuth } from '../middleware/auth.js';
 import { requireCsrf } from '../middleware/csrf.js';
-import { serializeProduct, serializeProductCard, serializeReview, withViewerPricing, isPricePublished, PRODUCT_CARD_SELECT } from '../utils/serialize.js';
+import { serializeProduct, serializeProductCard, serializeReview, withViewerPricing, isPricePublished, PRODUCT_CARD_SELECT, PRODUCT_LIST_SELECT } from '../utils/serialize.js';
 import { normalizeQualityOptions } from '../utils/qualityOptions.js';
 import { slugify } from '../utils/slug.js';
 import { detectPanelType, augmentProductDescription } from '../utils/productContent.js';
@@ -113,7 +113,7 @@ router.get('/', optionalAuth, async (req, res, next) => {
     const normalizedSearchTerm = normalizeSearchQuery(searchTerm);
     const correctedSearch = normalizedSearchTerm.toLowerCase() !== searchTerm.toLowerCase() ? normalizedSearchTerm : undefined;
     const card = req.query.card === '1';
-    const projection = card ? { select: PRODUCT_CARD_SELECT } : {};
+    const projection = { select: card ? PRODUCT_CARD_SELECT : PRODUCT_LIST_SELECT };
     const sort = (req.query.sort || '').toString();
     const { page, limit, skip, take } = parsePagination(req.query, { defaultLimit: 12 });
 
@@ -245,7 +245,7 @@ router.get('/model/:slug', optionalAuth, async (req, res, next) => {
     const rows = await getOrSet(`products:model:${slug}:${card ? 'card' : 'full'}`, 600, () =>
       prisma.product.findMany({
         where: storefrontWhere({ modelSlugs: { has: slug } }),
-        ...(card ? { select: { ...PRODUCT_CARD_SELECT, compatibleModels: true } } : {}),
+        select: card ? { ...PRODUCT_CARD_SELECT, compatibleModels: true } : PRODUCT_LIST_SELECT,
         orderBy: [{ category: 'asc' }, { name: 'asc' }],
         take: 200,
       })
