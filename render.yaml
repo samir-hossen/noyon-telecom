@@ -159,6 +159,21 @@ services:
     #      points at dist/app.html (the bare shell, no canonical) instead.
     #  15. rewrite /* -> /app.html (catch-all, last)
     routes:
+      # Dec 2026: dead-URL 301s (Search Console 404s). Exact-path redirects
+      # must stay ABOVE the /product/* and /category/* rewrites below or
+      # the wildcards swallow them. Applied live via the Render API.
+      - type: redirect
+        source: /category/back-cover
+        destination: https://noyontelecom.com/category/back-glass
+      - type: redirect
+        source: /product/samsung-galaxy-a05s-a057f-charging-port-flex
+        destination: https://noyontelecom.com/product/samsung-galaxy-a05s-charging-port
+      - type: redirect
+        source: /product/samsung-galaxy-a05s-a057f-charging-port-flex-2
+        destination: https://noyontelecom.com/product/samsung-galaxy-a05s-charging-port
+      - type: redirect
+        source: /product/universal-battery-connector-flex-cable
+        destination: https://noyontelecom.com/category/flex
       - type: rewrite
         source: /product/*
         destination: https://noyon-telecom-api.onrender.com/seo/product/*
