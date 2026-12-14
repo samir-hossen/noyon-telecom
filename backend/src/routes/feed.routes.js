@@ -83,9 +83,9 @@ export function buildMerchantFeedXml({ products, siteUrl, generatedAt = new Date
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">
   <channel>
-    <title>Noyon Telecom — Wholesale & Retail Mobile Phone Spare Parts</title>
-    <link>${siteUrl}</link>
-    <description>Wholesale & retail (পাইকারি ও খুচরা) mobile phone spare parts catalog — single pieces for retail customers, wholesale rates for repair shops and dealers in Bangladesh.</description>
+    <title>${escapeXml('Noyon Telecom — Wholesale & Retail Mobile Phone Spare Parts')}</title>
+    <link>${escapeXml(siteUrl)}</link>
+    <description>${escapeXml('Wholesale & retail (পাইকারি ও খুচরা) mobile phone spare parts catalog — single pieces for retail customers, wholesale rates for repair shops and dealers in Bangladesh.')}</description>
     <lastBuildDate>${generatedAt.toUTCString()}</lastBuildDate>
 ${items}
   </channel>
