@@ -149,6 +149,8 @@ const businessBodies = {
     <p><strong>${t('contact.phone')}</strong> <a href="tel:+8801560047377">+880 1560-047377</a></p>
     <p><strong>${t('contact.email')}</strong> <a href="mailto:ppyt38835@gmail.com">ppyt38835@gmail.com</a></p>
     <p><strong>${t('contact.hours')}</strong> ${escapeHtml(BUSINESS_HOURS.labelEn)}</p>
+    <p><strong>WhatsApp</strong> <a href="https://wa.me/8801560047377">01560-047377</a> — wholesale &amp; retail (পাইকারি ও খুচরা): single pieces for retail customers, wholesale rates for repair shops and dealers.</p>
+    <p>Delivery: inside Dhaka 24–48 hours, outside Dhaka 2–4 business days, cash on delivery available. Every part is pre-tested before dispatch with a 7-day testing warranty.</p>
     <p><a href="${escapeHtml(GOOGLE_BUSINESS_URL)}">${t('contact.openGoogleMaps')}</a></p></section>`,
 };
 for (const page of ['about', 'contact']) {
@@ -369,21 +371,9 @@ fs.writeFileSync(path.join(DIST, 'llms-full.txt'), llmsFull);
 // /index.html as its template and strips this canonical before injecting
 // each page's own (backend/src/seo/html.js); buildHead above does the same
 // for the static pages.
-// FAQPage schema for the visible homepage FAQ (frontend/index.html ssr-root
-// block) — injected only into dist/index.html, never app.html, so SPA/SSR
-// routes don't inherit it. Answers mirror the visible text + i18n faq1.
-const homepageFaqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    ['Do you sell to individual retail customers?', translations.en['faq1.a']],
-    ['Where can I buy a mobile display in Bangladesh?', 'At Noyon Telecom, 4/181 (5th Floor), Gulistan Shopping Complex, 2 B.B Avenue, Gulistan, Dhaka 1000, or online at noyontelecom.com with delivery across Bangladesh. Open Saturday to Thursday 09:00–20:00, closed Friday. Hotline and WhatsApp: 01560-047377.'],
-    ['How fast is delivery and is there a warranty?', 'Inside Dhaka 24–48 hours; outside Dhaka 2–4 business days by courier, cash on delivery available. Every part is pre-tested before dispatch and carries a 7-day testing warranty.'],
-  ].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
-};
 const homepageHtml = shell.replace(
   '</head>',
-  `    <link rel="canonical" href="${SITE_URL}/" />\n    <meta property="og:url" content="${SITE_URL}/" />\n    <script type="application/ld+json" id="ld-json-home-faq">${escapeJsonForHtml(homepageFaqLd)}</script>\n  </head>`,
+  `    <link rel="canonical" href="${SITE_URL}/" />\n    <meta property="og:url" content="${SITE_URL}/" />\n  </head>`,
 );
 fs.writeFileSync(path.join(DIST, 'app.html'), shell);
 fs.writeFileSync(path.join(DIST, 'index.html'), homepageHtml);
