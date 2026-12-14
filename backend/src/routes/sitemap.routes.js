@@ -96,6 +96,8 @@ const BLOG_SLUGS = [
   'ek-pis-display-parts-khucra-kena-guide',
   'delivery-warranty-return-guide',
   'brand-onujayi-mobile-display-dam-guide',
+  'charging-logic-charging-port-dam-guide',
+  'mobile-camera-dam-guide',
 ];
 
 export function buildPagesSitemapXml({ siteUrl, categories: allCategories, brands, brandCategoryPairs: allPairs = [], lastmod = {} }) {

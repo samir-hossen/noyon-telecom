@@ -346,7 +346,7 @@ const blogPosts = [
   },  {
     slug: 'delivery-warranty-return-guide',
     relatedCategories: ['Display'],
-    relatedSlugs: ['ek-pis-display-parts-khucra-kena-guide', 'gulistan-theke-paikari-mobile-parts-kena-delivery-guide'],
+    relatedSlugs: ['ek-pis-display-parts-khucra-kena-guide', 'gulistan-theke-paikari-mobile-parts-kena-delivery-guide', 'charging-logic-charging-port-dam-guide', 'mobile-camera-dam-guide'],
     title: 'ডেলিভারি, ওয়ারেন্টি ও রিটার্ন — Noyon Telecom থেকে কেনার আগে যা জানবেন',
     metaDescription: 'Noyon Telecom-এ পাইকারি ও খুচরা অর্ডারে ডেলিভারি কত দিনে, ক্যাশ অন ডেলিভারি, ৭ দিনের টেস্টিং ওয়ারেন্টি আর রিটার্নের নিয়ম — সব এক জায়গায়।',
     publishedDate: '2026-12-15',
@@ -416,7 +416,79 @@ const blogPosts = [
       { type: 'p', text: 'ওয়েবসাইটে ব্র্যান্ড ও মডেল দিয়ে ডিসপ্লে খুঁজে সরাসরি অর্ডার করুন (ক্যাশ অন ডেলিভারি আছে), অথবা WhatsApp-এ মডেল জানান। দোকান: ৪/১৮১ (৫ম তলা), গুলিস্তান শপিং কমপ্লেক্স, ঢাকা ১০০০ — শনিবার থেকে বৃহস্পতিবার সকাল ৯টা থেকে রাত ৮টা। ঢাকার ভেতরে ডেলিভারি ২৪-৪৮ ঘণ্টা, বাইরে ২-৪ দিন। প্রতিটা ডিসপ্লে পাঠানোর আগে টেস্ট করা হয়, ৭ দিনের টেস্টিং ওয়ারেন্টি থাকে — ফাইনাল ফিটিংয়ের আগে টাচ ও আলো টেস্ট করে নিন।' },
     ],
   },
+  {
+    slug: 'charging-logic-charging-port-dam-guide',
+    relatedCategories: ['Charging Logic'],
+    relatedSlugs: ['charging-logic-board-kenar-guide', 'charging-port-noshto-hoyar-karon', 'delivery-warranty-return-guide'],
+    title: 'বাংলাদেশে চার্জিং লজিক ও চার্জিং পোর্টের দাম — ২০২৬ গাইড',
+    metaDescription: 'মোবাইল চার্জিং লজিক বোর্ড ও চার্জিং পোর্টের দাম বাংলাদেশে ৳200 থেকে শুরু, বেশিরভাগ মডেলেরটা ৳399-এর আশেপাশে। পাইকারি ও খুচরা দুটোই, ৭ দিনের টেস্টিং ওয়ারেন্টি।',
+    publishedDate: '2026-12-15',
+    excerpt: 'চার্জিং লজিকের দাম কত থেকে শুরু আর সাধারণত কত পড়ে — ১৫ ডিসেম্বর ২০২৬-এর ক্যাটালগের ৯০০টি প্রোডাক্টের হিসাব।',
+    content: [
+      { type: 'p', text: 'ফোন চার্জ না হলে বেশিরভাগ সময় দোষটা চার্জিং পোর্ট বা চার্জিং লজিক বোর্ডে থাকে। Noyon Telecom-এর ক্যাটালগে ১৫ ডিসেম্বর ২০২৬ অনুযায়ী ৯০০টি চার্জিং লজিক প্রোডাক্ট আছে, দাম শুরু ৳200 থেকে, মাঝারি (median) দাম ৳399 — অর্থাৎ অর্ধেক মডেলের চার্জিং লজিকই ৳399 বা তার কমে পাওয়া যায়। সবচেয়ে দামিটা ৳6,479 (বিশেষ/ফ্ল্যাগশিপ মডেল)। এখানে পাইকারি (wholesale) ও খুচরা (retail) দুটোই বিক্রি হয় — খুচরা গ্রাহক ১ পিসও কিনতে পারেন প্রোডাক্ট পেজের দামে, রিপেয়ার শপ ও ডিলাররা বাল্কে পাইকারি দাম পান। দাম স্টক অনুযায়ী বদলাতে পারে, অর্ডারের আগে প্রোডাক্ট পেজ বা WhatsApp-এ (01560-047377) নিশ্চিত হয়ে নিন।' },
+      { type: 'h2', text: 'সবচেয়ে কম দামের কিছু চার্জিং লজিক (১৫ ডিসেম্বর ২০২৬)' },
+      { type: 'products', items: [
+        { slug: 'vivo-y300i-charging-port', name: 'Vivo Y300i Charging Logic', price: '৳200' },
+        { slug: 'realme-c75-charging-port', name: 'Realme C75 Charging Logic', price: '৳249' },
+        { slug: 'vivo-y19s-gt-charging-port', name: 'Vivo Y19s GT Charging Logic', price: '৳249' },
+        { slug: 'motorola-moto-g05-charging-port', name: 'Motorola Moto G05 Charging Logic', price: '৳249' },
+        { slug: 'tecno-camon-30-charging-port', name: 'Tecno Camon 30 Charging Logic', price: '৳249' },
+        { slug: 'oppo-reno13-f-4g-charging-port', name: 'Oppo Reno13 F 4G Charging Logic', price: '৳249' },
+        { slug: 'vivo-t3-ultra-charging-port', name: 'Vivo T3 Ultra Charging Logic', price: '৳249' },
+        { slug: 'motorola-edge-60-stylus-charging-port', name: 'Motorola Edge 60 Stylus Charging Logic', price: '৳249' },
+      ] },
+      { type: 'h2', text: 'দাম কম-বেশি হয় কেন' },
+      { type: 'ul', items: [
+        'মডেল ও ভ্যারিয়েন্ট: একই নামের ফোনের 4G/5G বা অঞ্চলভেদে বোর্ড আলাদা হতে পারে — exact মডেল মিলিয়ে অর্ডার করুন',
+        'বোর্ডে কী কী আছে: অনেক মডেলে চার্জিং বোর্ডের সঙ্গেই মেইন মাইক্রোফোন, অ্যান্টেনা কানেক্টর বা সিম রিডার থাকে; বেশি কম্পোনেন্ট মানে বেশি দাম',
+        'ফাস্ট চার্জিং সাপোর্ট: হাই-ওয়াট ফাস্ট চার্জিংয়ের বোর্ড সাধারণ বোর্ডের চেয়ে দামি হতে পারে',
+        'প্রোডাক্ট পেজে দেওয়া দামটাই চূড়ান্ত — "from ৳X" থাকলে সবচেয়ে কম ভ্যারিয়েন্টের দাম থেকে শুরু বোঝায়',
+      ] },
+      { type: 'h2', text: 'কীভাবে কিনবেন' },
+      { type: 'p', text: 'ওয়েবসাইটের Charging Logic ক্যাটাগরিতে ব্র্যান্ড ও মডেল দিয়ে খুঁজে সরাসরি অর্ডার করুন (ক্যাশ অন ডেলিভারি আছে), অথবা WhatsApp-এ মডেল জানান। দোকান: ৪/১৮১ (৫ম তলা), গুলিস্তান শপিং কমপ্লেক্স, ঢাকা ১০০০ — শনিবার থেকে বৃহস্পতিবার সকাল ৯টা থেকে রাত ৮টা, শুক্রবার বন্ধ। ঢাকার ভেতরে ডেলিভারি ২৪-৪৮ ঘণ্টা, বাইরে কুরিয়ারে ২-৪ দিন। প্রতিটা পার্টস পাঠানোর আগে টেস্ট করা হয়, ৭ দিনের টেস্টিং ওয়ারেন্টি থাকে — ফিটিংয়ের আগে চার্জিং টেস্ট করে নিন।' },
+    ],
+  },
+  {
+    slug: 'mobile-camera-dam-guide',
+    relatedCategories: ['Camera'],
+    relatedSlugs: ['ek-pis-display-parts-khucra-kena-guide', 'delivery-warranty-return-guide', 'brand-onujayi-mobile-display-dam-guide'],
+    title: 'বাংলাদেশে মোবাইল ক্যামেরার দাম — ফ্রন্ট, ব্যাক ও লেন্স গ্লাস গাইড ২০২৬',
+    metaDescription: 'মোবাইল ফ্রন্ট ক্যামেরা ৳299 থেকে, ব্যাক ক্যামেরা ৳249 থেকে, ক্যামেরা লেন্স গ্লাস ৳199 থেকে — বাংলাদেশে ক্যামেরা পার্টসের দামের হিসাব। পাইকারি ও খুচরা দুটোই।',
+    publishedDate: '2026-12-15',
+    excerpt: 'ফ্রন্ট ক্যামেরা, ব্যাক ক্যামেরা আর লেন্স গ্লাসের দাম কত থেকে শুরু — ১৫ ডিসেম্বর ২০২৬-এর ক্যাটালগের ২,১০৪টি ক্যামেরা প্রোডাক্টের হিসাব।',
+    content: [
+      { type: 'p', text: 'ছবি ঝাপসা, ক্যামেরা অ্যাপে কালো স্ক্রিন, বা লেন্সের গ্লাস ভাঙা — ক্যামেরা সমস্যায় পুরো ফোন বদলানোর দরকার নেই, শুধু ক্যামেরা মডিউল বা লেন্স গ্লাস বদলালেই হয়। Noyon Telecom-এর ক্যাটালগে ১৫ ডিসেম্বর ২০২৬ অনুযায়ী ২,১০৪টি ক্যামেরা প্রোডাক্ট আছে। এখানে পাইকারি (wholesale) ও খুচরা (retail) দুটোই বিক্রি হয় — খুচরা গ্রাহক ১ পিসও কিনতে পারেন প্রোডাক্ট পেজের দামে, রিপেয়ার শপ ও ডিলাররা বাল্কে পাইকারি দাম পান। দাম স্টক অনুযায়ী বদলাতে পারে, অর্ডারের আগে প্রোডাক্ট পেজ বা WhatsApp-এ (01560-047377) নিশ্চিত হয়ে নিন।' },
+      { type: 'h2', text: 'ক্যামেরা পার্টসের দাম (১৫ ডিসেম্বর ২০২৬)' },
+      { type: 'ul', items: [
+        'ফ্রন্ট ক্যামেরা — ১,০৭৭টি প্রোডাক্ট, দাম শুরু ৳299 থেকে, মাঝারি (median) দাম ৳799',
+        'ব্যাক (রিয়ার) ক্যামেরা — ১,০১৪টি প্রোডাক্ট, দাম শুরু ৳249 থেকে, মাঝারি দাম ৳1,299 (মেইন ক্যামেরা মডিউল ফ্রন্টের চেয়ে দামি)',
+        'ক্যামেরা লেন্স গ্লাস — ১৩টি প্রোডাক্ট, দাম ৳199 থেকে ৳499; শুধু গ্লাস ভাঙলে মডিউল না বদলে এটাই যথেষ্ট হতে পারে',
+        'সব ক্যামেরা পার্টস মিলিয়ে মাঝারি দাম ৳899; সবচেয়ে দামি ব্যাক ক্যামেরা ৳11,299 (ফ্ল্যাগশিপ মডেল)',
+      ] },
+      { type: 'h2', text: 'সবচেয়ে কম দামের কিছু ক্যামেরা পার্টস' },
+      { type: 'products', items: [
+        { slug: 'xiaomi-redmi-turbo-3-camera-glass', name: 'Xiaomi Redmi Turbo 3 Camera Glass', price: '৳199' },
+        { slug: 'iphone-4s-back-camera', name: 'iPhone 4s Back Camera', price: '৳249' },
+        { slug: 'google-pixel-8-camera-glass', name: 'Google Pixel 8 Camera Glass', price: '৳249' },
+        { slug: 'iphone-14-pro-camera-glass', name: 'iPhone 14 Pro Camera Glass', price: '৳249' },
+        { slug: 'iphone-5-front-camera', name: 'iPhone 5 Front Camera', price: '৳299' },
+        { slug: 'samsung-galaxy-a03-front-camera', name: 'Samsung Galaxy A03 Front Camera', price: '৳499' },
+        { slug: 'samsung-galaxy-a01-back-camera', name: 'Samsung Galaxy A01 Back Camera', price: '৳499' },
+        { slug: 'xiaomi-redmi-14c-5g-back-camera', name: 'Xiaomi Redmi 14C 5G Back Camera', price: '৳599' },
+      ] },
+      { type: 'h2', text: 'কেনার আগে যা মিলিয়ে নেবেন' },
+      { type: 'ul', items: [
+        'কোন ক্যামেরাটা নষ্ট — ফ্রন্ট, মেইন ব্যাক, নাকি আল্ট্রা-ওয়াইড/ম্যাক্রো; প্রতিটার মডিউল আলাদা',
+        'শুধু লেন্সের গ্লাস ভেঙেছে নাকি ছবিও খারাপ আসছে — ছবি ঠিক থাকলে লেন্স গ্লাস বদলালেই চলতে পারে',
+        'ফোনের exact মডেল নম্বর — কাছাকাছি মডেলের ক্যামেরা মডিউল অনেক সময় মেলে না',
+        'প্রোডাক্ট পেজে দেওয়া দামটাই চূড়ান্ত; পাইকারি দামের জন্য পরিমাণসহ WhatsApp করুন',
+      ] },
+      { type: 'h2', text: 'কীভাবে কিনবেন' },
+      { type: 'p', text: 'ওয়েবসাইটের Camera ক্যাটাগরিতে ব্র্যান্ড ও মডেল দিয়ে খুঁজে সরাসরি অর্ডার করুন (ক্যাশ অন ডেলিভারি আছে), অথবা WhatsApp-এ মডেল জানান। দোকান: ৪/১৮১ (৫ম তলা), গুলিস্তান শপিং কমপ্লেক্স, ঢাকা ১০০০ — শনিবার থেকে বৃহস্পতিবার সকাল ৯টা থেকে রাত ৮টা, শুক্রবার বন্ধ। ঢাকার ভেতরে ডেলিভারি ২৪-৪৮ ঘণ্টা, বাইরে কুরিয়ারে ২-৪ দিন। প্রতিটা ক্যামেরা মডিউল পাঠানোর আগে টেস্ট করা হয়, ৭ দিনের টেস্টিং ওয়ারেন্টি থাকে — ফাইনাল ফিটিংয়ের আগে ক্যামেরা চালিয়ে দেখে নিন।' },
+    ],
+  },
 ];
+
 
 export function getAllPosts() {
   return blogPosts;

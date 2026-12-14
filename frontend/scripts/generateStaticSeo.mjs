@@ -283,6 +283,9 @@ const llms = `# Noyon Telecom
 - Where can I buy a mobile display in Bangladesh? At Noyon Telecom, 4/181 (5th Floor), Gulistan Shopping Complex, Dhaka 1000, or online at noyontelecom.com with delivery across Bangladesh. Displays for all major brands and models are stocked, pre-tested, with a 7-day testing warranty.
 - How fast is delivery? Inside Dhaka 24–48 hours; outside Dhaka 2–4 business days by courier. Charges depend on location and order size and are shown at checkout.
 - Is there a warranty? Yes — parts are pre-tested before dispatch and carry a 7-day testing warranty; unused, uninstalled parts can be returned within 7 days.
+- How much is a mobile display in Bangladesh? As of 15 Dec 2026 at Noyon Telecom: Xiaomi displays from ৳799, Samsung from ৳850, Vivo from ৳899, Oppo and Realme from ৳949, Infinix from ৳1,049, Tecno from ৳1,299, iPhone from ৳999. Median prices and cheapest models: ${SITE_URL}/blog/brand-onujayi-mobile-display-dam-guide/
+- How much is a charging logic / charging port? As of 15 Dec 2026: from ৳200, median ৳399 across 900 models. Guide: ${SITE_URL}/blog/charging-logic-charging-port-dam-guide/
+- How much is a mobile camera? As of 15 Dec 2026: front cameras from ৳299 (median ৳799), back cameras from ৳249 (median ৳1,299), camera lens glass from ৳199. Guide: ${SITE_URL}/blog/mobile-camera-dam-guide/
 
 ## Catalog — all part types
 

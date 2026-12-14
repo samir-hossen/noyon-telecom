@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { productFaq, brandIntro } from './content.js';
+import { productFaq, brandIntro, productGuides } from './content.js';
 
 // Rows shaped like the live products (api.noyontelecom.com, 2026-12-05):
 // real names, grades and prices — no price invented here.
@@ -86,4 +86,12 @@ test('brand intro without display data, and without LCD/Original grades, stays h
   assert.doesNotMatch(noFlags, /LCD|original displays/);
   const lcdOnly = brandIntro('Xiaomi', OPPO_CATS, 100, { cheapestPrice: 1049, hasLcd: true, hasOriginal: false, sampleModels: ['Xiaomi Redmi 8A'] });
   assert.match(lcdOnly, /supplies Xiaomi LCD displays wholesale & retail — including the Xiaomi Redmi 8A display — from ৳1,049\./);
+});
+
+test('price guides are linked from display, charging-logic and camera product pages', () => {
+  const paths = (c) => productGuides(c).map((g) => g.path);
+  assert.ok(paths('display').includes('/blog/brand-onujayi-mobile-display-dam-guide/'));
+  assert.ok(paths('display').includes('/blog/ek-pis-display-parts-khucra-kena-guide/'));
+  assert.equal(paths('charging-logic')[0], '/blog/charging-logic-charging-port-dam-guide/');
+  assert.equal(paths('camera')[0], '/blog/mobile-camera-dam-guide/');
 });
