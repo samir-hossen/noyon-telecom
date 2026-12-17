@@ -449,6 +449,8 @@ const GUIDE_BRAND_DISPLAY_PRICE = { path: '/blog/brand-onujayi-mobile-display-da
 const GUIDE_CHARGING_PRICE = { path: '/blog/charging-logic-charging-port-dam-guide/', title: 'বাংলাদেশে চার্জিং লজিক ও চার্জিং পোর্টের দাম — ২০২৬ গাইড' };
 const GUIDE_CAMERA_PRICE = { path: '/blog/mobile-camera-dam-guide/', title: 'বাংলাদেশে মোবাইল ক্যামেরার দাম — ফ্রন্ট, ব্যাক ও লেন্স গ্লাস গাইড ২০২৬' };
 const GUIDE_RETAIL = { path: '/blog/ek-pis-display-parts-khucra-kena-guide/', title: 'এক পিস ডিসপ্লে বা পার্টস খুচরা কোথায় কিনবেন — Noyon Telecom গাইড' };
+const GUIDE_BACK_GLASS_PRICE = { path: '/blog/mobile-back-glass-dam-guide/', title: 'বাংলাদেশে মোবাইল ব্যাক গ্লাসের দাম — ২০২৬ গাইড' };
+const GUIDE_SPEAKER_FLEX_PRICE = { path: '/blog/mobile-speaker-flex-dam-guide/', title: 'বাংলাদেশে মোবাইল স্পিকার ও ফ্লেক্স ক্যাবলের দাম — ২০২৬ গাইড' };
 const GUIDE_DELIVERY_WARRANTY = { path: '/blog/delivery-warranty-return-guide/', title: 'ডেলিভারি, ওয়ারেন্টি ও রিটার্ন — Noyon Telecom থেকে কেনার আগে যা জানবেন' };
 const GUIDES_BY_CATEGORY = {
   display: [GUIDE_BRAND_DISPLAY_PRICE, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY, GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_DISPLAY_TROUBLESHOOT],
@@ -457,10 +459,11 @@ const GUIDES_BY_CATEGORY = {
   touch: [GUIDE_DISPLAY_TROUBLESHOOT, GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY],
   'charging-logic': [GUIDE_CHARGING_PRICE, GUIDE_CHARGING_LOGIC, GUIDE_CHARGING_PORT, GUIDE_DELIVERY_WARRANTY],
   camera: [GUIDE_CAMERA_PRICE, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY],
-  'back-glass': [GUIDE_BACK_GLASS],
-  speaker: [GUIDE_SPEAKER],
+  'back-glass': [GUIDE_BACK_GLASS_PRICE, GUIDE_BACK_GLASS, GUIDE_DELIVERY_WARRANTY],
+  speaker: [GUIDE_SPEAKER_FLEX_PRICE, GUIDE_SPEAKER, GUIDE_DELIVERY_WARRANTY],
+  flex: [GUIDE_SPEAKER_FLEX_PRICE, GUIDE_DELIVERY_WARRANTY],
 };
-const GUIDES_DEFAULT = [GUIDE_BRAND_DISPLAY_PRICE, GUIDE_CHARGING_PRICE, GUIDE_CAMERA_PRICE, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY, GUIDE_WHOLESALE_7, GUIDE_GULISTAN_DELIVERY];
+const GUIDES_DEFAULT = [GUIDE_BRAND_DISPLAY_PRICE, GUIDE_CHARGING_PRICE, GUIDE_CAMERA_PRICE, GUIDE_BACK_GLASS_PRICE, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY, GUIDE_WHOLESALE_7, GUIDE_GULISTAN_DELIVERY];
 
 export function productGuides(categorySlug) {
   return GUIDES_BY_CATEGORY[(categorySlug || '').toLowerCase()] || GUIDES_DEFAULT;
