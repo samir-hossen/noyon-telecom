@@ -166,6 +166,9 @@ function listingBody(model) {
   if (model.kind === 'shop' && model.categories?.length) {
     links.push(`<section><h2>Parts by type</h2><ul class="ssr-link-list">${model.categories.map((c) => `<li><a href="${escapeHtml(c.path)}">${escapeHtml(c.name)}</a></li>`).join('')}</ul></section>`);
   }
+  if (model.kind === 'shop' && model.brands?.length) {
+    links.push(`<section><h2>Parts by brand</h2><ul class="ssr-link-list">${model.brands.map((b) => `<li><a href="${escapeHtml(b.path)}">${escapeHtml(b.name)}</a></li>`).join('')}</ul></section>`);
+  }
   if (model.kind === 'category' && model.brands?.length) {
     links.push(`<section><h2>${escapeHtml(model.h1.replace(/ — Wholesale.*$/, '').replace(/ Wholesale.*$/, ''))} by brand</h2><ul class="ssr-link-list">${model.brands.map((b) => `<li><a href="${escapeHtml(b.path)}">${escapeHtml(b.name)}</a></li>`).join('')}</ul></section>`);
   }
