@@ -97,6 +97,9 @@ test('price guides are linked from display, charging-logic and camera product pa
   assert.equal(paths('back-glass')[0], '/blog/mobile-back-glass-dam-guide/');
   assert.equal(paths('speaker')[0], '/blog/mobile-speaker-flex-dam-guide/');
   assert.equal(paths('flex')[0], '/blog/mobile-speaker-flex-dam-guide/');
+  assert.equal(paths('frame')[0], '/blog/mobile-middle-frame-dam-guide/');
+  assert.equal(paths('sim-tray')[0], '/blog/mobile-sim-tray-logic-board-dam-guide/');
+  assert.equal(paths('logic-board')[0], '/blog/mobile-sim-tray-logic-board-dam-guide/');
   // Unindexed guides need referring links from high-traffic surfaces:
   // display category + default (home/shop) must link delivery + charging.
   assert.ok(paths('display').includes('/blog/delivery-warranty-return-guide/'));
