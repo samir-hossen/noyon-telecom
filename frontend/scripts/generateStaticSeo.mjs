@@ -382,5 +382,9 @@ const homepageHtml = shell.replace(
   '</head>',
   `    <link rel="canonical" href="${SITE_URL}/" />\n    <meta property="og:url" content="${SITE_URL}/" />\n  </head>`,
 );
-fs.writeFileSync(path.join(DIST, 'app.html'), shell);
+// app.html must NOT carry the homepage SSR body: utility/SPA routes
+// (cart, login, checkout…) flashed the homepage SEO text block before
+// React mounted. Give it only the branded topbar shell instead.
+const appHtml = setRoot(shell, '<div class="ssr-topbar"><a href="/">Noyon Telecom</a><a class="ssr-phone" href="tel:+8801560047377">01560-047377</a></div>');
+fs.writeFileSync(path.join(DIST, 'app.html'), appHtml);
 fs.writeFileSync(path.join(DIST, 'index.html'), homepageHtml);

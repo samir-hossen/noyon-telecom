@@ -62,10 +62,10 @@ export default defineConfig({
       manifestFilename: 'site.webmanifest',
       includeAssets: ['favicon.svg', 'favicon-32x32.png', 'apple-touch-icon.png', 'robots.txt'],
       manifest: {
-        name: 'Noyon Telecom — Wholesale Mobile Phone Spare Parts',
+        name: 'Noyon Telecom — Wholesale & Retail Mobile Phone Spare Parts',
         short_name: 'Noyon Telecom',
         description:
-          "Bangladesh's wholesale importer & distributor of mobile phone spare parts for dealers, shops and service centers.",
+          "Bangladesh's wholesale & retail mobile phone spare parts shop — single pieces for retail customers, wholesale rates for dealers, shops and service centers.",
         start_url: '/',
         display: 'standalone',
         background_color: '#ffffff',
