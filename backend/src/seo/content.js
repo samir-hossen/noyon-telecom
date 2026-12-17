@@ -452,6 +452,8 @@ const GUIDE_RETAIL = { path: '/blog/ek-pis-display-parts-khucra-kena-guide/', ti
 const GUIDE_BACK_GLASS_PRICE = { path: '/blog/mobile-back-glass-dam-guide/', title: 'বাংলাদেশে মোবাইল ব্যাক গ্লাসের দাম — ২০২৬ গাইড' };
 const GUIDE_SPEAKER_FLEX_PRICE = { path: '/blog/mobile-speaker-flex-dam-guide/', title: 'বাংলাদেশে মোবাইল স্পিকার ও ফ্লেক্স ক্যাবলের দাম — ২০২৬ গাইড' };
 const GUIDE_DELIVERY_WARRANTY = { path: '/blog/delivery-warranty-return-guide/', title: 'ডেলিভারি, ওয়ারেন্টি ও রিটার্ন — Noyon Telecom থেকে কেনার আগে যা জানবেন' };
+const GUIDE_FRAME_PRICE = { path: '/blog/mobile-middle-frame-dam-guide/', title: 'বাংলাদেশে মোবাইল মিডল ফ্রেমের দাম — ২০২৬ গাইড' };
+const GUIDE_SIM_LOGIC_PRICE = { path: '/blog/mobile-sim-tray-logic-board-dam-guide/', title: 'বাংলাদেশে মোবাইল SIM ট্রে ও লজিক বোর্ডের দাম — ২০২৬ গাইড' };
 const GUIDES_BY_CATEGORY = {
   display: [GUIDE_BRAND_DISPLAY_PRICE, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY, GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_DISPLAY_TROUBLESHOOT],
   oled: [GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_DISPLAY_TROUBLESHOOT],
@@ -462,6 +464,9 @@ const GUIDES_BY_CATEGORY = {
   'back-glass': [GUIDE_BACK_GLASS_PRICE, GUIDE_BACK_GLASS, GUIDE_DELIVERY_WARRANTY],
   speaker: [GUIDE_SPEAKER_FLEX_PRICE, GUIDE_SPEAKER, GUIDE_DELIVERY_WARRANTY],
   flex: [GUIDE_SPEAKER_FLEX_PRICE, GUIDE_DELIVERY_WARRANTY],
+  frame: [GUIDE_FRAME_PRICE, GUIDE_BACK_GLASS_PRICE, GUIDE_DELIVERY_WARRANTY],
+  'sim-tray': [GUIDE_SIM_LOGIC_PRICE, GUIDE_DELIVERY_WARRANTY],
+  'logic-board': [GUIDE_SIM_LOGIC_PRICE, GUIDE_CHARGING_PRICE, GUIDE_DELIVERY_WARRANTY],
 };
 const GUIDES_DEFAULT = [GUIDE_BRAND_DISPLAY_PRICE, GUIDE_CHARGING_PRICE, GUIDE_CAMERA_PRICE, GUIDE_BACK_GLASS_PRICE, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY, GUIDE_WHOLESALE_7, GUIDE_GULISTAN_DELIVERY];
 
