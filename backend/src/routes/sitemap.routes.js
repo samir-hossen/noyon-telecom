@@ -100,6 +100,8 @@ const BLOG_SLUGS = [
   'mobile-camera-dam-guide',
   'mobile-back-glass-dam-guide',
   'mobile-speaker-flex-dam-guide',
+  'mobile-middle-frame-dam-guide',
+  'mobile-sim-tray-logic-board-dam-guide',
 ];
 
 export function buildPagesSitemapXml({ siteUrl, categories: allCategories, brands, brandCategoryPairs: allPairs = [], lastmod = {} }) {

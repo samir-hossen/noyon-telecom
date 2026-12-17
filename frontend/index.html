@@ -23,6 +23,34 @@
          (hooks/usePageTitle.js) still sets the real canonical per page
          once React mounts. -->
 
+    <!-- Critical first-paint styles for the server-rendered shell inside
+         #root. Without these, a fresh visit briefly shows the plain SEO
+         text block (white page, link list) before the CSS bundle and
+         React hero arrive — the "something else loads first" flash.
+         These rules make the shell paint as the branded topbar + dark
+         hero the app renders, so the swap is visually seamless. Keep
+         in sync with .hero/.hero-grid/.hero-copy in src/index.css. -->
+    <style>
+      html,body{margin:0;padding:0;overflow-x:hidden}
+      body{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#14161a;background:#fff}
+      .ssr-topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px clamp(18px,2.4vw,32px);border-bottom:1px solid rgba(20,20,22,.09);font-weight:700}
+      .ssr-topbar a{color:inherit;text-decoration:none}
+      .ssr-topbar .ssr-phone{color:#c4001f;font-size:.9rem;white-space:nowrap}
+      .container{max-width:1440px;margin:0 auto;padding:0 clamp(18px,2.4vw,32px)}
+      .ssr-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#1c1e24 0%,#14161a 55%,#2a0107 100%);color:#fff;border-radius:20px;margin-top:20px}
+      .ssr-hero-grid{display:grid;grid-template-columns:1.1fr 1fr;min-height:500px}
+      .ssr-hero-copy{display:flex;flex-direction:column;justify-content:center;padding:60px 28px}
+      .ssr-eyebrow{color:#fff;background:rgba(230,0,35,.28);border:1px solid rgba(255,255,255,.15);padding:6px 16px;border-radius:999px;width:fit-content;font-size:.85rem;font-weight:600}
+      .ssr-hero h1{font-size:clamp(2.2rem,5.5vw,4rem);line-height:1.05;margin:14px 0 22px}
+      .ssr-hero-sub{font-size:1.08rem;line-height:1.6;color:rgba(255,255,255,.92);max-width:440px;margin:0 0 28px}
+      .ssr-hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+      .ssr-btn{display:inline-block;padding:12px 26px;border-radius:14px;font-weight:700;text-decoration:none}
+      .ssr-btn-primary{background:#e60023;color:#fff}
+      .ssr-btn-outline{border:1px solid rgba(255,255,255,.7);color:#fff}
+      .ssr-hero-img{background:#0c0d10;clip-path:polygon(10% 0,100% 0,100% 100%,0 100%)}
+      .ssr-hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+      @media(max-width:900px){.ssr-hero-grid{grid-template-columns:1fr;min-height:0}.ssr-hero-copy{padding:36px 22px}.ssr-hero-img{clip-path:none;aspect-ratio:16/9}}
+    </style>
     <!-- Start the first hero image before React downloads and renders. -->
     <link rel="preload" as="image" href="/images/hero/hero-parts.webp"
       imagesrcset="/images/hero/hero-parts-sm.webp 700w, /images/hero/hero-parts.webp 1400w"
@@ -204,8 +232,8 @@
          is a snapshot of the most popular products (see backend
          homePage()); refresh it here when the popular list changes. No
          prices are shown, so nothing here can go stale. -->
-    <div id="root"><!--ssr-root--><div class="container">
-<div class="page-header"><h1 class="page-title">Noyon Telecom — Wholesale & Retail Mobile Phone Spare Parts in Bangladesh</h1><p>Wholesale & retail (পাইকারি ও খুচরা) mobile phone spare parts across Bangladesh — single pieces for retail customers, wholesale rates for repair shops, service centres and dealers — displays for all models, back glass, cameras, charging logic, SIM trays, speakers and frames from our shop at Gulistan Shopping Complex, Dhaka, pre-tested before dispatch with a 7-day testing warranty.</p></div>
+    <div id="root"><!--ssr-root--><div class="ssr-topbar"><a href="/">Noyon Telecom</a><a class="ssr-phone" href="tel:+8801560047377">01560-047377</a></div><div class="container">
+<div class="ssr-hero"><div class="ssr-hero-grid"><div class="ssr-hero-copy"><span class="ssr-eyebrow">পাইকারি ও খুচরা · Wholesale &amp; Retail</span><h1>Noyon Telecom — Wholesale &amp; Retail Mobile Phone Spare Parts in Bangladesh</h1><p class="ssr-hero-sub">Wholesale &amp; retail (পাইকারি ও খুচরা) mobile phone spare parts across Bangladesh — single pieces for retail customers, wholesale rates for repair shops, service centres and dealers — displays for all models, back glass, cameras, charging logic, SIM trays, speakers and frames from our shop at Gulistan Shopping Complex, Dhaka, pre-tested before dispatch with a 7-day testing warranty.</p><div class="ssr-hero-actions"><a class="ssr-btn ssr-btn-primary" href="/shop">Shop parts</a><a class="ssr-btn ssr-btn-outline" href="/category/display">Mobile displays</a></div></div><div class="ssr-hero-img"><img src="/images/hero/hero-parts.webp" srcset="/images/hero/hero-parts-sm.webp 700w, /images/hero/hero-parts.webp 1400w" sizes="(max-width: 900px) 100vw, 600px" width="1400" height="736" fetchpriority="high" alt="Phone opened on a repair mat with its display, battery and screwdriver" /></div></div></div>
 <section><h2>Wholesale & retail mobile phone spare parts in Bangladesh</h2><p>Noyon Telecom sells both wholesale (পাইকারি) and retail (খুচরা): individual customers can buy a single display or part, and repair shops, service centres and dealers get wholesale rates on mobile phone spare parts for popular Apple, Samsung, Xiaomi, Oppo, Vivo, Realme, Tecno and Infinix models, from our shop at Gulistan Shopping Complex, Dhaka. Find the exact part by brand, phone model or part type and order a single piece online or request a wholesale/dealer quote directly from the product page.</p></section>
 <section><h2>Most popular spare parts</h2><ul class="ssr-product-list"><li><a href="/product/infinix-hot-60-pro-plus-display">Infinix Hot 60 Pro Plus Display</a></li><li><a href="/product/motorola-moto-g85-display">Motorola Moto G85 Display</a></li><li><a href="/product/honor-magic-6-pro-charging-port">Honor Magic 6 Pro Charging Logic</a></li><li><a href="/product/itel-s25-display">Itel S25 Display</a></li><li><a href="/product/tecno-spark-40-pro-display">Tecno Spark 40 Pro Display</a></li><li><a href="/product/samsung-galaxy-a26-middle-frame">Samsung Galaxy A26 Middle Frame</a></li><li><a href="/product/oppo-reno-8t-4g-display">Oppo Reno 8T 4G Display</a></li><li><a href="/product/xiaomi-redmi-k90-display">Xiaomi Redmi K90 Display</a></li><li><a href="/product/oneplus-10-pro-display">OnePlus 10 Pro Display</a></li><li><a href="/product/google-pixel-7-pro-display">Google Pixel 7 Pro Display</a></li><li><a href="/product/tecno-camon-40-display">Tecno Camon 40 Display</a></li><li><a href="/product/infinix-note-40s-display">Infinix Note 40S Display</a></li><li><a href="/product/infinix-smart-8-display">Infinix Smart 8 Display</a></li><li><a href="/product/nothing-phone-2-back-glass">Nothing Phone 2 Back Glass</a></li><li><a href="/product/xiaomi-redmi-turbo-4-pro-back-glass">Xiaomi Redmi Turbo 4 Pro Back Glass</a></li><li><a href="/product/xiaomi-mi-11-ultra-display">Xiaomi Mi 11 Ultra Display</a></li><li><a href="/product/samsung-galaxy-note-8-display">Samsung Galaxy Note 8 Display</a></li><li><a href="/product/realme-8-display">Realme 8 Display</a></li><li><a href="/product/infinix-gt-30-pro-display">Infinix GT 30 Pro Display</a></li><li><a href="/product/honor-x6c-display">Honor X6c Display</a></li><li><a href="/product/vivo-y20-y52s-display">Vivo Y20 / Y52s Display</a></li><li><a href="/product/vivo-x300-pro-display">Vivo X300 Pro Display</a></li><li><a href="/product/samsung-galaxy-s21-display">Samsung Galaxy S21 Display</a></li><li><a href="/product/oppo-find-x3-pro-display">Oppo Find X3 Pro Display</a></li></ul><p><a href="/shop">Browse all parts →</a></p></section>
 <section><h2>Parts by type</h2><ul class="ssr-link-list"><li><a href="/category/display">Display</a></li><li><a href="/category/back-glass">Back Glass</a></li><li><a href="/category/frame">Frame</a></li><li><a href="/category/camera">Camera</a></li><li><a href="/category/charging-logic">Charging Logic</a></li><li><a href="/category/speaker">Speaker</a></li><li><a href="/category/flex">Flex</a></li><li><a href="/category/logic-board">Logic Board</a></li><li><a href="/category/sim-tray">SIM Tray</a></li></ul></section>

@@ -288,6 +288,8 @@ const llms = `# Noyon Telecom
 - How much is a mobile back glass? As of 17 Dec 2026: from ৳249, median ৳350 across 1,986 models. Guide: ${SITE_URL}/blog/mobile-back-glass-dam-guide/
 - How much is a mobile speaker or flex cable? As of 17 Dec 2026: ear speakers from ৳199 (median ৳499), loudspeakers from ৳249 (median ৳599), motherboard flex cables mostly ৳299. Guide: ${SITE_URL}/blog/mobile-speaker-flex-dam-guide/
 - How much is a mobile camera? As of 15 Dec 2026: front cameras from ৳299 (median ৳799), back cameras from ৳249 (median ৳1,299), camera lens glass from ৳199. Guide: ${SITE_URL}/blog/mobile-camera-dam-guide/
+- How much is a mobile middle frame? As of 17 Dec 2026: from ৳249, median ৳799 across 1,108 models. Guide: ${SITE_URL}/blog/mobile-middle-frame-dam-guide/
+- How much is a SIM tray or logic board? As of 17 Dec 2026: SIM trays from ৳199 (median ৳299), logic boards from ৳249. Guide: ${SITE_URL}/blog/mobile-sim-tray-logic-board-dam-guide/
 
 ## Catalog — all part types
 
@@ -380,5 +382,9 @@ const homepageHtml = shell.replace(
   '</head>',
   `    <link rel="canonical" href="${SITE_URL}/" />\n    <meta property="og:url" content="${SITE_URL}/" />\n  </head>`,
 );
-fs.writeFileSync(path.join(DIST, 'app.html'), shell);
+// app.html must NOT carry the homepage SSR body: utility/SPA routes
+// (cart, login, checkout…) flashed the homepage SEO text block before
+// React mounted. Give it only the branded topbar shell instead.
+const appHtml = setRoot(shell, '<div class="ssr-topbar"><a href="/">Noyon Telecom</a><a class="ssr-phone" href="tel:+8801560047377">01560-047377</a></div>');
+fs.writeFileSync(path.join(DIST, 'app.html'), appHtml);
 fs.writeFileSync(path.join(DIST, 'index.html'), homepageHtml);
