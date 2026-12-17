@@ -79,7 +79,7 @@ ${maps.map((m) => `  <sitemap>
 // The battery guide ('original-vs-copy-battery-chenar-upay') is left out on
 // purpose while the battery section is OFF — no battery URLs in the sitemap.
 // Bump when static pages/guides/templates change so crawlers recrawl them.
-const STATIC_CONTENT_LASTMOD = '2026-12-15T00:00:00.000Z';
+const STATIC_CONTENT_LASTMOD = '2026-12-17T00:00:00.000Z';
 
 const BLOG_SLUGS = [
   'oled-vs-lcd-display-kena-guide',

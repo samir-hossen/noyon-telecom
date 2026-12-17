@@ -458,6 +458,7 @@ async function categoryPage(slug, page) {
     faq,
     breadcrumb: crumbs,
     brands: brands.map((b) => ({ name: b, path: `/brand/${slugify(b)}/${slug}` })),
+    guides: content.productGuides(slug),
     // Sibling categories ("Parts by type") — the category pages previously
     // linked no other category (SEO P3); the shop page already carries this list.
     categories: ALL_CATEGORIES.filter((c) => !isDisabledCategory(c)).map((c) => ({ name: c, path: `/category/${slugify(c)}` })),
@@ -528,6 +529,7 @@ async function brandCategoryPage(brandSlug, categorySlug, page) {
     faq,
     breadcrumb: crumbs,
     models: models.slice(0, 120).map((m) => ({ ...m, path: `/model/${m.slug}` })),
+    guides: content.productGuides(categorySlug),
     ...list,
     page,
     basePath: path,
@@ -624,6 +626,7 @@ export async function shopPage(page) {
     intro: 'Wholesale & retail mobile phone spare parts for retail customers, repair shops and dealers across Bangladesh — displays for all models, back glass, cameras, charging logic, SIM trays, speakers and frames, pre-tested before dispatch with a 7-day testing warranty.',
     breadcrumb: crumbs,
     categories,
+    guides: content.productGuides(null),
     ...list,
     page,
     basePath: path,
@@ -721,6 +724,7 @@ export async function homePage() {
     intro: 'Wholesale & retail (পাইকারি ও খুচরা) mobile phone spare parts across Bangladesh — single pieces for retail customers, wholesale rates for repair shops, service centres and dealers — displays for all models, back glass, cameras, charging logic, SIM trays, speakers and frames from our shop at Gulistan Shopping Complex, Dhaka, pre-tested before dispatch with a 7-day testing warranty.',
     categories,
     brands,
+    guides: content.productGuides(null),
     products: list.products,
     totalPages: 1,
     page: 1,
