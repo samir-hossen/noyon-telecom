@@ -94,11 +94,14 @@ test('price guides are linked from display, charging-logic and camera product pa
   assert.ok(paths('display').includes('/blog/ek-pis-display-parts-khucra-kena-guide/'));
   assert.equal(paths('charging-logic')[0], '/blog/charging-logic-charging-port-dam-guide/');
   assert.equal(paths('camera')[0], '/blog/mobile-camera-dam-guide/');
+  assert.equal(paths('back-glass')[0], '/blog/mobile-back-glass-dam-guide/');
+  assert.equal(paths('speaker')[0], '/blog/mobile-speaker-flex-dam-guide/');
+  assert.equal(paths('flex')[0], '/blog/mobile-speaker-flex-dam-guide/');
   // Unindexed guides need referring links from high-traffic surfaces:
   // display category + default (home/shop) must link delivery + charging.
   assert.ok(paths('display').includes('/blog/delivery-warranty-return-guide/'));
   assert.ok(paths('charging-logic').includes('/blog/delivery-warranty-return-guide/'));
-  for (const p of ['/blog/brand-onujayi-mobile-display-dam-guide/', '/blog/charging-logic-charging-port-dam-guide/', '/blog/mobile-camera-dam-guide/', '/blog/ek-pis-display-parts-khucra-kena-guide/', '/blog/delivery-warranty-return-guide/']) {
+  for (const p of ['/blog/brand-onujayi-mobile-display-dam-guide/', '/blog/charging-logic-charging-port-dam-guide/', '/blog/mobile-camera-dam-guide/', '/blog/ek-pis-display-parts-khucra-kena-guide/', '/blog/delivery-warranty-return-guide/', '/blog/mobile-back-glass-dam-guide/']) {
     assert.ok(paths(null).includes(p), `default guides missing ${p}`);
   }
 });

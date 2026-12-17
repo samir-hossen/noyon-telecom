@@ -187,3 +187,16 @@ test('meta descriptions fit in ~160 characters', () => {
   assert.ok(modelHead('Samsung Galaxy A15', ['Back Glass', 'Display', 'SIM Tray']).description.length <= 160);
   assert.ok(modelHead('Xiaomi Redmi Note 13 Pro Plus 5G', ['Back Glass', 'Display', 'Charging Logic', 'Back Camera', 'Front Camera']).description.length <= 160);
 });
+
+test('listing SSR renders crawl link sections (PR #51)', () => {
+  const base = { status: 200, breadcrumb: [], jsonLd: [], head: { title: 't', description: 'd' }, h1: 'H', products: [] };
+  const shop = renderPage(SHELL, { ...base, kind: 'shop', categories: [{ name: 'Display', path: '/category/display' }], brands: [{ name: 'Samsung', path: '/brand/samsung' }] });
+  assert.match(shop, /Parts by type/);
+  assert.match(shop, /Parts by brand/);
+  assert.match(shop, /href="\/brand\/samsung"/);
+  const category = renderPage(SHELL, { ...base, kind: 'category', h1: 'Mobile Display Wholesale & Retail in Bangladesh', brands: [{ name: 'Samsung', path: '/brand/samsung/display' }], models: [{ name: 'Samsung Galaxy M12', path: '/model/samsung-galaxy-m12' }], guides: [{ path: '/blog/mobile-back-glass-dam-guide/', title: 'Back glass guide' }] });
+  assert.match(category, /Parts by phone model/);
+  assert.match(category, /href="\/model\/samsung-galaxy-m12"/);
+  assert.match(category, /Buying guides/);
+  assert.match(category, /href="\/blog\/mobile-back-glass-dam-guide\/"/);
+});
