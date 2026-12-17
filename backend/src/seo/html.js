@@ -203,6 +203,7 @@ function homeBody(model) {
 <section><h2>Most popular spare parts</h2>${productListHtml(model.products || [])}<p><a href="/shop">Browse all parts →</a></p></section>
 <section><h2>Parts by type</h2><ul class="ssr-link-list">${categoryLinks}</ul></section>
 <section><h2>Parts for leading phone brands</h2><p>Use a brand page to reach its available models and every compatible part faster.</p><ul class="ssr-link-list">${brandLinks}</ul></section>
+${model.guides?.length ? `<section><h2>Buying guides</h2><ul class="ssr-link-list">${model.guides.map((g) => `<li><a href="${escapeHtml(g.path)}">${escapeHtml(g.title)}</a></li>`).join('')}</ul><p><a href="/blog/">সব গাইড দেখুন →</a></p></section>` : ''}
 <section><h2>Built for repair businesses</h2><p>Products are checked before dispatch, with delivery across Bangladesh and support for bulk requirements. New dealers can create an account or contact us before ordering.</p><ul class="ssr-link-list"><li><a href="/register">Become a dealer</a></li><li><a href="/delivery-policy/">Delivery information</a></li><li><a href="/warranty-policy/">Warranty policy</a></li><li><a href="/contact/">Contact Noyon Telecom</a></li></ul></section>
 </div>`;
 }
