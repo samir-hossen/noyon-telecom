@@ -408,6 +408,24 @@ async function categoryDisplayInfo() {
   return { cheapestPrice: cheapest.price, hasLcd: Boolean(flag?.hasLcd), hasOriginal: Boolean(flag?.hasOriginal) };
 }
 
+async function brandsAll() {
+  const rows = await prisma.$queryRaw`
+    SELECT brand, count(*)::int AS n FROM "Product"
+    WHERE published = true AND brand IS NOT NULL
+    GROUP BY brand ORDER BY n DESC`;
+  return rows.map((r) => r.brand);
+}
+
+// Model hubs for one category across brands: slug, name, parts count.
+// Category pages previously linked brands/products but no model hubs, so
+// model pages relied on brand pages alone for crawl discovery.
+async function modelsForCategory(category) {
+  const rows = await prisma.$queryRaw`
+    SELECT "modelSlugs", "compatibleModels" FROM "Product"
+    WHERE published = true AND categories @> ${JSON.stringify([category])}::jsonb`;
+  return aggregateModels(rows);
+}
+
 // Model hubs for one brand (optionally one category): slug, name, parts count.
 async function modelsForBrand(brand, category = null) {
   const rows = category
@@ -417,6 +435,10 @@ async function modelsForBrand(brand, category = null) {
     : await prisma.$queryRaw`
       SELECT "modelSlugs", "compatibleModels" FROM "Product"
       WHERE published = true AND brand = ${brand}`;
+  return aggregateModels(rows);
+}
+
+function aggregateModels(rows) {
   const bySlug = new Map();
   for (const r of rows) {
     for (const name of r.compatibleModels || []) {
@@ -438,9 +460,10 @@ async function categoryPage(slug, page) {
   const path = `/category/${slug}`;
   const where = buildProductWhere({ category, status: 'published', storefront: true });
   const isDisplay = slugify(category) === 'display';
-  const [list, brands, display] = await Promise.all([
+  const [list, brands, models, display] = await Promise.all([
     listProducts(where, page),
     getOrSet(`seo:brands-in:${category}`, 300, () => brandsInCategory(category)),
+    page === 1 ? getOrSet(`seo:models-in:${category}`, 300, () => modelsForCategory(category)) : [],
     // Display range facts for the price-led title/intro/FAQ (see
     // categoryDisplayInfo); other categories don't use them.
     isDisplay ? getOrSet('seo:display-for:category', 900, () => categoryDisplayInfo()) : null,
@@ -458,6 +481,7 @@ async function categoryPage(slug, page) {
     faq,
     breadcrumb: crumbs,
     brands: brands.map((b) => ({ name: b, path: `/brand/${slugify(b)}/${slug}` })),
+    models: models.slice(0, 60).map((m) => ({ ...m, path: `/model/${m.slug}` })),
     guides: content.productGuides(slug),
     // Sibling categories ("Parts by type") — the category pages previously
     // linked no other category (SEO P3); the shop page already carries this list.
@@ -575,6 +599,14 @@ async function modelPage(slug) {
   const stats = [...statMap.values()].sort((a, b) => b.count - a.count);
   const guideMap = new Map();
   for (const st of stats) for (const g of content.productGuides(slugify(st.category))) guideMap.set(g.path, g);
+  // Sibling model hubs of the same brand: model pages previously linked no
+  // other model, weakening crawl paths into the 2,375 model hubs.
+  const relatedModels = brand
+    ? (await getOrSet(`seo:models-for:${brand}`, 300, () => modelsForBrand(brand)))
+        .filter((m) => m.slug !== slug)
+        .slice(0, 24)
+        .map((m) => ({ ...m, path: `/model/${m.slug}` }))
+    : [];
   const path = `/model/${slug}`;
   const head = content.modelHead(name, parts);
   const faq = content.modelFaq(name, parts, stats);
@@ -598,6 +630,7 @@ async function modelPage(slug) {
       brandCategoryPath: brand ? `/brand/${slugify(brand)}/${slugify(st.category)}` : null,
     })),
     guides: [...guideMap.values()].slice(0, 4),
+    models: relatedModels,
     products: items,
     total: items.length,
     totalPages: 1,
@@ -613,7 +646,10 @@ async function modelPage(slug) {
 // category pages: first page of the whole catalog + category links.
 export async function shopPage(page) {
   const where = buildProductWhere({ status: 'published', storefront: true });
-  const list = await listProducts(where, page);
+  const [list, brands] = await Promise.all([
+    listProducts(where, page),
+    page === 1 ? getOrSet('seo:brands-all', 300, () => brandsAll()) : [],
+  ]);
   if (list.total === 0 || page > list.totalPages) return notFound();
   const path = '/shop';
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Shop', path }];
@@ -626,6 +662,7 @@ export async function shopPage(page) {
     intro: 'Wholesale & retail mobile phone spare parts for retail customers, repair shops and dealers across Bangladesh — displays for all models, back glass, cameras, charging logic, SIM trays, speakers and frames, pre-tested before dispatch with a 7-day testing warranty.',
     breadcrumb: crumbs,
     categories,
+    brands: brands.map((b) => ({ name: b, path: `/brand/${slugify(b)}` })),
     guides: content.productGuides(null),
     ...list,
     page,
