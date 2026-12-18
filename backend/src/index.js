@@ -90,3 +90,13 @@ import('./migrateImageUrlsToR2.js')
     if (fixed > 0) console.log(`Boot: moved image URLs to R2 for ${fixed} row(s).`);
   })
   .catch((err) => console.error('Boot: migrateImageUrlsToR2 failed (non-fatal):', err.message));
+
+// Same reasoning again: adds the 2026-12-18 new-model products the owner
+// priced by rule (competitor BD price minus ৳100/৳200). Idempotent upsert
+// by SKU — a no-op once the rows exist.
+import('./importNewModelProducts.js')
+  .then(({ importNewModelProducts }) => importNewModelProducts())
+  .then((created) => {
+    if (created > 0) console.log(`Boot: added ${created} new-model product(s).`);
+  })
+  .catch((err) => console.error('Boot: importNewModelProducts failed (non-fatal):', err.message));
