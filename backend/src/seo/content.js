@@ -454,8 +454,9 @@ const GUIDE_SPEAKER_FLEX_PRICE = { path: '/blog/mobile-speaker-flex-dam-guide/',
 const GUIDE_DELIVERY_WARRANTY = { path: '/blog/delivery-warranty-return-guide/', title: 'ডেলিভারি, ওয়ারেন্টি ও রিটার্ন — Noyon Telecom থেকে কেনার আগে যা জানবেন' };
 const GUIDE_FRAME_PRICE = { path: '/blog/mobile-middle-frame-dam-guide/', title: 'বাংলাদেশে মোবাইল মিডল ফ্রেমের দাম — ২০২৬ গাইড' };
 const GUIDE_SIM_LOGIC_PRICE = { path: '/blog/mobile-sim-tray-logic-board-dam-guide/', title: 'বাংলাদেশে মোবাইল SIM ট্রে ও লজিক বোর্ডের দাম — ২০২৬ গাইড' };
+const GUIDE_SAMSUNG_DISPLAY_PRICE = { path: '/blog/samsung-display-dam-guide/', title: 'বাংলাদেশে Samsung ডিসপ্লের দাম — ২০২৬ গাইড' };
 const GUIDES_BY_CATEGORY = {
-  display: [GUIDE_BRAND_DISPLAY_PRICE, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY, GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_DISPLAY_TROUBLESHOOT],
+  display: [GUIDE_SAMSUNG_DISPLAY_PRICE, GUIDE_BRAND_DISPLAY_PRICE, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY, GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_DISPLAY_TROUBLESHOOT],
   oled: [GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_DISPLAY_TROUBLESHOOT],
   lcd: [GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_DISPLAY_TROUBLESHOOT],
   touch: [GUIDE_DISPLAY_TROUBLESHOOT, GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY],
