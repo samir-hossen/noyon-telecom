@@ -106,6 +106,12 @@ const BLOG_SLUGS = [
   'xiaomi-display-dam-guide',
   'vivo-display-dam-guide',
   'oppo-display-dam-guide',
+  'realme-display-dam-guide',
+  'infinix-display-dam-guide',
+  'tecno-display-dam-guide',
+  'iphone-display-dam-guide',
+  'honor-display-dam-guide',
+  'motorola-display-dam-guide',
 ];
 
 export function buildPagesSitemapXml({ siteUrl, categories: allCategories, brands, brandCategoryPairs: allPairs = [], lastmod = {} }) {

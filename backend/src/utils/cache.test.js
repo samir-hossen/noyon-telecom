@@ -97,3 +97,17 @@ test('invalidateProductCache', async (t) => {
     assert.doesNotThrow(() => invalidateProductCache());
   });
 });
+
+test('catalog keys serve stale instantly while refreshing in background', async () => {
+  const key = `seo:swr-test-${Date.now()}`;
+  let calls = 0;
+  const fetchFn = async () => { calls += 1; return calls; };
+  assert.equal(await getOrSet(key, 1, fetchFn), 1);
+  await new Promise((resolve) => setTimeout(resolve, 1200));
+  // Expired but within stale window: returns stale 1 immediately,
+  // background refresh updates the cache to 2.
+  assert.equal(await getOrSet(key, 60, fetchFn), 1);
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  assert.equal(await getOrSet(key, 60, fetchFn), 2);
+  assert.equal(calls, 2);
+});

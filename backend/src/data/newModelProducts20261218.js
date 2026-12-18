@@ -30,7 +30,7 @@ export const NEW_MODEL_PRODUCTS = [
     models: ['Vivo Y32'],
     competitorPrice: 5499,
     price: 5299,
-    img: '',
+    img: 'https://noyontelecom.com/images/products/vivo-y32-display.jpg',
     source: 'https://nurtelecom.com.bd/shop/vivo-y32-display/?add-to-cart=18188',
   },
   {
@@ -40,7 +40,7 @@ export const NEW_MODEL_PRODUCTS = [
     models: ['Vivo Y32'],
     competitorPrice: 499,
     price: 399,
-    img: '',
+    img: 'https://noyontelecom.com/images/products/vivo-y32-backshell.jpg',
     source: 'https://nurtelecom.com.bd/shop/vivo-y32-backshell',
   },
   {
@@ -50,7 +50,7 @@ export const NEW_MODEL_PRODUCTS = [
     models: ['Infinix Hot 70'],
     competitorPrice: 2942,
     price: 2742,
-    img: '',
+    img: 'https://noyontelecom.com/images/products/infinix-hot-70-display.jpg',
     source: 'https://www.daraz.com.bd/tag/infinix-hot-70-display-lcd/?page=2&q=infinix%20hot%2070%20display%20lcd',
   },
   {
@@ -60,7 +60,7 @@ export const NEW_MODEL_PRODUCTS = [
     models: ['Infinix Smart 20'],
     competitorPrice: 2942,
     price: 2742,
-    img: '',
+    img: 'https://noyontelecom.com/images/products/infinix-smart-20-display.jpg',
     source: 'https://www.daraz.com.bd/tag/infinix-hot-70-display-lcd/?page=2&q=infinix%20hot%2070%20display%20lcd',
   },
 ];

@@ -290,6 +290,12 @@ const llms = `# Noyon Telecom
 - How much is a Xiaomi display in Bangladesh? As of 18 Dec 2026 at Noyon Telecom: 317 Xiaomi display models, from ৳799, median ৳1,899. Guide: ${SITE_URL}/blog/xiaomi-display-dam-guide/
 - How much is a Vivo display in Bangladesh? As of 18 Dec 2026 at Noyon Telecom: 273 Vivo display models, from ৳899, median ৳3,529. Guide: ${SITE_URL}/blog/vivo-display-dam-guide/
 - How much is an Oppo display in Bangladesh? As of 18 Dec 2026 at Noyon Telecom: 232 Oppo display models, from ৳949, median ৳1,799. Guide: ${SITE_URL}/blog/oppo-display-dam-guide/
+- How much is a Realme display in Bangladesh? As of 18 Dec 2026 at Noyon Telecom: 167 Realme display models, from ৳949, median ৳1,599. Guide: ${SITE_URL}/blog/realme-display-dam-guide/
+- How much is a Infinix display in Bangladesh? As of 18 Dec 2026 at Noyon Telecom: 115 Infinix display models, from ৳1,049, median ৳1,699. Guide: ${SITE_URL}/blog/infinix-display-dam-guide/
+- How much is a Tecno display in Bangladesh? As of 18 Dec 2026 at Noyon Telecom: 101 Tecno display models, from ৳1,299, median ৳1,799. Guide: ${SITE_URL}/blog/tecno-display-dam-guide/
+- How much is a iPhone display in Bangladesh? As of 18 Dec 2026 at Noyon Telecom: 54 iPhone display models, from ৳999, median ৳3,479. Guide: ${SITE_URL}/blog/iphone-display-dam-guide/
+- How much is a Honor display in Bangladesh? As of 18 Dec 2026 at Noyon Telecom: 231 Honor display models, from ৳1,049, median ৳3,629. Guide: ${SITE_URL}/blog/honor-display-dam-guide/
+- How much is a Motorola display in Bangladesh? As of 18 Dec 2026 at Noyon Telecom: 124 Motorola display models, from ৳1,099, median ৳1,699. Guide: ${SITE_URL}/blog/motorola-display-dam-guide/
 - How much is a SIM tray or logic board? As of 17 Dec 2026: SIM trays from ৳199 (median ৳299), logic boards from ৳249. Guide: ${SITE_URL}/blog/mobile-sim-tray-logic-board-dam-guide/
 
 ## Catalog — all part types

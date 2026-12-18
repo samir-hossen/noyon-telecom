@@ -19,7 +19,15 @@ export async function importNewModelProducts() {
   for (const row of NEW_MODEL_PRODUCTS) {
     const sku = skuFor(row);
     const existing = await prisma.product.findUnique({ where: { sku } });
-    if (existing) continue;
+    if (existing) {
+      // Backfill the photo for rows created before a verified image was
+      // found (2026-12-18 evening) so they enter the Merchant feed; never
+      // overwrite an image an admin set later.
+      if (row.img && !existing.img) {
+        await prisma.product.update({ where: { sku }, data: { img: row.img, images: [row.img] } });
+      }
+      continue;
+    }
     // Slug collision guard: another product may already own this slug.
     let slug = slugify(row.name);
     if (await prisma.product.findUnique({ where: { slug } })) slug = `${slug}-new`;

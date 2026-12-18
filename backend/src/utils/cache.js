@@ -57,8 +57,18 @@ export async function getOrSet(key, ttlSeconds, fetchFn) {
   if (cached !== undefined) return cached;
   const catalog = isCatalogKey(key);
   const stale = catalog ? cache.get(key, true) : undefined;
+  // SWR instant-stale only for SEO page models (category/brand/product
+  // SSR): product/settings reads keep strict error semantics.
+  const swr = stale !== undefined && key.startsWith('seo:');
   if (stale !== undefined && cache.cooldown(key)) return stale;
-  if (pending.has(key)) return pending.get(key);
+  if (pending.has(key)) {
+    // Stale-while-revalidate: a catalog page whose fresh TTL just expired
+    // serves the stale model instantly while one background refresh runs,
+    // instead of making that visitor wait for the full DB render (the
+    // 1.5s+ first-hit spikes on category pages).
+    if (swr) return stale;
+    return pending.get(key);
+  }
   const started = generation;
   const promise = Promise.resolve().then(fetchFn).then((value) => {
     if (started === generation) cache.set(key, value, ttlSeconds, catalog ? 3600 : 0);
@@ -71,6 +81,11 @@ export async function getOrSet(key, ttlSeconds, fetchFn) {
     throw error;
   }).finally(() => { if (pending.get(key) === promise) pending.delete(key); });
   pending.set(key, promise);
+  if (swr) {
+    // Background refresh; failures defer via cooldown in the catch above.
+    promise.catch(() => {});
+    return stale;
+  }
   return promise;
 }
 
