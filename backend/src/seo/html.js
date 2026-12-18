@@ -223,7 +223,6 @@ ${breadcrumbHtml([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contac
 <div><span>Warranty</span><strong>Every part pre-tested before dispatch, 7-day testing warranty.</strong></div>
 <div><span>Hours</span><strong>Saturday – Thursday, 09:00 – 20:00 (Friday closed)</strong></div>
 <div><span>Website</span><strong><a href="https://noyontelecom.com/">noyontelecom.com</a></strong></div>
-<div><span>Facebook</span><strong><a href="https://www.facebook.com/NoyonTelecomBD">NoyonTelecomBD</a></strong></div>
 </div>
 <p><a class="btn" href="/request-quote">Request a Quote →</a></p>
 </div>`;
@@ -239,8 +238,20 @@ ${faqHtml(model.faq)}
 </div>`;
 }
 
+function utilityBody(model) {
+  return `<div class="container">
+${breadcrumbHtml(model.breadcrumb)}
+<div class="page-header"><h1 class="page-title">${escapeHtml(model.h1)}</h1><p>${escapeHtml(model.intro || '')}</p></div>
+<p><a class="btn" href="/shop">Browse all parts</a> <a class="btn btn-outline" href="/category/display">Mobile displays</a> <a class="btn btn-outline" href="https://wa.me/8801560047377">WhatsApp 01560-047377</a></p>
+</div>`;
+}
+
 function notFoundBody() {
-  return `<div class="container"><div class="empty-state"><h1>Page not found</h1><p>This page does not exist. <a href="/shop">Browse all parts</a>.</p></div></div>`;
+  return `<div class="container">
+<div class="empty-state"><h1>404 — Page not found</h1><p>এই পেজটা পাওয়া যায়নি। The page you are looking for does not exist or may have moved.</p>
+<p><a class="btn" href="/shop">Browse all parts</a> <a class="btn btn-outline" href="/category/display">Mobile displays</a> <a class="btn btn-outline" href="/blog/">Buying guides</a> <a class="btn btn-outline" href="/contact/">Contact</a></p>
+<p>Wholesale &amp; retail mobile phone spare parts — Noyon Telecom, Gulistan, Dhaka · <a href="https://wa.me/8801560047377">WhatsApp 01560-047377</a></p></div>
+</div>`;
 }
 
 export function renderPage(shell, model, { whatsappNumber = WHATSAPP_NUMBER } = {}) {
@@ -290,7 +301,7 @@ export function renderPage(shell, model, { whatsappNumber = WHATSAPP_NUMBER } = 
   for (const block of model.jsonLd || []) extra.push(jsonLdTag(block));
   html = html.replace(/<meta name="robots" content="[^"]*" \/>\n?/i, ''); // the page's own robots tag (if any) replaces the default
   html = html.replace('</head>', () => `    ${extra.join('\n    ')}\n  </head>`);
-  const body = model.kind === 'product' ? productBody(model, whatsappNumber) : model.kind === 'home' ? homeBody(model) : model.kind === 'contact' ? contactBody() : model.kind === 'request-quote' ? requestQuoteBody(model) : model.kind === 'not-found' ? notFoundBody() : listingBody(model);
+  const body = model.kind === 'product' ? productBody(model, whatsappNumber) : model.kind === 'home' ? homeBody(model) : model.kind === 'contact' ? contactBody() : model.kind === 'request-quote' ? requestQuoteBody(model) : model.kind === 'not-found' ? notFoundBody() : model.kind === 'utility' ? utilityBody(model) : listingBody(model);
   // The shell's #root now carries the static homepage SEO content between
   // <!--ssr-root--> markers (frontend/index.html) instead of being empty,
   // because Render's static hosting never applies a "/" rewrite, so the

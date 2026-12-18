@@ -68,7 +68,7 @@ export default defineConfig({
           "Bangladesh's wholesale & retail mobile phone spare parts shop — single pieces for retail customers, wholesale rates for dealers, shops and service centers.",
         start_url: '/',
         display: 'standalone',
-        background_color: '#ffffff',
+        background_color: '#14161a',
         theme_color: '#e60023',
         icons: [
           { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },

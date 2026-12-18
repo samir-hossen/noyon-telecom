@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { resolvePage, shopPage, contactPage, homePage, requestQuotePage } from '../seo/pages.js';
+import { resolvePage, shopPage, contactPage, homePage, requestQuotePage, utilityPage, notFoundPage, isSpaRoute, spaShellPage } from '../seo/pages.js';
 import { getShell, renderPage } from '../seo/html.js';
 import { STOREFRONT_HEADERS } from '../config/storefront.js';
 import { getWhatsappNumber } from '../utils/settings.js';
@@ -47,15 +47,34 @@ seoHtmlRouter.get(['/product/:a', '/category/:a', '/category/:a/:b', '/brand/:a'
 // content for Google). Server-render them here; the Render rewrite rules
 // for /shop, /contact and / (documented in render.yaml) proxy these paths to
 // /seo/shop, /seo/contact and /seo/home on this backend.
-seoHtmlRouter.get(['/shop', '/contact', '/home', '/request-quote'], async (req, res, next) => {
+seoHtmlRouter.get(['/shop', '/contact', '/home', '/request-quote', '/cart', '/checkout', '/login', '/search'], async (req, res, next) => {
   try {
     const page = Number(req.query.page) || 1;
-    const model = req.path === '/shop' ? await shopPage(page) : req.path === '/contact' ? contactPage() : req.path === '/request-quote' ? requestQuotePage() : await homePage();
+    const model = req.path === '/shop' ? await shopPage(page) : req.path === '/contact' ? contactPage() : req.path === '/request-quote' ? requestQuotePage() : utilityPage(req.path) || await homePage();
     res.removeHeader('Content-Security-Policy');
     res.removeHeader('Cross-Origin-Embedder-Policy');
     res.set(STOREFRONT_HEADERS);
     const html = renderPage(await getShell(), model, { whatsappNumber: await getWhatsappNumber() });
     res.set('Cache-Control', model.status === 200 ? 'public, max-age=300, s-maxage=900, stale-while-revalidate=86400, stale-if-error=86400' : 'no-store');
+    res.status(model.status).type('html').send(html);
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Render catch-all: /* rewrites here (as /seo/spa/*) instead of the bare
+// app.html, so unknown URLs get a real 404 + noindex instead of a soft-404
+// 200 homepage shell. Known SPA routes keep serving the shell with 200.
+seoHtmlRouter.get('/spa/*', async (req, res, next) => {
+  try {
+    const path = req.path.replace(/^\/spa/, '') || '/';
+    const model = isSpaRoute(path) ? spaShellPage(path) : notFoundPage();
+    res.removeHeader('Content-Security-Policy');
+    res.removeHeader('Cross-Origin-Embedder-Policy');
+    res.set(STOREFRONT_HEADERS);
+    if (model.status === 404) res.set('X-Robots-Tag', 'noindex');
+    const html = renderPage(await getShell(), model, { whatsappNumber: await getWhatsappNumber() });
+    res.set('Cache-Control', 'no-store');
     res.status(model.status).type('html').send(html);
   } catch (err) {
     next(err);

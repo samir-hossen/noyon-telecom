@@ -112,12 +112,62 @@ function collectionLd(name, path, items) {
   };
 }
 
-function notFound() {
+export function notFoundPage() {
   return {
     status: 404,
     kind: 'not-found',
     head: { title: 'Page not found | Noyon Telecom', description: 'This page does not exist. Browse all wholesale & retail mobile phone spare parts at Noyon Telecom.', robots: 'noindex, nofollow' },
     h1: 'Page not found',
+    breadcrumb: [{ name: 'Home', path: '/' }],
+    jsonLd: [],
+  };
+}
+
+// Utility/account pages: real SSR title/H1/canonical + noindex, so crawlers
+// and link previews never see the homepage title on /cart etc. The React
+// app mounts on top and replaces the body.
+const UTILITY_PAGES = {
+  '/cart': { title: 'Your Cart | Noyon Telecom', h1: 'Your Cart', description: 'Your Noyon Telecom cart — wholesale & retail mobile phone spare parts, cash on delivery across Bangladesh.', intro: 'Review the parts in your cart and check out. Retail single pieces and wholesale orders both welcome — cash on delivery available.' },
+  '/checkout': { title: 'Checkout | Noyon Telecom', h1: 'Checkout', description: 'Checkout at Noyon Telecom — wholesale & retail mobile phone spare parts with delivery across Bangladesh.', intro: 'Complete your order. Inside Dhaka delivery 24–48 hours, outside Dhaka 2–4 business days by courier.' },
+  '/login': { title: 'Login | Noyon Telecom', h1: 'Login', description: 'Log in to your Noyon Telecom account for orders and wholesale dealer pricing.', intro: 'Log in to track orders and see wholesale dealer pricing. New dealer? Create a free account.' },
+  '/search': { title: 'Search Parts | Noyon Telecom', h1: 'Search mobile phone spare parts', description: 'Search wholesale & retail mobile phone spare parts at Noyon Telecom — displays, back glass, cameras, charging logic and more.', intro: 'Search by phone model or part name in the shop catalog — single pieces at retail, wholesale rates for repair shops and dealers.' },
+};
+export function utilityPage(path) {
+  const u = UTILITY_PAGES[path];
+  if (!u) return null;
+  return {
+    status: 200,
+    kind: 'utility',
+    head: { title: u.title, description: u.description, canonical: path, robots: 'noindex, follow' },
+    h1: u.h1,
+    intro: u.intro,
+    breadcrumb: [{ name: 'Home', path: '/' }, { name: u.h1, path }],
+    jsonLd: [],
+  };
+}
+
+// SPA routes the React app owns (frontend/src/App.jsx). Render's catch-all
+// rewrite sends every non-file path to /seo/spa/*; known routes get the
+// shell with 200, anything else is a real 404 (no more soft-404s).
+const SPA_ROUTES = new Set([
+  '/wishlist', '/register', '/forgot-password', '/reset-password', '/verify-email',
+  '/privacy-policy', '/terms', '/refund-policy', '/warranty-policy', '/photo-credits',
+  '/delivery-policy', '/about', '/blog', '/track-order', '/orders', '/dealer',
+  '/admin', '/admin/login', '/cart', '/checkout', '/login', '/search',
+  '/shop', '/contact', '/request-quote',
+]);
+const SPA_PREFIXES = ['/order-confirmation/', '/invoice/', '/blog/'];
+export function isSpaRoute(path) {
+  const clean = path.length > 1 ? path.replace(/\/+$/, '') : path;
+  return SPA_ROUTES.has(clean) || SPA_PREFIXES.some((p) => clean.startsWith(p) && clean.length > p.length);
+}
+export function spaShellPage(path) {
+  return {
+    status: 200,
+    kind: 'utility',
+    head: { title: 'Noyon Telecom — Wholesale & Retail Mobile Phone Spare Parts', description: 'Wholesale & retail mobile phone spare parts in Bangladesh — Noyon Telecom, Gulistan, Dhaka.', canonical: path, robots: 'noindex, follow' },
+    h1: 'Noyon Telecom',
+    intro: 'Wholesale & retail (পাইকারি ও খুচরা) mobile phone spare parts — loading…',
     breadcrumb: [{ name: 'Home', path: '/' }],
     jsonLd: [],
   };
@@ -144,9 +194,9 @@ async function productPage(slug) {
     if (redirect?.product?.published && !findDisabledCategory(redirect.product.categories)) {
       return { status: 301, location: productPath(redirect.product) };
     }
-    return notFound();
+    return notFoundPage();
   }
-  if (!row.published || findDisabledCategory(row.categories)) return notFound();
+  if (!row.published || findDisabledCategory(row.categories)) return notFoundPage();
   if (row.slug && slug !== row.slug) return { status: 301, location: productPath(row) };
 
   const { h1, ...seo } = productSeo(row);
@@ -455,7 +505,7 @@ function aggregateModels(rows) {
 // ---------- category ----------
 async function categoryPage(slug, page) {
   const category = categoryFromSlug(slug);
-  if (!category) return notFound();
+  if (!category) return notFoundPage();
   if (isDisabledCategory(category)) return { status: 301, location: '/shop' };
   const path = `/category/${slug}`;
   const where = buildProductWhere({ category, status: 'published', storefront: true });
@@ -468,7 +518,7 @@ async function categoryPage(slug, page) {
     // categoryDisplayInfo); other categories don't use them.
     isDisplay ? getOrSet('seo:display-for:category', 900, () => categoryDisplayInfo()) : null,
   ]);
-  if (list.total === 0 || page > list.totalPages) return notFound();
+  if (list.total === 0 || page > list.totalPages) return notFoundPage();
   const head = content.categoryHead(category, page, display);
   const faq = content.categoryFaq(category, brands, display);
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }, { name: category, path }];
@@ -496,7 +546,7 @@ async function categoryPage(slug, page) {
 // ---------- brand ----------
 async function brandPage(brandSlug, page) {
   const brand = brandFromSlug(brandSlug);
-  if (!brand) return notFound();
+  if (!brand) return notFoundPage();
   const path = `/brand/${brandSlug}`;
   const where = buildProductWhere({ brand, status: 'published', storefront: true });
   const [list, categories, models, display] = await Promise.all([
@@ -505,7 +555,7 @@ async function brandPage(brandSlug, page) {
     getOrSet(`seo:models-for:${brand}`, 300, () => modelsForBrand(brand)),
     getOrSet(`seo:display-for:${brand}`, 900, () => brandDisplayInfo(brand)),
   ]);
-  if (list.total === 0 || page > list.totalPages) return notFound();
+  if (list.total === 0 || page > list.totalPages) return notFoundPage();
   const head = content.brandHead(brand, categories, page, display);
   const faq = content.brandFaq(brand, categories, display);
   // Sample display models for the intro, from this page's most popular
@@ -536,7 +586,7 @@ async function brandPage(brandSlug, page) {
 async function brandCategoryPage(brandSlug, categorySlug, page) {
   const brand = brandFromSlug(brandSlug);
   const category = categoryFromSlug(categorySlug);
-  if (!brand || !category) return notFound();
+  if (!brand || !category) return notFoundPage();
   if (isDisabledCategory(category)) return { status: 301, location: `/brand/${brandSlug}` };
   const path = `/brand/${brandSlug}/${categorySlug}`;
   const where = buildProductWhere({ brand, category, status: 'published', storefront: true });
@@ -548,7 +598,7 @@ async function brandCategoryPage(brandSlug, categorySlug, page) {
     // meta/intro/FAQ on /brand/<brand>/display.
     isDisplay ? getOrSet(`seo:display-for:${brand}`, 900, () => brandDisplayInfo(brand)) : null,
   ]);
-  if (list.total === 0 || page > list.totalPages) return notFound();
+  if (list.total === 0 || page > list.totalPages) return notFoundPage();
   const head = content.brandCategoryHead(brand, category, list.total, page, display);
   const faq = content.categoryFaq(category, [brand], display, brand);
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }, { name: brand, path: `/brand/${brandSlug}` }, { name: `${brand} ${category}`, path }];
@@ -579,7 +629,7 @@ async function modelPage(slug) {
     take: 200,
     select: { ...LIST_SELECT, brand: true, compatibleModels: true, qualityOptions: true },
   });
-  if (rows.length === 0) return notFound();
+  if (rows.length === 0) return notFoundPage();
   const names = new Map();
   const brands = new Map();
   for (const r of rows) {
@@ -660,7 +710,7 @@ export async function shopPage(page) {
     listProducts(where, page),
     page === 1 ? getOrSet('seo:brands-all', 300, () => brandsAll()) : [],
   ]);
-  if (list.total === 0 || page > list.totalPages) return notFound();
+  if (list.total === 0 || page > list.totalPages) return notFoundPage();
   const path = '/shop';
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Shop', path }];
   const categories = ALL_CATEGORIES.filter((c) => !isDisabledCategory(c)).map((c) => ({ name: c, path: `/category/${slugify(c)}` }));
@@ -711,7 +761,7 @@ export function contactPage() {
           geo: { '@type': 'GeoCoordinates', latitude: 23.724682, longitude: 90.411516 },
           hasMap: 'https://www.google.com/maps?cid=13875304182215759800',
           openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Saturday', 'Sunday'], opens: '09:00', closes: '20:00' },
-          sameAs: ['https://www.google.com/maps?cid=13875304182215759800', 'https://www.facebook.com/NoyonTelecomBD', 'https://www.instagram.com/noyontelecom2.0'],
+          sameAs: ['https://www.google.com/maps?cid=13875304182215759800', 'https://www.instagram.com/noyontelecom2.0'],
         },
       },
     ],
@@ -784,17 +834,17 @@ export async function homePage() {
 // to its page model. Cached briefly; admin product edits clear the cache.
 export async function resolvePage(pathname, { page } = {}) {
   let p = pageNumber(page);
-  if (p === null) return notFound();
+  if (p === null) return notFoundPage();
   let parts;
   try {
     parts = String(pathname || '').replace(/\/+$/, '').split('/').filter(Boolean).map((s) => decodeURIComponent(s));
   } catch {
-    return notFound();
+    return notFoundPage();
   }
   const [kind] = parts;
   if (!['product', 'category', 'brand', 'model'].includes(kind)
     || parts.length < 2 || parts.length > 3
-    || parts.some((part) => part.includes('/') || part.includes('\\') || [...part].some((char) => char.charCodeAt(0) < 32))) return notFound();
+    || parts.some((part) => part.includes('/') || part.includes('\\') || [...part].some((char) => char.charCodeAt(0) < 32))) return notFoundPage();
   // These routes have one page; tracking/pagination variants must share
   // the same cached model instead of causing duplicate database work.
   if (kind === 'product' || kind === 'model') p = 1;
@@ -820,11 +870,11 @@ export async function resolvePage(pathname, { page } = {}) {
       // /category/<part>/<brand> (e.g. /category/display/apple) was a 404 —
       // the real URL is /brand/<brand>/<part>.
       if (categoryFromSlug(a) && brandFromSlug(b)) return { status: 301, location: `/brand/${b}/${a}` };
-      return notFound();
+      return notFoundPage();
     }
     if (kind === 'brand' && a && !b) return brandPage(a, p);
     if (kind === 'brand' && a && b) return brandCategoryPage(a, b, p);
     if (kind === 'model' && a && !b) return modelPage(a);
-    return notFound();
+    return notFoundPage();
   });
 }

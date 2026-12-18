@@ -27,7 +27,6 @@ function buildLocalBusinessJsonLd(facebookUrl, whatsappNumber) {
       image: 'https://noyontelecom.com/logo-full.png',
       logo: 'https://noyontelecom.com/logo-full.png',
       url: 'https://noyontelecom.com',
-      email: 'mailto:ppyt38835@gmail.com',
       telephone: '+880-1560-047377',
       contactPoint: [
         {

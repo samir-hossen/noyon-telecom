@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { utilityPage, notFoundPage, isSpaRoute } from './pages.js';
+import { renderPage } from './html.js';
+
+const SHELL = '<!doctype html><html><head><title>Home</title><meta name="description" content="x" /><meta name="robots" content="index, follow" /></head><body><div id="root"><!--ssr-root-->home<!--/ssr-root--></div></body></html>';
+
+test('utility pages carry own title/H1/canonical + noindex', () => {
+  for (const path of ['/cart', '/checkout', '/login', '/search']) {
+    const model = utilityPage(path);
+    assert.equal(model.status, 200);
+    assert.equal(model.head.canonical, path);
+    assert.match(model.head.robots, /noindex/);
+    const html = renderPage(SHELL, model);
+    assert.match(html, new RegExp(`<title>${model.head.title.replace(/[|]/g, '\\|')}</title>`));
+    assert.match(html, /<h1 class="page-title">/);
+    assert.equal((html.match(/name="robots"/g) || []).length, 1);
+  }
+  assert.equal(utilityPage('/nope'), null);
+});
+
+test('unknown routes are a real noindex 404; known SPA routes are not', () => {
+  const nf = notFoundPage();
+  assert.equal(nf.status, 404);
+  assert.match(nf.head.robots, /noindex/);
+  assert.match(renderPage(SHELL, nf), /404 — Page not found/);
+  for (const p of ['/wishlist', '/register', '/admin', '/admin/login', '/orders', '/invoice/123', '/blog/some-guide']) {
+    assert.equal(isSpaRoute(p), true, p);
+  }
+  for (const p of ['/this-page-does-not-exist-xyz', '/wp-admin', '/unknown/route', '/invoice/']) {
+    assert.equal(isSpaRoute(p), false, p);
+  }
+});

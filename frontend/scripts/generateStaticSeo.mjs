@@ -147,7 +147,6 @@ const businessBodies = {
     <section class="form-panel wide"><h2>${t('contact.contactDetails')}</h2>
     <p><strong>${t('contact.address')}</strong> ${escapeHtml(BUSINESS_ADDRESS_EN)}</p>
     <p><strong>${t('contact.phone')}</strong> <a href="tel:+8801560047377">+880 1560-047377</a></p>
-    <p><strong>${t('contact.email')}</strong> <a href="mailto:ppyt38835@gmail.com">ppyt38835@gmail.com</a></p>
     <p><strong>${t('contact.hours')}</strong> ${escapeHtml(BUSINESS_HOURS.labelEn)}</p>
     <p><strong>WhatsApp</strong> <a href="https://wa.me/8801560047377">01560-047377</a> — wholesale &amp; retail (পাইকারি ও খুচরা): single pieces for retail customers, wholesale rates for repair shops and dealers.</p>
     <p>Delivery: inside Dhaka 24–48 hours, outside Dhaka 2–4 business days, cash on delivery available. Every part is pre-tested before dispatch with a 7-day testing warranty.</p>
@@ -257,7 +256,6 @@ const llms = `# Noyon Telecom
 - [Google Business Profile and Maps](${GOOGLE_BUSINESS_URL})
 - [Wholesale quote request](${SITE_URL}/request-quote)
 - [Become a dealer](${SITE_URL}/register)
-- [Facebook](https://www.facebook.com/NoyonTelecomBD)
 - [Instagram](https://www.instagram.com/noyontelecom2.0)
 
 ## Business facts
@@ -266,7 +264,6 @@ const llms = `# Noyon Telecom
 - Sells BOTH wholesale (পাইকারি) and retail (খুচরা). Retail customers can buy a single piece at the price shown on the product page; repair shops, service centres and dealers get wholesale/bulk rates via dealer account, quote request or WhatsApp.
 - Address: 4/181 (5th Floor), Gulistan Shopping Complex, 2 B.B Avenue, Gulistan, Dhaka 1000, Bangladesh.
 - Phone / WhatsApp: 01560-047377 (+8801560047377).
-- Email: ppyt38835@gmail.com.
 - Hours: Saturday–Thursday, 09:00–20:00 (Asia/Dhaka). Closed Friday.
 - Delivery: inside Dhaka 24–48 hours; outside Dhaka 2–4 business days by courier. Delivery charges depend on location and order size and are shown at checkout.
 - Warranty: every part is pre-tested before dispatch and carries a 7-day testing warranty. Unused, uninstalled parts can be returned within 7 days.

@@ -227,8 +227,22 @@ services:
         source: /
         destination: https://noyon-telecom-api.onrender.com/seo/home
       - type: rewrite
+        source: /cart
+        destination: https://noyon-telecom-api.onrender.com/seo/cart
+      - type: rewrite
+        source: /checkout
+        destination: https://noyon-telecom-api.onrender.com/seo/checkout
+      - type: rewrite
+        source: /login
+        destination: https://noyon-telecom-api.onrender.com/seo/login
+      - type: rewrite
+        source: /search
+        destination: https://noyon-telecom-api.onrender.com/seo/search
+      # Catch-all goes to the backend so unknown URLs return a real
+      # 404 + noindex; known SPA routes still get the shell (seo.routes.js).
+      - type: rewrite
         source: /*
-        destination: /app.html
+        destination: https://noyon-telecom-api.onrender.com/seo/spa/*
     # Security response headers — like `routes` above, applied live via the
     # API/dashboard (this service predates Blueprint auto-sync), documented
     # here for reference. helmet() on the backend (see backend/src/app.js)
