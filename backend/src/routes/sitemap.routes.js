@@ -103,6 +103,9 @@ const BLOG_SLUGS = [
   'mobile-middle-frame-dam-guide',
   'mobile-sim-tray-logic-board-dam-guide',
   'samsung-display-dam-guide',
+  'xiaomi-display-dam-guide',
+  'vivo-display-dam-guide',
+  'oppo-display-dam-guide',
 ];
 
 export function buildPagesSitemapXml({ siteUrl, categories: allCategories, brands, brandCategoryPairs: allPairs = [], lastmod = {} }) {

@@ -491,6 +491,17 @@ export default function Shop() {
         </section>
       )}
 
+      {seoForThisPage?.guides?.length > 0 && (
+        <section className="shop-seo-text">
+          <h2 style={{ fontSize: '1.2rem', marginBottom: 14 }}>Buying guides</h2>
+          <ul>
+            {seoForThisPage.guides.map((g) => (
+              <li key={g.path}><Link to={g.path}>{g.title}</Link></li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {faqItems && (
         <div className="form-panel wide" style={{ marginTop: 28 }}>
           <h2 style={{ fontSize: '1.2rem', marginBottom: 14 }}>{t('shop.faqTitle')}</h2>

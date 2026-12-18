@@ -506,8 +506,8 @@ async function brandPage(brandSlug, page) {
     getOrSet(`seo:display-for:${brand}`, 900, () => brandDisplayInfo(brand)),
   ]);
   if (list.total === 0 || page > list.totalPages) return notFound();
-  const head = content.brandHead(brand, categories, page);
-  const faq = content.brandFaq(brand, categories);
+  const head = content.brandHead(brand, categories, page, display);
+  const faq = content.brandFaq(brand, categories, display);
   // Sample display models for the intro, from this page's most popular
   // Display listings — real model names, never invented.
   const displaySamples = display
@@ -524,6 +524,7 @@ async function brandPage(brandSlug, page) {
     breadcrumb: crumbs,
     categories: categories.map((c) => ({ ...c, path: `/brand/${brandSlug}/${slugify(c.name)}` })),
     models: models.slice(0, 120).map((m) => ({ ...m, path: `/model/${m.slug}` })),
+    guides: content.brandGuides(brand),
     ...list,
     page,
     basePath: path,
@@ -539,21 +540,30 @@ async function brandCategoryPage(brandSlug, categorySlug, page) {
   if (isDisabledCategory(category)) return { status: 301, location: `/brand/${brandSlug}` };
   const path = `/brand/${brandSlug}/${categorySlug}`;
   const where = buildProductWhere({ brand, category, status: 'published', storefront: true });
-  const [list, models] = await Promise.all([listProducts(where, page), getOrSet(`seo:models-for:${brand}:${category}`, 300, () => modelsForBrand(brand, category))]);
+  const isDisplay = slugify(category) === 'display';
+  const [list, models, display] = await Promise.all([
+    listProducts(where, page),
+    getOrSet(`seo:models-for:${brand}:${category}`, 300, () => modelsForBrand(brand, category)),
+    // Same cached range facts as the brand page, for the price-led
+    // meta/intro/FAQ on /brand/<brand>/display.
+    isDisplay ? getOrSet(`seo:display-for:${brand}`, 900, () => brandDisplayInfo(brand)) : null,
+  ]);
   if (list.total === 0 || page > list.totalPages) return notFound();
-  const head = content.brandCategoryHead(brand, category, list.total, page);
-  const faq = content.categoryFaq(category, [brand]);
+  const head = content.brandCategoryHead(brand, category, list.total, page, display);
+  const faq = content.categoryFaq(category, [brand], display, brand);
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }, { name: brand, path: `/brand/${brandSlug}` }, { name: `${brand} ${category}`, path }];
   return {
     status: 200,
     kind: 'brand-category',
     head: { title: head.title, description: head.description, canonical: withPage(path, page) },
     h1: head.h1,
-    intro: content.brandCategoryIntro(brand, category, list.total, models.slice(0, 4).map((m) => m.name)),
+    intro: content.brandCategoryIntro(brand, category, list.total, models.slice(0, 4).map((m) => m.name), display),
     faq,
     breadcrumb: crumbs,
     models: models.slice(0, 120).map((m) => ({ ...m, path: `/model/${m.slug}` })),
-    guides: content.productGuides(categorySlug),
+    guides: isDisplay
+      ? [...content.brandGuides(brand), ...content.productGuides(categorySlug).filter((g) => !content.brandGuides(brand).some((b) => b.path === g.path))]
+      : content.productGuides(categorySlug),
     ...list,
     page,
     basePath: path,

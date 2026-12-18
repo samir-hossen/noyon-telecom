@@ -178,7 +178,7 @@ export function categoryIntro(category, display = null) {
   return base;
 }
 
-export function categoryFaq(category, brands = [], display = null) {
+export function categoryFaq(category, brands = [], display = null, brand = null) {
   const parts = pluralCategory(category);
   // Display category: the price question states the price, using the exact
   // query phrase and the cheapest published Display price from live data.
@@ -190,9 +190,9 @@ export function categoryFaq(category, brands = [], display = null) {
       a: `${brands.length ? `We list ${parts} for ${listText(brands.slice(0, 8))}${brands.length > 8 ? ' and more brands' : ''}. ` : ''}Each product page names the exact model it fits. If you can't find your model, message us on WhatsApp with the model number.`,
     },
     {
-      q: isDisplayPriced ? 'What is the mobile display price in Bangladesh?' : `What is the wholesale & retail price of ${parts}?`,
+      q: isDisplayPriced ? `What is the ${brand ? `${brand} ` : 'mobile '}display price in Bangladesh?` : `What is the wholesale & retail price of ${parts}?`,
       a: isDisplayPriced
-        ? `The mobile display price in Bangladesh starts at ${formatTaka(display.cheapestPrice)} at Noyon Telecom (wholesale & retail, Gulistan, Dhaka). Prices depend on the model and quality grade and change with stock — message us on WhatsApp with the model and quantity for today's wholesale & retail price.`
+        ? `The ${brand ? `${brand} ` : 'mobile '}display price in Bangladesh starts at ${formatTaka(display.cheapestPrice)} at Noyon Telecom (wholesale & retail, Gulistan, Dhaka). Prices depend on the model and quality grade and change with stock — message us on WhatsApp with the model and quantity for today's wholesale & retail price.`
         : 'Prices depend on the model and quality grade and change with stock. Where a price is not shown, message us on WhatsApp with the model and quantity and we will reply with today\'s wholesale & retail price.',
     },
     {
@@ -215,11 +215,34 @@ export function categoryFaq(category, brands = [], display = null) {
 }
 
 // ---------- brand pages ----------
-export function brandHead(brand, categories = [], page = 1) {
+// Grade words for one brand's Display range: "LCD and original". Unlike the
+// Display category (displayGrades, which always includes OLED), a brand
+// page claims only what its own range proves — LCD from an IPS grade,
+// original from an Original grade (pages.js brandDisplayInfo). A brand
+// with neither gets no grade word at all.
+function brandDisplayGrades(display) {
+  const parts = [];
+  if (display?.hasLcd) parts.push('LCD');
+  if (display?.hasOriginal) parts.push('original');
+  return listText(parts);
+}
+
+export function brandHead(brand, categories = [], page = 1, display = null) {
   const top = categories.slice(0, 4).map((c) => pluralCategory(c.name));
+  const grades = brandDisplayGrades(display);
   return {
     title: pageTitle(`${brand} Mobile Parts Price in Bangladesh — Wholesale & Retail`, page),
     description: fitDescription([
+      // Lead with the exact query phrase and the cheapest published Display
+      // price from the brand's live range data (2026-12-18: /brand/xiaomi
+      // carried 0 occurrences of "display price in Bangladesh" in title,
+      // meta, intro or FAQ — the same CTR gap fixed for /category/display).
+      display?.cheapestPrice > 0
+        ? `${brand} display price in Bangladesh starts at ${formatTaka(display.cheapestPrice)} — wholesale & retail${grades ? ` ${grades}` : ''} displays${top.filter((t) => t !== 'displays').length ? `, plus ${listText(top.filter((t) => t !== 'displays').slice(0, 2))}` : ''}. Pre-tested, 7-day testing warranty.`
+        : null,
+      display?.cheapestPrice > 0
+        ? `${brand} display price in Bangladesh starts at ${formatTaka(display.cheapestPrice)} — wholesale & retail${grades ? ` ${grades}` : ''} displays. Pre-tested, 7-day testing warranty, Gulistan, Dhaka.`
+        : null,
       top.length ? `Wholesale & retail ${brand} spare parts in Bangladesh — ${listText(top)}. Pre-tested, 7-day testing warranty, fast delivery.` : null,
       top.length > 2 ? `Wholesale & retail ${brand} spare parts in Bangladesh — ${listText(top.slice(0, 2))} and more. Pre-tested, 7-day warranty.` : null,
       `Wholesale & retail ${brand} spare parts for retail customers, repair shops and dealers in Bangladesh. Pre-tested, 7-day testing warranty, fast delivery.`,
@@ -230,14 +253,14 @@ export function brandHead(brand, categories = [], page = 1) {
 
 export function brandIntro(brand, categories = [], modelCount = 0, display = null) {
   const range = categories.slice(0, 6).map((c) => `${pluralCategory(c.name)} (${c.count})`);
-  // Display paragraph, first: the brand's Display range in the words buyers
-  // search ("{Brand} display in Bangladesh"), with the cheapest published
-  // Display price and sample models — all from the brand's own data. The
-  // LCD/original wording appears only when the range genuinely includes
-  // those (an IPS grade / an Original grade); a brand with neither just
-  // says "displays".
+  // Display sentence, first: the exact query phrase "{Brand} display price
+  // in Bangladesh starts at ৳X", with the cheapest published Display price
+  // and sample models — all from the brand's own data. The LCD/original
+  // wording appears only when the range genuinely includes those (an IPS
+  // grade / an Original grade); a brand with neither just says "displays".
+  const grades = brandDisplayGrades(display);
   const displayLine = display && display.cheapestPrice > 0
-    ? `Looking for ${/^[aeiou]/i.test(brand) && !/^one/i.test(brand) ? 'an' : 'a'} ${brand} display in Bangladesh? Noyon Telecom supplies ${brand} ${display.hasLcd && display.hasOriginal ? 'LCD and original ' : display.hasLcd ? 'LCD ' : display.hasOriginal ? 'original ' : ''}displays wholesale & retail${display.sampleModels?.length ? ` — including the ${listText(display.sampleModels.map((m) => `${m} display`))}` : ''} — from ${formatTaka(display.cheapestPrice)}. Every ${brand} display is pre-tested with a 7-day testing warranty, with delivery in 24–48 hours in Dhaka and by courier across Bangladesh.`
+    ? `The ${brand} display price in Bangladesh starts at ${formatTaka(display.cheapestPrice)} at Noyon Telecom (wholesale & retail, Gulistan, Dhaka) — ${grades ? `${grades} ` : ''}displays${display.sampleModels?.length ? ` including the ${listText(display.sampleModels.map((m) => `${m} display`))}` : ''}. Every ${brand} display is pre-tested with a 7-day testing warranty, with delivery in 24–48 hours in Dhaka and by courier across Bangladesh.`
     : '';
   return [
     displayLine,
@@ -249,8 +272,9 @@ export function brandIntro(brand, categories = [], modelCount = 0, display = nul
   ].filter(Boolean).join(' ');
 }
 
-export function brandFaq(brand, categories = []) {
+export function brandFaq(brand, categories = [], display = null) {
   const top = categories.slice(0, 5).map((c) => pluralCategory(c.name));
+  const grades = brandDisplayGrades(display);
   return [
     {
       q: `Which ${brand} parts do you sell?`,
@@ -260,9 +284,21 @@ export function brandFaq(brand, categories = []) {
       q: `How do I find the right part for my ${brand} phone?`,
       a: 'Check the exact model on the phone (Settings → About phone), then open that model\'s page — it lists every part we have for it. Ask on WhatsApp if you are not sure.',
     },
+    // The price question states the price, in the exact query phrase, when
+    // the brand's live Display range data proves one; otherwise the generic
+    // wholesale & retail question stays and no price is invented.
+    display?.cheapestPrice > 0
+      ? {
+        q: `What is the ${brand} display price in Bangladesh?`,
+        a: `The ${brand} display price in Bangladesh starts at ${formatTaka(display.cheapestPrice)} at Noyon Telecom (wholesale & retail, Gulistan, Dhaka)${grades ? ` for ${grades} displays` : ''}. Prices depend on the model and quality grade and change with stock — message us on WhatsApp with the model and quantity for today's wholesale & retail price.`,
+      }
+      : {
+        q: `What is the wholesale & retail price of ${brand} parts?`,
+        a: 'It depends on the model and quality grade. Where a price is not shown, message us on WhatsApp with the model and quantity for today\'s wholesale & retail price.',
+      },
     {
-      q: `What is the wholesale & retail price of ${brand} parts?`,
-      a: 'It depends on the model and quality grade. Where a price is not shown, message us on WhatsApp with the model and quantity for today\'s wholesale & retail price.',
+      q: `Can I buy a single ${brand} part at retail?`,
+      a: 'Yes — Noyon Telecom sells both wholesale (পাইকারি) and retail (খুচরা). Individual customers can buy 1 piece at the price shown on the product page; repair shops and dealers get wholesale and bulk rates.',
     },
     {
       q: 'Is there a warranty, and do you deliver outside Dhaka?',
@@ -272,11 +308,17 @@ export function brandFaq(brand, categories = []) {
 }
 
 // ---------- brand + category pages ----------
-export function brandCategoryHead(brand, category, count = 0, page = 1) {
+export function brandCategoryHead(brand, category, count = 0, page = 1, display = null) {
   const parts = pluralCategory(category);
+  const grades = brandDisplayGrades(display);
   return {
     title: pageTitle(`${brand} ${category} Price in Bangladesh — Wholesale & Retail`, page),
     description: fitDescription([
+      // /brand/<brand>/display: same exact-phrase + cheapest-price lead as
+      // the brand page, from the same live range data.
+      key(category) === 'display' && display?.cheapestPrice > 0
+        ? `${brand} display price in Bangladesh starts at ${formatTaka(display.cheapestPrice)} — wholesale & retail${grades ? ` ${grades}` : ''} displays${count ? ` for ${count} models` : ''}. Pre-tested, 7-day testing warranty.`
+        : null,
       `Wholesale & retail ${brand} ${parts}${count ? ` for ${count} models` : ''} in Bangladesh, for retail customers, repair shops and dealers. Pre-tested, 7-day testing warranty.`,
       `Wholesale & retail ${brand} ${parts} in Bangladesh. Pre-tested, 7-day testing warranty, fast delivery.`,
     ], page),
@@ -284,9 +326,13 @@ export function brandCategoryHead(brand, category, count = 0, page = 1) {
   };
 }
 
-export function brandCategoryIntro(brand, category, count = 0, sampleModels = []) {
+export function brandCategoryIntro(brand, category, count = 0, sampleModels = [], display = null) {
   const parts = pluralCategory(category);
+  const grades = brandDisplayGrades(display);
   return [
+    key(category) === 'display' && display?.cheapestPrice > 0
+      ? `The ${brand} display price in Bangladesh starts at ${formatTaka(display.cheapestPrice)} at Noyon Telecom (wholesale & retail, Gulistan, Dhaka) — ${grades ? `${grades} ` : ''}displays, pre-tested with a 7-day testing warranty.`
+      : '',
     `Noyon Telecom lists ${count ? `${count} ` : ''}${brand} ${parts} wholesale & retail${sampleModels.length ? `, including ${listText(sampleModels.slice(0, 4))}` : ''}.`,
     'Each product page names the exact model it fits.',
     CATEGORY_TIP[key(category)] || '',
@@ -455,8 +501,11 @@ const GUIDE_DELIVERY_WARRANTY = { path: '/blog/delivery-warranty-return-guide/',
 const GUIDE_FRAME_PRICE = { path: '/blog/mobile-middle-frame-dam-guide/', title: 'বাংলাদেশে মোবাইল মিডল ফ্রেমের দাম — ২০২৬ গাইড' };
 const GUIDE_SIM_LOGIC_PRICE = { path: '/blog/mobile-sim-tray-logic-board-dam-guide/', title: 'বাংলাদেশে মোবাইল SIM ট্রে ও লজিক বোর্ডের দাম — ২০২৬ গাইড' };
 const GUIDE_SAMSUNG_DISPLAY_PRICE = { path: '/blog/samsung-display-dam-guide/', title: 'বাংলাদেশে Samsung ডিসপ্লের দাম — ২০২৬ গাইড' };
+const GUIDE_XIAOMI_DISPLAY_PRICE = { path: '/blog/xiaomi-display-dam-guide/', title: 'বাংলাদেশে Xiaomi ডিসপ্লের দাম — ২০২৬ গাইড' };
+const GUIDE_VIVO_DISPLAY_PRICE = { path: '/blog/vivo-display-dam-guide/', title: 'বাংলাদেশে Vivo ডিসপ্লের দাম — ২০২৬ গাইড' };
+const GUIDE_OPPO_DISPLAY_PRICE = { path: '/blog/oppo-display-dam-guide/', title: 'বাংলাদেশে Oppo ডিসপ্লের দাম — ২০২৬ গাইড' };
 const GUIDES_BY_CATEGORY = {
-  display: [GUIDE_SAMSUNG_DISPLAY_PRICE, GUIDE_BRAND_DISPLAY_PRICE, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY, GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_DISPLAY_TROUBLESHOOT],
+  display: [GUIDE_SAMSUNG_DISPLAY_PRICE, GUIDE_XIAOMI_DISPLAY_PRICE, GUIDE_VIVO_DISPLAY_PRICE, GUIDE_OPPO_DISPLAY_PRICE, GUIDE_BRAND_DISPLAY_PRICE, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY, GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_DISPLAY_TROUBLESHOOT],
   oled: [GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_DISPLAY_TROUBLESHOOT],
   lcd: [GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_DISPLAY_TROUBLESHOOT],
   touch: [GUIDE_DISPLAY_TROUBLESHOOT, GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY],
@@ -477,4 +526,19 @@ export function productGuides(categorySlug) {
 
 export function productGuide(categorySlug) {
   return productGuides(categorySlug)[0];
+}
+
+// Guides for a brand page (and its /display page): the brand's own display
+// price guide first where one exists, then the cross-brand and buying
+// guides every brand buyer asks about. Brand pages previously linked no
+// guides at all in SSR HTML.
+const GUIDES_BY_BRAND = {
+  samsung: GUIDE_SAMSUNG_DISPLAY_PRICE,
+  xiaomi: GUIDE_XIAOMI_DISPLAY_PRICE,
+  vivo: GUIDE_VIVO_DISPLAY_PRICE,
+  oppo: GUIDE_OPPO_DISPLAY_PRICE,
+};
+export function brandGuides(brand) {
+  const own = GUIDES_BY_BRAND[String(brand || '').toLowerCase()];
+  return [own, GUIDE_BRAND_DISPLAY_PRICE, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY].filter(Boolean);
 }

@@ -290,6 +290,9 @@ const llms = `# Noyon Telecom
 - How much is a mobile camera? As of 15 Dec 2026: front cameras from ৳299 (median ৳799), back cameras from ৳249 (median ৳1,299), camera lens glass from ৳199. Guide: ${SITE_URL}/blog/mobile-camera-dam-guide/
 - How much is a mobile middle frame? As of 17 Dec 2026: from ৳249, median ৳799 across 1,108 models. Guide: ${SITE_URL}/blog/mobile-middle-frame-dam-guide/
 - How much is a Samsung display in Bangladesh? As of 18 Dec 2026 at Noyon Telecom: 271 Samsung display models, from ৳850, median ৳2,199. Guide: ${SITE_URL}/blog/samsung-display-dam-guide/
+- How much is a Xiaomi display in Bangladesh? As of 18 Dec 2026 at Noyon Telecom: 317 Xiaomi display models, from ৳799, median ৳1,899. Guide: ${SITE_URL}/blog/xiaomi-display-dam-guide/
+- How much is a Vivo display in Bangladesh? As of 18 Dec 2026 at Noyon Telecom: 273 Vivo display models, from ৳899, median ৳3,529. Guide: ${SITE_URL}/blog/vivo-display-dam-guide/
+- How much is an Oppo display in Bangladesh? As of 18 Dec 2026 at Noyon Telecom: 232 Oppo display models, from ৳949, median ৳1,799. Guide: ${SITE_URL}/blog/oppo-display-dam-guide/
 - How much is a SIM tray or logic board? As of 17 Dec 2026: SIM trays from ৳199 (median ৳299), logic boards from ৳249. Guide: ${SITE_URL}/blog/mobile-sim-tray-logic-board-dam-guide/
 
 ## Catalog — all part types
