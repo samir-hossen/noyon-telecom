@@ -504,8 +504,14 @@ const GUIDE_SAMSUNG_DISPLAY_PRICE = { path: '/blog/samsung-display-dam-guide/', 
 const GUIDE_XIAOMI_DISPLAY_PRICE = { path: '/blog/xiaomi-display-dam-guide/', title: 'বাংলাদেশে Xiaomi ডিসপ্লের দাম — ২০২৬ গাইড' };
 const GUIDE_VIVO_DISPLAY_PRICE = { path: '/blog/vivo-display-dam-guide/', title: 'বাংলাদেশে Vivo ডিসপ্লের দাম — ২০২৬ গাইড' };
 const GUIDE_OPPO_DISPLAY_PRICE = { path: '/blog/oppo-display-dam-guide/', title: 'বাংলাদেশে Oppo ডিসপ্লের দাম — ২০২৬ গাইড' };
+const GUIDE_REALME_DISPLAY_PRICE = { path: '/blog/realme-display-dam-guide/', title: 'বাংলাদেশে Realme ডিসপ্লের দাম — ২০২৬ গাইড' };
+const GUIDE_INFINIX_DISPLAY_PRICE = { path: '/blog/infinix-display-dam-guide/', title: 'বাংলাদেশে Infinix ডিসপ্লের দাম — ২০২৬ গাইড' };
+const GUIDE_TECNO_DISPLAY_PRICE = { path: '/blog/tecno-display-dam-guide/', title: 'বাংলাদেশে Tecno ডিসপ্লের দাম — ২০২৬ গাইড' };
+const GUIDE_IPHONE_DISPLAY_PRICE = { path: '/blog/iphone-display-dam-guide/', title: 'বাংলাদেশে iPhone ডিসপ্লের দাম — ২০২৬ গাইড' };
+const GUIDE_HONOR_DISPLAY_PRICE = { path: '/blog/honor-display-dam-guide/', title: 'বাংলাদেশে Honor ডিসপ্লের দাম — ২০২৬ গাইড' };
+const GUIDE_MOTOROLA_DISPLAY_PRICE = { path: '/blog/motorola-display-dam-guide/', title: 'বাংলাদেশে Motorola ডিসপ্লের দাম — ২০২৬ গাইড' };
 const GUIDES_BY_CATEGORY = {
-  display: [GUIDE_SAMSUNG_DISPLAY_PRICE, GUIDE_XIAOMI_DISPLAY_PRICE, GUIDE_VIVO_DISPLAY_PRICE, GUIDE_OPPO_DISPLAY_PRICE, GUIDE_BRAND_DISPLAY_PRICE, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY, GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_DISPLAY_TROUBLESHOOT],
+  display: [GUIDE_SAMSUNG_DISPLAY_PRICE, GUIDE_XIAOMI_DISPLAY_PRICE, GUIDE_VIVO_DISPLAY_PRICE, GUIDE_OPPO_DISPLAY_PRICE, GUIDE_REALME_DISPLAY_PRICE, GUIDE_INFINIX_DISPLAY_PRICE, GUIDE_TECNO_DISPLAY_PRICE, GUIDE_IPHONE_DISPLAY_PRICE, GUIDE_HONOR_DISPLAY_PRICE, GUIDE_MOTOROLA_DISPLAY_PRICE, GUIDE_BRAND_DISPLAY_PRICE, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY, GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_DISPLAY_TROUBLESHOOT],
   oled: [GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_DISPLAY_TROUBLESHOOT],
   lcd: [GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_DISPLAY_TROUBLESHOOT],
   touch: [GUIDE_DISPLAY_TROUBLESHOOT, GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY],
@@ -537,6 +543,12 @@ const GUIDES_BY_BRAND = {
   xiaomi: GUIDE_XIAOMI_DISPLAY_PRICE,
   vivo: GUIDE_VIVO_DISPLAY_PRICE,
   oppo: GUIDE_OPPO_DISPLAY_PRICE,
+  realme: GUIDE_REALME_DISPLAY_PRICE,
+  infinix: GUIDE_INFINIX_DISPLAY_PRICE,
+  tecno: GUIDE_TECNO_DISPLAY_PRICE,
+  iphone: GUIDE_IPHONE_DISPLAY_PRICE,
+  honor: GUIDE_HONOR_DISPLAY_PRICE,
+  motorola: GUIDE_MOTOROLA_DISPLAY_PRICE,
 };
 export function brandGuides(brand) {
   const own = GUIDES_BY_BRAND[String(brand || '').toLowerCase()];
