@@ -65,8 +65,16 @@ export async function main(env = process.env) {
   for (let attempt = 0; attempt <= RETRY_DELAYS_MS.length; attempt++) {
     const { code, output } = await runMigration({ ...env, DATABASE_URL: migrationUrl });
     if (code === 0) return;
-    if (!/\bP1001\b/.test(output) || attempt === RETRY_DELAYS_MS.length) {
+    if (!/\bP1001\b/.test(output)) {
       throw new Error(`Prisma migration failed with exit code ${code}; see logs above.`);
+    }
+    if (attempt === RETRY_DELAYS_MS.length) {
+      // DB unreachable (e.g. Neon quota suspension): do not fail the whole
+      // deploy — the previous code must keep serving and the graceful
+      // fallback handles DB-down pages. Loud log so it is never silent;
+      // health hook alerts. Real migration errors above stay fatal.
+      console.error('ALERT: database unreachable (P1001) after retries; continuing deploy WITHOUT migrations. Fix DB access urgently.');
+      return;
     }
     const wait = RETRY_DELAYS_MS[attempt];
     console.warn(`Neon connection unavailable (P1001). Retrying migration in ${wait / 1000}s (${attempt + 2}/${RETRY_DELAYS_MS.length + 1})...`);

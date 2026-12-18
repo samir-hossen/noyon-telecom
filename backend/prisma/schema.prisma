@@ -180,6 +180,9 @@ model Product {
   @@index([readyToSell, priceStatus, createdAt])
   @@index([createdAt])
   @@index([viewCount, readyToSell, createdAt])
+  @@index([category, published, readyToSell, createdAt])
+  @@index([brand, published, readyToSell, createdAt])
+  @@index([category, brand, published, readyToSell, createdAt])
 }
 
 enum PriceStatus {
