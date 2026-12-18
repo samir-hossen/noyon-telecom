@@ -2959,8 +2959,16 @@ button { font-family: inherit; cursor: pointer; border: 0; background-color: tra
 /* Product description paragraphs (descriptions are now several paragraphs). */
 .pd-desc p + p { margin-top: 10px; }
 /* Server-rendered catalog pages (before the app takes over). */
-.ssr-product-list, .ssr-link-list { list-style: none; padding: 0; margin: 18px 0; display: grid; gap: 8px; }
-.ssr-link-list { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+.ssr-product-list, .ssr-link-list { list-style: none; padding: 0; margin: 16px 0 4px; display: grid; gap: 10px; }
+.ssr-product-list { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.ssr-link-list { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.ssr-product-list a, .ssr-link-list a { display: flex; align-items: center; min-height: 44px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fdfcfb; color: var(--ink); font-weight: 600; font-size: 0.92rem; line-height: 1.35; text-decoration: none; }
+.ssr-product-list a::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--berry); margin-right: 10px; }
+@media (max-width: 900px) {
+  .ssr-product-list, .ssr-link-list { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ssr-product-list a, .ssr-link-list a { padding: 10px 12px; font-size: 0.86rem; border-radius: 12px; }
+}
+@media (max-width: 420px) { .ssr-product-list { grid-template-columns: 1fr; } }
 
 /* ---------- Product page buy box: price/range, grades, quality picker ----------
    Owner (11 Oct 2026): a clean buy box like the market leaders — the price,
@@ -3010,15 +3018,24 @@ a.card-cta { display: block; text-align: center; text-decoration: none; }
    links, kept text-only so it improves crawl paths without slowing LCP. */
 .home-seo-content { border-top: 1px solid var(--line); }
 .home-seo-copy { max-width: 900px; }
-.home-seo-copy h2 { font-family: var(--font-display); font-size: clamp(1.55rem, 3vw, 2.2rem); margin: 0 0 14px; }
+.home-seo-eyebrow { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(230, 0, 35, 0.08); color: var(--berry-text); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; margin-bottom: 14px; }
+.home-seo-copy h2 { font-family: var(--font-display); font-size: clamp(1.55rem, 3vw, 2.2rem); line-height: 1.2; margin: 0 0 14px; }
 .home-seo-copy p, .home-seo-grid p { color: #6b5f59; line-height: 1.75; }
-.home-seo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 28px; }
-.home-seo-grid > div { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-md); background: #fff; }
-.home-seo-grid h3 { font-family: var(--font-display); font-size: 1.12rem; margin: 0 0 8px; }
-.home-seo-grid p { font-size: 0.9rem; margin: 0 0 16px; }
-.home-seo-grid nav { display: flex; flex-wrap: wrap; gap: 9px 14px; }
-.home-seo-grid a { color: var(--berry-text); font-size: 0.88rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 800px) { .home-seo-grid { grid-template-columns: 1fr; gap: 14px; } }
+.home-seo-trust { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 18px 0 0; }
+.home-seo-trust li { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 0.85rem; font-weight: 600; }
+.home-seo-trust li::before { content: '✓'; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #e7f6ed; color: var(--success); font-size: 0.7rem; font-weight: 800; flex: none; }
+.home-seo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 28px; }
+.home-seo-grid > div { padding: 26px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(180deg, #fff 0%, #fdfaf8 100%); box-shadow: 0 10px 30px rgba(20, 20, 22, 0.05); }
+.home-seo-grid h3 { font-family: var(--font-display); font-size: 1.15rem; margin: 0 0 8px; }
+.home-seo-grid p { font-size: 0.92rem; margin: 0 0 18px; }
+.home-seo-grid nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.home-seo-grid a { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 15px; border: 1px solid rgba(230, 0, 35, 0.25); border-radius: 999px; background: #fff; color: var(--berry-text); font-size: 0.88rem; font-weight: 700; text-decoration: none; transition: background 0.15s var(--ease), border-color 0.15s var(--ease); }
+.home-seo-grid a:hover { background: rgba(230, 0, 35, 0.06); border-color: rgba(230, 0, 35, 0.5); }
+@media (max-width: 800px) {
+  .home-seo-grid { grid-template-columns: 1fr; gap: 14px; margin-top: 22px; }
+  .home-seo-grid > div { padding: 20px; border-radius: 16px; }
+  .home-seo-trust li { font-size: 0.8rem; padding: 7px 12px; }
+}
 
 /* ---------- Product tile until a real photo is added ---------- */
 /* A real photo of the part type (see PartTile.jsx). On a card: the photo
