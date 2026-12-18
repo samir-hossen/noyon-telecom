@@ -100,3 +100,14 @@ import('./importNewModelProducts.js')
     if (created > 0) console.log(`Boot: added ${created} new-model product(s).`);
   })
   .catch((err) => console.error('Boot: importNewModelProducts failed (non-fatal):', err.message));
+
+// Emergency catalog rescue (2026-12-19, Neon quota outage): rebuilds the
+// catalog from the captured feed/sitemap snapshot, but only into a
+// near-empty database — a no-op on the real Neon catalog. See
+// importCatalogRescue.js.
+import('./importCatalogRescue.js')
+  .then(({ importCatalogRescue }) => importCatalogRescue())
+  .then((created) => {
+    if (created > 0) console.log(`Boot: rescue-imported ${created} catalog product(s).`);
+  })
+  .catch((err) => console.error('Boot: importCatalogRescue failed (non-fatal):', err.message));
