@@ -128,7 +128,7 @@ export function buildPagesSitemapXml({ siteUrl, categories: allCategories, brand
     // replaced the old /shop?category=/?brand= query-string URLs, which
     // self-canonicalize to this same clean form now instead of being what
     // gets submitted to Google.
-    ...categories.map((c) => ({ loc: `${siteUrl}/category/${slugify(c)}`, priority: '0.7', lastmod: at(lastmod.category?.get(c)) })),
+    ...categories.map((c) => ({ loc: `${siteUrl}/category/${slugify(c)}`, priority: '0.8', lastmod: at(lastmod.category?.get(c)) })),
     ...brands.map((b) => ({ loc: `${siteUrl}/brand/${slugify(b)}`, priority: '0.6', lastmod: at(lastmod.brand?.get(b)) })),
     // /brand/<brand>/<category> (e.g. /brand/samsung/display) — the route
     // already existed and resolves fine, it just wasn't submitted anywhere,
@@ -136,7 +136,7 @@ export function buildPagesSitemapXml({ siteUrl, categories: allCategories, brand
     ...brandCategoryPairs.map((p) => ({ loc: `${siteUrl}/brand/${slugify(p.brand)}/${slugify(p.category)}`, priority: '0.5', lastmod: at(p.lastmod) })),
     { loc: `${siteUrl}/about/`, priority: '0.6', lastmod: at(lastmod.static) },
     { loc: `${siteUrl}/blog/`, priority: '0.7', changefreq: 'weekly', lastmod: at(lastmod.static) },
-    ...BLOG_SLUGS.map((slug) => ({ loc: `${siteUrl}/blog/${slug}/`, priority: '0.6', lastmod: at(lastmod.static) })),
+    ...BLOG_SLUGS.map((slug) => ({ loc: `${siteUrl}/blog/${slug}/`, priority: '0.8', lastmod: at(lastmod.static) })),
     { loc: `${siteUrl}/request-quote`, priority: '0.6', lastmod: at(lastmod.static) },
     // NOT /register: it is an auth/signup utility page, not a search landing
     // page. The frontend gives it a noindex directive and the sitemap must

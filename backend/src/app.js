@@ -108,7 +108,9 @@ const checkoutLimiter = rateLimit({
   message: { error: 'Too many checkout attempts. Please wait a few minutes and try again.' },
 });
 
-app.get('/health', (req, res) => res.json({ ok: true }));
+const health = (req, res) => { res.set('Cache-Control', 'no-store'); res.json({ ok: true, uptime: Math.round(process.uptime()) }); };
+app.get('/health', health);
+app.get('/api/health', health);
 
 app.use('/api/auth', authLimiter, authRoutes);
 app.use('/api/products', productRoutes);
