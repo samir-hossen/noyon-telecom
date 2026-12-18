@@ -30,9 +30,6 @@ export default function HomeSeoContent() {
             <Link to="/category/camera">Mobile cameras</Link>
             <Link to="/category/sim-tray">SIM trays</Link>
             <Link to="/category/speaker">Speakers</Link>
-            <Link to="/category/frame">Middle frames</Link>
-            <Link to="/category/flex">Flex cables</Link>
-            <Link to="/category/logic-board">Logic boards</Link>
           </nav>
         </div>
 
@@ -46,10 +43,6 @@ export default function HomeSeoContent() {
             <Link to="/brand/oppo">Oppo parts</Link>
             <Link to="/brand/vivo">Vivo parts</Link>
             <Link to="/brand/realme">Realme parts</Link>
-            <Link to="/brand/infinix">Infinix parts</Link>
-            <Link to="/brand/tecno">Tecno parts</Link>
-            <Link to="/brand/honor">Honor parts</Link>
-            <Link to="/brand/motorola">Motorola parts</Link>
           </nav>
         </div>
 
@@ -65,7 +58,6 @@ export default function HomeSeoContent() {
             <Link to="/delivery-policy/">Delivery information</Link>
             <Link to="/warranty-policy/">Warranty policy</Link>
             <Link to="/contact/">Contact Noyon Telecom</Link>
-            <Link to="/blog/">কেনার গাইড ও দামের ধারণা</Link>
           </nav>
         </div>
       </div>
