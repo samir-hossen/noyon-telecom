@@ -4,19 +4,10 @@ import { Link } from 'react-router-dom';
 // strong commerce homepages explain their offer and lead both people and
 // search engines into the catalogue, without adding another API request or
 // any JavaScript dependency to the critical path.
-const TRUST = [
-  'পাইকারি ও খুচরা — Wholesale & retail',
-  'Pre-tested before dispatch',
-  '7-day testing warranty',
-  'Cash on delivery',
-  'Delivery across Bangladesh',
-];
-
 export default function HomeSeoContent() {
   return (
     <section className="section container home-seo-content" aria-labelledby="home-seo-heading">
       <div className="home-seo-copy">
-        <span className="home-seo-eyebrow">Noyon Telecom · Gulistan, Dhaka</span>
         <h2 id="home-seo-heading">Wholesale & retail mobile phone spare parts in Bangladesh</h2>
         <p>
           Noyon Telecom sells both wholesale (পাইকারি) and retail (খুচরা): individual customers
@@ -26,11 +17,6 @@ export default function HomeSeoContent() {
           exact part by brand, phone model or part type and order online, or request a wholesale
           quote directly from the product page.
         </p>
-        <ul className="home-seo-trust">
-          {TRUST.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
       </div>
 
       <div className="home-seo-grid">
@@ -72,17 +58,6 @@ export default function HomeSeoContent() {
             <Link to="/delivery-policy/">Delivery information</Link>
             <Link to="/warranty-policy/">Warranty policy</Link>
             <Link to="/contact/">Contact Noyon Telecom</Link>
-          </nav>
-        </div>
-
-        <div>
-          <h3>Buying guides (বাংলা গাইড)</h3>
-          <p>Display and spare-part prices in Bangladesh, explained in Bengali before you buy.</p>
-          <nav aria-label="Buying guides">
-            <Link to="/blog/brand-onujayi-mobile-display-dam-guide/">Display price guide</Link>
-            <Link to="/blog/ek-pis-display-parts-khucra-kena-guide/">Buy a single piece</Link>
-            <Link to="/blog/delivery-warranty-return-guide/">Delivery & warranty</Link>
-            <Link to="/blog/">All guides →</Link>
           </nav>
         </div>
       </div>

@@ -32,7 +32,7 @@
          in sync with .hero/.hero-grid/.hero-copy in src/index.css. -->
     <style>
       html,body{margin:0;padding:0;overflow-x:hidden}
-      body{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#14161a;background:#faf8f6}
+      body{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#14161a;background:#fff}
       .ssr-topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px clamp(18px,2.4vw,32px);border-bottom:1px solid rgba(20,20,22,.09);font-weight:700}
       .ssr-topbar a{color:inherit;text-decoration:none}
       .ssr-topbar .ssr-phone{color:#c4001f;font-size:.9rem;white-space:nowrap}
@@ -49,22 +49,7 @@
       .ssr-btn-outline{border:1px solid rgba(255,255,255,.7);color:#fff}
       .ssr-hero-img{background:#0c0d10;clip-path:polygon(10% 0,100% 0,100% 100%,0 100%)}
       .ssr-hero-img img{width:100%;height:100%;object-fit:cover;display:block}
-      /* Lower SSR sections (SEO copy, popular parts, categories, brands,
-         guides): styled here too, otherwise on a mobile reload they paint
-         as a raw wall of links for ~1s before the CSS bundle arrives —
-         the flash the owner reported. Cards + pill chips match the
-         app's lower homepage sections so the swap is seamless. */
-      .container>section{background:#fff;border:1px solid rgba(20,20,22,.08);border-radius:20px;padding:clamp(20px,4vw,36px);margin-top:20px;box-shadow:0 10px 30px rgba(20,20,22,.05)}
-      .container>section h2{font-size:clamp(1.35rem,4.5vw,2rem);line-height:1.2;margin:0 0 12px;letter-spacing:-.01em}
-      .container>section p{color:#5c534e;line-height:1.75;margin:0 0 14px;max-width:860px}
-      .container>section p a{color:#c4001f;font-weight:700;text-decoration:none}
-      .ssr-product-list,.ssr-link-list{list-style:none;padding:0;margin:16px 0 4px;display:grid;gap:10px}
-      .ssr-product-list{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-      .ssr-link-list{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
-      .ssr-product-list a,.ssr-link-list a{display:flex;align-items:center;min-height:44px;padding:10px 16px;border:1px solid rgba(20,20,22,.1);border-radius:14px;background:#fdfcfb;color:#14161a;font-weight:600;font-size:.92rem;line-height:1.35;text-decoration:none}
-      .ssr-product-list a::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;background:#e60023;margin-right:10px}
-      @media(max-width:900px){.ssr-hero-grid{grid-template-columns:1fr;min-height:0}.ssr-hero-copy{padding:32px 22px 28px}.ssr-hero h1{font-size:2rem}.ssr-hero-sub{font-size:1rem}.ssr-hero-img{clip-path:none;aspect-ratio:16/9}.ssr-product-list,.ssr-link-list{grid-template-columns:1fr 1fr;gap:8px}.ssr-product-list a,.ssr-link-list a{padding:10px 12px;font-size:.86rem;border-radius:12px}}
-      @media(max-width:420px){.ssr-link-list{grid-template-columns:1fr 1fr}.ssr-product-list{grid-template-columns:1fr}}
+      @media(max-width:900px){.ssr-hero-grid{grid-template-columns:1fr;min-height:0}.ssr-hero-copy{padding:36px 22px}.ssr-hero-img{clip-path:none;aspect-ratio:16/9}}
     </style>
     <!-- Start the first hero image before React downloads and renders. -->
     <link rel="preload" as="image" href="/images/hero/hero-parts.webp"
