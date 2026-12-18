@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useSearchParams } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import SupportWidget from './components/SupportWidget.jsx';
@@ -45,6 +45,12 @@ const RequestQuote = lazy(() => import('./pages/RequestQuote.jsx'));
 const Blog = lazy(() => import('./pages/Blog.jsx'));
 const BlogPost = lazy(() => import('./pages/BlogPost.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
+
+function SearchRedirect() {
+  const [params] = useSearchParams();
+  const q = params.get('q') || params.get('search') || '';
+  return <Navigate to={q ? `/shop?search=${encodeURIComponent(q)}` : '/shop'} replace />;
+}
 
 function RouteFallback() {
   return (
@@ -196,6 +202,7 @@ export default function App() {
               </RequireAdmin>
             }
           />
+          <Route path="/search" element={<SearchRedirect />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         </Suspense>

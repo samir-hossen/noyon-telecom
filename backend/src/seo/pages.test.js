@@ -40,7 +40,6 @@ test('contact store JSON-LD matches the GBP listing (NAP + pin + Maps link)', ()
   assert.equal(store.data.hasMap, 'https://www.google.com/maps?cid=13875304182215759800');
   assert.deepEqual(store.data.sameAs, [
     'https://www.google.com/maps?cid=13875304182215759800',
-    'https://www.facebook.com/NoyonTelecomBD',
     'https://www.instagram.com/noyontelecom2.0',
   ]);
 });
