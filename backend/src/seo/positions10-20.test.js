@@ -121,5 +121,5 @@ test('Oppo brand page intro carries the display paragraph from live brand data',
     breadcrumb: [{ name: 'Home', path: '/' }, { name: 'Oppo', path: '/brand/oppo' }],
     products: [], faq: [], jsonLd: [],
   });
-  assert.match(html, /<p>Looking for an Oppo display in Bangladesh\? Noyon Telecom supplies Oppo LCD and original displays wholesale &amp; retail — including the Oppo Reno 4 display, Oppo A16 display and Oppo A3s display — from ৳949\./);
+  assert.match(html, /<p>The Oppo display price in Bangladesh starts at ৳949 at Noyon Telecom \(wholesale &amp; retail, Gulistan, Dhaka\) — LCD and original displays including the Oppo Reno 4 display, Oppo A16 display and Oppo A3s display\./);
 });

@@ -73,19 +73,19 @@ test('brand intro gains a display paragraph from the brand data (Oppo, live)', (
     cheapestPrice: 949, hasLcd: true, hasOriginal: true,
     sampleModels: ['Oppo Reno 4', 'Oppo A16', 'Oppo A3s'],
   });
-  assert.match(intro, /Looking for an Oppo display in Bangladesh\? Noyon Telecom supplies Oppo LCD and original displays wholesale & retail — including the Oppo Reno 4 display, Oppo A16 display and Oppo A3s display — from ৳949\./);
+  assert.match(intro, /^The Oppo display price in Bangladesh starts at ৳949 at Noyon Telecom \(wholesale & retail, Gulistan, Dhaka\) — LCD and original displays including the Oppo Reno 4 display, Oppo A16 display and Oppo A3s display\./);
   assert.match(intro, /Every Oppo display is pre-tested with a 7-day testing warranty, with delivery in 24–48 hours in Dhaka and by courier across Bangladesh\./);
   // The old intro text is still there, after the new paragraph.
   assert.match(intro, /Noyon Telecom supplies Oppo spare parts wholesale & retail/);
 });
 
 test('brand intro without display data, and without LCD/Original grades, stays honest', () => {
-  assert.doesNotMatch(brandIntro('Oppo', OPPO_CATS, 276), /Looking for an Oppo display/);
+  assert.doesNotMatch(brandIntro('Oppo', OPPO_CATS, 276), /display price in Bangladesh/);
   const noFlags = brandIntro('Samsung', OPPO_CATS, 100, { cheapestPrice: 899, hasLcd: false, hasOriginal: false, sampleModels: [] });
-  assert.match(noFlags, /Looking for a Samsung display in Bangladesh\? Noyon Telecom supplies Samsung displays wholesale & retail — from ৳899\./);
+  assert.match(noFlags, /^The Samsung display price in Bangladesh starts at ৳899 at Noyon Telecom \(wholesale & retail, Gulistan, Dhaka\) — displays\./);
   assert.doesNotMatch(noFlags, /LCD|original displays/);
   const lcdOnly = brandIntro('Xiaomi', OPPO_CATS, 100, { cheapestPrice: 1049, hasLcd: true, hasOriginal: false, sampleModels: ['Xiaomi Redmi 8A'] });
-  assert.match(lcdOnly, /supplies Xiaomi LCD displays wholesale & retail — including the Xiaomi Redmi 8A display — from ৳1,049\./);
+  assert.match(lcdOnly, /^The Xiaomi display price in Bangladesh starts at ৳1,049 at Noyon Telecom \(wholesale & retail, Gulistan, Dhaka\) — LCD displays including the Xiaomi Redmi 8A display\./);
 });
 
 test('price guides are linked from display, charging-logic and camera product pages', () => {
