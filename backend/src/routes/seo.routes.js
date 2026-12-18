@@ -9,6 +9,17 @@ import { getWhatsappNumber } from '../utils/settings.js';
 // render.yaml), so Google and link previews get the real title, H1, text and
 // JSON-LD without running JavaScript; the React app then loads on top.
 export const seoHtmlRouter = Router();
+// Graceful DB-down fallback: never a bare 500 for catalog pages. Serve a
+// friendly 503 with WhatsApp ordering so visitors/search engines see a
+// temporary state, not a broken site (Neon quota outage lesson, Dec 2026).
+function dbDownFallback(req, res, err) {
+  console.error('SEO page DB fallback:', req.path, err?.message || err);
+  res.removeHeader('Content-Security-Policy');
+  res.set('Cache-Control', 'no-store');
+  res.set('Retry-After', '300');
+  res.status(503).type('html').send('<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Noyon Telecom — সাময়িক সমস্যা</title></head><body style="font-family:sans-serif;background:#14161a;color:#fff;text-align:center;padding:3rem 1rem"><h1>Noyon Telecom</h1><p>সাময়িক কারিগরি সমস্যা হচ্ছে, শীঘ্রই ঠিক হয়ে যাবে। মোবাইল ডিসপ্লে ও স্পেয়ার পার্টস পাইকারি ও খুচরা অর্ডার করতে WhatsApp করুন।</p><p><a style="color:#4ade80;font-size:1.25rem" href="https://wa.me/8801560047377">WhatsApp: 01560-047377</a></p><p><a style="color:#93c5fd" href="/">হোমপেজ</a></p></body></html>');
+}
+
 
 // The global cors() middleware adds `Vary: Origin`, and Cloudflare refuses
 // to cache responses that vary on Origin — every SEO page was cf-cache
@@ -32,14 +43,14 @@ seoHtmlRouter.get(['/product/:a', '/category/:a', '/category/:a/:b', '/brand/:a'
     const html = renderPage(await getShell(), model, { whatsappNumber: await getWhatsappNumber() });
     // s-maxage: Cloudflare's default (Standard) cache level does not cache
     // HTML, so without an explicit edge TTL every product/category page was
-    // cf-cache BYPASS and every visitor hit the free-tier API. s-maxage=900
+    // cf-cache BYPASS and every visitor hit the free-tier API. s-maxage=3600
     // matches the 15-minute in-process page-model cache; stale-while-revalidate
     // and stale-if-error keep pages serving from the edge while the API
     // re-renders or is briefly down (cold start / deploy).
-    res.set('Cache-Control', model.status === 200 ? 'public, max-age=300, s-maxage=900, stale-while-revalidate=86400, stale-if-error=86400' : 'no-store');
+    res.set('Cache-Control', model.status === 200 ? 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400' : 'no-store');
     res.status(model.status).type('html').send(html);
   } catch (err) {
-    next(err);
+    return dbDownFallback(req, res, err);
   }
 });
 
@@ -55,10 +66,10 @@ seoHtmlRouter.get(['/shop', '/contact', '/home', '/request-quote', '/cart', '/ch
     res.removeHeader('Cross-Origin-Embedder-Policy');
     res.set(STOREFRONT_HEADERS);
     const html = renderPage(await getShell(), model, { whatsappNumber: await getWhatsappNumber() });
-    res.set('Cache-Control', model.status === 200 ? 'public, max-age=300, s-maxage=900, stale-while-revalidate=86400, stale-if-error=86400' : 'no-store');
+    res.set('Cache-Control', model.status === 200 ? 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400' : 'no-store');
     res.status(model.status).type('html').send(html);
   } catch (err) {
-    next(err);
+    return dbDownFallback(req, res, err);
   }
 });
 
