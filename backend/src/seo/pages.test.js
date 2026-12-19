@@ -27,6 +27,16 @@ test('existing charging-port category links still redirect permanently', async (
   }
 });
 
+test('legacy phone-listing 404s redirect to closest live page', async () => {
+  for (const [path, location] of [
+    ['/product/moto-g60-fusion-8gb-256gb-unofficial/', '/brand/motorola'],
+    ['/product/oneplus-nord-ce4-5g-8gb-128gb-unofficial/', '/model/oneplus-nord-ce4'],
+    ['/product/iqoo-z9x-8gb-128gb-unofficial-smartphone/', '/shop'],
+  ]) {
+    assert.deepEqual(await resolvePage(path), { status: 301, location });
+  }
+});
+
 test('contact store JSON-LD matches the GBP listing (NAP + pin + Maps link)', () => {
   const page = contactPage();
   const store = page.jsonLd.find((b) => b.id === 'store');

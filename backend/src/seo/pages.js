@@ -863,6 +863,17 @@ export async function resolvePage(pathname, { page } = {}) {
     if (kind === 'brand' && a && b === 'charging-port') {
       return { status: 301, location: `/brand/${a}/charging-logic` };
     }
+    // Search Console 404s for phone (not spare-part) listings from an old
+    // catalog: send each to the closest live brand/model/shop page instead
+    // of a dead end. Targets verified live 2026-12-19.
+    const legacyProductRedirects = {
+      'moto-g60-fusion-8gb-256gb-unofficial': '/brand/motorola',
+      'oneplus-nord-ce4-5g-8gb-128gb-unofficial': '/model/oneplus-nord-ce4',
+      'iqoo-z9x-8gb-128gb-unofficial-smartphone': '/shop',
+    };
+    if (kind === 'product' && a && !b && legacyProductRedirects[a]) {
+      return { status: 301, location: legacyProductRedirects[a] };
+    }
     if (kind === 'product' && a && !b) return productPage(a);
     if (kind === 'category' && a && !b) {
       // /category/<brand> was never a category — send it to the brand page.
