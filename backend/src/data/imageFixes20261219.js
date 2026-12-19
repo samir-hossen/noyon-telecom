@@ -6,6 +6,9 @@
 // — better no image than a wrong one; product leaves the Merchant feed
 // until a real photo is added. Guarded by wrongImg so an image an
 // admin changed later is never overwritten.
+// Fixall round appended 7 back-glass whole-phone-look images replaced
+// with verified part-only photos (camera cutouts, no lenses; A76 cropped
+// to the clean panel to drop a faint watermark).
 export const IMAGE_FIXES = [
   { slug: 'motorola-moto-g57-power-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/motorola-moto-g57-power-back-glass.jpg', newImg: 'https://noyontelecom.com/images/products/motorola-moto-g57-power-back-glass.jpg' },
   { slug: 'vivo-x-fold3-pro-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ym5igt9wze1efdrb6s5f.jpg', newImg: 'https://noyontelecom.com/images/products/vivo-x-fold3-pro-back-glass.jpg' },
@@ -50,4 +53,11 @@ export const IMAGE_FIXES = [
   { slug: 'vivo-iqoo-z7x-middle-frame', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/xfsqy2uk8lxjhct9vj0k.jpg', newImg: null },
   { slug: 'realme-14-pro-lite-middle-frame', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/do35pc2lnolrt7v6rgra.jpg', newImg: null },
   { slug: 'samsung-galaxy-tab-pro-10-1-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/jbvx0d4cfttne0dbv5xr.jpg', newImg: null },
+  { slug: 'samsung-galaxy-e7-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/pfaddtbnyawcg5knbigb.jpg', newImg: 'https://noyontelecom.com/images/products/samsung-galaxy-e7-back-glass.jpg' },
+  { slug: 'huawei-p30-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/li27uqk0y7cadevsugmc.jpg', newImg: 'https://noyontelecom.com/images/products/huawei-p30-back-glass.jpg' },
+  { slug: 'oppo-reno-8t-5g-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ujm9oajzdvzc1viegcsp.jpg', newImg: 'https://noyontelecom.com/images/products/oppo-reno-8t-5g-back-glass.jpg' },
+  { slug: 'samsung-galaxy-a7-2018-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/zt4ochwhkqkwk2hwxltg.jpg', newImg: 'https://noyontelecom.com/images/products/samsung-galaxy-a7-2018-back-glass.jpg' },
+  { slug: 'infinix-note-30-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/klauy40dvdfyvwcdgndt.jpg', newImg: 'https://noyontelecom.com/images/products/infinix-note-30-back-glass.jpg' },
+  { slug: 'oppo-a76-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/vf2j570kaikqwmmjomkc.jpg', newImg: 'https://noyontelecom.com/images/products/oppo-a76-back-glass.jpg' },
+  { slug: 'oppo-k10x-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ethttnfzw7pra3uevs06.jpg', newImg: 'https://noyontelecom.com/images/products/oppo-k10x-back-glass.jpg' },
 ];
