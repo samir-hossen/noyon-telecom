@@ -111,3 +111,18 @@ test('catalog keys serve stale instantly while refreshing in background', async 
   assert.equal(await getOrSet(key, 60, fetchFn), 2);
   assert.equal(calls, 2);
 });
+
+test('product API keys also serve stale instantly while refreshing', async () => {
+  // Regression: SWR used to apply only to seo: page models, so the first
+  // storefront API visitor after each TTL blocked on the DB query
+  // (2.1s measured on /api/products/home-sections).
+  const key = `products:list:swr-test-${Date.now()}`;
+  let calls = 0;
+  const fetchFn = async () => { calls += 1; return calls; };
+  assert.equal(await getOrSet(key, 1, fetchFn), 1);
+  await new Promise((resolve) => setTimeout(resolve, 1200));
+  assert.equal(await getOrSet(key, 60, fetchFn), 1);
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  assert.equal(await getOrSet(key, 60, fetchFn), 2);
+  assert.equal(calls, 2);
+});
