@@ -291,6 +291,7 @@ async function productPage(slug) {
           // feed (backend/src/routes/feed.routes.js) — Google flagged
           // the contradiction the last time they disagreed (see 93f5630).
           availability: 'https://schema.org/InStock',
+          priceValidUntil: new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10),
           itemCondition: 'https://schema.org/NewCondition',
           eligibleQuantity: { '@type': 'QuantitativeValue', minValue: row.moq || 1 },
           // Matches the refund policy (noyontelecom.com/refund-policy):
@@ -533,7 +534,7 @@ async function categoryPage(slug, page) {
     faq,
     breadcrumb: crumbs,
     brands: brands.map((b) => ({ name: b, path: `/brand/${slugify(b)}/${slug}` })),
-    models: models.slice(0, 60).map((m) => ({ ...m, path: `/model/${m.slug}` })),
+    models: models.slice(0, 120).map((m) => ({ ...m, path: `/model/${m.slug}` })),
     guides: content.productGuides(slug),
     // Sibling categories ("Parts by type") — the category pages previously
     // linked no other category (SEO P3); the shop page already carries this list.
