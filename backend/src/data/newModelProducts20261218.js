@@ -10,7 +10,7 @@ export const NEW_MODEL_PRODUCTS = [
     models: ['Oppo Reno 14'],
     competitorPrice: 7999,
     price: 7799,
-    img: 'https://nurtelecom.com.bd/storage/wordpress-migration/Oppo-Reno-14-Display.png',
+    img: 'https://noyontelecom.com/images/products/oppo-reno-14-display.jpg',
     source: 'https://nurtelecom.com.bd/shop/oppo-reno14-display?wp-quality=original',
   },
   {
@@ -20,7 +20,7 @@ export const NEW_MODEL_PRODUCTS = [
     models: ['Oppo Reno 14'],
     competitorPrice: 1599,
     price: 1499,
-    img: 'https://nurtelecom.com.bd/storage/wordpress-migration/Oppo-Reno14-Backshell.png',
+    img: 'https://noyontelecom.com/images/products/oppo-reno-14-back-glass.jpg',
     source: 'https://nurtelecom.com.bd/shop/oppo-reno14-backshell',
   },
   {

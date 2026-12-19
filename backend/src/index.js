@@ -120,3 +120,13 @@ import('./importBulkPrices.js')
     if (updated > 0) console.log(`Boot: bulk-priced ${updated} draft product(s).`);
   })
   .catch((err) => console.error('Boot: importBulkPrices failed (non-fatal):', err.message));
+
+// Product image fixes 2026-12-19 (visual audit: placeholder/wrong-part/
+// wrong-label images cleared, verified replacements self-hosted).
+// Guarded by the audited wrong URL; no-op once applied.
+import('./fixProductImages.js')
+  .then(({ fixProductImages }) => fixProductImages())
+  .then((fixed) => {
+    if (fixed > 0) console.log(`Boot: fixed ${fixed} product image(s).`);
+  })
+  .catch((err) => console.error('Boot: fixProductImages failed (non-fatal):', err.message));
