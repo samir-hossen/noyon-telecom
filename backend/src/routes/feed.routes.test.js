@@ -66,6 +66,8 @@ test('buildMerchantFeedXml', async (t) => {
     assert.match(derived, /<g:brand>Samsung<\/g:brand>/);
     const iphone = buildMerchantFeedXml({ products: [product({ brand: null, name: 'iPhone 13 Display' })], siteUrl: 'https://example.com' });
     assert.match(iphone, /<g:brand>Apple<\/g:brand>/);
+    const ipad = buildMerchantFeedXml({ products: [product({ brand: null, name: 'iPad Mini 5 Display' })], siteUrl: 'https://example.com' });
+    assert.match(ipad, /<g:brand>Apple<\/g:brand>/);
   });
 
   await t.test('shipping mirrors the configured BD rates (Inside Dhaka 100, Outside Dhaka 120)', () => {
