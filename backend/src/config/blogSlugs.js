@@ -49,4 +49,6 @@ export const BLOG_SLUGS = [
   'nothing-display-dam-guide',
   'bangladeshe-mobile-display-parts-kothay-kinben',
   'mobile-spare-parts-dam-list-bangladesh',
+  'display-lagate-koto-khoroch-fitting-guide',
+  'display-grade-dam-parthokko-original-copy-guide',
 ];

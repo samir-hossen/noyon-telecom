@@ -1476,6 +1476,55 @@ const blogPosts = [
     ],
   },
 
+  {
+    slug: 'display-lagate-koto-khoroch-fitting-guide',
+    relatedCategories: ['Display'],
+    relatedSlugs: ['bangladeshe-mobile-display-parts-kothay-kinben', 'mobile-spare-parts-dam-list-bangladesh', 'original-vs-copy-display-chenar-upay', 'delivery-warranty-return-guide'],
+    title: 'ডিসপ্লে লাগাতে কত খরচ — পার্টসের দাম আর ফিটিং খরচ আলাদা',
+    metaDescription: 'মোবাইল ডিসপ্লে বদলাতে মোট খরচ = ডিসপ্লের দাম + ফিটিং (সার্ভিস) খরচ। পার্টসের দাম মডেল অনুযায়ী ৳549 থেকে, ফিটিং খরচ দোকানভেদে আলাদা — কেনার আগে যা জেনে নেবেন।',
+    publishedDate: '2026-12-19',
+    excerpt: 'ডিসপ্লে বদলানোর মোট খরচ দুই ভাগে: পার্টসের দাম আর ফিটিং খরচ। কোনটা কোথায়, কীভাবে হিসাব করবেন।',
+    content: [
+      { type: 'p', text: 'সংক্ষিপ্ত উত্তর: ডিসপ্লে বদলাতে মোট খরচ দুইটা অংশে হয় — (১) ডিসপ্লে পার্টসের দাম, যা মডেল ও গ্রেড অনুযায়ী আলাদা (Noyon Telecom-এ ১৯ ডিসেম্বর ২০২৬ অনুযায়ী ৳549 থেকে শুরু, মাঝারি দাম ৳2,199), আর (২) ফিটিং বা সার্ভিস খরচ, যা যে দোকান/টেকনিশিয়ান লাগাবেন তাঁর ওপর নির্ভর করে। ওয়েবসাইটের প্রোডাক্ট পেজে যে দাম দেওয়া আছে সেটা শুধু পার্টসের দাম, ফিটিং খরচ ওতে ধরা নেই।' },
+      { type: 'h2', text: 'প্রশ্ন: ফিটিং খরচ কত?' },
+      { type: 'p', text: 'ফিটিং খরচের কোনো একটা নির্দিষ্ট দাম নেই — মডেল, কাজের কঠিনতা আর দোকানভেদে বদলায়, তাই আমরা কোনো সংখ্যা বানিয়ে বলি না। পার্টস কেনার আগে যেখানে লাগাবেন সেখানে ফিটিং খরচটা জেনে নিন, তাহলে মোট খরচের হিসাব পরিষ্কার থাকবে। নিজে লাগাতে জানলে ফিটিং খরচ লাগে না, তবে ভুল হলে পার্টস নষ্ট হওয়ার ঝুঁকি থাকে।' },
+      { type: 'h2', text: 'প্রশ্ন: ১ পিস ডিসপ্লে কিনে নিজের এলাকায় লাগানো যাবে?' },
+      { type: 'p', text: 'হ্যাঁ। Noyon Telecom পাইকারি ও খুচরা দুটোই বিক্রি করে — খুচরা গ্রাহক ১ পিসও কিনতে পারেন প্রোডাক্ট পেজের দামে, ক্যাশ অন ডেলিভারিতে সারাদেশে পাঠানো হয়। পার্টস হাতে পেয়ে নিজের এলাকার টেকনিশিয়ান দিয়ে লাগিয়ে নিতে পারবেন। প্রতিটা পার্টস পাঠানোর আগে টেস্ট করা হয়, ৭ দিনের টেস্টিং ওয়ারেন্টি থাকে; লাগানোর আগে পার্টসটা টেস্ট করে নেওয়াই নিয়ম।' },
+      { type: 'h2', text: 'প্রশ্ন: মোট খরচ কম রাখতে কী করবেন?' },
+      { type: 'ul', items: [
+        'exact মডেল নম্বর মিলিয়ে কিনুন (Settings > About phone) — ভুল মডেলের ডিসপ্লে মিলবে না',
+        'গ্রেড বুঝে কিনুন: IPS/LCD ও হাই কপি সস্তা, অরিজিনাল দামি — একই মডেলেও দাম অনেক আলাদা হতে পারে',
+        'ফিটিং খরচ আগে জেনে নিন, পার্টসের দামের সঙ্গে যোগ করে মোট হিসাব করুন',
+        'রিপেয়ার শপ হলে বাল্কে পাইকারি রেট নিন: WhatsApp 01560-047377',
+      ] },
+      { type: 'h2', text: 'English summary' },
+      { type: 'p', text: 'Mobile display replacement cost in Bangladesh has two parts: the display part price (model and grade dependent; from ৳549 at Noyon Telecom as of 19 Dec 2026, median ৳2,199) plus a fitting/service charge set by whoever installs it — the product-page price is the part only, fitting is not included and has no single fixed rate. Noyon Telecom sells wholesale and retail, single piece available with cash on delivery, parts pre-tested with a 7-day testing warranty. Gulistan, Dhaka; WhatsApp +8801560047377.' },
+    ],
+  },
+  {
+    slug: 'display-grade-dam-parthokko-original-copy-guide',
+    relatedCategories: ['Display'],
+    relatedSlugs: ['original-vs-copy-display-chenar-upay', 'oled-vs-lcd-display-kena-guide', 'display-lagate-koto-khoroch-fitting-guide', 'mobile-spare-parts-dam-list-bangladesh'],
+    title: 'একই ডিসপ্লের দাম এত আলাদা কেন — গ্রেড অনুযায়ী দামের পার্থক্য',
+    metaDescription: 'একই মডেলের ডিসপ্লে IPS/LCD, হাই কপি আর অরিজিনাল গ্রেডে দাম অনেক আলাদা। উদাহরণসহ কোন গ্রেড কার জন্য, কেনার আগে যা দেখবেন।',
+    publishedDate: '2026-12-19',
+    excerpt: 'একই ফোনের ডিসপ্লে এক জায়গায় সস্তা, আরেক জায়গায় দামি কেন — গ্রেডের পার্থক্য উদাহরণসহ।',
+    content: [
+      { type: 'p', text: 'সংক্ষিপ্ত উত্তর: একই মডেলের ডিসপ্লে কয়েকটা গ্রেডে পাওয়া যায় — IPS/LCD, হাই কপি (মার্কেট কোয়ালিটি) আর অরিজিনাল/OEM — আর গ্রেডভেদে দাম অনেক আলাদা হয়। যেমন Noyon Telecom-এর ক্যাটালগে Xiaomi 12T Pro ডিসপ্লে হাই কোয়ালিটি ৳5,439 আর অরিজিনাল ৳11,099; Oppo Find X2 Lite ডিসপ্লে IPS ৳1,999, হাই কোয়ালিটি ৳4,389, অরিজিনাল ৳7,999 (দাম বদলাতে পারে, প্রোডাক্ট পেজের দামটাই চূড়ান্ত)। তাই দাম তুলনা করার সময় গ্রেডটা মিলিয়ে দেখুন।' },
+      { type: 'h2', text: 'প্রশ্ন: কোন গ্রেড কিনব?' },
+      { type: 'ul', items: [
+        'বাজেট কম হলে IPS/LCD বা হাই কপি — ছবি ও টাচে অরিজিনালের চেয়ে কিছুটা পার্থক্য থাকতে পারে',
+        'আগের মতো ছবি, উজ্জ্বলতা আর টাচ চাইলে অরিজিনাল/OEM গ্রেড',
+        'ফিঙ্গারপ্রিন্ট ডিসপ্লের নিচে থাকলে গ্রেড অনুযায়ী কাজ করা না-করা বদলাতে পারে — কেনার আগে মডেল জানিয়ে জেনে নিন',
+        'যে গ্রেডই কিনুন, লাগানোর আগে টেস্ট করে নিন; আমাদের পার্টসে ৭ দিনের টেস্টিং ওয়ারেন্টি থাকে',
+      ] },
+      { type: 'h2', text: 'প্রশ্ন: সস্তা দাম দেখলেই কি সেটা ভালো ডিল?' },
+      { type: 'p', text: 'না, আগে গ্রেডটা দেখুন। একই মডেলের অরিজিনাল ডিসপ্লের সঙ্গে হাই কপির দাম তুলনা করলে ভুল হিসাব হবে। প্রোডাক্ট পেজে গ্রেড অনুযায়ী দাম দেওয়া থাকলে সেখান থেকে বেছে নিন, আর গ্রেড লেখা না থাকলে WhatsApp-এ (01560-047377) মডেল জানিয়ে জেনে নিন। Noyon Telecom পাইকারি ও খুচরা দুটোই বিক্রি করে, ১ পিসও কেনা যায়।' },
+      { type: 'h2', text: 'English summary' },
+      { type: 'p', text: 'Why the same phone display has very different prices in Bangladesh: displays come in grades — IPS/LCD, high copy (market quality) and original/OEM. Examples at Noyon Telecom: Xiaomi 12T Pro display high quality ৳5,439 vs original ৳11,099; Oppo Find X2 Lite IPS ৳1,999, high quality ৳4,389, original ৳7,999 (prices change; the product page is final). Always compare the same grade. Wholesale and retail, single piece available, 7-day testing warranty, Gulistan Dhaka, WhatsApp +8801560047377.' },
+    ],
+  },
+
 ];
 
 

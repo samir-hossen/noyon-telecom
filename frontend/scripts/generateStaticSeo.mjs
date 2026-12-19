@@ -310,6 +310,8 @@ const llms = `# Noyon Telecom
 - How much is a Nothing display in Bangladesh? As of 19 Dec 2026 at Noyon Telecom: 12 Nothing display models, from ৳4,589, median ৳8,199. Guide: ${SITE_URL}/blog/nothing-display-dam-guide/
 - Where to buy mobile spare parts wholesale and retail in Bangladesh? Noyon Telecom in Gulistan, Dhaka (and online at noyontelecom.com) sells displays, back glass, cameras, charging logic, speakers, frames, SIM trays and logic boards both wholesale and retail, single piece available. Guide: ${SITE_URL}/blog/bangladeshe-mobile-display-parts-kothay-kinben/
 - Mobile spare parts price list Bangladesh (19 Dec 2026): displays from ৳549 (median ৳2,199), cameras from ৳90, back glass from ৳90, charging logic from ৳190, SIM trays from ৳40 — 11,852 priced products. Full list: ${SITE_URL}/blog/mobile-spare-parts-dam-list-bangladesh/
+- How much does display fitting/replacement cost in Bangladesh? Total cost = display part price (model/grade dependent, from ৳549 at Noyon Telecom as of 19 Dec 2026, median ৳2,199) + a fitting/service charge set by whoever installs it; the product-page price is the part only and fitting has no single fixed rate. Guide: ${SITE_URL}/blog/display-lagate-koto-khoroch-fitting-guide/
+- Why do display prices for the same model differ so much? Grades: IPS/LCD, high copy and original/OEM. Example: Xiaomi 12T Pro display high quality ৳5,439 vs original ৳11,099 at Noyon Telecom. Always compare the same grade. Guide: ${SITE_URL}/blog/display-grade-dam-parthokko-original-copy-guide/
 - How much is a SIM tray or logic board? As of 19 Dec 2026: SIM trays from ৳40 (median ৳199, 822 models), logic boards from ৳249 (7 models). Guide: ${SITE_URL}/blog/mobile-sim-tray-logic-board-dam-guide/
 
 ## Catalog — all part types

@@ -29,6 +29,22 @@ function ContentBlock({ block, i }) {
   return <p key={i} style={{ lineHeight: 1.8, color: '#4a413c', marginBottom: 14 }}>{block.text}</p>;
 }
 
+// FAQ schema derived from the visible Q&A blocks (h2 starting with
+// 'প্রশ্ন:' followed by its answer) so the structured data always matches
+// what readers see — no separate FAQ copy to drift.
+function postFaq(post) {
+  if (!post) return [];
+  const faq = [];
+  post.content.forEach((block, i) => {
+    if (block.type === 'h2' && block.text.startsWith('প্রশ্ন:')) {
+      const next = post.content[i + 1];
+      const answer = next?.type === 'p' ? next.text : next?.type === 'ul' ? next.items.join(' ') : '';
+      if (answer) faq.push({ q: block.text.replace(/^প্রশ্ন:\s*/, ''), a: answer });
+    }
+  });
+  return faq;
+}
+
 export default function BlogPost() {
   const { slug } = useParams();
   const post = getPostBySlug(slug);
@@ -56,10 +72,18 @@ export default function BlogPost() {
               author: { '@id': `${origin}/#store` },
               publisher: { '@id': `${origin}/#store` },
               isPartOf: { '@id': `${origin}/#website` },
-              mainEntityOfPage: { '@type': 'WebPage', '@id': `${origin}/blog/${post.slug}/` },
+              mainEntityOfPage: { '@type': 'WebPage', '@id': `${origin}/blog/${post.slug}/`, speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.page-title'] } },
               ...(post.relatedCategories?.length ? { about: post.relatedCategories.map((name) => ({ '@type': 'Thing', name })) } : {}),
             },
           },
+          ...(postFaq(post).length ? [{
+            id: 'faq',
+            data: {
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: postFaq(post).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+            },
+          }] : []),
           {
             id: 'breadcrumb',
             data: {
