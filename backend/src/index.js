@@ -130,3 +130,12 @@ import('./fixProductImages.js')
     if (fixed > 0) console.log(`Boot: fixed ${fixed} product image(s).`);
   })
   .catch((err) => console.error('Boot: fixProductImages failed (non-fatal):', err.message));
+
+// Verified photo restores 2026-12-19 (cleared wrong images + priced
+// imageless products). Only fills empty img; no-op once applied.
+import('./restoreProductImages.js')
+  .then(({ restoreProductImages }) => restoreProductImages())
+  .then((restored) => {
+    if (restored > 0) console.log(`Boot: restored ${restored} product image(s).`);
+  })
+  .catch((err) => console.error('Boot: restoreProductImages failed (non-fatal):', err.message));
