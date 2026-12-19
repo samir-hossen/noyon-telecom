@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeQualityOptions, parseOptionList, qualityOptionsFromMarket, qualityLabel, hasQualityOptions, looksWrong, MAX_QUALITY_OPTIONS } from './qualityOptions.js';
+import { normalizeQualityOptions, parseOptionList, qualityOptionsFromMarket, qualityLabel, hasQualityOptions, looksWrong, gradeLabelsFromDescription, qualityNoticeLabels, MAX_QUALITY_OPTIONS } from './qualityOptions.js';
 
 test('qualityLabel: supplier grade names -> our names', () => {
   assert.equal(qualityLabel('Original Quality'), 'Original');
@@ -62,4 +62,12 @@ test('market grades that cannot be right are not shown (Original cheaper than a 
   assert.deepEqual(qualityOptionsFromMarket('Original 3829 -> 3629 | High Quality 18499 -> 17799'), []);
   assert.equal(looksWrong([{ label: 'IPS', price: 1799 }, { label: 'Original', price: 15599 }]), false);
   assert.equal(looksWrong([{ label: 'Original', price: 1099 }, { label: 'High Quality', price: 7299 }]), true);
+});
+
+test('quality notice labels from description, suppressed by priced grades', () => {
+  const desc = 'available in 2 grades — High copy and Original / OEM — which differ in price.';
+  assert.deepEqual(gradeLabelsFromDescription(desc), ['High copy', 'Original / OEM']);
+  assert.deepEqual(qualityNoticeLabels({ desc, qualityOptions: [] }), ['High copy', 'Original / OEM']);
+  assert.deepEqual(qualityNoticeLabels({ desc, qualityOptions: [{ label: 'Original', price: 1699 }] }), []);
+  assert.deepEqual(gradeLabelsFromDescription('plain'), []);
 });
