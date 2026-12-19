@@ -708,6 +708,12 @@ async function modelPage(slug) {
 // so Google saw no H1 or products there. Server-render it like the
 // category pages: first page of the whole catalog + category links.
 export async function shopPage(page) {
+  // Page-model cache like category/brand/product SSR (seo: keys get
+  // stale-while-revalidate): /shop was the only listing page hitting
+  // the DB on every request, making it the slowest page (~0.8-1.0s).
+  return getOrSet(`seo:page:shop:${page}`, 900, () => shopPageModel(page));
+}
+async function shopPageModel(page) {
   const where = buildProductWhere({ status: 'published', storefront: true });
   const [list, brands] = await Promise.all([
     listProducts(where, page),
@@ -805,6 +811,9 @@ export function requestQuotePage() {
 // WebSite JSON-LD already live in the shell (index.html), so this model
 // adds only the product collection block.
 export async function homePage() {
+  return getOrSet('seo:page:home:1', 900, () => homePageModel());
+}
+async function homePageModel() {
   const where = buildProductWhere({ status: 'published', storefront: true });
   const list = await listProducts(where, 1);
   const categories = ALL_CATEGORIES.filter((c) => !isDisabledCategory(c)).map((c) => ({ name: c, path: `/category/${slugify(c)}` }));
