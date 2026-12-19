@@ -8,7 +8,7 @@ const KNOWN_BRANDS = [
   'Samsung', 'Apple', 'iPhone', 'Xiaomi', 'Redmi', 'Poco', 'Vivo', 'Oppo', 'Realme',
   'Infinix', 'Tecno', 'itel', 'Symphony', 'Walton', 'Nokia', 'Honor', 'Huawei',
   'OnePlus', 'Motorola', 'Google', 'Pixel', 'Sony', 'LG', 'Asus', 'Lenovo', 'ZTE',
-  'Lava', 'Micromax',
+  'Lava', 'Micromax', 'HTC', 'BlackBerry', 'Nothing', 'iQOO',
 ];
 
 // Sub-brand/product-line words that aren't the actual schema.org brand name
