@@ -47,4 +47,6 @@ export const BLOG_SLUGS = [
   'asus-display-dam-guide',
   'blackberry-display-dam-guide',
   'nothing-display-dam-guide',
+  'bangladeshe-mobile-display-parts-kothay-kinben',
+  'mobile-spare-parts-dam-list-bangladesh',
 ];
