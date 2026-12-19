@@ -37,6 +37,25 @@ export function findDisabledCategory(categories) {
   return (Array.isArray(categories) ? categories : [categories]).find(isDisabledCategory) || null;
 }
 
+// DB brand spellings that differ from the canonical brand list above
+// (rescue/import data carries 'Google' and lowercase 'itel'). Brand pages,
+// filters and sitemap pairs must match every spelling or those brand URLs
+// 404 while the sitemap submits them (found 2026-12-19: 12 dead
+// /brand/google/* + /brand/itel/* sitemap URLs).
+export const BRAND_DB_ALIASES = {
+  'Google Pixel': ['Google Pixel', 'Google'],
+  Itel: ['Itel', 'itel'],
+};
+export function brandDbValues(brand) {
+  return BRAND_DB_ALIASES[brand] || [brand];
+}
+export function canonicalBrandName(dbBrand) {
+  for (const [canonical, values] of Object.entries(BRAND_DB_ALIASES)) {
+    if (values.includes(dbBrand)) return canonical;
+  }
+  return dbBrand;
+}
+
 export const ACTIVE_CATEGORIES = ALL_CATEGORIES.filter((c) => !isDisabledCategory(c));
 
 // Prisma `where` fragment that keeps switched-off categories out of every
