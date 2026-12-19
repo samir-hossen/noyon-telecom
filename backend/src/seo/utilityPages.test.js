@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { utilityPage, notFoundPage, isSpaRoute } from './pages.js';
+import { utilityPage, notFoundPage, isSpaRoute, spaRouteResolution } from './pages.js';
 import { renderPage } from './html.js';
 
 const SHELL = '<!doctype html><html><head><title>Home</title><meta name="description" content="x" /><meta name="robots" content="index, follow" /></head><body><div id="root"><!--ssr-root-->home<!--/ssr-root--></div></body></html>';
@@ -24,10 +24,26 @@ test('unknown routes are a real noindex 404; known SPA routes are not', () => {
   assert.equal(nf.status, 404);
   assert.match(nf.head.robots, /noindex/);
   assert.match(renderPage(SHELL, nf), /404 — Page not found/);
-  for (const p of ['/wishlist', '/register', '/admin', '/admin/login', '/orders', '/invoice/123', '/blog/some-guide']) {
+  for (const p of ['/wishlist', '/register', '/admin', '/admin/login', '/orders', '/invoice/123', '/blog/samsung-display-dam-guide']) {
     assert.equal(isSpaRoute(p), true, p);
   }
-  for (const p of ['/this-page-does-not-exist-xyz', '/wp-admin', '/unknown/route', '/invoice/']) {
+  for (const p of ['/this-page-does-not-exist-xyz', '/wp-admin', '/unknown/route', '/invoice/', '/blog/some-unknown-guide']) {
     assert.equal(isSpaRoute(p), false, p);
   }
+});
+
+test('no-slash blog/policy URLs 301 to the slash form; unknown blog slug is a real 404', () => {
+  for (const p of ['/blog', '/delivery-policy', '/warranty-policy', '/refund-policy', '/privacy-policy', '/terms', '/about', '/contact']) {
+    assert.deepEqual(spaRouteResolution(p), { status: 301, location: `${p}/` }, p);
+    assert.deepEqual(spaRouteResolution(`${p}/`), { status: 200 }, `${p}/`);
+  }
+  assert.deepEqual(
+    spaRouteResolution('/blog/samsung-display-dam-guide'),
+    { status: 301, location: '/blog/samsung-display-dam-guide/' },
+  );
+  assert.deepEqual(spaRouteResolution('/blog/samsung-display-dam-guide/'), { status: 200 });
+  assert.deepEqual(spaRouteResolution('/blog/nonexistent-xyz'), { status: 404 });
+  assert.deepEqual(spaRouteResolution('/blog/nonexistent-xyz/'), { status: 404 });
+  assert.deepEqual(spaRouteResolution('/wishlist'), { status: 200 });
+  assert.deepEqual(spaRouteResolution('/this-page-does-not-exist-xyz'), { status: 404 });
 });

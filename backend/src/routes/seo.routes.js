@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { resolvePage, shopPage, contactPage, homePage, requestQuotePage, utilityPage, notFoundPage, isSpaRoute, spaShellPage } from '../seo/pages.js';
+import { resolvePage, shopPage, contactPage, homePage, requestQuotePage, utilityPage, notFoundPage, spaRouteResolution, spaShellPage } from '../seo/pages.js';
 import { getShell, renderPage } from '../seo/html.js';
 import { STOREFRONT_HEADERS } from '../config/storefront.js';
 import { getWhatsappNumber } from '../utils/settings.js';
@@ -79,7 +79,15 @@ seoHtmlRouter.get(['/shop', '/contact', '/home', '/request-quote', '/cart', '/ch
 seoHtmlRouter.get('/spa/*', async (req, res, next) => {
   try {
     const path = req.path.replace(/^\/spa/, '') || '/';
-    const model = isSpaRoute(path) ? spaShellPage(path) : notFoundPage();
+    // No-slash blog/policy URLs 301 to their canonical slash form;
+    // unknown blog slugs are a real 404 (seo/pages.js spaRouteResolution).
+    const resolution = spaRouteResolution(path);
+    if (resolution.status === 301) {
+      const query = req.originalUrl.includes('?') ? `?${req.originalUrl.split('?').slice(1).join('?')}` : '';
+      res.set('Cache-Control', 'public, max-age=3600');
+      return res.redirect(301, `${resolution.location}${query}`);
+    }
+    const model = resolution.status === 200 ? spaShellPage(path) : notFoundPage();
     res.removeHeader('Content-Security-Policy');
     res.removeHeader('Cross-Origin-Embedder-Policy');
     res.set(STOREFRONT_HEADERS);

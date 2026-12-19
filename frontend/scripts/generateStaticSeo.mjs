@@ -96,6 +96,7 @@ function articleLd(post) {
     '@id': `${url}#article`,
     headline: post.title,
     description: post.metaDescription,
+    image: post.image || `${SITE_URL}/logo-full.png`,
     inLanguage: 'bn-BD',
     datePublished: post.publishedDate,
     dateModified: post.updatedDate || post.publishedDate,

@@ -43,14 +43,15 @@ test('buildMerchantFeedXml', async (t) => {
     assert.equal(xml.includes('<g:id>p1</g:id>'), false);
   });
 
-  await t.test('internal stock codes are not manufacturer-assigned identifiers', () => {
+  await t.test('no GTIN/MPN is invented; identifier_exists=no states there is none', () => {
     const withSku = buildMerchantFeedXml({ products: [product({ sku: 'NT-DIS-001' })], siteUrl: 'https://example.com' });
     assert.equal(withSku.includes('<g:mpn>'), false);
-    assert.equal(withSku.includes('<g:identifier_exists>'), false);
+    assert.equal(withSku.includes('<g:gtin>'), false);
+    assert.match(withSku, /<g:identifier_exists>no<\/g:identifier_exists>/);
 
     const withoutSku = buildMerchantFeedXml({ products: [product({ sku: null })], siteUrl: 'https://example.com' });
     assert.equal(withoutSku.includes('<g:mpn>'), false);
-    assert.equal(withoutSku.includes('<g:identifier_exists>'), false);
+    assert.match(withoutSku, /<g:identifier_exists>no<\/g:identifier_exists>/);
   });
 
   await t.test('g:product_type reflects the real product category, never invented', () => {
@@ -58,9 +59,36 @@ test('buildMerchantFeedXml', async (t) => {
     assert.match(xml, /<g:product_type>Back Glass<\/g:product_type>/);
   });
 
-  await t.test('compatible phone brands and the store name are not claimed as the part manufacturer', () => {
-    const xml = buildMerchantFeedXml({ products: [product({ brand: 'Samsung' }), product({ brand: null })], siteUrl: 'https://example.com' });
-    assert.equal(xml.includes('<g:brand>'), false);
+  await t.test('g:brand carries the compatible phone brand, derived from the name when the field is empty', () => {
+    const xml = buildMerchantFeedXml({ products: [product({ brand: 'Samsung' })], siteUrl: 'https://example.com' });
+    assert.match(xml, /<g:brand>Samsung<\/g:brand>/);
+    const derived = buildMerchantFeedXml({ products: [product({ brand: null })], siteUrl: 'https://example.com' });
+    assert.match(derived, /<g:brand>Samsung<\/g:brand>/);
+    const iphone = buildMerchantFeedXml({ products: [product({ brand: null, name: 'iPhone 13 Display' })], siteUrl: 'https://example.com' });
+    assert.match(iphone, /<g:brand>Apple<\/g:brand>/);
+  });
+
+  await t.test('shipping mirrors the configured BD rates (Inside Dhaka 100, Outside Dhaka 120)', () => {
+    const xml = buildMerchantFeedXml({ products: [product()], siteUrl: 'https://example.com' });
+    assert.match(xml, /<g:service>Inside Dhaka<\/g:service>\s*<g:price>100\.00 BDT<\/g:price>/);
+    assert.match(xml, /<g:service>Outside Dhaka<\/g:service>\s*<g:price>120\.00 BDT<\/g:price>/);
+    assert.equal((xml.match(/<g:country>BD<\/g:country>/g) || []).length, 2);
+  });
+
+  await t.test('old wholesale-only descriptions are normalized to wholesale & retail (পাইকারি ও খুচরা)', () => {
+    const old = "The Samsung Galaxy M12 Display is a complete replacement display (screen).\n\nWe supply it at wholesale rates to repair shops, service centers and dealers across Bangladesh — orders from 1 piece, with better rates for bulk quantities. Pre-tested before dispatch and covered by a 7-day testing warranty. Delivery within 24–48 hours in Dhaka and by courier across Bangladesh. Ask on WhatsApp for today's price and stock.\n\nSamsung Galaxy M12 এর ডিসপ্লে পাইকারি দামে — টেস্ট করা, ৭ দিনের ওয়ারেন্টি; দাম জানতে WhatsApp করুন।";
+    const xml = buildMerchantFeedXml({ products: [product({ desc: old })], siteUrl: 'https://example.com' });
+    assert.match(xml, /wholesale &amp; retail \(পাইকারি ও খুচরা\)/);
+    assert.match(xml, /ডিসপ্লে পাইকারি ও খুচরা দামে/);
+    assert.equal(xml.includes("today's price"), false);
+    assert.equal(xml.includes('at wholesale rates to repair shops'), false);
+  });
+
+  await t.test('every description mentions retail and খুচরা, even a bare one', () => {
+    const xml = buildMerchantFeedXml({ products: [product({ desc: 'OLED display assembly' })], siteUrl: 'https://example.com' });
+    const desc = xml.match(/<description>([^<]*)<\/description>/g).at(-1);
+    assert.match(desc, /retail/i);
+    assert.match(desc, /খুচরা/);
   });
 
   await t.test('special characters in name/description are XML-escaped', () => {
