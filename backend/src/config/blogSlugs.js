@@ -42,4 +42,9 @@ export const BLOG_SLUGS = [
   'nokia-display-dam-guide',
   'itel-display-dam-guide',
   'google-pixel-display-dam-guide',
+  'htc-display-dam-guide',
+  'sony-display-dam-guide',
+  'asus-display-dam-guide',
+  'blackberry-display-dam-guide',
+  'nothing-display-dam-guide',
 ];
