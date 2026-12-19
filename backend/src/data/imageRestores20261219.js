@@ -4,6 +4,8 @@
 // match from Nur Telecom / WeFixFast / other spare-part sellers, banners
 // cropped, self-hosted at /images/products/<slug>.jpg. Boot import only
 // fills rows that are currently imageless, so admin photos win.
+// Fixall round appended 4 verified photos (A12 board silkscreen SM-A125F
+// eyeballed; GT7 front camera clean cropped module, no watermark).
 export const IMAGE_RESTORE_SLUGS = [
   'honor-play10c-back-glass',
   'honor-play6t-pro-back-glass',
@@ -47,4 +49,8 @@ export const IMAGE_RESTORE_SLUGS = [
   'xiaomi-redmi-7s-loudspeaker',
   'xiaomi-redmi-9-activ-camera-glass',
   'xiaomi-redmi-y3-middle-frame',
+  'infinix-note-40-pro-plus-back-camera',
+  'realme-c65-5g-back-camera',
+  'realme-gt-7-front-camera',
+  'samsung-galaxy-a12-logic-board',
 ];
