@@ -37,4 +37,9 @@ export const BLOG_SLUGS = [
   'iphone-display-dam-guide',
   'honor-display-dam-guide',
   'motorola-display-dam-guide',
+  'huawei-display-dam-guide',
+  'oneplus-display-dam-guide',
+  'nokia-display-dam-guide',
+  'itel-display-dam-guide',
+  'google-pixel-display-dam-guide',
 ];
