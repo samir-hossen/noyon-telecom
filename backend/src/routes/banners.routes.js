@@ -10,7 +10,7 @@ const router = Router();
 // immediately (see admin.routes.js's banner routes).
 router.get('/', async (req, res, next) => {
   try {
-    res.set('Cache-Control', 'public, max-age=60');
+    res.set('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
     const banners = await getOrSet('banners:active', 60, () =>
       prisma.banner.findMany({ where: { active: true }, orderBy: { sortOrder: 'asc' } })
     );

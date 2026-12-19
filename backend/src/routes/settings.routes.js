@@ -9,7 +9,7 @@ const router = Router();
 // sensitive, so a short public cache is safe.
 router.get('/public', async (req, res, next) => {
   try {
-    res.set('Cache-Control', 'public, max-age=60');
+    res.set('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
     const [deliveryFee, onlinePaymentEnabled, announcement, whatsappNumber] = await Promise.all([
       getDeliveryFee(),
       getOnlinePaymentEnabled(),

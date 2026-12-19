@@ -257,7 +257,7 @@ export default function HeroCarousel() {
                   // viewport for Chrome to fetch despite loading="lazy". Only
                   // give the active slide a URL, avoiding ~440KB on first load.
                   src={i === index ? s.img : undefined}
-                  srcSet={i === index ? `${s.img.replace('.webp', '-sm.webp')} 700w, ${s.img} 1400w` : undefined}
+                  srcSet={i === index ? `${s.img.replace('.webp', '-sm.webp')} 700w, ${s.img} 1200w` : undefined}
                   sizes="(max-width: 900px) 100vw, 600px"
                   alt={s.alt}
                   width="1400"

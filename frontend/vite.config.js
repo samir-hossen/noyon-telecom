@@ -115,6 +115,7 @@ export default defineConfig({
     },
   },
   build: {
+    modulePreload: { polyfill: false },
     // Split vendor code from app code so a deploy that only changes app
     // logic doesn't invalidate the (much larger, rarely-changing) React/
     // router bundle in every dealer's browser cache.
