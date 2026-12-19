@@ -46,6 +46,7 @@ const blogPosts = [
     publishedDate: '2026-08-10',
     excerpt: 'ওজন, চার্জিং সাইকেল, আর প্যাকেজিং দেখেই বেশিরভাগ সময় বোঝা যায় ব্যাটারিটা কেমন মানের — বিস্তারিত জানুন।',
     content: [
+      { type: 'p', text: 'নোট: Noyon Telecom-এর ওয়েবসাইটে ব্যাটারি সেকশন এখন বন্ধ আছে — ব্যাটারি লাগলে WhatsApp-এ (01560-047377) মডেল জানিয়ে জিজ্ঞেস করুন। এই গাইডটা ব্যাটারির মান চেনার জন্য।' },
       { type: 'p', text: 'নকল বা নিম্নমানের ব্যাটারি বিক্রি করলে সেটা ফুলে যাওয়া বা দ্রুত চার্জ শেষ হওয়ার মতো সমস্যা তৈরি করে, আর কাস্টমার সেই দোকানেই আর ফিরে আসে না। তাই পাইকারি কেনার আগে নিজে যাচাই করে নেওয়াটা জরুরি।' },
       { type: 'h2', text: '১. ওজন ও ব্যালেন্স' },
       { type: 'p', text: 'একই মডেলের অরিজিনাল ব্যাটারির তুলনায় নিম্নমানের ব্যাটারি প্রায়ই হালকা হয় — ভেতরের সেলের কোয়ালিটি কম থাকার কারণে। দুটো ইউনিট হাতে নিয়ে তুলনা করলেই পার্থক্য বোঝা যায়।' },
@@ -421,7 +422,7 @@ const blogPosts = [
     relatedCategories: ['Charging Logic'],
     relatedSlugs: ['charging-logic-board-kenar-guide', 'charging-port-noshto-hoyar-karon', 'delivery-warranty-return-guide'],
     title: 'বাংলাদেশে চার্জিং লজিক ও চার্জিং পোর্টের দাম — ২০২৬ গাইড',
-    metaDescription: 'মোবাইল চার্জিং লজিক বোর্ড ও চার্জিং পোর্টের দাম বাংলাদেশে ৳200 থেকে শুরু, বেশিরভাগ মডেলেরটা ৳399-এর আশেপাশে। পাইকারি ও খুচরা দুটোই, ৭ দিনের টেস্টিং ওয়ারেন্টি।',
+    metaDescription: 'মোবাইল চার্জিং লজিক বোর্ড ও চার্জিং পোর্টের দাম বাংলাদেশে ৳190 থেকে শুরু, বেশিরভাগ মডেলেরটা ৳399-এর আশেপাশে। পাইকারি ও খুচরা দুটোই, ৭ দিনের টেস্টিং ওয়ারেন্টি।',
     publishedDate: '2026-12-15',
     excerpt: 'চার্জিং লজিকের দাম কত থেকে শুরু আর সাধারণত কত পড়ে — ১৫ ডিসেম্বর ২০২৬-এর ক্যাটালগের ৯০০টি প্রোডাক্টের হিসাব।',
     content: [
@@ -492,7 +493,7 @@ const blogPosts = [
     relatedCategories: ['Back Glass'],
     relatedSlugs: ['mobile-back-glass-model-color-guide', 'delivery-warranty-return-guide', 'ek-pis-display-parts-khucra-kena-guide'],
     title: 'বাংলাদেশে মোবাইল ব্যাক গ্লাসের দাম — ২০২৬ গাইড',
-    metaDescription: 'মোবাইল ব্যাক গ্লাসের দাম বাংলাদেশে ৳249 থেকে শুরু, বেশিরভাগ মডেলেরটা ৳350-এর আশেপাশে। ব্র্যান্ড অনুযায়ী হিসাবসহ। পাইকারি ও খুচরা দুটোই, ৭ দিনের টেস্টিং ওয়ারেন্টি।',
+    metaDescription: 'মোবাইল ব্যাক গ্লাসের দাম বাংলাদেশে ৳90 থেকে শুরু, বেশিরভাগ মডেলেরটা ৳390-এর আশেপাশে। ব্র্যান্ড অনুযায়ী হিসাবসহ। পাইকারি ও খুচরা দুটোই, ৭ দিনের টেস্টিং ওয়ারেন্টি।',
     publishedDate: '2026-12-17',
     excerpt: 'ব্যাক গ্লাসের দাম কত থেকে শুরু আর ব্র্যান্ড অনুযায়ী সাধারণত কত পড়ে — ১৭ ডিসেম্বর ২০২৬-এর ক্যাটালগের ১,৯৮৬টি প্রোডাক্টের হিসাব।',
     content: [
@@ -613,7 +614,7 @@ const blogPosts = [
     relatedCategories: ['SIM Tray', 'Logic Board'],
     relatedSlugs: ['charging-logic-charging-port-dam-guide', 'mobile-speaker-flex-dam-guide', 'delivery-warranty-return-guide'],
     title: 'বাংলাদেশে মোবাইল SIM ট্রে ও লজিক বোর্ডের দাম — ২০২৬ গাইড',
-    metaDescription: 'মোবাইল SIM ট্রে ৳199 থেকে, লজিক বোর্ড ৳249 থেকে — বাংলাদেশে SIM ট্রে ও লজিক বোর্ডের দামের হিসাব। পাইকারি ও খুচরা দুটোই।',
+    metaDescription: 'মোবাইল SIM ট্রে ৳40 থেকে, লজিক বোর্ড ৳249 থেকে — বাংলাদেশে SIM ট্রে ও লজিক বোর্ডের দামের হিসাব। পাইকারি ও খুচরা দুটোই।',
     publishedDate: '2026-12-17',
     excerpt: 'SIM ট্রে হারিয়ে গেলে বা লজিক বোর্ড বদলাতে হলে কত খরচ — ১৭ ডিসেম্বর ২০২৬-এর ক্যাটালগের হিসাব।',
     content: [
@@ -724,7 +725,7 @@ const blogPosts = [
     relatedCategories: ['Display'],
     relatedSlugs: ['samsung-display-dam-guide', 'xiaomi-display-dam-guide', 'oppo-display-dam-guide', 'brand-onujayi-mobile-display-dam-guide', 'ek-pis-display-parts-khucra-kena-guide', 'delivery-warranty-return-guide'],
     title: 'বাংলাদেশে Vivo ডিসপ্লের দাম — ২০২৬ গাইড',
-    metaDescription: 'Vivo ডিসপ্লে ৳899 থেকে, মাঝারি দাম ৳3,529 — ২৭৩টি মডেলের দামের হিসাব। পাইকারি ও খুচরা দুটোই, ১ পিসও কেনা যায়।',
+    metaDescription: 'Vivo ডিসপ্লে ৳899 থেকে, মাঝারি দাম ৳3,529 — ২৭৮টি মডেলের দামের হিসাব। পাইকারি ও খুচরা দুটোই, ১ পিসও কেনা যায়।',
     publishedDate: '2026-12-18',
     excerpt: 'Vivo Y, V, X ও iQOO ডিসপ্লের দাম কত থেকে শুরু, কোন সিরিজে কত পড়ে — ১৮ ডিসেম্বর ২০২৬-এর ক্যাটালগের হিসাব।',
     content: [
@@ -838,7 +839,7 @@ const blogPosts = [
     relatedCategories: ['Display'],
     relatedSlugs: ['samsung-display-dam-guide', 'xiaomi-display-dam-guide', 'vivo-display-dam-guide', 'oppo-display-dam-guide', 'brand-onujayi-mobile-display-dam-guide', 'ek-pis-display-parts-khucra-kena-guide', 'delivery-warranty-return-guide'],
     title: 'বাংলাদেশে Infinix ডিসপ্লের দাম — ২০২৬ গাইড',
-    metaDescription: 'Infinix ডিসপ্লে ৳1,049 থেকে, মাঝারি দাম ৳1,699 — ১১৫টি মডেলের দামের হিসাব। পাইকারি ও খুচরা দুটোই, ১ পিসও কেনা যায়।',
+    metaDescription: 'Infinix ডিসপ্লে ৳1,049 থেকে, মাঝারি দাম ৳1,774 — ১১৮টি মডেলের দামের হিসাব। পাইকারি ও খুচরা দুটোই, ১ পিসও কেনা যায়।',
     publishedDate: '2026-12-18',
     excerpt: 'Infinix ডিসপ্লের দাম কত থেকে শুরু, কোন সিরিজে কত পড়ে — ১৮ ডিসেম্বর ২০২৬-এর ক্যাটালগের হিসাব।',
     content: [
@@ -914,7 +915,7 @@ const blogPosts = [
     relatedCategories: ['Display'],
     relatedSlugs: ['samsung-display-dam-guide', 'xiaomi-display-dam-guide', 'vivo-display-dam-guide', 'oppo-display-dam-guide', 'brand-onujayi-mobile-display-dam-guide', 'ek-pis-display-parts-khucra-kena-guide', 'delivery-warranty-return-guide'],
     title: 'বাংলাদেশে iPhone ডিসপ্লের দাম — ২০২৬ গাইড',
-    metaDescription: 'iPhone ডিসপ্লে ৳999 থেকে, মাঝারি দাম ৳3,479 — ৫৪টি মডেলের দামের হিসাব। পাইকারি ও খুচরা দুটোই, ১ পিসও কেনা যায়।',
+    metaDescription: 'iPhone ডিসপ্লে ৳999 থেকে, মাঝারি দাম ৳4,589 — ৭৪টি মডেলের দামের হিসাব। পাইকারি ও খুচরা দুটোই, ১ পিসও কেনা যায়।',
     publishedDate: '2026-12-18',
     excerpt: 'iPhone ডিসপ্লের দাম কত থেকে শুরু, কোন সিরিজে কত পড়ে — ১৮ ডিসেম্বর ২০২৬-এর ক্যাটালগের হিসাব।',
     content: [
