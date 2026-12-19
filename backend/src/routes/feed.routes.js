@@ -78,7 +78,7 @@ export function feedDescription(product) {
 function feedBrand(product) {
   if (product.brand) return product.brand;
   const name = String(product.name || '');
-  if (/^iphone\b/i.test(name)) return 'Apple';
+  if (/^i(phone|pad)\b/i.test(name)) return 'Apple';
   return ALL_BRANDS.find((b) => name.toLowerCase().startsWith(`${b.toLowerCase()} `)) || null;
 }
 
