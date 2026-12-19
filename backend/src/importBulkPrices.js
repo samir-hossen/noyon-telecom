@@ -1,10 +1,14 @@
 // Bulk pricing 2026-12-19 (owner rule): draft-price products matched by
-// exact model+part slug against Nur Telecom BD catalog; our price =
+// exact model+part slug against competitor BD catalogs; our price =
 // competitor price minus ৳100 (<৳2,000) / minus ৳200 (>=৳2,000).
-// etel.com.bd was unreachable from this environment (403), so Nur is the
-// source recorded per row in priceNote (admin-only). Only rows still in
-// draft price status are updated — admin-published prices are never
-// overwritten. Products with no verified BD price stay draft (never ৳0).
+// etel.com.bd was unreachable from this environment (403). Round 1 source:
+// Nur Telecom. Round 2 (bulkPricesRound2.json.gz): fuzzy-normalized slug
+// match (loud-speaker, sim-card-tray, camera-glass-lens, backshell,
+// motherboard-connector-flex-cable, brand prefix variants) against
+// Nur Telecom + WeFixFast BD, strict exact-part only; the per-row source
+// URL is recorded in priceNote (admin-only). Only rows still in draft price
+// status are updated — admin-published prices are never overwritten.
+// Products with no verified BD price stay draft (never ৳0).
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
@@ -15,7 +19,8 @@ import { invalidateProductCache } from './utils/cache.js';
 
 export async function importBulkPrices() {
   const here = dirname(fileURLToPath(import.meta.url));
-  const rows = JSON.parse(gunzipSync(readFileSync(join(here, 'data/bulkPrices20261219.json.gz'))).toString('utf8'));
+  const rows = ['data/bulkPrices20261219.json.gz', 'data/bulkPricesRound2.json.gz']
+    .flatMap((file) => JSON.parse(gunzipSync(readFileSync(join(here, file))).toString('utf8')));
   let updated = 0;
   for (const row of rows) {
     const existing = await prisma.product.findUnique({ where: { slug: row.slug }, select: { id: true, stock: true, priceStatus: true } });
