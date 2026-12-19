@@ -763,10 +763,21 @@ async function shopPageModel(page) {
     categories,
     brands: brands.map((b) => ({ name: b, path: `/brand/${slugify(b)}` })),
     guides: content.productGuides(null),
+    ...(page === 1 ? { faq: [
+      { q: 'Can I buy a single piece (retail)?', a: 'Yes. Noyon Telecom sells wholesale and retail (পাইকারি ও খুচরা) — retail customers can order 1 piece at the price shown on the product page, with cash on delivery across Bangladesh.' },
+      { q: 'How do repair shops get wholesale prices?', a: 'Repair shops, dealers and service centres get wholesale and bulk rates via a free dealer account, the quote-request page, or WhatsApp at 01560-047377.' },
+      { q: 'Is there a warranty on parts?', a: 'Every part is pre-tested before dispatch and carries a 7-day testing warranty. Unused, uninstalled parts can be returned within 7 days.' },
+      { q: 'How fast is delivery?', a: 'Inside Dhaka 24–48 hours; outside Dhaka 2–4 business days by courier. Delivery charges are shown at checkout.' },
+    ] } : {}),
     ...list,
     page,
     basePath: path,
-    jsonLd: [breadcrumbLd(crumbs), collectionLd('Shop All Mobile Phone Spare Parts', withPage(path, page), list.products)],
+    jsonLd: [breadcrumbLd(crumbs), collectionLd('Shop All Mobile Phone Spare Parts', withPage(path, page), list.products), ...(page === 1 ? [faqLd([
+      { q: 'Can I buy a single piece (retail)?', a: 'Yes. Noyon Telecom sells wholesale and retail (পাইকারি ও খুচরা) — retail customers can order 1 piece at the price shown on the product page, with cash on delivery across Bangladesh.' },
+      { q: 'How do repair shops get wholesale prices?', a: 'Repair shops, dealers and service centres get wholesale and bulk rates via a free dealer account, the quote-request page, or WhatsApp at 01560-047377.' },
+      { q: 'Is there a warranty on parts?', a: 'Every part is pre-tested before dispatch and carries a 7-day testing warranty. Unused, uninstalled parts can be returned within 7 days.' },
+      { q: 'How fast is delivery?', a: 'Inside Dhaka 24–48 hours; outside Dhaka 2–4 business days by courier. Delivery charges are shown at checkout.' },
+    ])] : [])],
   };
 }
 
