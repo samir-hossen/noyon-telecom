@@ -111,3 +111,12 @@ import('./importCatalogRescue.js')
     if (created > 0) console.log(`Boot: rescue-imported ${created} catalog product(s).`);
   })
   .catch((err) => console.error('Boot: importCatalogRescue failed (non-fatal):', err.message));
+
+// Bulk draft pricing 2026-12-19 (owner rule, Nur Telecom matched prices).
+// Only updates rows still in draft price status; no-op once applied.
+import('./importBulkPrices.js')
+  .then(({ importBulkPrices }) => importBulkPrices())
+  .then((updated) => {
+    if (updated > 0) console.log(`Boot: bulk-priced ${updated} draft product(s).`);
+  })
+  .catch((err) => console.error('Boot: importBulkPrices failed (non-fatal):', err.message));
