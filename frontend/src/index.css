@@ -2973,6 +2973,8 @@ button { font-family: inherit; cursor: pointer; border: 0; background-color: tra
 .pd-grade-list { list-style: none; margin: 6px 0 16px; padding: 0; border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; }
 .pd-grade-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 14px; font-size: 0.95rem; }
 .pd-grade-list li + li { border-top: 1px solid var(--line); }
+.pd-quality-notice { font-size: 0.9rem; margin: 6px 0 16px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius-md); }
+.pd-quality-notice a { color: var(--berry-text); font-weight: 600; }
 .pd-grade-list strong { font-family: var(--font-price); font-weight: 700; color: var(--ink); white-space: nowrap; }
 .pd-trust { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 6px; font-size: 0.88rem; color: #3f444b; }
 .pd-trust li { display: flex; align-items: center; gap: 8px; }

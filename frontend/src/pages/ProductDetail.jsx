@@ -17,7 +17,7 @@ import { productUrl } from '../utils/slug';
 import { categoryUrl, brandUrl, brandCategoryUrl, brandFromSlug } from '../utils/taxonomy';
 import { slugify } from '../utils/slug';
 import { hasPublicPrice, priceRequestLink, stockRequestLink, orderRequestLink, quoteRequestPath, whatsappLink } from '../utils/whatsapp';
-import { qualityOptions, priceRange } from '../utils/quality';
+import { qualityOptions, priceRange, qualityNoticeLabels } from '../utils/quality';
 import { usePublicSettings } from '../context/PublicSettingsContext.jsx';
 
 const RECENTLY_VIEWED_KEY = 'nt-recently-viewed';
@@ -420,6 +420,7 @@ export default function ProductDetail() {
   // Several grades with their own price: picked here, ordered on WhatsApp.
   const grades = priceUnavailable ? [] : qualityOptions(product);
   const graded = grades.length > 0;
+  const noticeLabels = priceUnavailable ? [] : qualityNoticeLabels(product);
   const selectedGrade = grades.find((g) => g.label === gradeLabel) || grades[0] || null;
 
   async function handleAdd() {
@@ -627,6 +628,14 @@ export default function ProductDetail() {
               return <span className="pd-saving">{t('pd.youSave', null, { amount: formatPrice(savedAmount), percent: savedPercent })}</span>;
             })()}
           </div>
+
+          {noticeLabels.length > 0 && (
+            <p className="pd-quality-notice">
+              কয়েকটা quality-তে পাওয়া যায় ({noticeLabels.join(', ')}) — বাকি quality-র দাম{' '}
+              <a href={priceRequestLink(product, whatsappNumber)} target="_blank" rel="noreferrer" onClick={() => trackWhatsappClick('product_detail_quality_notice')}>WhatsApp-এ জানুন</a>.
+              {' '}Available in several qualities — ask on WhatsApp for the other quality prices.
+            </p>
+          )}
 
           {graded ? (
             <>

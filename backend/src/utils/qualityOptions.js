@@ -92,3 +92,20 @@ export const QUALITY_ORDER_MESSAGE = 'এই পার্টসটা কয়�
 export function hasQualityOptions(product) {
   return Array.isArray(product?.qualityOptions) && product.qualityOptions.length > 0;
 }
+
+// Grade labels named in a description ("available in 2 grades — High copy
+// and Original / OEM — …") when no priced qualityOptions are stored (the
+// 2026-12-19 rescue catalog lost grade prices; labels survived in desc).
+// Returns [] once real qualityOptions exist, so restored prices replace
+// the notice naturally. No prices are invented from labels.
+export function gradeLabelsFromDescription(desc) {
+  const m = String(desc || '').match(/available in (\d+) grades?\s*[—-]\s*(.+?)\s*[—-]/i);
+  if (!m) return [];
+  const labels = m[2].split(/,|\s+and\s+/i).map((x) => x.trim()).filter(Boolean);
+  return labels.length === Number(m[1]) && labels.length > 1 ? labels : [];
+}
+
+export function qualityNoticeLabels(product) {
+  if (normalizeQualityOptions(product?.qualityOptions).length) return [];
+  return gradeLabelsFromDescription(product?.desc ?? product?.description);
+}

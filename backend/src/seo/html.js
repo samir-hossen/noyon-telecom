@@ -9,6 +9,7 @@ import { createShellCache } from './shellCache.js';
 import { WHATSAPP_NUMBER, priceRequestMessage } from './whatsapp.js';
 import { absoluteUrl } from './pages.js';
 import { partPhotoPath } from './partPhotos.js';
+import { qualityNoticeLabels } from '../utils/qualityOptions.js';
 
 const SITE_URL = (process.env.SITE_URL || 'http://localhost:5173').replace(/\/$/, '');
 const SHELL_TTL_MS = 60 * 1000;
@@ -127,6 +128,10 @@ function productBody(model, whatsappNumber = WHATSAPP_NUMBER) {
   const gradeList = grades.length
     ? `<ul class="pd-grade-list">${grades.map((g) => `<li><span>${escapeHtml(g.label)}</span> <strong>${formatTaka(g.price)}</strong></li>`).join('')}</ul>`
     : '';
+  const noticeLabels = qualityNoticeLabels(p);
+  const qualityNotice = noticeLabels.length
+    ? `<p class="pd-quality-notice">কয়েকটা quality-তে পাওয়া যায় (${noticeLabels.map(escapeHtml).join(', ')}) — বাকি quality-র দাম <a href="${escapeHtml(wa)}">WhatsApp-এ জানুন</a>. Available in several qualities — ask on WhatsApp for the other quality prices.</p>`
+    : '';
   const related = model.related?.length
     ? `<section class="section"><h2>${escapeHtml(model.relatedHeading || `Other parts for ${model.model?.name || 'this model'}`)}</h2>${productListHtml(model.related)}${model.model && !model.relatedHeading ? `<p><a href="${escapeHtml(model.model.path)}">All ${escapeHtml(model.model.name)} parts →</a></p>` : ''}</section>`
     : '';
@@ -146,6 +151,7 @@ ${breadcrumbHtml(model.breadcrumb)}
 <h1 class="pd-title">${escapeHtml(model.h1 || p.name)}</h1>
 <div class="pd-price">${priceHtml}</div>
 ${gradeList}
+${qualityNotice}
 <div class="pd-action-row"><a class="btn pd-whatsapp-btn" href="${escapeHtml(wa)}">💬 WhatsApp</a> <a class="btn btn-outline" href="/request-quote?productId=${encodeURIComponent(p.id)}&amp;name=${encodeURIComponent(p.name)}">📋 Request Quote</a></div>
 <div class="pd-specs">${specs}</div>
 </div>
