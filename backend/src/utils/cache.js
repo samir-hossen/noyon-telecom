@@ -43,6 +43,15 @@ export class BoundedCache {
 }
 const cache = new BoundedCache();
 const isCatalogKey = (key) => /^(products|seo|sitemap|feed):/.test(key);
+// How long an expired catalog entry may still be served stale (while a
+// background refresh runs, or during a database outage). Six hours covers
+// long-tail model/product pages visited a few times a day, so their first
+// visitor after the fresh TTL does not block on the DB render. This does
+// not pin old prices: any admin product edit flushes the whole cache
+// (invalidateProductCache), and the first stale hit starts the refresh, so
+// only that one response can be older than the fresh TTL. Memory stays
+// bounded by BoundedCache's key/byte caps with LRU eviction.
+const CATALOG_STALE_SECONDS = 6 * 3600;
 export function isTransientDatabaseError(error) {
   const code = error?.code || error?.meta?.code;
   return ['P1001', 'P1002', 'P1008', 'P1017', 'P2024', '53000', 'ECONNRESET', 'ETIMEDOUT', 'ECONNREFUSED'].includes(code)
@@ -57,9 +66,16 @@ export async function getOrSet(key, ttlSeconds, fetchFn) {
   if (cached !== undefined) return cached;
   const catalog = isCatalogKey(key);
   const stale = catalog ? cache.get(key, true) : undefined;
-  // SWR instant-stale only for SEO page models (category/brand/product
-  // SSR): product/settings reads keep strict error semantics.
-  const swr = stale !== undefined && key.startsWith('seo:');
+  // SWR instant-stale for every catalog key: SEO page models AND the
+  // storefront product API (list/search/model/detail/home-sections),
+  // sitemap and Merchant feed. The product API previously blocked its
+  // first visitor after each 300-600s TTL on the full DB query (measured
+  // 2.1s on /api/products/home-sections vs ~0.7s warm). Raw rows are
+  // cached, viewer/dealer pricing is applied after this read, and admin
+  // edits flush everything, so serving stale for the one refresh window
+  // cannot leak a price or pin an edited one. Non-catalog reads
+  // (settings, banners, auth-adjacent) keep strict semantics.
+  const swr = stale !== undefined && catalog;
   if (stale !== undefined && cache.cooldown(key)) return stale;
   if (pending.has(key)) {
     // Stale-while-revalidate: a catalog page whose fresh TTL just expired
@@ -71,12 +87,14 @@ export async function getOrSet(key, ttlSeconds, fetchFn) {
   }
   const started = generation;
   const promise = Promise.resolve().then(fetchFn).then((value) => {
-    if (started === generation) cache.set(key, value, ttlSeconds, catalog ? 3600 : 0);
+    if (started === generation) cache.set(key, value, ttlSeconds, catalog ? CATALOG_STALE_SECONDS : 0);
     return value;
   }).catch((error) => {
-    if (started === generation && stale !== undefined && isTransientDatabaseError(error)) {
+    if (started === generation && stale !== undefined) {
+      // Any refresh failure defers the next attempt 30s, so stale hits
+      // cannot hammer a struggling database once per visitor.
       cache.defer(key);
-      return stale;
+      if (isTransientDatabaseError(error)) return stale;
     }
     throw error;
   }).finally(() => { if (pending.get(key) === promise) pending.delete(key); });

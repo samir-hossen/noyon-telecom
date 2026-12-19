@@ -33,17 +33,22 @@ test('catalogue outage fallback limits retries and never survives admin invalida
   await getOrSet('products:resilience', 10, async () => ({ stock: 4 }));
   now = 11000;
   const offline = async () => { calls++; throw Object.assign(new Error('Unavailable'), { code: 'P1001' }); };
+  // SWR: expired catalog entries serve stale instantly; the refresh runs
+  // in the background and its failure defers the next attempt 30s.
   assert.deepEqual(await getOrSet('products:resilience', 10, offline), { stock: 4 });
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.equal(calls, 1);
   assert.deepEqual(await getOrSet('products:resilience', 10, offline), { stock: 4 });
   assert.equal(calls, 1);
   now += 31000;
-  await getOrSet('products:resilience', 10, offline);
+  assert.deepEqual(await getOrSet('products:resilience', 10, offline), { stock: 4 });
+  await new Promise((resolve) => setTimeout(resolve, 0));
   assert.equal(calls, 2);
   invalidateProductCache();
   await assert.rejects(getOrSet('products:resilience', 10, offline));
 });
 
-test('checkout settings and programming errors never receive catalogue fallback', async (t) => {
+test('settings never receive catalogue fallback; catalog refresh errors serve stale and defer', async (t) => {
   let now = 0;
   const oldNow = cache.now;
   cache.now = () => now;
@@ -53,7 +58,14 @@ test('checkout settings and programming errors never receive catalogue fallback'
   await getOrSet('products:broken-code', 10, async () => 'old');
   now = 11000;
   await assert.rejects(getOrSet('settings:deliveryFee', 10, async () => { throw Object.assign(new Error(), { code: 'P1001' }); }));
-  await assert.rejects(getOrSet('products:broken-code', 10, async () => { throw new TypeError('Bug'); }));
+  // Catalog SWR: the visitor gets the stale value, the failed background
+  // refresh defers retries instead of hammering once per visitor.
+  let calls = 0;
+  const broken = async () => { calls++; throw new TypeError('Bug'); };
+  assert.equal(await getOrSet('products:broken-code', 10, broken), 'old');
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.equal(await getOrSet('products:broken-code', 10, broken), 'old');
+  assert.equal(calls, 1);
 });
 
 test('in-flight outage cannot resurrect data cleared by an admin edit', async (t) => {
@@ -65,9 +77,11 @@ test('in-flight outage cannot resurrect data cleared by an admin edit', async (t
   await getOrSet('products:in-flight', 10, async () => 'old');
   now = 11000;
   const pending = getOrSet('products:in-flight', 10, () => new Promise((_, fail) => { reject = fail; }));
+  // SWR serves stale without waiting for the in-flight refresh.
+  assert.equal(await pending, 'old');
   await Promise.resolve();
   invalidateProductCache();
   reject(Object.assign(new Error('Unavailable'), { code: 'P1001' }));
-  await assert.rejects(pending);
+  await new Promise((resolve) => setTimeout(resolve, 0));
   assert.equal(await getOrSet('products:in-flight', 10, async () => 'new'), 'new');
 });
