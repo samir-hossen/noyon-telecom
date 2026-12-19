@@ -4,6 +4,7 @@ import { escapeXml, SITE_URL } from './sitemap.routes.js';
 import { getOrSet } from '../utils/cache.js';
 import { productPath } from '../utils/slug.js';
 import { storefrontWhere } from '../utils/productQuery.js';
+import { ALL_BRANDS } from '../config/catalog.js';
 
 const router = Router();
 
@@ -41,11 +42,47 @@ router.use((req, res, next) => { res.set('Vary', 'Accept-Encoding'); next(); });
 // they disagreed, see 93f5630). If real stock tracking is ever
 // introduced, this must become stock-driven again, and a genuinely
 // sold-out part must be `out_of_stock`, never preorder without a date.
+// Stored descriptions written by the older template say "wholesale rates
+// to repair shops…" with no retail/খুচরা mention (8,964 of 11,608 feed
+// items, audit 2026-12-19) — exactly the surface Google/AI shopping
+// answers read, and the shop sells wholesale AND retail. Normalize at
+// serve time (the DB copy is shared with product pages and prices in it
+// would go stale if rewritten wholesale): fix the wholesale-only
+// sentence, the Bangla line, and the "ask for today's price" line (the
+// feed carries the price), then guarantee both words are present.
+export function feedDescription(product) {
+  let text = String(product.desc || product.name || '').trim();
+  text = text
+    .replace(
+      'We supply it at wholesale rates to repair shops, service centers and dealers',
+      'We supply it wholesale & retail (পাইকারি ও খুচরা) to retail customers, repair shops, service centers and dealers',
+    )
+    .replace(/Ask on WhatsApp for today's price and stock/g, 'Confirm stock and order on WhatsApp')
+    .replace(/ask on WhatsApp for today's price and stock/g, 'confirm stock and order on WhatsApp')
+    // Safe unconditionally: "পাইকারি ও খুচরা দামে" never matches, the
+    // words are not adjacent there.
+    .replace(/পাইকারি দামে/g, 'পাইকারি ও খুচরা দামে');
+  if (!/retail/i.test(text) || !text.includes('খুচরা')) {
+    text = `${text} Wholesale and retail (পাইকারি ও খুচরা) — single piece available for retail customers; wholesale rates for repair shops and dealers.`;
+  }
+  return text;
+}
+
+// g:brand is the phone brand the part fits (the product's own brand
+// field; derived from the name only when the field is empty). These are
+// replacement parts with no manufacturer GTIN/MPN anywhere in the data —
+// identifier_exists=no states that honestly instead of inventing one.
+// Shipping mirrors the configured Merchant Center rates and the product
+// page shippingDetails schema (Inside Dhaka ৳100, Outside Dhaka ৳120) so
+// feed, schema and account settings tell one story.
+function feedBrand(product) {
+  if (product.brand) return product.brand;
+  const name = String(product.name || '');
+  if (/^iphone\b/i.test(name)) return 'Apple';
+  return ALL_BRANDS.find((b) => name.toLowerCase().startsWith(`${b.toLowerCase()} `)) || null;
+}
+
 export function buildMerchantFeedXml({ products, siteUrl, generatedAt = new Date() }) {
-  // `sku` is our stock code; `brand` is the compatible PHONE brand, not the
-  // manufacturer of this replacement part. Neither proves an MPN/GTIN or
-  // manufacturer brand. Omit unknown identifiers rather than inventing them
-  // (or asserting identifier_exists=no without supplier confirmation).
   const items = products
     // g:image_link is a required field per Google's feed spec — a
     // product with no photo yet (img is '', see utils/fallbackImage.js
@@ -60,17 +97,30 @@ export function buildMerchantFeedXml({ products, siteUrl, generatedAt = new Date
     .map((p) => {
       const link = `${siteUrl}${productPath(p)}`;
       const image = p.img.startsWith('http') ? p.img : `${siteUrl}${p.img}`;
+      const brand = feedBrand(p);
       return `    <item>
       <g:id>${escapeXml(p.id)}</g:id>
       <title>${escapeXml(p.name)}</title>
-      <description>${escapeXml(p.desc || p.name)}</description>
+      <description>${escapeXml(feedDescription(p))}</description>
       <link>${escapeXml(link)}</link>
       <g:image_link>${escapeXml(image)}</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:price>${p.price.toFixed(2)} BDT</g:price>
-      <g:condition>new</g:condition>
+      <g:condition>new</g:condition>${brand ? `
+      <g:brand>${escapeXml(brand)}</g:brand>` : ''}
+      <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>${escapeXml(p.category)}</g:product_type>
       <g:google_product_category>Electronics &gt; Communications &gt; Telephony &gt; Mobile Phone Accessories</g:google_product_category>
+      <g:shipping>
+        <g:country>BD</g:country>
+        <g:service>Inside Dhaka</g:service>
+        <g:price>100.00 BDT</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>BD</g:country>
+        <g:service>Outside Dhaka</g:service>
+        <g:price>120.00 BDT</g:price>
+      </g:shipping>
     </item>`;
     })
     .join('\n');

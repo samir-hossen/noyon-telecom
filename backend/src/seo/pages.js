@@ -12,6 +12,7 @@ import { buildProductTitle, buildProductMetaDescription, buildProductH1, PART_TY
 import { normalizeQualityOptions } from '../utils/qualityOptions.js';
 import { modelSlugsFor } from '../utils/modelSlugs.js';
 import { getOrSet } from '../utils/cache.js';
+import { BLOG_SLUGS } from '../config/blogSlugs.js';
 import * as content from './content.js';
 import { partPreviewPath } from './partPhotos.js';
 
@@ -158,9 +159,34 @@ const SPA_ROUTES = new Set([
   '/admin', '/admin/login', '/cart', '/checkout', '/login', '/search',
   '/shop', '/contact', '/request-quote',
 ]);
-const SPA_PREFIXES = ['/order-confirmation/', '/invoice/', '/blog/'];
+const SPA_PREFIXES = ['/order-confirmation/', '/invoice/'];
+// Pages pre-rendered as static files under a trailing-slash URL
+// (frontend/scripts/generateStaticSeo.mjs): the slash form is canonical
+// and indexable, the no-slash form used to fall into this catch-all and
+// serve a noindex shell with the generic homepage title (audit
+// 2026-12-19). 301 the no-slash form to the slash form, like Render
+// already does for /about and /contact, so external links pass equity
+// to the real page. Blog posts follow the same rule, and an unknown
+// blog slug is a real 404 instead of a soft-404 shell.
+const SLASH_CANONICAL = new Set([
+  '/blog', '/about', '/contact',
+  '/delivery-policy', '/warranty-policy', '/refund-policy', '/privacy-policy', '/terms',
+]);
+export function spaRouteResolution(path) {
+  const clean = path.length > 1 ? path.replace(/\/+$/, '') : path;
+  if (SLASH_CANONICAL.has(clean)) {
+    return path === clean ? { status: 301, location: `${clean}/` } : { status: 200 };
+  }
+  if (clean.startsWith('/blog/')) {
+    const slug = clean.slice('/blog/'.length);
+    if (!BLOG_SLUGS.includes(slug)) return { status: 404 };
+    return path === clean ? { status: 301, location: `${clean}/` } : { status: 200 };
+  }
+  return isSpaRoute(path) ? { status: 200 } : { status: 404 };
+}
 export function isSpaRoute(path) {
   const clean = path.length > 1 ? path.replace(/\/+$/, '') : path;
+  if (clean.startsWith('/blog/')) return BLOG_SLUGS.includes(clean.slice('/blog/'.length));
   return SPA_ROUTES.has(clean) || SPA_PREFIXES.some((p) => clean.startsWith(p) && clean.length > p.length);
 }
 export function spaShellPage(path) {
@@ -268,6 +294,10 @@ async function productPage(slug) {
     name: row.name,
     description: firstParagraph(desc) || row.name,
     sku: row.sku || undefined,
+    // The phone brand this part fits (same value as the Merchant feed's
+    // g:brand) — Product rich results expect a brand; the
+    // additionalProperty below keeps the "compatible" meaning explicit.
+    brand: brandName ? { '@type': 'Brand', name: brandName } : undefined,
     additionalProperty: row.brand ? [{ '@type': 'PropertyValue', name: 'Compatible phone brand', value: row.brand }] : undefined,
     category: `Mobile Phone Parts > ${row.category}`,
     ...(images.length ? { image: images } : {}),
@@ -294,7 +324,7 @@ async function productPage(slug) {
           priceValidUntil: new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10),
           itemCondition: 'https://schema.org/NewCondition',
           eligibleQuantity: { '@type': 'QuantitativeValue', minValue: row.moq || 1 },
-          // Matches the refund policy (noyontelecom.com/refund-policy):
+          // Matches the refund policy (noyontelecom.com/refund-policy/):
           // 7-day testing warranty, return unused/uninstalled parts within
           // 7 days by mail, return shipping is the customer's unless the
           // store made the error.
@@ -305,7 +335,7 @@ async function productPage(slug) {
             merchantReturnDays: 7,
             returnMethod: 'https://schema.org/ReturnByMail',
             returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
-            returnPolicyUrl: absoluteUrl('/refund-policy'),
+            returnPolicyUrl: absoluteUrl('/refund-policy/'),
           },
           // Matches Merchant Center shipping (Inside Dhaka 100 BDT,
           // Outside Dhaka 120 BDT, 2–3 business days, order cut-off 2 PM).

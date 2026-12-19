@@ -5,6 +5,7 @@ import { getActiveCategories, getActiveBrands, getActiveBrandCategoryPairs, stor
 import { ALL_CATEGORIES, ALL_BRANDS } from './products.routes.js';
 import { productPath, slugify } from '../utils/slug.js';
 import { isDisabledCategory, DISABLED_CATEGORIES_LOWER } from '../config/catalog.js';
+import { BLOG_SLUGS } from '../config/blogSlugs.js';
 
 const router = Router();
 
@@ -71,48 +72,8 @@ ${maps.map((m) => `  <sitemap>
 // added/retired — exactly the "static sitemap that goes outdated" problem.
 // Pure and DB-free (categories/brands passed in) so it's unit-testable
 // without a database — see sitemap.routes.test.js.
-// Kept in sync by hand with frontend/src/content/blogPosts.js — the
-// frontend and backend are separate deployable packages (no shared import
-// between them), and this list only changes when a new guide is published,
-// which is rare enough that a manual mirror here is simpler than wiring up
-// a build-time sync for it.
-// The battery guide ('original-vs-copy-battery-chenar-upay') is left out on
-// purpose while the battery section is OFF — no battery URLs in the sitemap.
 // Bump when static pages/guides/templates change so crawlers recrawl them.
 const STATIC_CONTENT_LASTMOD = '2026-12-19T00:00:00.000Z';
-
-const BLOG_SLUGS = [
-  'oled-vs-lcd-display-kena-guide',
-  'charging-port-noshto-hoyar-karon',
-  'mobile-servicing-business-suru-korte-parts-stock',
-  'paikari-mobile-parts-kenar-age-7-bishoy',
-  'charging-logic-board-kenar-guide',
-  'mobile-back-glass-model-color-guide',
-  'loudspeaker-vs-ear-speaker-difference',
-  'original-vs-copy-display-chenar-upay',
-  'iphone-samsung-display-dam-guide',
-  'display-laganor-por-touch-alo-somossha',
-  'gulistan-theke-paikari-mobile-parts-kena-delivery-guide',
-  'ek-pis-display-parts-khucra-kena-guide',
-  'delivery-warranty-return-guide',
-  'brand-onujayi-mobile-display-dam-guide',
-  'charging-logic-charging-port-dam-guide',
-  'mobile-camera-dam-guide',
-  'mobile-back-glass-dam-guide',
-  'mobile-speaker-flex-dam-guide',
-  'mobile-middle-frame-dam-guide',
-  'mobile-sim-tray-logic-board-dam-guide',
-  'samsung-display-dam-guide',
-  'xiaomi-display-dam-guide',
-  'vivo-display-dam-guide',
-  'oppo-display-dam-guide',
-  'realme-display-dam-guide',
-  'infinix-display-dam-guide',
-  'tecno-display-dam-guide',
-  'iphone-display-dam-guide',
-  'honor-display-dam-guide',
-  'motorola-display-dam-guide',
-];
 
 export function buildPagesSitemapXml({ siteUrl, categories: allCategories, brands, brandCategoryPairs: allPairs = [], lastmod = {} }) {
   // Switched-off categories (Battery) never go in, whatever the caller passes.

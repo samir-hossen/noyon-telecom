@@ -49,6 +49,7 @@ export default function BlogPost() {
               '@id': `${origin}/blog/${post.slug}/#article`,
               headline: post.title,
               description: post.metaDescription,
+              image: post.image || `${origin}/logo-full.png`,
               inLanguage: 'bn-BD',
               datePublished: post.publishedDate,
               dateModified: post.updatedDate || post.publishedDate,

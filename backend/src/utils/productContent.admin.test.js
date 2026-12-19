@@ -11,7 +11,7 @@ test('partOfProduct: the part from the name first, else the category', () => {
 test('describeNewProduct: the English template with the one Bangla line', () => {
   const d = describeNewProduct({ name: 'Samsung Galaxy A15 Display', category: 'Display' });
   assert.match(d, /^The Samsung Galaxy A15 Display is a complete replacement display/);
-  assert.match(d, /Samsung Galaxy A15 এর ডিসপ্লে পাইকারি দামে/);
+  assert.match(d, /Samsung Galaxy A15 এর ডিসপ্লে পাইকারি ও খুচরা দামে/);
   assert.match(describeNewProduct({ name: 'Charger Cable', category: 'Accessories' }), /^Charger Cable — wholesale/);
 });
 

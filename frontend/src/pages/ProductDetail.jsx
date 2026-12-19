@@ -274,6 +274,7 @@ export default function ProductDetail() {
                   description: String(product.desc || '').split(/\n\s*\n/)[0] || product.name,
                   ...(productImages.length ? { image: productImages.map((img) => resolveImg(img)) } : {}),
                   sku: product.sku || undefined,
+                  brand: product.brand ? { '@type': 'Brand', name: product.brand } : undefined,
                   additionalProperty: product.brand ? [{ '@type': 'PropertyValue', name: 'Compatible phone brand', value: product.brand }] : undefined,
                   category: `Mobile Phone Parts > ${product.category}`,
                   offers: {
@@ -298,7 +299,7 @@ export default function ProductDetail() {
                       minValue: product.moq || 1,
                       unitCode: 'C62',
                     },
-                    // Matches the refund policy (noyontelecom.com/refund-policy):
+                    // Matches the refund policy (noyontelecom.com/refund-policy/):
                     // 7-day testing warranty, return unused/uninstalled parts
                     // within 7 days by mail, return shipping is the customer's
                     // unless the store made the error.
@@ -309,7 +310,7 @@ export default function ProductDetail() {
                       merchantReturnDays: 7,
                       returnMethod: 'https://schema.org/ReturnByMail',
                       returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
-                      returnPolicyUrl: 'https://noyontelecom.com/refund-policy',
+                      returnPolicyUrl: 'https://noyontelecom.com/refund-policy/',
                     },
                     // Matches Merchant Center shipping (Inside Dhaka 100 BDT,
                     // Outside Dhaka 120 BDT, 2–3 business days, order cut-off

@@ -325,7 +325,7 @@ export function buildProductDescription({ name, partKey, modelLabel, models = []
     `We supply it wholesale & retail to retail customers, repair shops, service centers and dealers across Bangladesh — orders from ${moq} ${pieces}, with better rates for bulk quantities. Pre-tested before dispatch and covered by a 7-day testing warranty. Delivery within 24–48 hours in Dhaka and by courier across Bangladesh. Ask on WhatsApp for today's price and stock.`,
   ];
   if (models.length > 1) paragraphs.push(`Fits: ${models.join(', ')}.`);
-  paragraphs.push(`${modelLabel} এর ${part.bn} পাইকারি দামে — টেস্ট করা, ৭ দিনের ওয়ারেন্টি; দাম জানতে WhatsApp করুন।`);
+  paragraphs.push(`${modelLabel} এর ${part.bn} পাইকারি ও খুচরা দামে — টেস্ট করা, ৭ দিনের ওয়ারেন্টি; দাম জানতে WhatsApp করুন।`);
   return paragraphs.join('\n\n');
 }
 
