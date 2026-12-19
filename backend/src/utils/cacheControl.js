@@ -25,6 +25,6 @@ export function setProductCacheControl(req, res) {
   if (req.user) {
     res.set('Cache-Control', 'no-store');
   } else {
-    res.set('Cache-Control', 'public, max-age=30, s-maxage=60, stale-while-revalidate=300, stale-if-error=86400');
+    res.set('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600, stale-if-error=86400');
   }
 }
