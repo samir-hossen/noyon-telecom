@@ -4,7 +4,7 @@
 // Used by the server-rendered HTML (routes/seo.routes.js → seo/html.js) and,
 // as JSON, by the storefront (GET /api/seo/page), so both show the same text.
 import prisma from '../prismaClient.js';
-import { ALL_CATEGORIES, ALL_BRANDS, isDisabledCategory, findDisabledCategory, DISABLED_CATEGORIES_LOWER } from '../config/catalog.js';
+import { ALL_CATEGORIES, ALL_BRANDS, isDisabledCategory, findDisabledCategory, DISABLED_CATEGORIES_LOWER, brandDbValues } from '../config/catalog.js';
 import { slugify, productPath } from '../utils/slug.js';
 import { buildProductWhere, buildProductOrderBy, storefrontWhere } from '../utils/productQuery.js';
 import { isPricePublished } from '../utils/serialize.js';
@@ -28,6 +28,8 @@ export function categoryFromSlug(slug) {
 }
 
 export function brandFromSlug(slug) {
+  // 'google' is the DB spelling's slug; canonical brand is Google Pixel.
+  if (slug === 'google') return 'Google Pixel';
   return ALL_BRANDS.find((b) => slugify(b) === slug) || null;
 }
 
@@ -406,7 +408,7 @@ async function categoriesForBrand(brand) {
   const rows = await prisma.$queryRaw`
     SELECT cat AS name, count(*)::int AS count
     FROM "Product", jsonb_array_elements_text(categories) cat
-    WHERE published = true AND brand = ${brand}
+    WHERE published = true AND brand = ANY(${brandDbValues(brand)})
       AND NOT EXISTS (SELECT 1 FROM jsonb_array_elements_text(categories) c WHERE lower(c) = ANY(${DISABLED_CATEGORIES_LOWER}))
     GROUP BY cat ORDER BY count DESC`;
   return rows.filter((r) => ALL_CATEGORIES.includes(r.name) && !isDisabledCategory(r.name));
@@ -424,10 +426,10 @@ async function brandDisplayInfo(brand) {
     prisma.$queryRaw`
       SELECT
         EXISTS(SELECT 1 FROM "Product" p, jsonb_array_elements(p."qualityOptions") o
-          WHERE p.published = true AND p.brand = ${brand} AND p.categories @> ${JSON.stringify(['Display'])}::jsonb
+          WHERE p.published = true AND p.brand = ANY(${brandDbValues(brand)}) AND p.categories @> ${JSON.stringify(['Display'])}::jsonb
             AND lower(o->>'label') = 'ips') AS "hasLcd",
         EXISTS(SELECT 1 FROM "Product" p, jsonb_array_elements(p."qualityOptions") o
-          WHERE p.published = true AND p.brand = ${brand} AND p.categories @> ${JSON.stringify(['Display'])}::jsonb
+          WHERE p.published = true AND p.brand = ANY(${brandDbValues(brand)}) AND p.categories @> ${JSON.stringify(['Display'])}::jsonb
             AND lower(o->>'label') = 'original') AS "hasOriginal"`,
   ]);
   if (!cheapest) return null;
@@ -481,10 +483,10 @@ async function modelsForBrand(brand, category = null) {
   const rows = category
     ? await prisma.$queryRaw`
       SELECT "modelSlugs", "compatibleModels" FROM "Product"
-      WHERE published = true AND brand = ${brand} AND categories @> ${JSON.stringify([category])}::jsonb`
+      WHERE published = true AND brand = ANY(${brandDbValues(brand)}) AND categories @> ${JSON.stringify([category])}::jsonb`
     : await prisma.$queryRaw`
       SELECT "modelSlugs", "compatibleModels" FROM "Product"
-      WHERE published = true AND brand = ${brand}`;
+      WHERE published = true AND brand = ANY(${brandDbValues(brand)})`;
   return aggregateModels(rows);
 }
 
@@ -547,7 +549,7 @@ async function categoryPage(slug, page) {
 async function brandPage(brandSlug, page) {
   const brand = brandFromSlug(brandSlug);
   if (!brand) return notFoundPage();
-  const path = `/brand/${brandSlug}`;
+  const path = `/brand/${slugify(brand)}`;
   const where = buildProductWhere({ brand, status: 'published', storefront: true });
   const [list, categories, models, display] = await Promise.all([
     listProducts(where, page),
@@ -572,7 +574,7 @@ async function brandPage(brandSlug, page) {
     intro: content.brandIntro(brand, categories, models.length, display ? { ...display, sampleModels: displaySamples } : null),
     faq,
     breadcrumb: crumbs,
-    categories: categories.map((c) => ({ ...c, path: `/brand/${brandSlug}/${slugify(c.name)}` })),
+    categories: categories.map((c) => ({ ...c, path: `/brand/${slugify(brand)}/${slugify(c.name)}` })),
     models: models.slice(0, 120).map((m) => ({ ...m, path: `/model/${m.slug}` })),
     guides: content.brandGuides(brand),
     ...list,
@@ -588,7 +590,7 @@ async function brandCategoryPage(brandSlug, categorySlug, page) {
   const category = categoryFromSlug(categorySlug);
   if (!brand || !category) return notFoundPage();
   if (isDisabledCategory(category)) return { status: 301, location: `/brand/${brandSlug}` };
-  const path = `/brand/${brandSlug}/${categorySlug}`;
+  const path = `/brand/${slugify(brand)}/${categorySlug}`;
   const where = buildProductWhere({ brand, category, status: 'published', storefront: true });
   const isDisplay = slugify(category) === 'display';
   const [list, models, display] = await Promise.all([
@@ -601,7 +603,7 @@ async function brandCategoryPage(brandSlug, categorySlug, page) {
   if (list.total === 0 || page > list.totalPages) return notFoundPage();
   const head = content.brandCategoryHead(brand, category, list.total, page, display);
   const faq = content.categoryFaq(category, [brand], display, brand);
-  const crumbs = [{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }, { name: brand, path: `/brand/${brandSlug}` }, { name: `${brand} ${category}`, path }];
+  const crumbs = [{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }, { name: brand, path: `/brand/${slugify(brand)}` }, { name: `${brand} ${category}`, path }];
   return {
     status: 200,
     kind: 'brand-category',

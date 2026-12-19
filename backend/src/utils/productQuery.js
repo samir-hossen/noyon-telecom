@@ -5,7 +5,7 @@
 // spinning up a database. Both routes previously duplicated this logic
 // almost verbatim; this also removes that duplication.
 
-import { notInDisabledCategories, DISABLED_CATEGORIES_LOWER, isDisabledCategory } from '../config/catalog.js';
+import { notInDisabledCategories, DISABLED_CATEGORIES_LOWER, isDisabledCategory, brandDbValues, canonicalBrandName } from '../config/catalog.js';
 import { normalizeQualityOptions, hasQualityOptions } from './qualityOptions.js';
 
 const MAX_LIMIT = 200;
@@ -34,7 +34,8 @@ export function buildProductWhere({ category, brand, search, status, priceStatus
 
   const br = (brand || '').toString();
   if (br && br !== 'All') {
-    where.brand = br;
+    const values = brandDbValues(br);
+    where.brand = values.length > 1 ? { in: values } : br;
   }
 
   const q = (search || '').toString().trim();
@@ -194,7 +195,7 @@ export async function getActiveBrands(prisma, allBrands) {
       AND NOT EXISTS (SELECT 1 FROM jsonb_array_elements_text(categories) c WHERE lower(c) = ANY(${DISABLED_CATEGORIES_LOWER}))
   `;
   const active = new Set(rows.map((r) => r.brand));
-  return allBrands.filter((b) => active.has(b));
+  return allBrands.filter((b) => brandDbValues(b).some((v) => active.has(v)));
 }
 
 // Every real (brand, category) combination with at least one published
@@ -209,7 +210,10 @@ export async function getActiveBrandCategoryPairs(prisma) {
     WHERE published = true AND brand IS NOT NULL
       AND NOT EXISTS (SELECT 1 FROM jsonb_array_elements_text(categories) c WHERE lower(c) = ANY(${DISABLED_CATEGORIES_LOWER}))
   `;
-  return rows.map((r) => ({ brand: r.brand, category: r.category }));
+  const seen = new Set();
+  return rows
+    .map((r) => ({ brand: canonicalBrandName(r.brand), category: r.category }))
+    .filter((r) => { const k = `${r.brand}|${r.category}`; if (seen.has(k)) return false; seen.add(k); return true; });
 }
 
 export { MAX_LIMIT };

@@ -164,7 +164,7 @@ export function buildProductsSitemapXml({ siteUrl, products }) {
     const image = p.img
       ? `\n    <image:image>\n      <image:loc>${escapeXml(p.img)}</image:loc>\n      <image:title>${escapeXml(p.name)}</image:title>\n    </image:image>`
       : '';
-    return `  <url>\n    <loc>${escapeXml(`${siteUrl}${productPath(p)}`)}</loc>\n    <lastmod>${new Date(p.updatedAt || p.createdAt).toISOString()}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.6</priority>${image}\n  </url>`;
+    return `  <url>\n    <loc>${escapeXml(`${siteUrl}${productPath(p)}`)}</loc>\n    <lastmod>${new Date(p.updatedAt || p.createdAt).toISOString()}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${p.priceStatus === 'published' ? '0.7' : '0.4'}</priority>${image}\n  </url>`;
   }).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls}\n</urlset>`;
 }
@@ -231,7 +231,7 @@ router.get('/sitemap-products.xml', async (req, res, next) => {
     // so a newly-added product's URL doesn't wait out the TTL to appear.
     res.set('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400');
     const xml = await getOrSet('sitemap:products-xml', 3600, async () => {
-      const products = await prisma.product.findMany({ where: storefrontWhere(), select: { id: true, slug: true, name: true, img: true, updatedAt: true, createdAt: true } });
+      const products = await prisma.product.findMany({ where: storefrontWhere(), select: { id: true, slug: true, name: true, img: true, priceStatus: true, updatedAt: true, createdAt: true } });
       return buildProductsSitemapXml({ siteUrl: SITE_URL, products });
     });
 
@@ -260,7 +260,7 @@ router.get('/sitemap-models.xml', async (req, res, next) => {
     <loc>${SITE_URL}/model/${escapeXml(r.slug)}</loc>
     <lastmod>${new Date(r.at).toISOString()}</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
+    <priority>${r.n >= 10 ? '0.7' : '0.5'}</priority>
   </url>`
         )
         .join('\n');
