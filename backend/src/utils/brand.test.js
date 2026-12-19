@@ -15,6 +15,13 @@ describe('detectBrandFromText', () => {
     assert.equal(detectBrandFromText('Pixel 6 Back Glass'), 'Google');
   });
 
+  test('matches HTC, BlackBerry, Nothing and iQOO (brand pages 404ed without them)', () => {
+    assert.equal(detectBrandFromText('HTC Desire 12 Back Glass'), 'HTC');
+    assert.equal(detectBrandFromText('BlackBerry Priv Display'), 'BlackBerry');
+    assert.equal(detectBrandFromText('Nothing Phone 4a Pro Back Glass'), 'Nothing');
+    assert.equal(detectBrandFromText('iQOO Z9x Display'), 'iQOO');
+  });
+
   test('is case-insensitive and matches whole words only', () => {
     assert.equal(detectBrandFromText('samsung a12 display'), 'Samsung');
     // "Lava" must not false-match inside an unrelated longer word.

@@ -18,7 +18,7 @@ import { detectBrandFromText } from './utils/brand.js';
 
 export async function backfillProductBrands() {
   const candidates = await prisma.product.findMany({
-    where: { brand: null },
+    where: { OR: [{ brand: null }, { brand: '' }] },
     select: { id: true, name: true },
   });
 
@@ -29,7 +29,7 @@ export async function backfillProductBrands() {
     // Raw SQL rather than prisma.product.update() — see backfillProductSlugs.js
     // for why: Prisma's `@updatedAt` would otherwise bump `updatedAt` to "now"
     // on every backfilled row, corrupting the sitemap's lastmod signal.
-    await prisma.$executeRaw`UPDATE "Product" SET "brand" = ${brand} WHERE "id" = ${p.id}`;
+    await prisma.$executeRaw`UPDATE "Product" SET "brand" = ${brand} WHERE "id" = ${p.id} AND ("brand" IS NULL OR "brand" = '')`;
     fixed += 1;
   }
 
