@@ -139,3 +139,16 @@ import('./restoreProductImages.js')
     if (restored > 0) console.log(`Boot: restored ${restored} product image(s).`);
   })
   .catch((err) => console.error('Boot: restoreProductImages failed (non-fatal):', err.message));
+
+// Owner-export restore 2026-12-19 (quality grade prices, SKU, dealer/bulk,
+// compareAt, warranty, compatibility lost in the rescue rebuild). Only
+// fills empty/default fields by slug; never overwrites price/published/
+// desc/img; no-op once applied and on the real Neon catalog.
+import('./importOwnerRestore.js')
+  .then(({ importOwnerRestore }) => importOwnerRestore())
+  .then((stats) => {
+    if (stats.updated > 0) {
+      console.log(`Boot: owner-restore updated ${stats.updated} product(s), ${stats.quality} with quality grade prices.`);
+    }
+  })
+  .catch((err) => console.error('Boot: importOwnerRestore failed (non-fatal):', err.message));
