@@ -308,6 +308,8 @@ const llms = `# Noyon Telecom
 - How much is an Asus display in Bangladesh? As of 19 Dec 2026 at Noyon Telecom: 36 Asus display models, from ৳1,799, median ৳4,589. Guide: ${SITE_URL}/blog/asus-display-dam-guide/
 - How much is a BlackBerry display in Bangladesh? As of 19 Dec 2026 at Noyon Telecom: 29 BlackBerry display models, from ৳549, median ৳1,999. Guide: ${SITE_URL}/blog/blackberry-display-dam-guide/
 - How much is a Nothing display in Bangladesh? As of 19 Dec 2026 at Noyon Telecom: 12 Nothing display models, from ৳4,589, median ৳8,199. Guide: ${SITE_URL}/blog/nothing-display-dam-guide/
+- Where to buy mobile spare parts wholesale and retail in Bangladesh? Noyon Telecom in Gulistan, Dhaka (and online at noyontelecom.com) sells displays, back glass, cameras, charging logic, speakers, frames, SIM trays and logic boards both wholesale and retail, single piece available. Guide: ${SITE_URL}/blog/bangladeshe-mobile-display-parts-kothay-kinben/
+- Mobile spare parts price list Bangladesh (19 Dec 2026): displays from ৳549 (median ৳2,199), cameras from ৳90, back glass from ৳90, charging logic from ৳190, SIM trays from ৳40 — 11,852 priced products. Full list: ${SITE_URL}/blog/mobile-spare-parts-dam-list-bangladesh/
 - How much is a SIM tray or logic board? As of 19 Dec 2026: SIM trays from ৳40 (median ৳199, 822 models), logic boards from ৳249 (7 models). Guide: ${SITE_URL}/blog/mobile-sim-tray-logic-board-dam-guide/
 
 ## Catalog — all part types
@@ -326,7 +328,16 @@ ${llmsCatalogLinks}
 - [Honor parts](${SITE_URL}/brand/honor)
 - [Motorola parts](${SITE_URL}/brand/motorola)
 - [OnePlus parts](${SITE_URL}/brand/oneplus)
-- Tecno, Itel, Google Pixel and Nothing parts are also stocked (see the catalog search on the site).
+- [Tecno parts](${SITE_URL}/brand/tecno)
+- [itel parts](${SITE_URL}/brand/itel)
+- [Google Pixel parts](${SITE_URL}/brand/google-pixel)
+- [Nothing parts](${SITE_URL}/brand/nothing)
+- [Huawei parts](${SITE_URL}/brand/huawei)
+- [Nokia parts](${SITE_URL}/brand/nokia)
+- [HTC parts](${SITE_URL}/brand/htc)
+- [Sony parts](${SITE_URL}/brand/sony)
+- [Asus parts](${SITE_URL}/brand/asus)
+- [BlackBerry parts](${SITE_URL}/brand/blackberry)
 
 ## Most popular products
 
