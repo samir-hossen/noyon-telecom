@@ -172,8 +172,20 @@ const SLASH_CANONICAL = new Set([
   '/blog', '/about', '/contact',
   '/delivery-policy', '/warranty-policy', '/refund-policy', '/privacy-policy', '/terms',
 ]);
+// Dead guide URLs Google still has discovered (Search Console 2026-12-24:
+// three 404 blog slugs, likely from an earlier template/campaign). 301 each
+// to the closest real guide instead of leaving a 404; the shop sells parts,
+// not phones, so iPhone-price guides land on the iPhone display guide.
+const LEGACY_BLOG_REDIRECTS = {
+  'best-mobile-phone-shop-in-bangladesh-guide-2026': '/blog/bangladeshe-mobile-display-parts-kothay-kinben/',
+  'iphone-price-in-bangladesh-guide-2026': '/blog/iphone-display-dam-guide/',
+  'iphone-18-pro-max-price-in-bangladesh-guide-2026': '/blog/iphone-display-dam-guide/',
+};
 export function spaRouteResolution(path) {
   const clean = path.length > 1 ? path.replace(/\/+$/, '') : path;
+  if (clean.startsWith('/blog/') && LEGACY_BLOG_REDIRECTS[clean.slice('/blog/'.length)]) {
+    return { status: 301, location: LEGACY_BLOG_REDIRECTS[clean.slice('/blog/'.length)] };
+  }
   if (SLASH_CANONICAL.has(clean)) {
     return path === clean ? { status: 301, location: `${clean}/` } : { status: 200 };
   }
@@ -300,7 +312,11 @@ async function productPage(slug) {
     brand: brandName ? { '@type': 'Brand', name: brandName } : undefined,
     additionalProperty: row.brand ? [{ '@type': 'PropertyValue', name: 'Compatible phone brand', value: row.brand }] : undefined,
     category: `Mobile Phone Parts > ${row.category}`,
-    ...(images.length ? { image: images } : {}),
+    // Imageless priced products shipped Product schema with no image ->
+    // Search Console merchant-listing "missing image" invalids (31 on
+    // 2026-12-24). Fall back to the same part-type preview already used
+    // as og:image so schema and preview agree.
+    image: images.length ? images : [absoluteUrl(partPreviewPath(row.category, row.name, row.slug))],
     // Only a price the owner has published — never a draft, never ৳0.
     // Several grades: one AggregateOffer from the cheapest to the dearest.
     ...(published
