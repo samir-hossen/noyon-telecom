@@ -1472,6 +1472,8 @@ const blogPosts = [
       ] },
       { type: 'h2', text: 'কীভাবে কিনবেন' },
       { type: 'p', text: 'ওয়েবসাইটে মডেল দিয়ে খুঁজে সরাসরি অর্ডার করুন (ক্যাশ অন ডেলিভারি আছে), অথবা WhatsApp-এ মডেল জানান। দোকান: ৪/১৮১ (৫ম তলা), গুলিস্তান শপিং কমপ্লেক্স, ঢাকা ১০০০ — শনিবার থেকে বৃহস্পতিবার সকাল ৯টা থেকে রাত ৮টা। ঢাকার ভেতরে ডেলিভারি ২৪-৪৮ ঘণ্টা, বাইরে ২-৪ কর্মদিবস। প্রতিটা পার্টস টেস্ট করা, ৭ দিনের টেস্টিং ওয়ারেন্টি।' },
+      { type: 'h2', text: 'বানান ভুল হলেও খুঁজে পাবেন' },
+      { type: 'p', text: 'অনেকে disple, disply, kraun LCD (Crown LCD), backshell/backsel (ব্যাক গ্লাস), camara, spekar, paikari/khucra — এভাবে লিখে খোঁজেন। Noyon Telecom-এর সার্চে এই বানানগুলোও কাজ করে: যেমন “kraun y20”, “disple samsang a15”, “backsel y20” লিখলেও ঠিক পার্টসটাই আসবে। দোকানের নাম নয়ন টেলিকম (Noyon Telicom/Telecome লিখলেও একই দোকান), গুলিস্তান, ঢাকা — পাইকারি ও খুচরা দুটোই।' },
       { type: 'h2', text: 'English summary' },
       { type: 'p', text: 'Mobile spare-part prices in Bangladesh at Noyon Telecom (19 Dec 2026, 11,852 priced products): displays from ৳549 (median ৳2,199, 2,473 models), cameras from ৳90 (median ৳799), back glass from ৳90 (median ৳390), speakers from ৳90, middle frames from ৳249, charging logic from ৳190, SIM trays from ৳40. Wholesale and retail; single piece available; cash on delivery; 7-day testing warranty.' },
     ],
