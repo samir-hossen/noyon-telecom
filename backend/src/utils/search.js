@@ -46,10 +46,10 @@ const SEARCH_PHRASE_ALIASES = [
   // Market terms customers actually type (Messenger, Dec 2026): Crown is
   // the display grade they ask for by name, backshell is the back glass,
   // and "not 10" is Redmi Note 10 with the e dropped.
-  [/\b(?:crown|kraun|craun|krown)\s+(?:lcd|display|disple|disply)?\b/gi, 'display'],
+  [/\b(?:crown|kraun|craun|krown)(?:\s+(?:lcd|display|disple|disply))?\b/gi, 'display'],
   [/\bback\s*shell\b/gi, 'back glass'],
   [/\bnot\s+(\d)/gi, 'note $1'],
-  [/ক্রাউন\s*(?:এলসিডি|ডিসপ্লে)?/gu, 'display'],
+  [/ক্রাউন(?:\s*(?:এলসিডি|ডিসপ্লে))?/gu, 'display'],
   [/ব্যাকশেল/gu, 'back glass'],
 ];
 
