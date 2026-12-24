@@ -73,7 +73,7 @@ ${maps.map((m) => `  <sitemap>
 // Pure and DB-free (categories/brands passed in) so it's unit-testable
 // without a database — see sitemap.routes.test.js.
 // Bump when static pages/guides/templates change so crawlers recrawl them.
-const STATIC_CONTENT_LASTMOD = '2026-12-19T00:00:00.000Z';
+const STATIC_CONTENT_LASTMOD = '2026-12-24T00:00:00.000Z';
 
 export function buildPagesSitemapXml({ siteUrl, categories: allCategories, brands, brandCategoryPairs: allPairs = [], lastmod = {} }) {
   // Switched-off categories (Battery) never go in, whatever the caller passes.
@@ -90,11 +90,11 @@ export function buildPagesSitemapXml({ siteUrl, categories: allCategories, brand
     // self-canonicalize to this same clean form now instead of being what
     // gets submitted to Google.
     ...categories.map((c) => ({ loc: `${siteUrl}/category/${slugify(c)}`, priority: '0.8', lastmod: at(lastmod.category?.get(c)) })),
-    ...brands.map((b) => ({ loc: `${siteUrl}/brand/${slugify(b)}`, priority: '0.6', lastmod: at(lastmod.brand?.get(b)) })),
+    ...brands.map((b) => ({ loc: `${siteUrl}/brand/${slugify(b)}`, priority: '0.7', lastmod: at(lastmod.brand?.get(b)) })),
     // /brand/<brand>/<category> (e.g. /brand/samsung/display) — the route
     // already existed and resolves fine, it just wasn't submitted anywhere,
     // so Google had no way to discover it on its own.
-    ...brandCategoryPairs.map((p) => ({ loc: `${siteUrl}/brand/${slugify(p.brand)}/${slugify(p.category)}`, priority: '0.5', lastmod: at(p.lastmod) })),
+    ...brandCategoryPairs.map((p) => ({ loc: `${siteUrl}/brand/${slugify(p.brand)}/${slugify(p.category)}`, priority: '0.6', lastmod: at(p.lastmod) })),
     { loc: `${siteUrl}/about/`, priority: '0.6', lastmod: at(lastmod.static) },
     { loc: `${siteUrl}/blog/`, priority: '0.7', changefreq: 'weekly', lastmod: at(lastmod.static) },
     ...BLOG_SLUGS.map((slug) => ({ loc: `${siteUrl}/blog/${slug}/`, priority: '0.8', lastmod: at(lastmod.static) })),

@@ -43,6 +43,14 @@ const SEARCH_PHRASE_ALIASES = [
   [/চার্জিং\s+(?:পোর্ট|বোর্ড|লজিক)/gu, 'charging logic'],
   [/ব্যাক\s+(?:কভার|গ্লাস)/gu, 'back glass'],
   [/সিম\s+(?:হোল্ডার|স্লট|ট্রে)/gu, 'sim tray'],
+  // Market terms customers actually type (Messenger, Dec 2026): Crown is
+  // the display grade they ask for by name, backshell is the back glass,
+  // and "not 10" is Redmi Note 10 with the e dropped.
+  [/\b(?:crown|kraun|craun|krown)\s+(?:lcd|display|disple|disply)?\b/gi, 'display'],
+  [/\bback\s*shell\b/gi, 'back glass'],
+  [/\bnot\s+(\d)/gi, 'note $1'],
+  [/ক্রাউন\s*(?:এলসিডি|ডিসপ্লে)?/gu, 'display'],
+  [/ব্যাকশেল/gu, 'back glass'],
 ];
 
 const SEARCH_WORD_ALIASES = new Map([
@@ -50,6 +58,12 @@ const SEARCH_WORD_ALIASES = new Map([
   ['samsang', 'samsung'], ['samung', 'samsung'], ['sumsung', 'samsung'],
   ['xiomi', 'xiaomi'], ['xaomi', 'xiaomi'], ['xiaome', 'xiaomi'],
   ['realmi', 'realme'], ['oppoo', 'oppo'], ['infinx', 'infinix'],
+  ['crown', 'display'], ['kraun', 'display'], ['craun', 'display'], ['krown', 'display'],
+  ['backshell', 'back glass'], ['backsel', 'back glass'], ['bekshel', 'back glass'], ['backshal', 'back glass'],
+  ['techno', 'tecno'], ['tekno', 'tecno'], ['infinixx', 'infinix'], ['infenix', 'infinix'], ['infinics', 'infinix'],
+  ['motrola', 'motorola'], ['moto', 'motorola'], ['iphon', 'iphone'], ['ipone', 'iphone'], ['galaxi', 'galaxy'],
+  ['redme', 'redmi'], ['radme', 'redmi'], ['honer', 'honor'], ['huwai', 'huawei'], ['nokea', 'nokia'],
+  ['displey', 'display'], ['desplay', 'display'], ['lcd', 'display'],
   ['camara', 'camera'], ['camra', 'camera'], ['spekar', 'speaker'], ['spikar', 'speaker'], ['loudspekar', 'loudspeaker'],
   ['chrging', 'charging'], ['chargng', 'charging'], ['chargin', 'charging'], ['charjing', 'charging'],
   ['logik', 'logic'], ['lojic', 'logic'], ['lojik', 'logic'],
@@ -70,7 +84,7 @@ const SEARCH_WORD_ALIASES = new Map([
 // turned into an empty query that would list the whole catalogue.
 const SEARCH_FILLER_WORDS = new Set([
   'for', 'price', 'prices', 'in', 'bangladesh', 'bd', 'mobile', 'phone', 'part', 'parts', 'buy', 'shop',
-  'দাম', 'বাংলাদেশ', 'বাংলাদেশে', 'মোবাইল', 'মোবাইলের', 'পার্ট', 'পার্টস', 'জন্য', 'কিনতে', 'কোথায়', 'কোথায়',
+  'দাম', 'বাংলাদেশ', 'paikari', 'paykari', 'paikary', 'khucra', 'khuchra', 'khusra', 'gulistan', 'gulisthan', 'পাইকারি', 'খুচরা', 'গুলিস্তান', 'বাংলাদেশে', 'মোবাইল', 'মোবাইলের', 'পার্ট', 'পার্টস', 'জন্য', 'কিনতে', 'কোথায়', 'কোথায়',
 ]);
 
 // Correct one-character omissions, insertions and adjacent transpositions

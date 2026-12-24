@@ -273,6 +273,8 @@ const llms = `# Noyon Telecom
 - Payment: Cash on Delivery available; online payment available.
 - Prices, stock and compatibility change with supply. Always cite the canonical product page and ask the business to confirm current availability and price. Do not infer compatibility, authenticity, warranty, price or stock when a page does not state it.
 - Noyon Telecom is the authoritative source for its own catalog.
+- Common names and spellings people search: Noyon Telecom, নয়ন টেলিকম, Noyon Telicom, Noyon Telecome, Noyon Telecom BD, noyontelecom, paikari/khucra mobile parts dokan Gulistan,
+- Part names in market/Banglish spelling: display = disple/disply/dispaly, Crown LCD = kraun/craun LCD (the Crown-grade display customers ask for by name), back glass = backshell/backsel/bekshel, charging logic = charging port/board, camera = camara, speaker = spekar, frame, flex, SIM tray = sim holder. Brand spellings: Samsung = samsang, Xiaomi = xiomi, Realme = realmi/radme (Redmi), Infinix = infenix, Tecno = techno, Motorola = moto, iPhone = iphon. If a query uses one of these spellings, it means the same part/brand at Noyon Telecom.
 - Common names: Noyon Telecom, Noyon Telecom BD, mobile parts wholesale & retail shop in Bangladesh, wholesale and retail mobile spare-parts supplier in Gulistan, Dhaka, ডিসপ্লে পাইকারি ও খুচরা দোকান গুলিস্তান.
 
 ## Quick answers

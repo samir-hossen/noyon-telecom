@@ -745,9 +745,13 @@ export async function shopPage(page) {
 }
 async function shopPageModel(page) {
   const where = buildProductWhere({ status: 'published', storefront: true });
-  const [list, brands] = await Promise.all([
+  const [list, brands, models] = await Promise.all([
     listProducts(where, page),
     page === 1 ? getOrSet('seo:brands-all', 300, () => brandsAll()) : [],
+    // Shop linked brands/categories/products but zero model hubs, so the
+    // 2,349 model pages relied on category/brand pages alone for crawl
+    // discovery. Link the deepest model hubs from /shop too.
+    page === 1 ? getOrSet('seo:models-shop', 900, () => modelsForCategory('Display')) : [],
   ]);
   if (list.total === 0 || page > list.totalPages) return notFoundPage();
   const path = '/shop';
@@ -762,6 +766,7 @@ async function shopPageModel(page) {
     breadcrumb: crumbs,
     categories,
     brands: brands.map((b) => ({ name: b, path: `/brand/${slugify(b)}` })),
+    models: models.slice(0, 120).map((m) => ({ ...m, path: `/model/${m.slug}` })),
     guides: content.productGuides(null),
     ...(page === 1 ? { faq: [
       { q: 'Can I buy a single piece (retail)?', a: 'Yes. Noyon Telecom sells wholesale and retail (পাইকারি ও খুচরা) — retail customers can order 1 piece at the price shown on the product page, with cash on delivery across Bangladesh.' },
