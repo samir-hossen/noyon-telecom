@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { resolvePage, contactPage, productSeo } from './pages.js';
+import { resolvePage, contactPage, productSeo, pagedModels } from './pages.js';
 
 test('invalid crawl URLs return a noindex 404 before any database lookup', async () => {
   for (const [path, page] of [
@@ -67,4 +67,13 @@ test('single-grade Original display meta does not repeat the same price twice', 
   });
   assert.doesNotMatch(seo.description, /৳11,799, Original ৳11,799/);
   assert.match(seo.description, /wholesale & retail, ৳11,799\. Single piece/);
+});
+
+test('pagedModels rotates distinct slices across pages without leaving >120 models orphaned', () => {
+  const all = Array.from({ length: 260 }, (_, i) => ({ slug: `m-${i}`, name: `Model ${i}`, count: 1 }));
+  assert.equal(pagedModels(all, 1).length, 120);
+  assert.equal(pagedModels(all, 1)[0].path, '/model/m-0');
+  assert.equal(pagedModels(all, 2)[0].path, '/model/m-120');
+  assert.equal(pagedModels(all, 3).length, 20);
+  assert.equal(pagedModels(all, 3)[0].path, '/model/m-240');
 });

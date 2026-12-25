@@ -5,12 +5,12 @@
 // article text and BlogPosting schema with zero runtime/server cost.
 import fs from 'node:fs';
 import path from 'node:path';
-import blogPosts, { BLOG_PAGE, blogIndexJsonLd } from '../src/content/blogPosts.js';
+import blogPosts, { BLOG_PAGE, blogIndexJsonLd, postFaq } from '../src/content/blogPosts.js';
 import { GOOGLE_BUSINESS_URL, BUSINESS_ADDRESS_EN, businessPageJsonLd } from '../src/content/businessInfo.js';
 import { BUSINESS_HOURS } from '../src/content/businessHours.js';
 import translations from '../src/i18n/translations.js';
 import { POLICY_PAGES, policyPageContent, policyPageJsonLd } from '../src/content/policyPages.js';
-import { categoryUrl, isDisabledCategory, ACTIVE_CATEGORIES } from '../src/utils/taxonomy.js';
+import { categoryUrl, brandUrl, brandCategoryUrl, isDisabledCategory, ACTIVE_CATEGORIES, relatedBrandsForPost } from '../src/utils/taxonomy.js';
 
 const SITE_URL = 'https://noyontelecom.com';
 const DIST = path.resolve('dist');
@@ -107,19 +107,35 @@ function articleLd(post) {
     author: { '@id': `${SITE_URL}/#store` },
     publisher: { '@id': `${SITE_URL}/#store` },
     isPartOf: { '@id': `${SITE_URL}/#website` },
-    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': url,
+      speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.page-title'] },
+    },
     ...(post.relatedCategories?.length ? { about: post.relatedCategories.map((name) => ({ '@type': 'Thing', name })) } : {}),
+  };
+}
+
+function faqLd(post) {
+  const faq = postFaq(post);
+  if (!faq.length) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   };
 }
 
 function articleBody(post) {
   const related = (post.relatedSlugs || []).map((slug) => blogPosts.find((candidate) => candidate.slug === slug)).filter(Boolean);
   const categories = (post.relatedCategories || []).filter((name) => !isDisabledCategory(name));
+  const brands = relatedBrandsForPost(post);
   return `<main class="container" style="padding-bottom:60px">
     <nav class="breadcrumb-trail" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/blog/">গাইড ও টিপস</a> <span>/</span> <span aria-current="page">${escapeHtml(post.title)}</span></nav>
     <header class="page-header"><span class="eyebrow">গাইড ও টিপস</span><h1 class="page-title">${escapeHtml(post.title)}</h1><p>লেখা: <a href="/about/">Noyon Telecom</a> · প্রকাশিত: <time datetime="${escapeHtml(post.publishedDate)}">${escapeHtml(post.publishedDate)}</time>${post.updatedDate && post.updatedDate !== post.publishedDate ? ` · হালনাগাদ: <time datetime="${escapeHtml(post.updatedDate)}">${escapeHtml(post.updatedDate)}</time>` : ''}</p></header>
     <article class="form-panel wide" style="max-width:760px">${post.content.map(blockHtml).join('\n')}
-    ${categories.length ? `<nav aria-label="Related categories"><h2>সংশ্লিষ্ট ক্যাটাগরি</h2><ul>${categories.map((name) => `<li><a href="${escapeHtml(categoryUrl(name))}">${escapeHtml(name)}</a></li>`).join('')}</ul></nav>` : ''}</article>
+    ${categories.length ? `<nav aria-label="Related categories"><h2>সংশ্লিষ্ট ক্যাটাগরি</h2><ul>${categories.map((name) => `<li><a href="${escapeHtml(categoryUrl(name))}">${escapeHtml(name)}</a></li>`).join('')}</ul></nav>` : ''}
+    ${brands.length ? `<nav aria-label="Related brands"><h2>সংশ্লিষ্ট ব্র্যান্ড ও পার্টস</h2><ul>${brands.map((brand) => `<li><a href="${escapeHtml(brandUrl(brand))}">${escapeHtml(brand === 'Apple' ? 'iPhone / Apple' : brand)} parts</a> · <a href="${escapeHtml(brandCategoryUrl(brand, 'Display'))}">${escapeHtml(brand)} displays</a></li>`).join('')}</ul></nav>` : ''}</article>
     ${related.length ? `<aside class="form-panel wide" style="max-width:760px;margin-top:20px"><h2>আরও পড়ুন</h2><ul>${related.map((item) => `<li><a href="/blog/${escapeHtml(item.slug)}/">${escapeHtml(item.title)}</a></li>`).join('')}</ul></aside>` : ''}
     <p style="max-width:760px;margin-top:20px"><a href="/shop">মোবাইল পার্টস ক্যাটালগ দেখুন</a> · <a href="/blog/">সব গাইড পড়ুন</a></p>
   </main>`;
@@ -189,11 +205,12 @@ for (const key of Object.keys(POLICY_PAGES)) {
 
 for (const post of blogPosts) {
   const canonical = `${SITE_URL}/blog/${post.slug}/`;
+  const postFaqLd = faqLd(post);
   let html = buildHead(shell, {
     title: `${post.title} — Noyon Telecom`,
     description: post.metaDescription,
     canonical,
-    jsonLd: [articleLd(post), breadcrumbLd(post)],
+    jsonLd: [articleLd(post), ...(postFaqLd ? [postFaqLd] : []), breadcrumbLd(post)],
   });
   html = setRoot(html, articleBody(post));
   writeRoute(`/blog/${post.slug}`, html);
@@ -203,7 +220,7 @@ const blogDescription = BLOG_PAGE.description;
 const blogUrl = `${SITE_URL}/blog/`;
 const sortedPosts = [...blogPosts].sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
 let blogHtml = buildHead(shell, { title: `${BLOG_PAGE.title} — Noyon Telecom`, description: blogDescription, canonical: blogUrl, type: 'website', jsonLd: [blogIndexJsonLd(sortedPosts)] });
-blogHtml = setRoot(blogHtml, `<main class="container" style="padding-bottom:60px"><header class="page-header"><h1 class="page-title">${escapeHtml(BLOG_PAGE.title)}</h1><p>${escapeHtml(blogDescription)}</p></header><ul class="ssr-product-list">${sortedPosts.map((post) => `<li><h2><a href="/blog/${escapeHtml(post.slug)}/">${escapeHtml(post.title)}</a></h2><p>${escapeHtml(post.excerpt)}</p></li>`).join('')}</ul></main>`);
+blogHtml = setRoot(blogHtml, `<main class="container" style="padding-bottom:60px"><header class="page-header"><h1 class="page-title">${escapeHtml(BLOG_PAGE.title)}</h1><p>${escapeHtml(blogDescription)}</p></header><ul class="ssr-product-list">${sortedPosts.map((post) => `<li><h2><a href="/blog/${escapeHtml(post.slug)}/">${escapeHtml(post.title)}</a></h2><p>${escapeHtml(post.excerpt)}</p></li>`).join('')}</ul><p><a href="/shop">সব মোবাইল পার্টস ক্যাটালগ</a> · <a href="/category/display">সব মোবাইল ডিসপ্লে</a> · <a href="/blog/feed.xml">RSS ফিড</a></p></main>`);
 writeRoute('/blog', blogHtml);
 
 // RSS gives search/answer engines and legitimate aggregators a lightweight,
@@ -353,28 +370,28 @@ ${llmsCatalogLinks}
 
 - [Infinix Hot 60 Pro Plus Display](${SITE_URL}/product/infinix-hot-60-pro-plus-display)
 - [Motorola Moto G85 Display](${SITE_URL}/product/motorola-moto-g85-display)
-- [Honor Magic 6 Pro Charging Logic](${SITE_URL}/product/honor-magic-6-pro-charging-port)
-- [Itel S25 Display](${SITE_URL}/product/itel-s25-display)
 - [Tecno Spark 40 Pro Display](${SITE_URL}/product/tecno-spark-40-pro-display)
-- [Samsung Galaxy A26 Middle Frame](${SITE_URL}/product/samsung-galaxy-a26-middle-frame)
-- [Oppo Reno 8T 4G Display](${SITE_URL}/product/oppo-reno-8t-4g-display)
-- [Xiaomi Redmi K90 Display](${SITE_URL}/product/xiaomi-redmi-k90-display)
+- [Infinix Hot 60 Pro Display](${SITE_URL}/product/infinix-hot-60-pro-display)
 - [OnePlus 10 Pro Display](${SITE_URL}/product/oneplus-10-pro-display)
-- [Google Pixel 7 Pro Display](${SITE_URL}/product/google-pixel-7-pro-display)
+- [Infinix Hot 50 Pro Plus Display](${SITE_URL}/product/infinix-hot-50-pro-plus-display)
+- [Xiaomi Redmi 13C Display](${SITE_URL}/product/xiaomi-redmi-13c-display)
+- [Infinix Smart 9 Display](${SITE_URL}/product/infinix-smart-9-display)
 - [Tecno Camon 40 Display](${SITE_URL}/product/tecno-camon-40-display)
-- [Infinix Note 40S Display](${SITE_URL}/product/infinix-note-40s-display)
+- [Infinix Hot 50 Pro 4G Display](${SITE_URL}/product/infinix-hot-50-pro-4g-display)
 - [Infinix Smart 8 Display](${SITE_URL}/product/infinix-smart-8-display)
-- [Nothing Phone 2 Back Glass](${SITE_URL}/product/nothing-phone-2-back-glass)
-- [Xiaomi Redmi Turbo 4 Pro Back Glass](${SITE_URL}/product/xiaomi-redmi-turbo-4-pro-back-glass)
-- [Xiaomi Mi 11 Ultra Display](${SITE_URL}/product/xiaomi-mi-11-ultra-display)
-- [Samsung Galaxy Note 8 Display](${SITE_URL}/product/samsung-galaxy-note-8-display)
-- [Realme 8 Display](${SITE_URL}/product/realme-8-display)
-- [Infinix GT 30 Pro Display](${SITE_URL}/product/infinix-gt-30-pro-display)
+- [Tecno Camon 40 Pro 4G Display](${SITE_URL}/product/tecno-camon-40-pro-4g-display)
+- [Infinix Smart 10 Display](${SITE_URL}/product/infinix-smart-10-display)
+- [Realme C75 Display](${SITE_URL}/product/realme-c75-display)
+- [Oppo Reno 8T 4G Display](${SITE_URL}/product/oppo-reno-8t-4g-display)
+- [Itel S25 Display](${SITE_URL}/product/itel-s25-display)
 - [Honor X6c Display](${SITE_URL}/product/honor-x6c-display)
-- [Vivo Y20 / Y52s Display](${SITE_URL}/product/vivo-y20-y52s-display)
-- [Vivo X300 Pro Display](${SITE_URL}/product/vivo-x300-pro-display)
-- [Samsung Galaxy S21 Display](${SITE_URL}/product/samsung-galaxy-s21-display)
-- [Oppo Find X3 Pro Display](${SITE_URL}/product/oppo-find-x3-pro-display)
+- [Google Pixel 6 Pro Display](${SITE_URL}/product/google-pixel-6-pro-display)
+- [Realme C61 Display](${SITE_URL}/product/realme-c61-display)
+- [Oppo A3x 4G Display](${SITE_URL}/product/oppo-a3x-4g-display)
+- [Xiaomi Poco X3 Pro Display](${SITE_URL}/product/xiaomi-poco-x3-pro-display)
+- [Honor X9c Display](${SITE_URL}/product/honor-x9c-display)
+- [Infinix Zero Ultra Display](${SITE_URL}/product/infinix-zero-ultra-display)
+- [Honor Magic 6 Pro Charging Logic](${SITE_URL}/product/honor-magic-6-pro-charging-port)
 
 ## Guides
 

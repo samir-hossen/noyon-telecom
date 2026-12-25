@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { categoryUrl, brandUrl, categoryFromSlug, brandFromSlug, inferBrand } from './taxonomy.js';
+import { categoryUrl, brandUrl, categoryFromSlug, brandFromSlug, inferBrand, relatedBrandsForPost } from './taxonomy.js';
 
 describe('categoryUrl / brandUrl', () => {
   it('builds a clean path from a real category/brand name', () => {
@@ -20,6 +20,9 @@ describe('categoryFromSlug / brandFromSlug', () => {
     expect(brandFromSlug('not-a-real-brand')).toBe(null);
     expect(inferBrand({ brand: null, name: 'iPad Pro 9.7 2018 Display' })).toBe('Apple');
     expect(inferBrand({ brand: 'Google', name: 'Pixel 7 Pro Display' })).toBe('Google Pixel');
+    expect(relatedBrandsForPost({ slug: 'honor-display-dam-guide' })).toEqual(['Honor']);
+    expect(relatedBrandsForPost({ slug: 'iphone-samsung-display-dam-guide' })).toEqual(['Apple', 'Samsung']);
+    expect(relatedBrandsForPost({ slug: 'brand-onujayi-mobile-display-dam-guide' }).length).toBeGreaterThanOrEqual(10);
   });
 });
 

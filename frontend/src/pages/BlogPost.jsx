@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
-import { getPostBySlug, getAllPosts } from '../content/blogPosts';
+import { getPostBySlug, getAllPosts, postFaq } from '../content/blogPosts';
 import { usePageMeta } from '../hooks/usePageTitle';
-import { categoryUrl, isDisabledCategory } from '../utils/taxonomy';
+import { categoryUrl, brandUrl, isDisabledCategory, relatedBrandsForPost } from '../utils/taxonomy';
 
 function ContentBlock({ block, i }) {
   if (block.type === 'h2') return <h2 key={i} style={{ marginTop: 28, marginBottom: 10, fontSize: '1.2rem' }}>{block.text}</h2>;
@@ -29,25 +29,10 @@ function ContentBlock({ block, i }) {
   return <p key={i} style={{ lineHeight: 1.8, color: '#4a413c', marginBottom: 14 }}>{block.text}</p>;
 }
 
-// FAQ schema derived from the visible Q&A blocks (h2 starting with
-// 'প্রশ্ন:' followed by its answer) so the structured data always matches
-// what readers see — no separate FAQ copy to drift.
-function postFaq(post) {
-  if (!post) return [];
-  const faq = [];
-  post.content.forEach((block, i) => {
-    if (block.type === 'h2' && block.text.startsWith('প্রশ্ন:')) {
-      const next = post.content[i + 1];
-      const answer = next?.type === 'p' ? next.text : next?.type === 'ul' ? next.items.join(' ') : '';
-      if (answer) faq.push({ q: block.text.replace(/^প্রশ্ন:\s*/, ''), a: answer });
-    }
-  });
-  return faq;
-}
-
 export default function BlogPost() {
   const { slug } = useParams();
   const post = getPostBySlug(slug);
+  const relatedBrands = relatedBrandsForPost(post);
   const origin = window.location.origin;
 
   usePageMeta(
@@ -136,6 +121,19 @@ export default function BlogPost() {
               {post.relatedCategories.filter((cat) => !isDisabledCategory(cat)).map((cat) => (
                 <Link key={cat} to={categoryUrl(cat)} className="btn btn-outline btn-sm">
                   {cat}
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {relatedBrands.length > 0 && (
+          <div style={{ marginTop: 20, paddingTop: 18, borderTop: '1px solid var(--line)' }}>
+            <strong style={{ fontSize: '0.9rem' }}>সংশ্লিষ্ট ব্র্যান্ড ও পার্টস:</strong>
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 10 }}>
+              {relatedBrands.map((brand) => (
+                <Link key={brand} to={brandUrl(brand)} className="btn btn-outline btn-sm">
+                  {brand === 'Apple' ? 'iPhone / Apple' : brand} parts
                 </Link>
               ))}
             </div>

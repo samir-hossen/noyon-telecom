@@ -78,3 +78,22 @@ export function inferBrand(product) {
   if (/^google(\s+pixel)?\b/i.test(name)) return 'Google Pixel';
   return ALL_BRANDS.find((b) => name.toLowerCase().startsWith(`${b.toLowerCase()} `)) || null;
 }
+
+// Maps blog guide slugs to stocked catalog brand pages for shared SSR + SPA
+// internal linking (closes discovery gaps for brand & brand/display hubs).
+const OVERVIEW_POST_SLUGS = new Set([
+  'brand-onujayi-mobile-display-dam-guide',
+  'mobile-spare-parts-dam-list-bangladesh',
+  'gulistan-theke-paikari-mobile-parts-kena-delivery-guide',
+  'bangladeshe-mobile-display-parts-kothay-kinben',
+]);
+
+export function relatedBrandsForPost(post) {
+  const slug = String(post?.slug || '');
+  if (!slug) return [];
+  if (slug === 'iphone-samsung-display-dam-guide') return ['Apple', 'Samsung'];
+  if (slug.startsWith('iphone-')) return ['Apple'];
+  if (OVERVIEW_POST_SLUGS.has(slug)) return MENU_BRANDS.slice(0, 12);
+  const direct = MENU_BRANDS.find((b) => slug.startsWith(`${slugify(b)}-`));
+  return direct ? [direct] : [];
+}

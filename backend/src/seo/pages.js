@@ -567,6 +567,16 @@ function aggregateModels(rows) {
   return [...bySlug.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'en', { numeric: true }));
 }
 
+// Rotates slices of up to 120 model hubs across paginated Brand / Category
+// pages so brands with >120 models expose all hubs instead of orphans.
+export function pagedModels(models, page = 1, perPage = 120) {
+  const list = Array.isArray(models) ? models : [];
+  if (!list.length) return [];
+  const start = (Math.max(1, page) - 1) * perPage;
+  const slice = start < list.length ? list.slice(start, start + perPage) : list.slice(0, perPage);
+  return slice.map((m) => ({ ...m, path: `/model/${m.slug}` }));
+}
+
 // ---------- category ----------
 async function categoryPage(slug, page) {
   const category = categoryFromSlug(slug);
@@ -578,7 +588,7 @@ async function categoryPage(slug, page) {
   const [list, brands, models, display] = await Promise.all([
     listProducts(where, page),
     getOrSet(`seo:brands-in:${category}`, 300, () => brandsInCategory(category)),
-    page === 1 ? getOrSet(`seo:models-in:${category}`, 300, () => modelsForCategory(category)) : [],
+    getOrSet(`seo:models-in:${category}`, 300, () => modelsForCategory(category)),
     // Display range facts for the price-led title/intro/FAQ (see
     // categoryDisplayInfo); other categories don't use them.
     isDisplay ? getOrSet('seo:display-for:category', 900, () => categoryDisplayInfo()) : null,
@@ -596,7 +606,7 @@ async function categoryPage(slug, page) {
     faq,
     breadcrumb: crumbs,
     brands: brands.map((b) => ({ name: b, path: `/brand/${slugify(b)}/${slug}` })),
-    models: models.slice(0, 120).map((m) => ({ ...m, path: `/model/${m.slug}` })),
+    models: pagedModels(models, page),
     guides: content.productGuides(slug),
     ...(isDisplay && page === 1 ? { popular: content.POPULAR_DISPLAYS } : {}),
     // Sibling categories ("Parts by type") — the category pages previously
@@ -640,7 +650,7 @@ async function brandPage(brandSlug, page) {
     faq,
     breadcrumb: crumbs,
     categories: categories.map((c) => ({ ...c, path: `/brand/${slugify(brand)}/${slugify(c.name)}` })),
-    models: models.slice(0, 120).map((m) => ({ ...m, path: `/model/${m.slug}` })),
+    models: pagedModels(models, page),
     guides: content.brandGuides(brand),
     ...list,
     page,
@@ -678,7 +688,7 @@ async function brandCategoryPage(brandSlug, categorySlug, page) {
     intro: content.brandCategoryIntro(brand, category, list.total, models.slice(0, 4).map((m) => m.name), display),
     faq,
     breadcrumb: crumbs,
-    models: models.slice(0, 120).map((m) => ({ ...m, path: `/model/${m.slug}` })),
+    models: pagedModels(models, page),
     guides: isDisplay
       ? [...content.brandGuides(brand), ...content.productGuides(categorySlug).filter((g) => !content.brandGuides(brand).some((b) => b.path === g.path))]
       : content.productGuides(categorySlug),
@@ -789,11 +799,11 @@ async function shopPageModel(page) {
   const where = buildProductWhere({ status: 'published', storefront: true });
   const [list, brands, models] = await Promise.all([
     listProducts(where, page),
-    page === 1 ? getOrSet('seo:brands-all', 300, () => brandsAll()) : [],
+    getOrSet('seo:brands-all', 300, () => brandsAll()),
     // Shop linked brands/categories/products but zero model hubs, so the
     // 2,349 model pages relied on category/brand pages alone for crawl
-    // discovery. Link the deepest model hubs from /shop too.
-    page === 1 ? getOrSet('seo:models-shop', 900, () => modelsForCategory('Display')) : [],
+    // discovery. Link the deepest model hubs from /shop across pages too.
+    getOrSet('seo:models-shop', 900, () => modelsForCategory('Display')),
   ]);
   if (list.total === 0 || page > list.totalPages) return notFoundPage();
   const path = '/shop';
@@ -808,7 +818,7 @@ async function shopPageModel(page) {
     breadcrumb: crumbs,
     categories,
     brands: brands.map((b) => ({ name: b, path: `/brand/${slugify(b)}` })),
-    models: models.slice(0, 120).map((m) => ({ ...m, path: `/model/${m.slug}` })),
+    models: pagedModels(models, page),
     guides: content.productGuides(null),
     ...(page === 1 ? { popular: content.POPULAR_DISPLAYS } : {}),
     ...(page === 1 ? { faq: [

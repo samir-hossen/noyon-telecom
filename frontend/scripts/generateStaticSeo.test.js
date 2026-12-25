@@ -40,8 +40,15 @@ it('builds readable canonical policy pages and guide links without a catalog ser
     const priceGuide = new JSDOM(readFileSync(join(directory, 'dist/blog/iphone-samsung-display-dam-guide/index.html'), 'utf8')).window.document;
     expect(priceGuide.querySelector('h1').textContent).toContain('iPhone ও Samsung ডিসপ্লের পাইকারি দাম');
     expect(priceGuide.querySelector('article a[href="https://noyontelecom.com/product/iphone-16-pro-display"]')).not.toBeNull();
+    expect(priceGuide.querySelector('article a[href="/brand/apple"]')).not.toBeNull();
+    expect(priceGuide.querySelector('article a[href="/brand/samsung/display"]')).not.toBeNull();
     expect(priceGuide.querySelector('#root').textContent).not.toContain('Homepage SSR');
     expect(priceGuide.querySelector('#root').textContent).toContain('৳11,299');
+
+    const faqGuide = new JSDOM(readFileSync(join(directory, 'dist/blog/bangladeshe-mobile-display-parts-kothay-kinben/index.html'), 'utf8')).window.document;
+    const faqSchemas = [...faqGuide.querySelectorAll('script[data-static-seo]')].map((s) => JSON.parse(s.textContent));
+    expect(faqSchemas.some((s) => s['@type'] === 'FAQPage' && s.mainEntity.length >= 5)).toBe(true);
+    expect(faqSchemas.some((s) => s['@type'] === 'BlogPosting' && s.mainEntityOfPage?.speakable?.cssSelector?.includes('.page-title'))).toBe(true);
 
     // Homepage: dist/index.html carries the homepage canonical + og:url
     // (Render serves it as-is at /), while dist/app.html keeps the bare

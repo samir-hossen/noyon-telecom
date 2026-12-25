@@ -1568,4 +1568,20 @@ export function getPostForCategory(category) {
   return blogPosts.find((p) => p.relatedCategories?.includes(category)) || null;
 }
 
+// FAQ schema derived from the visible Q&A blocks (h2 starting with
+// 'প্রশ্ন:' followed by its answer) so static HTML and React match what
+// readers see without duplicate FAQ copy.
+export function postFaq(post) {
+  if (!post) return [];
+  const faq = [];
+  post.content.forEach((block, i) => {
+    if (block.type === 'h2' && block.text.startsWith('প্রশ্ন:')) {
+      const next = post.content[i + 1];
+      const answer = next?.type === 'p' ? next.text : next?.type === 'ul' ? next.items.join(' ') : '';
+      if (answer) faq.push({ q: block.text.replace(/^প্রশ্ন:\s*/, ''), a: answer });
+    }
+  });
+  return faq;
+}
+
 export default blogPosts;
