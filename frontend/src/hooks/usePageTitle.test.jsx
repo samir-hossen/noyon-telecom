@@ -92,4 +92,15 @@ describe('usePageMeta canonical/og:url', () => {
     rerender(<Page title="Warranty" />);
     expect(document.querySelector('meta[name="robots"]')).toBeNull();
   });
+
+  it('removes homepage CollectionPage JSON-LD when navigating away from /', () => {
+    const homeCollection = document.createElement('script');
+    homeCollection.type = 'application/ld+json';
+    homeCollection.id = 'ld-json-homepage-collection';
+    homeCollection.textContent = JSON.stringify({ '@type': 'CollectionPage', url: 'https://noyontelecom.com/' });
+    document.head.appendChild(homeCollection);
+    window.history.pushState({}, '', '/brand/xiaomi');
+    render(<Page title="Xiaomi" canonicalPath="/brand/xiaomi" />);
+    expect(document.getElementById('ld-json-homepage-collection')).toBeNull();
+  });
 });

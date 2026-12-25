@@ -152,7 +152,7 @@ ${breadcrumbHtml(model.breadcrumb)}
 <div class="pd-price">${priceHtml}</div>
 ${gradeList}
 ${qualityNotice}
-<div class="pd-action-row"><a class="btn pd-whatsapp-btn" href="${escapeHtml(wa)}">💬 WhatsApp</a> <a class="btn btn-outline" href="/request-quote?productId=${encodeURIComponent(p.id)}&amp;name=${encodeURIComponent(p.name)}">📋 Request Quote</a></div>
+<div class="pd-action-row"><a class="btn pd-whatsapp-btn" href="${escapeHtml(wa)}">💬 WhatsApp</a> <a class="btn btn-outline" rel="nofollow" href="/request-quote?productId=${encodeURIComponent(p.id)}&amp;name=${encodeURIComponent(p.name)}">📋 Request Quote</a></div>
 <div class="pd-specs">${specs}</div>
 </div>
 </div>
@@ -298,10 +298,12 @@ export function renderPage(shell, model, { whatsappNumber = WHATSAPP_NUMBER } = 
     }
   }
   // The shell (dist/index.html) now carries the homepage canonical + og:url
-  // because Render serves it as-is at the domain root. Strip those before
-  // injecting this page's own, or SSR pages would ship two canonicals.
+  // and homepage CollectionPage schema because Render serves it as-is at the
+  // domain root. Strip those before injecting this page's own, or SSR pages
+  // would ship two canonicals or leak the homepage's CollectionPage block.
   html = html.replace(/<link\s+rel="canonical"[^>]*>\s*/gi, '');
   html = html.replace(/<meta\s+property="og:url"[^>]*>\s*/gi, '');
+  html = html.replace(/<script\s+type="application\/ld\+json"\s+id="ld-json-homepage-collection"[^>]*>[\s\S]*?<\/script>\s*/gi, '');
   const extra = [];
   if (head.canonical) {
     extra.push(`<link rel="canonical" href="${escapeHtml(absoluteUrl(head.canonical))}" />`);

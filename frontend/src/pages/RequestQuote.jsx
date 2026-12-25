@@ -15,11 +15,12 @@ function emptyItem() {
 
 export default function RequestQuote() {
   const { t } = useLanguage();
-  usePageMeta(t('rq.pageTitle'), t('rq.pageMeta'));
+  const [searchParams] = useSearchParams();
+  const hasPrefillQuery = Boolean(searchParams.toString());
+  usePageMeta(t('rq.pageTitle'), t('rq.pageMeta'), undefined, '/request-quote', undefined, hasPrefillQuery);
   const { user } = useAuth();
   const { items: cartItems } = useCart();
   const { showToast } = useToast();
-  const [searchParams] = useSearchParams();
 
   const [contact, setContact] = useState({
     name: user?.name || '',

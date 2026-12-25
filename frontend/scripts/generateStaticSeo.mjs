@@ -47,8 +47,12 @@ function setMeta(html, attr, name, content) {
   return matcher.test(html) ? html.replace(matcher, tag) : html.replace('</head>', `    ${tag}\n  </head>`);
 }
 
+function stripHomepageCollectionJsonLd(html) {
+  return html.replace(/<script\s+type="application\/ld\+json"\s+id="ld-json-homepage-collection"[^>]*>[\s\S]*?<\/script>\s*/gi, '');
+}
+
 function buildHead(base, { title, description, canonical, type = 'article', jsonLd = [] }) {
-  let html = base.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
+  let html = stripHomepageCollectionJsonLd(base).replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
   // These routes never render the home hero; don't download its image here.
   html = html.replace(/<link\b(?=[^>]*rel="preload")(?=[^>]*as="image")[^>]*>\s*/gi, '');
   html = setMeta(html, 'name', 'description', description);
@@ -421,6 +425,8 @@ const homepageHtml = shell.replace(
 // app.html must NOT carry the homepage SSR body: utility/SPA routes
 // (cart, login, checkout…) flashed the homepage SEO text block before
 // React mounted. Give it only the branded topbar shell instead.
-const appHtml = setRoot(shell, '<div class="ssr-topbar"><a href="/">Noyon Telecom</a><a class="ssr-phone" href="tel:+8801560047377">01560-047377</a></div>');
+const appHtml = stripHomepageCollectionJsonLd(
+  setRoot(shell, '<div class="ssr-topbar"><a href="/">Noyon Telecom</a><a class="ssr-phone" href="tel:+8801560047377">01560-047377</a></div>'),
+);
 fs.writeFileSync(path.join(DIST, 'app.html'), appHtml);
 fs.writeFileSync(path.join(DIST, 'index.html'), homepageHtml);

@@ -32,6 +32,12 @@ test('legacy phone-listing 404s redirect to closest live page', async () => {
     ['/product/moto-g60-fusion-8gb-256gb-unofficial/', '/brand/motorola'],
     ['/product/oneplus-nord-ce4-5g-8gb-128gb-unofficial/', '/model/oneplus-nord-ce4'],
     ['/product/iqoo-z9x-8gb-128gb-unofficial-smartphone/', '/shop'],
+    ['/product/rm-note-14-logic-board', '/product/xiaomi-redmi-note-14-logic-board'],
+    ['/product/a16-sim-tray', '/product/samsung-galaxy-a16-sim-tray'],
+    ['/product/a01core-sim-tray', '/product/samsung-galaxy-a01-core-sim-tray'],
+    ['/product/a57-display', '/product/oppo-a57-display'],
+    ['/model/iphone-12-pro-max-rear', '/model/iphone-12-pro-max'],
+    ['/model/samsung-galaxy-a42-5g', '/product/samsung-galaxy-a42-5g-m42-5g-charging-port'],
   ]) {
     assert.deepEqual(await resolvePage(path), { status: 301, location });
   }

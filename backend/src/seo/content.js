@@ -573,6 +573,18 @@ export const POPULAR_DISPLAYS = [
   ['Google Pixel 6 Pro', 'google-pixel-6-pro-display'],
   ['Samsung Galaxy A15', 'samsung-galaxy-a15-display'],
   ['Samsung Galaxy A16', 'samsung-galaxy-a16-display'],
+  ['Infinix Zero Ultra', 'infinix-zero-ultra-display'],
+  ['Oppo A3x', 'oppo-a3x-display'],
+  ['Infinix Smart 9', 'infinix-smart-9-display'],
+  ['Realme C75', 'realme-c75-display'],
+  ['Honor 600', 'honor-600-display'],
+  ['Xiaomi Redmi Note 14 Pro', 'xiaomi-redmi-note-14-pro-display'],
+  ['Oppo Find X5 Pro', 'oppo-find-x5-pro-display'],
+  ['Xiaomi Redmi 13C', 'xiaomi-redmi-13c-display'],
+  ['Realme C61', 'realme-c61-display'],
+  ['Realme C53', 'realme-c53-display'],
+  ['Itel S23', 'itel-s23-display'],
+  ['Xiaomi Mi A3', 'xiaomi-mi-a3-display'],
 ].map(([name, slug]) => ({ name: `${name} Display Price in Bangladesh`, path: `/product/${slug}` }));
 
 export function productGuides(categorySlug) {
@@ -595,6 +607,7 @@ const GUIDES_BY_BRAND = {
   realme: GUIDE_REALME_DISPLAY_PRICE,
   infinix: GUIDE_INFINIX_DISPLAY_PRICE,
   tecno: GUIDE_TECNO_DISPLAY_PRICE,
+  apple: GUIDE_IPHONE_DISPLAY_PRICE,
   iphone: GUIDE_IPHONE_DISPLAY_PRICE,
   honor: GUIDE_HONOR_DISPLAY_PRICE,
   motorola: GUIDE_MOTOROLA_DISPLAY_PRICE,

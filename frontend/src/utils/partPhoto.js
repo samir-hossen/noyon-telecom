@@ -15,10 +15,16 @@ const PHOTOS = new Set(['display', 'back-glass', 'camera', 'charging-port', 'sim
 // shows its own kind of part; the category is only the fallback.
 const PHOTO_BY_PART = {
   Display: 'display', 'Back Glass': 'back-glass', 'Back Camera': 'camera', 'Front Camera': 'front-camera',
-  'Charging Logic': 'charging-port', 'Charging Flex Cable': 'charging-port', 'SIM Tray': 'sim-tray',
+  'Charging Logic': 'charging-port', 'Charging Port': 'charging-port', 'Charging Flex Cable': 'charging-port', 'SIM Tray': 'sim-tray',
   Loudspeaker: 'speaker', 'Ear Speaker': 'ear-speaker', 'Motherboard Flex Cable': 'flex', 'Flex Cable': 'flex',
   'Middle Frame': 'frame', 'Logic Board': 'logic-board',
 };
+
+function resolvedPhotoKey(product) {
+  const { part } = splitProductName(product);
+  const slug = product?.category === 'Charging Logic' ? 'charging-port' : slugify(product?.category || '');
+  return PHOTO_BY_PART[part] || (PHOTOS.has(slug) ? slug : 'default');
+}
 
 // "Samsung Galaxy A15 Display" (brand Samsung) -> { brand, model: "Galaxy A15", part: "Display" }
 export function splitProductName(product) {
@@ -34,7 +40,10 @@ export function placeholderPhoto(product, { small = true } = {}) {
   const size = small ? '-sm' : '';
   const model = MODEL_PHOTOS[product?.slug];
   if (model) return `/images/models/${model}-back${size}.webp`;
-  const { part } = splitProductName(product);
-  const slug = product?.category === 'Charging Logic' ? 'charging-port' : slugify(product?.category || '');
-  return `/images/parts/photos/${PHOTO_BY_PART[part] || (PHOTOS.has(slug) ? slug : 'default')}${size}.webp`;
+  return `/images/parts/photos/${resolvedPhotoKey(product)}${size}.webp`;
+}
+
+export function partPreviewPath(product) {
+  const model = MODEL_PHOTOS[product?.slug];
+  return model ? `/images/models/og/${model}-back.jpg` : `/images/parts/og/${resolvedPhotoKey(product)}.jpg`;
 }

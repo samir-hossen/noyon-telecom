@@ -1,9 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { utilityPage, notFoundPage, isSpaRoute, spaRouteResolution } from './pages.js';
+import { utilityPage, notFoundPage, requestQuotePage, isSpaRoute, spaRouteResolution } from './pages.js';
 import { renderPage } from './html.js';
 
 const SHELL = '<!doctype html><html><head><title>Home</title><meta name="description" content="x" /><meta name="robots" content="index, follow" /></head><body><div id="root"><!--ssr-root-->home<!--/ssr-root--></div></body></html>';
+
+test('requestQuotePage sets noindex only for query variants while preserving canonical', () => {
+  const plain = requestQuotePage();
+  assert.equal(plain.head.canonical, '/request-quote');
+  assert.equal(plain.head.robots, undefined);
+  const prefilled = requestQuotePage({ noindex: true });
+  assert.equal(prefilled.head.canonical, '/request-quote');
+  assert.match(prefilled.head.robots, /noindex/);
+});
 
 test('utility pages carry own title/H1/canonical + noindex', () => {
   for (const path of ['/cart', '/checkout', '/login', '/search']) {

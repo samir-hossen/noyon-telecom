@@ -10,11 +10,12 @@ import { buildProductWhere, buildProductOrderBy, storefrontWhere } from '../util
 import { isPricePublished } from '../utils/serialize.js';
 import { buildProductTitle, buildProductMetaDescription, buildProductH1, PART_TYPES, detectPanelType, augmentProductDescription, partOfProduct } from '../utils/productContent.js';
 import { normalizeQualityOptions } from '../utils/qualityOptions.js';
-import { modelSlugsFor } from '../utils/modelSlugs.js';
+import { modelSlugsFor, cleanModelName, normalizeModelHubSlug } from '../utils/modelSlugs.js';
 import { getOrSet } from '../utils/cache.js';
 import { BLOG_SLUGS } from '../config/blogSlugs.js';
 import * as content from './content.js';
 import { partPreviewPath } from './partPhotos.js';
+import { LEGACY_PRODUCT_SLUG_MAP, LEGACY_MODEL_REDIRECTS } from './legacyRedirects.js';
 
 export const PAGE_SIZE = 24;
 const SITE_URL = (process.env.SITE_URL || 'http://localhost:5173').replace(/\/$/, '');
@@ -252,11 +253,18 @@ async function productPage(slug) {
   const desc = slugify(row.category) === 'display'
     ? augmentProductDescription(row.desc, { name: row.name, panel, lowestPrice: published ? (grades[0]?.price ?? row.price) : null, originalPrice: originalGrade?.price ?? null, multiGrade: grades.length > 1, cheapestLabel: grades[0]?.label ?? null })
     : row.desc;
-  const modelSlug = (row.modelSlugs || [])[0] || null;
-  const modelName = modelSlug ? (row.compatibleModels || []).find((m) => modelSlugsFor([m])[0] === modelSlug) || null : null;
-  const relatedRows = modelSlug
+  const rawModelSlug = (row.modelSlugs || [])[0] || null;
+  const modelSlug = rawModelSlug ? normalizeModelHubSlug(rawModelSlug) : null;
+  const modelLookupSlugs = [...new Set([...(row.modelSlugs || []), ...(modelSlug ? [modelSlug, `${modelSlug}-front`, `${modelSlug}-back`] : [])])];
+  const modelName = modelSlug
+    ? (() => {
+        const hit = (row.compatibleModels || []).find((m) => modelSlugsFor([m])[0] === modelSlug);
+        return hit ? cleanModelName(hit) : null;
+      })()
+    : null;
+  const relatedRows = modelLookupSlugs.length
     ? await prisma.product.findMany({
-      where: storefrontWhere({ modelSlugs: { hasSome: row.modelSlugs }, id: { not: row.id } }),
+      where: storefrontWhere({ modelSlugs: { hasSome: modelLookupSlugs }, id: { not: row.id } }),
       orderBy: [{ category: 'asc' }, { name: 'asc' }],
       take: 24,
       select: LIST_SELECT,
@@ -540,9 +548,12 @@ async function modelsForBrand(brand, category = null) {
 function aggregateModels(rows) {
   const bySlug = new Map();
   for (const r of rows) {
-    for (const name of r.compatibleModels || []) {
-      const slug = modelSlugsFor([name])[0];
-      if (!slug || !(r.modelSlugs || []).includes(slug)) continue;
+    for (const rawName of r.compatibleModels || []) {
+      const slug = modelSlugsFor([rawName])[0];
+      if (!slug) continue;
+      const hasSlug = (r.modelSlugs || []).some((ms) => ms === slug || ms === `${slug}-front` || ms === `${slug}-back`);
+      if (!hasSlug) continue;
+      const name = cleanModelName(rawName);
       const e = bySlug.get(slug) || { slug, name, count: 0 };
       e.count += 1;
       bySlug.set(slug, e);
@@ -605,6 +616,7 @@ async function brandPage(brandSlug, page) {
     getOrSet(`seo:models-for:${brand}`, 300, () => modelsForBrand(brand)),
     getOrSet(`seo:display-for:${brand}`, 900, () => brandDisplayInfo(brand)),
   ]);
+  if (list.total === 0 && page === 1) return { status: 301, location: `/brand/${slugify(brand)}` };
   if (list.total === 0 || page > list.totalPages) return notFoundPage();
   const head = content.brandHead(brand, categories, page, display);
   const faq = content.brandFaq(brand, categories, display);
@@ -648,6 +660,7 @@ async function brandCategoryPage(brandSlug, categorySlug, page) {
     // meta/intro/FAQ on /brand/<brand>/display.
     isDisplay ? getOrSet(`seo:display-for:${brand}`, 900, () => brandDisplayInfo(brand)) : null,
   ]);
+  if (list.total === 0 && page === 1) return { status: 301, location: `/brand/${slugify(brand)}` };
   if (list.total === 0 || page > list.totalPages) return notFoundPage();
   const head = content.brandCategoryHead(brand, category, list.total, page, display);
   const faq = content.categoryFaq(category, [brand], display, brand);
@@ -673,17 +686,24 @@ async function brandCategoryPage(brandSlug, categorySlug, page) {
 
 // ---------- model hub ----------
 async function modelPage(slug) {
+  const baseSlug = normalizeModelHubSlug(slug);
   const rows = await prisma.product.findMany({
-    where: storefrontWhere({ modelSlugs: { has: slug } }),
+    where: storefrontWhere({ modelSlugs: { hasSome: [baseSlug, `${baseSlug}-front`, `${baseSlug}-back`] } }),
     orderBy: [{ category: 'asc' }, { name: 'asc' }],
     take: 200,
     select: { ...LIST_SELECT, brand: true, compatibleModels: true, qualityOptions: true },
   });
   if (rows.length === 0) return notFoundPage();
+  if (baseSlug !== slug) return { status: 301, location: `/model/${baseSlug}` };
   const names = new Map();
   const brands = new Map();
   for (const r of rows) {
-    for (const m of r.compatibleModels || []) if (modelSlugsFor([m])[0] === slug) names.set(m, (names.get(m) || 0) + 1);
+    for (const m of r.compatibleModels || []) {
+      if (modelSlugsFor([m])[0] === slug) {
+        const clean = cleanModelName(m);
+        names.set(clean, (names.get(clean) || 0) + 1);
+      }
+    }
     if (r.brand) brands.set(r.brand, (brands.get(r.brand) || 0) + 1);
   }
   const name = [...names.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || slug;
@@ -846,7 +866,7 @@ export function contactPage() {
 // /request-quote was served as the homepage shell (wrong title, no
 // canonical). Server-render it like /contact so Google and AI crawlers get
 // the real title, description, canonical and quotable wholesale/retail text.
-export function requestQuotePage() {
+export function requestQuotePage({ noindex = false } = {}) {
   const path = '/request-quote';
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Request a Quote', path }];
   const faq = [
@@ -857,7 +877,12 @@ export function requestQuotePage() {
   return {
     status: 200,
     kind: 'request-quote',
-    head: { title: 'Request a Wholesale Quote | Noyon Telecom, Gulistan, Dhaka', description: 'Request wholesale and bulk pricing for mobile phone spare parts from Noyon Telecom, Gulistan, Dhaka. Retail single-piece orders are available directly on every product page. WhatsApp 01560-047377.', canonical: path },
+    head: {
+      title: 'Request a Wholesale Quote | Noyon Telecom, Gulistan, Dhaka',
+      description: 'Request wholesale and bulk pricing for mobile phone spare parts from Noyon Telecom, Gulistan, Dhaka. Retail single-piece orders are available directly on every product page. WhatsApp 01560-047377.',
+      canonical: path,
+      ...(noindex ? { robots: 'noindex, follow' } : {}),
+    },
     h1: 'Request a Wholesale Quote',
     intro: 'Send your parts list for wholesale and bulk pricing. Retail customers: every product page shows the single-piece price and accepts direct orders — no quote needed.',
     faq,
@@ -889,6 +914,20 @@ async function homePageModel() {
     { name: 'Oppo parts', path: '/brand/oppo' },
     { name: 'Vivo parts', path: '/brand/vivo' },
     { name: 'Realme parts', path: '/brand/realme' },
+    { name: 'Infinix parts', path: '/brand/infinix' },
+    { name: 'Honor parts', path: '/brand/honor' },
+    { name: 'Tecno parts', path: '/brand/tecno' },
+    { name: 'Motorola parts', path: '/brand/motorola' },
+    { name: 'OnePlus parts', path: '/brand/oneplus' },
+    { name: 'Huawei parts', path: '/brand/huawei' },
+    { name: 'Nokia parts', path: '/brand/nokia' },
+    { name: 'itel parts', path: '/brand/itel' },
+    { name: 'Google Pixel parts', path: '/brand/google-pixel' },
+    { name: 'Nothing parts', path: '/brand/nothing' },
+    { name: 'HTC parts', path: '/brand/htc' },
+    { name: 'Sony parts', path: '/brand/sony' },
+    { name: 'Asus parts', path: '/brand/asus' },
+    { name: 'BlackBerry parts', path: '/brand/blackberry' },
   ];
   return {
     status: 200,
@@ -946,8 +985,8 @@ export async function resolvePage(pathname, { page } = {}) {
       'oneplus-nord-ce4-5g-8gb-128gb-unofficial': '/model/oneplus-nord-ce4',
       'iqoo-z9x-8gb-128gb-unofficial-smartphone': '/shop',
     };
-    if (kind === 'product' && a && !b && legacyProductRedirects[a]) {
-      return { status: 301, location: legacyProductRedirects[a] };
+    if (kind === 'product' && a && !b && (legacyProductRedirects[a] || LEGACY_PRODUCT_SLUG_MAP[a])) {
+      return { status: 301, location: legacyProductRedirects[a] || `/product/${LEGACY_PRODUCT_SLUG_MAP[a]}` };
     }
     if (kind === 'product' && a && !b) return productPage(a);
     if (kind === 'category' && a && !b) {
@@ -963,6 +1002,9 @@ export async function resolvePage(pathname, { page } = {}) {
     }
     if (kind === 'brand' && a && !b) return brandPage(a, p);
     if (kind === 'brand' && a && b) return brandCategoryPage(a, b, p);
+    if (kind === 'model' && a && !b && LEGACY_MODEL_REDIRECTS[a]) {
+      return { status: 301, location: LEGACY_MODEL_REDIRECTS[a] };
+    }
     if (kind === 'model' && a && !b) return modelPage(a);
     return notFoundPage();
   });

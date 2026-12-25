@@ -109,6 +109,11 @@ const checkoutLimiter = rateLimit({
 });
 
 const health = (req, res) => { res.set('Cache-Control', 'no-store'); res.json({ ok: true, uptime: Math.round(process.uptime()) }); };
+app.get('/', (req, res) => {
+  res.set('X-Robots-Tag', 'noindex, nofollow');
+  res.set('Cache-Control', 'no-store');
+  res.json({ ok: true, service: 'noyon-telecom-api' });
+});
 app.get('/health', health);
 app.get('/api/health', health);
 

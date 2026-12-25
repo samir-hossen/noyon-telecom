@@ -73,7 +73,7 @@ ${maps.map((m) => `  <sitemap>
 // Pure and DB-free (categories/brands passed in) so it's unit-testable
 // without a database — see sitemap.routes.test.js.
 // Bump when static pages/guides/templates change so crawlers recrawl them.
-const STATIC_CONTENT_LASTMOD = '2026-12-24T00:00:00.000Z';
+const STATIC_CONTENT_LASTMOD = '2026-12-25T00:00:00.000Z';
 
 export function buildPagesSitemapXml({ siteUrl, categories: allCategories, brands, brandCategoryPairs: allPairs = [], lastmod = {} }) {
   // Switched-off categories (Battery) never go in, whatever the caller passes.
@@ -210,11 +210,11 @@ router.get('/sitemap-models.xml', async (req, res, next) => {
     res.set('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400');
     const xml = await getOrSet('sitemap:models-xml', 3600, async () => {
       const rows = await prisma.$queryRaw`
-        SELECT ms AS slug, count(*)::int AS n, max("updatedAt") AS at
+        SELECT regexp_replace(ms, '-(front|back)$', '') AS slug, count(DISTINCT id)::int AS n, max("updatedAt") AS at
         FROM "Product", unnest("modelSlugs") ms
         WHERE published = true
           AND NOT EXISTS (SELECT 1 FROM jsonb_array_elements_text(categories) c WHERE lower(c) = ANY(${DISABLED_CATEGORIES_LOWER}))
-        GROUP BY ms HAVING count(*) >= 2 ORDER BY ms`;
+        GROUP BY 1 HAVING count(DISTINCT id) >= 2 ORDER BY 1`;
       const urls = rows
         .map(
           (r) => `  <url>

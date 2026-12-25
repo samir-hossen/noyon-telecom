@@ -8,14 +8,24 @@ import { ALL_BRANDS } from '../config/catalog.js';
 const LEAD_WORDS = new Set([...ALL_BRANDS.map((b) => b.toLowerCase().split(' ')[0]), 'iphone', 'ipad']);
 
 // "(4G / 5G)" means both versions — the hub is the phone itself.
-function hubName(model) {
-  return String(model || '').replace(/\s*\((?:4G|5G)\s*\/\s*(?:4G|5G)\)/gi, '').trim();
+// Camera parts sometimes stored a trailing "Front" / "Back" in compatibleModels
+// ("Vivo S20 Pro Back Camera" -> "Vivo S20 Pro Back"); strip it so camera
+// parts merge onto the phone's real model hub.
+export function cleanModelName(model) {
+  return String(model || '')
+    .replace(/\s*\((?:4G|5G)\s*\/\s*(?:4G|5G)\)/gi, '')
+    .replace(/\s+(?:Front|Back)$/i, '')
+    .trim();
+}
+
+export function normalizeModelHubSlug(slug) {
+  return String(slug || '').replace(/-(?:front|back)$/, '');
 }
 
 export function modelSlugsFor(compatibleModels) {
   const list = Array.isArray(compatibleModels) ? compatibleModels : [];
   const slugs = list
-    .map(hubName)
+    .map(cleanModelName)
     .filter((m) => m && LEAD_WORDS.has(m.split(/\s+/)[0].toLowerCase()))
     .map((m) => slugify(m));
   return [...new Set(slugs)];

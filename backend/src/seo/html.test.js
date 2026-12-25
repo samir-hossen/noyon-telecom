@@ -109,6 +109,13 @@ test('server-rendered product page', async (t) => {
   await t.test('JSON-LD goes in with the id the app updates in place', () => {
     assert.match(html, /<script type="application\/ld\+json" id="ld-json-product">/);
   });
+
+  await t.test('strips homepage CollectionPage JSON-LD and adds nofollow to quote query links', () => {
+    const shellWithHomeLd = SHELL.replace('</head>', '<script type="application/ld+json" id="ld-json-homepage-collection">{"@type":"CollectionPage","url":"https://noyontelecom.com/"}</script></head>');
+    const rendered = renderPage(shellWithHomeLd, productModel());
+    assert.doesNotMatch(rendered, /ld-json-homepage-collection/);
+    assert.match(rendered, /rel="nofollow" href="\/request-quote\?productId=/);
+  });
 });
 
 test('published price shows on the page', () => {

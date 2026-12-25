@@ -31,7 +31,9 @@ describe('ProductCard — hidden draft price', () => {
     const { container } = renderCard({ ...base, price: null, stock: 0 });
     const wa = screen.getByRole('link', { name: /দাম জানতে WhatsApp করুন/ });
     expect(wa.getAttribute('href')).toContain('wa.me/8801560047377');
-    expect(screen.getByRole('link', { name: 'কোটেশন চান' })).toHaveAttribute('href', expect.stringContaining('/request-quote?'));
+    const quoteLink = screen.getByRole('link', { name: 'কোটেশন চান' });
+    expect(quoteLink).toHaveAttribute('href', expect.stringContaining('/request-quote?'));
+    expect(quoteLink).toHaveAttribute('rel', 'nofollow');
     expect(container.textContent).not.toContain('৳');
     expect(container.textContent).not.toContain('স্টক শেষ');
     expect(screen.queryByRole('button', { name: 'কার্টে যোগ করুন' })).toBeNull();

@@ -61,12 +61,13 @@ seoHtmlRouter.get(['/product/:a', '/category/:a', '/category/:a/:b', '/brand/:a'
 seoHtmlRouter.get(['/shop', '/contact', '/home', '/request-quote', '/cart', '/checkout', '/login', '/search'], async (req, res, next) => {
   try {
     const page = Number(req.query.page) || 1;
-    const model = req.path === '/shop' ? await shopPage(page) : req.path === '/contact' ? contactPage() : req.path === '/request-quote' ? requestQuotePage() : utilityPage(req.path) || await homePage();
+    const quoteHasQuery = req.path === '/request-quote' && Object.keys(req.query).length > 0;
+    const model = req.path === '/shop' ? await shopPage(page) : req.path === '/contact' ? contactPage() : req.path === '/request-quote' ? requestQuotePage({ noindex: quoteHasQuery }) : utilityPage(req.path) || await homePage();
     res.removeHeader('Content-Security-Policy');
     res.removeHeader('Cross-Origin-Embedder-Policy');
     res.set(STOREFRONT_HEADERS);
     const html = renderPage(await getShell(), model, { whatsappNumber: await getWhatsappNumber() });
-    res.set('Cache-Control', model.status === 200 ? 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400' : 'no-store');
+    res.set('Cache-Control', model.status === 200 && !quoteHasQuery ? 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400' : 'no-store');
     res.status(model.status).type('html').send(html);
   } catch (err) {
     return dbDownFallback(req, res, err);

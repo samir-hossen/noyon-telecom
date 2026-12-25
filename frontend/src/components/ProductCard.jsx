@@ -134,7 +134,7 @@ export default function ProductCard({ product, onAdd, imagePriority = false }) {
           </button>
         )}
         {priceUnavailable && (
-          <Link className="card-quote-link" to={quoteRequestPath(product)}>{t('product.requestQuote')}</Link>
+          <Link className="card-quote-link" rel="nofollow" to={quoteRequestPath(product)}>{t('product.requestQuote')}</Link>
         )}
       </div>
     </div>

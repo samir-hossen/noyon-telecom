@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { placeholderPhoto, splitProductName } from './partPhoto';
+import { placeholderPhoto, partPreviewPath, splitProductName } from './partPhoto';
 
 describe('placeholderPhoto', () => {
   it("uses the phone model's own photo when there is one", () => {
@@ -19,5 +19,14 @@ describe('placeholderPhoto', () => {
 
   it('splits brand, model and part', () => {
     expect(splitProductName({ name: 'Samsung Galaxy A15 Display', brand: 'Samsung' })).toEqual({ brand: 'Samsung', model: 'Galaxy A15', part: 'Display' });
+  });
+
+  it('resolves OG fallback preview paths matching backend SSR Product JSON-LD', () => {
+    expect(partPreviewPath({ slug: 'iphone-15-pro-back-glass', name: 'iPhone 15 Pro Back Glass', category: 'Back Glass' }))
+      .toBe('/images/models/og/iphone-15-pro-back.jpg');
+    expect(partPreviewPath({ slug: 'honor-play10c-middle-frame', name: 'Honor Play10C Middle Frame', brand: 'Honor', category: 'Frame' }))
+      .toBe('/images/parts/og/frame.jpg');
+    expect(partPreviewPath({ slug: 'oppo-a5-energy-front-camera', name: 'Oppo A5 Energy Front Camera', brand: 'Oppo', category: 'Camera' }))
+      .toBe('/images/parts/og/front-camera.jpg');
   });
 });

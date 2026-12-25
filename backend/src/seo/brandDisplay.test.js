@@ -75,6 +75,7 @@ test('brand + display page gets the same price-led meta, intro and FAQ', () => {
 });
 
 test('brand guides: own display price guide first, cross-brand guides after', () => {
+  assert.equal(brandGuides('Apple')[0].path, '/blog/iphone-display-dam-guide/');
   assert.equal(brandGuides('Xiaomi')[0].path, '/blog/xiaomi-display-dam-guide/');
   assert.equal(brandGuides('Vivo')[0].path, '/blog/vivo-display-dam-guide/');
   assert.equal(brandGuides('Oppo')[0].path, '/blog/oppo-display-dam-guide/');

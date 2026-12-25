@@ -15,7 +15,8 @@ import { setProductCacheControl } from '../utils/cacheControl.js';
 import { getOrSet, invalidateProductCache } from '../utils/cache.js';
 import { searchProductIds, searchProductIdsPostgres, normalizeSearchQuery, isSearchEngineEnabled } from '../utils/search.js';
 import { productSeo } from '../seo/pages.js';
-import { modelSlugsFor } from '../utils/modelSlugs.js';
+import { LEGACY_PRODUCT_SLUG_MAP } from '../seo/legacyRedirects.js';
+import { modelSlugsFor, cleanModelName, normalizeModelHubSlug } from '../utils/modelSlugs.js';
 import { loadBrandRails } from '../utils/homeRails.js';
 
 const router = Router();
@@ -239,12 +240,14 @@ router.get('/', optionalAuth, async (req, res, next) => {
 router.get('/model/:slug', optionalAuth, async (req, res, next) => {
   try {
     setProductCacheControl(req, res);
-    const slug = String(req.params.slug);
+    const rawSlug = String(req.params.slug);
+    const slug = normalizeModelHubSlug(rawSlug);
     const limit = Math.min(200, Math.max(1, parseInt(req.query.limit, 10) || 200));
     const card = req.query.card === '1';
+    const lookupSlugs = [...new Set([rawSlug, slug, `${slug}-front`, `${slug}-back`])];
     const rows = await getOrSet(`products:model:${slug}:${card ? 'card' : 'full'}`, 600, () =>
       prisma.product.findMany({
-        where: storefrontWhere({ modelSlugs: { has: slug } }),
+        where: storefrontWhere({ modelSlugs: { hasSome: lookupSlugs } }),
         select: card ? { ...PRODUCT_CARD_SELECT, compatibleModels: true } : PRODUCT_LIST_SELECT,
         orderBy: [{ category: 'asc' }, { name: 'asc' }],
         take: 200,
@@ -253,7 +256,12 @@ router.get('/model/:slug', optionalAuth, async (req, res, next) => {
     if (rows.length === 0) return res.status(404).json({ error: 'Model not found' });
     const names = new Map();
     for (const r of rows) {
-      for (const m of r.compatibleModels || []) if (modelSlugsFor([m])[0] === slug) names.set(m, (names.get(m) || 0) + 1);
+      for (const m of r.compatibleModels || []) {
+        if (modelSlugsFor([m])[0] === slug) {
+          const clean = cleanModelName(m);
+          names.set(clean, (names.get(clean) || 0) + 1);
+        }
+      }
     }
     const name = [...names.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || slug;
     const exclude = String(req.query.exclude || '');
@@ -291,6 +299,9 @@ router.get('/:id', optionalAuth, async (req, res, next) => {
         // rendered page sends a real 301).
         const redirect = await prisma.productSlugRedirect.findUnique({ where: { slug: req.params.id }, include: { product: true } });
         row = redirect?.product || null;
+      }
+      if (!row && LEGACY_PRODUCT_SLUG_MAP[req.params.id]) {
+        row = await prisma.product.findFirst({ where: { slug: LEGACY_PRODUCT_SLUG_MAP[req.params.id] } });
       }
       return row;
     });

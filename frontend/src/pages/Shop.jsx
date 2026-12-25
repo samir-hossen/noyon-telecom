@@ -266,7 +266,8 @@ export default function Shop() {
 
   function buildPageUrl(p) {
     const next = new URLSearchParams(params);
-    next.set('page', p);
+    if (p > 1) next.set('page', p);
+    else next.delete('page');
     const qs = next.toString();
     return `${basePath()}${qs ? `?${qs}` : ''}`;
   }
@@ -279,6 +280,9 @@ export default function Shop() {
   // A switched-off category (battery section is OFF) has no page: send the
   // visitor on, same as the server's 301 for a direct visit.
   if (isDisabledCategory(category)) return <Navigate to={brand !== 'All' ? brandUrl(brand) : '/shop'} replace />;
+  if (!loading && !loadError && !search && total === 0 && page === 1 && brand !== 'All' && category !== 'All') {
+    return <Navigate to={brandUrl(brand)} replace />;
+  }
 
   return (
     <div className="container">

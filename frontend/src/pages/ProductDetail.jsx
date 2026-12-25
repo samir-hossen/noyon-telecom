@@ -17,6 +17,7 @@ import { productUrl } from '../utils/slug';
 import { categoryUrl, brandUrl, brandCategoryUrl, brandFromSlug } from '../utils/taxonomy';
 import { slugify } from '../utils/slug';
 import { hasPublicPrice, priceRequestLink, stockRequestLink, orderRequestLink, quoteRequestPath, whatsappLink } from '../utils/whatsapp';
+import { partPreviewPath } from '../utils/partPhoto';
 import { qualityOptions, priceRange, qualityNoticeLabels } from '../utils/quality';
 import { usePublicSettings } from '../context/PublicSettingsContext.jsx';
 
@@ -219,7 +220,8 @@ export default function ProductDetail() {
       // Same source as the server-rendered page: the product FAQ and buying
       // guide (backend/src/seo/pages.js) — rendered below the related products.
       api.get(`/seo/page?path=${encodeURIComponent(`/product/${product.slug}`)}`).then((d) => { if (!cancelled) { setFaq(d.faq || []); setGuides(d.guides?.length ? d.guides : (d.guide ? [d.guide] : [])); } }).catch(() => {});
-      const modelSlug = product.modelSlugs?.[0];
+      const rawModelSlug = product.modelSlugs?.[0];
+      const modelSlug = rawModelSlug ? rawModelSlug.replace(/-(?:front|back)$/, '') : null;
       if (modelSlug) {
         api.get(`/products/model/${encodeURIComponent(modelSlug)}?exclude=${encodeURIComponent(product.id)}&limit=12&card=1`)
           .then((d) => { if (!cancelled) setModelParts({ model: d.model, products: d.products }); })
@@ -258,7 +260,7 @@ export default function ProductDetail() {
     // broken preview image. Passing undefined instead leaves usePageMeta's
     // default (the site-wide og:image set in index.html) in place, which is
     // a real, fetchable image — a better fallback than a broken one.
-    product && product.img ? resolveImg(product.img) : undefined,
+    product ? (productImages.length ? resolveImg(productImages[0]) : `${window.location.origin}${partPreviewPath(product)}`) : undefined,
     product ? productUrl(product) : undefined,
     product
       ? [
@@ -272,7 +274,7 @@ export default function ProductDetail() {
                   '@type': 'Product',
                   name: product.name,
                   description: String(product.desc || '').split(/\n\s*\n/)[0] || product.name,
-                  ...(productImages.length ? { image: productImages.map((img) => resolveImg(img)) } : {}),
+                  image: productImages.length ? productImages.map((img) => resolveImg(img)) : [`${window.location.origin}${partPreviewPath(product)}`],
                   sku: product.sku || undefined,
                   brand: product.brand ? { '@type': 'Brand', name: product.brand } : undefined,
                   additionalProperty: product.brand ? [{ '@type': 'PropertyValue', name: 'Compatible phone brand', value: product.brand }] : undefined,
@@ -293,6 +295,7 @@ export default function ProductDetail() {
                     // availability kept failing validation even though the
                     // SSR markup had them.
                     availability: 'https://schema.org/InStock',
+                    priceValidUntil: new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10),
                     itemCondition: 'https://schema.org/NewCondition',
                     eligibleQuantity: {
                       '@type': 'QuantitativeValue',
@@ -661,7 +664,7 @@ export default function ProductDetail() {
                 >
                   💬 {t('pd.orderOnWhatsapp')}{selectedGrade ? ` — ${selectedGrade.label}` : ''}
                 </a>
-                <Link className="btn btn-outline" to={quoteRequestPath(product)}>
+                <Link className="btn btn-outline" rel="nofollow" to={quoteRequestPath(product)}>
                   📋 {t('product.requestQuote')}
                 </Link>
               </div>
@@ -746,6 +749,7 @@ export default function ProductDetail() {
                 </a>
                 <Link
                   className="btn btn-outline"
+                  rel="nofollow"
                   to={quoteRequestPath(product)}
                 >
                   📋 {t('product.requestQuote')}
