@@ -190,6 +190,9 @@ function listingBody(model) {
   if (model.guides?.length) {
     links.push(`<section><h2>Buying guides</h2><ul class="ssr-link-list">${model.guides.map((g) => `<li><a href="${escapeHtml(g.path)}">${escapeHtml(g.title)}</a></li>`).join('')}</ul></section>`);
   }
+  if (model.popular?.length) {
+    links.push(`<section><h2>Popular display prices in Bangladesh</h2><ul class="ssr-link-list">${model.popular.map((m) => `<li><a href="${escapeHtml(m.path)}">${escapeHtml(m.name)}</a></li>`).join('')}</ul></section>`);
+  }
   if (model.models?.length) {
     links.push(`<section><h2>Parts by phone model</h2><ul class="ssr-link-list">${model.models.map((m) => `<li><a href="${escapeHtml(m.path)}">${escapeHtml(m.name)}</a></li>`).join('')}</ul></section>`);
   }
@@ -210,6 +213,7 @@ function homeBody(model) {
 <div class="page-header"><h1 class="page-title">${escapeHtml(model.h1)}</h1>${model.intro ? `<p>${escapeHtml(model.intro)}</p>` : ''}</div>
 <section><h2>Wholesale & retail mobile phone spare parts in Bangladesh</h2><p>Noyon Telecom supplies retail customers, repair shops, service centres and dealers with mobile phone spare parts for popular Apple, Samsung, Xiaomi, Oppo, Vivo, Realme, Tecno and Infinix models. Find the exact part by brand, phone model or part type and request a dealer quote directly from the product page.</p></section>
 <section><h2>Most popular spare parts</h2>${productListHtml(model.products || [])}<p><a href="/shop">Browse all parts →</a></p></section>
+${model.popular?.length ? `<section><h2>Popular display prices in Bangladesh</h2><ul class="ssr-link-list">${model.popular.map((m) => `<li><a href="${escapeHtml(m.path)}">${escapeHtml(m.name)}</a></li>`).join('')}</ul></section>` : ''}
 <section><h2>Parts by type</h2><ul class="ssr-link-list">${categoryLinks}</ul></section>
 <section><h2>Parts for leading phone brands</h2><p>Use a brand page to reach its available models and every compatible part faster.</p><ul class="ssr-link-list">${brandLinks}</ul></section>
 ${model.guides?.length ? `<section><h2>Buying guides</h2><ul class="ssr-link-list">${model.guides.map((g) => `<li><a href="${escapeHtml(g.path)}">${escapeHtml(g.title)}</a></li>`).join('')}</ul><p><a href="/blog/">সব গাইড দেখুন →</a></p></section>` : ''}
