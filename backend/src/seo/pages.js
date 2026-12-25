@@ -825,6 +825,7 @@ export function contactPage() {
           '@type': 'MobilePhoneStore',
           '@id': `${SITE_URL}/#store`,
           name: 'Noyon Telecom',
+          alternateName: ['Noyon Telecom BD', 'নয়ন টেলিকম', 'Noyon Telicom', 'Noyon Telecome', 'Nayon Telecom'],
           url: SITE_URL,
           telephone: '+8801560047377',
           address: { '@type': 'PostalAddress', streetAddress: '4/181 (5th Floor), Gulistan Shopping Complex, 2 B.B Avenue, Gulistan', addressLocality: 'Dhaka', postalCode: '1000', addressCountry: 'BD' },
