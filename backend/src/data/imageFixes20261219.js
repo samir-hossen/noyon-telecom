@@ -37,7 +37,7 @@ export const IMAGE_FIXES = [
   { slug: 'huawei-pura-80-pro-middle-frame', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/levchhbarqpb6o5ruefy.jpg', newImg: null },
   { slug: 'xiaomi-redmi-y3-middle-frame', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/vnxov92o2z2zoctipget.jpg', newImg: null },
   { slug: 'motorola-razr-50-ultra-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/leftqoiu6rn9xqictlmm.jpg', newImg: null },
-  { slug: 'oppo-k12x-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/gitvl84yohlgc2xo1wax.jpg', newImg: null },
+  { slug: 'oppo-k12x-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/gitvl84yohlgc2xo1wax.jpg', newImg: 'https://noyontelecom.com/images/products/oppo-k12x-back-camera.jpg' },
   { slug: 'oneplus-nord-n200-sim-tray', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/o5nzjvq6nnjjhfbpzo6r.jpg', newImg: null },
   { slug: 'iphone-3g-charging-port', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/biuaaebtkyhjpmcu7zt2.jpg', newImg: null },
   { slug: 'huawei-honor-play-middle-frame', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/yuzqkd9iosfyxvzrsoqm.jpg', newImg: null },
@@ -62,7 +62,7 @@ export const IMAGE_FIXES = [
   { slug: 'oppo-k10x-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ethttnfzw7pra3uevs06.jpg', newImg: 'https://noyontelecom.com/images/products/oppo-k10x-back-glass.jpg' },
   { slug: 'samsung-galaxy-j8-2018-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/i6addfoz2bjfebiwsocl.jpg', newImg: 'https://noyontelecom.com/images/products/samsung-galaxy-j8-2018-back-glass.jpg' },
   { slug: 'asus-rog-phone-6-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/atsljzanjf1gdptdmqbt.jpg', newImg: null }, // promo_overlay_collage_text
-  { slug: 'asus-zenfone-max-pro-m2-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/gt3qiajpadwakvt1kznm.jpg', newImg: null }, // promo_overlay_model_text_banner
+  { slug: 'asus-zenfone-max-pro-m2-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/gt3qiajpadwakvt1kznm.jpg', newImg: 'https://noyontelecom.com/images/products/asus-zenfone-max-pro-m2-display.jpg' }, // promo_overlay_model_text_banner
   { slug: 'blackberry-bold-touch-9900-loudspeaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/mwljannht9nr8t9nuakm.jpg', newImg: null }, // duplicate_cross_brand
   { slug: 'blackberry-curve-3g-9300-loudspeaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/evzjliyakvzvovrkfumo.jpg', newImg: null }, // duplicate_cross_brand
   { slug: 'google-pixel-10a-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/jhamtdwe6xn4o3eclqct.jpg', newImg: 'https://noyontelecom.com/images/products/google-pixel-10a-back-glass.jpg' }, // whole_phone_render_part_only
@@ -93,7 +93,7 @@ export const IMAGE_FIXES = [
   { slug: 'honor-magic-6-ultimate-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/elzu0swmdxxoxlg8gptv.jpg', newImg: null }, // wrong_part_camera_glass_not_camera
   { slug: 'honor-magic-6-ultimate-front-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/vghaqytwepaq8pruay0z.jpg', newImg: null }, // wrong_part_camera_glass_not_camera
   { slug: 'honor-magic3-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/q8kjikojyod6mshl3e5f.jpg', newImg: null }, // promo_overlay_collage_text
-  { slug: 'honor-magic4-front-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/gcuqswtvfy8lbldsjydi.jpg', newImg: null }, // watermark
+  { slug: 'honor-magic4-front-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/gcuqswtvfy8lbldsjydi.jpg', newImg: 'https://noyontelecom.com/images/products/honor-magic4-front-camera.jpg' }, // watermark
   { slug: 'honor-magic4-lite-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/fctdrze9dpxjgn7whbzp.jpg', newImg: null }, // duplicate_cross_brand_near_identical
   { slug: 'honor-magic4-lite-front-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/v3y5h0md2gayl1vplkmo.jpg', newImg: null }, // promo_overlay_collage_text
   { slug: 'honor-magic4-pro-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/kwssnk52akbrpzp3lcwx.jpg', newImg: 'https://noyontelecom.com/images/products/honor-magic4-pro-back-glass.jpg' }, // whole_phone_render_part_only
@@ -133,8 +133,8 @@ export const IMAGE_FIXES = [
   { slug: 'huawei-mate-30-front-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/estwj4izkkglwannzxlu.jpg', newImg: null }, // duplicate_cross_brand_near_identical
   { slug: 'huawei-mate-30-middle-frame', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/utlf4crpoeecahnnzvvt.jpg', newImg: null }, // watermark
   { slug: 'huawei-mate-40-pro-plus-camera-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/q9u8h3ztkwnsadqggunr.jpg', newImg: null }, // promo_overlay_collage_text
-  { slug: 'huawei-mate-70-rs-ultimate-charging-port', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/x8nrdq9slrybj2au26dt.jpg', newImg: null }, // wrong_part_whole_phone_promo_not_part
-  { slug: 'huawei-mate-xt-ultimate-middle-frame', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/huawei-mate-xt-ultimate-middle-frame.jpg', newImg: null }, // promo_overlay_model_text_banner
+  { slug: 'huawei-mate-70-rs-ultimate-charging-port', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/x8nrdq9slrybj2au26dt.jpg', newImg: 'https://noyontelecom.com/images/products/huawei-mate-70-rs-ultimate-charging-port.jpg' }, // wrong_part_whole_phone_promo_not_part
+  { slug: 'huawei-mate-xt-ultimate-middle-frame', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/huawei-mate-xt-ultimate-middle-frame.jpg', newImg: 'https://noyontelecom.com/images/products/huawei-mate-xt-ultimate-middle-frame.jpg' }, // promo_overlay_model_text_banner
   { slug: 'huawei-mediapad-t3-middle-frame', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/z4eq4784sbmqzfho8hod.jpg', newImg: null }, // wrong_part_whole_phone_promo_not_part
   { slug: 'huawei-nova-12s-charging-port', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/bfpiwaz58rvtj6wckkgu.jpg', newImg: null }, // duplicate_cross_brand_near_identical
   { slug: 'huawei-nova-14-pro-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/l5ueggolmohdpcm2bzo6.jpg', newImg: null }, // duplicate_front_back_same_image
@@ -199,7 +199,7 @@ export const IMAGE_FIXES = [
   { slug: 'oneplus-7-pro-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/i9mj2zhncdzxx1xal6h3.jpg', newImg: 'https://noyontelecom.com/images/products/oneplus-7-pro-back-glass.jpg' }, // whole_phone_render_part_only
   { slug: 'oneplus-7t-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/fbkrjmsvaftcwayfh3re.jpg', newImg: null }, // duplicate_cross_brand_near_identical
   { slug: 'oneplus-ace-3-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/njuhpvojysuqiuahfx53.jpg', newImg: null }, // wrong_part_whole_phone_not_camera
-  { slug: 'oneplus-ace-3-front-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/twnxgaqu1c91uywpvify.jpg', newImg: null }, // promo_overlay_brand_border
+  { slug: 'oneplus-ace-3-front-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/twnxgaqu1c91uywpvify.jpg', newImg: 'https://noyontelecom.com/images/products/oneplus-ace-3-front-camera.jpg' }, // promo_overlay_brand_border
   { slug: 'oneplus-ace-3-pro-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ccun4pjxsxeyuq6pnzrn.jpg', newImg: null }, // wrong_part_whole_phone_not_camera
   { slug: 'oneplus-ace-3-pro-front-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/b0lrtlvw4ddqdxwyqnwt.jpg', newImg: null }, // promo_overlay_brand_border
   { slug: 'oneplus-ace-5-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ltj7t8hymifepza7nhk8.jpg', newImg: null }, // wrong_part_camera_glass_not_camera
@@ -254,7 +254,7 @@ export const IMAGE_FIXES = [
   { slug: 'realme-c2-camera-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/h4sfjqcyz7n4anvnvnnd.jpg', newImg: null }, // duplicate_cross_brand_near_identical
   { slug: 'realme-c3-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/vpfpm4brm6yxgf4hru9y.jpg', newImg: 'https://noyontelecom.com/images/products/realme-c3-back-glass.jpg' }, // whole_phone_render_part_only
   { slug: 'realme-c30-camera-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/avpnkpe2qdolbkpdaykc.jpg', newImg: null }, // duplicate_cross_brand_near_identical
-  { slug: 'realme-c61-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/bufaiumtx83gwjunukct.jpg', newImg: null }, // wrong_part_whole_phone_not_camera
+  { slug: 'realme-c61-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/bufaiumtx83gwjunukct.jpg', newImg: 'https://noyontelecom.com/images/products/realme-c61-back-camera.jpg' }, // wrong_part_whole_phone_not_camera
   { slug: 'realme-c63-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/muoklzbmvgqeoslsez4h.jpg', newImg: 'https://noyontelecom.com/images/products/realme-c63-back-glass.jpg' }, // whole_phone_render_part_only
   { slug: 'realme-c65-front-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/d1m8mvymfetsnyedat2d.jpg', newImg: null }, // messed_photo_crop_or_screenshot
   { slug: 'realme-c75-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/zbo1q5qmycmltvcvrbfj.jpg', newImg: null }, // promo_overlay_collage_text
@@ -273,7 +273,7 @@ export const IMAGE_FIXES = [
   { slug: 'realme-narzo-50a-sim-tray', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/o9ykttogouz0c7dplfi6.jpg', newImg: null }, // messed_lifestyle_photo_part_tiny
   { slug: 'realme-narzo-70-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/svnpsdmtltx9ub33eumb.jpg', newImg: null }, // wrong_part_whole_phone_not_camera
   { slug: 'realme-narzo-70-pro-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ckmyxnwsi0ut1bkcauvo.jpg', newImg: null }, // wrong_part_whole_phone_not_camera
-  { slug: 'realme-narzo-70x-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/f9vgbegpcmjxua2isix9.jpg', newImg: null }, // wrong_part_whole_phone_not_camera
+  { slug: 'realme-narzo-70x-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/f9vgbegpcmjxua2isix9.jpg', newImg: 'https://noyontelecom.com/images/products/realme-narzo-70x-back-camera.jpg' }, // wrong_part_whole_phone_not_camera
   { slug: 'realme-neo7-se-middle-frame', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ppm3dskjldhybezppldg.jpg', newImg: null }, // wrong_part_whole_phone_promo_not_part
   { slug: 'realme-p1-pro-front-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/vj6pmfs7jrhcypp52duk.jpg', newImg: null }, // duplicate_cross_brand_near_identical
   { slug: 'realme-p3-pro-middle-frame', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ndovexbar7fjkbvaq1pu.jpg', newImg: null }, // wrong_part_whole_phone_promo_not_part
@@ -292,12 +292,12 @@ export const IMAGE_FIXES = [
   { slug: 'samsung-galaxy-a60-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/dg0fdxoj2maowhq1hg5m.jpg', newImg: null }, // duplicate_cross_brand
   { slug: 'samsung-galaxy-a82-5g-middle-frame', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/jmwy4xylovjdkiaij4t0.jpg', newImg: 'https://noyontelecom.com/images/products/samsung-galaxy-a82-5g-middle-frame.jpg' }, // wrong_part_whole_phone_promo_not_part
   { slug: 'samsung-galaxy-c9-pro-front-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/pb0fywnp2jdd7fmmemcu.jpg', newImg: null }, // duplicate_cross_brand_near_identical
-  { slug: 'samsung-galaxy-f05-front-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/zswaovugttua9xlw9bv3.jpg', newImg: null }, // duplicate_cross_brand_front_back
+  { slug: 'samsung-galaxy-f05-front-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/zswaovugttua9xlw9bv3.jpg', newImg: 'https://noyontelecom.com/images/products/samsung-galaxy-f05-front-camera.jpg' }, // duplicate_cross_brand_front_back
   { slug: 'samsung-galaxy-f13-sim-tray', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/cp9xp9wix4trkjq1vjid.jpg', newImg: null }, // duplicate_cross_brand
   { slug: 'samsung-galaxy-f16-middle-frame', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ashnoxclevkvvqb1muhg.jpg', newImg: null }, // wrong_part_whole_phone_promo_not_part
   { slug: 'samsung-galaxy-f34-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/wzaybaiejmzindtymzru.jpg', newImg: 'https://noyontelecom.com/images/products/samsung-galaxy-f34-back-glass.jpg' }, // whole_phone_render_part_only
   { slug: 'samsung-galaxy-f34-sim-tray', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/a09y6wgf8adi3f1v5cgx.jpg', newImg: null }, // duplicate_cross_brand
-  { slug: 'samsung-galaxy-f36-middle-frame', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/cbxdvhooe9rj7vcqxfb9.jpg', newImg: null }, // wrong_part_whole_phone_promo_not_part
+  { slug: 'samsung-galaxy-f36-middle-frame', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/cbxdvhooe9rj7vcqxfb9.jpg', newImg: 'https://noyontelecom.com/images/products/samsung-galaxy-f36-middle-frame.jpg' }, // wrong_part_whole_phone_promo_not_part
   { slug: 'samsung-galaxy-f55-front-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/vekr0qod2brpfzuckwi6.jpg', newImg: null }, // duplicate_cross_brand_near_identical
   { slug: 'samsung-galaxy-j3-2018-middle-frame', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/r7uzmspownp937ndnqhx.jpg', newImg: null }, // wrong_part_whole_phone_promo_not_part
   { slug: 'samsung-galaxy-j7-duo-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/i7nirfugtspwwuzayl18.jpg', newImg: 'https://noyontelecom.com/images/products/samsung-galaxy-j7-duo-back-glass.jpg' }, // whole_phone_render_part_only
@@ -311,7 +311,7 @@ export const IMAGE_FIXES = [
   { slug: 'samsung-galaxy-m10-front-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/xys5fojwjh2aomzrmrcu.jpg', newImg: null }, // duplicate_cross_brand_near_identical
   { slug: 'samsung-galaxy-m30s-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/lrrzkeedrzfhelozdwmd.jpg', newImg: 'https://noyontelecom.com/images/products/samsung-galaxy-m30s-back-glass.jpg' }, // whole_phone_render_part_only
   { slug: 'samsung-galaxy-m52-5g-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/xstfoonqvgbjtkpuief4.jpg', newImg: null }, // duplicate_cross_brand_near_identical
-  { slug: 'samsung-galaxy-m62-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/bt3mpljqowkwaitcmhgb.jpg', newImg: null }, // duplicate_cross_brand_near_identical
+  { slug: 'samsung-galaxy-m62-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/bt3mpljqowkwaitcmhgb.jpg', newImg: 'https://noyontelecom.com/images/products/samsung-galaxy-m62-back-camera.jpg' }, // duplicate_cross_brand_near_identical
   { slug: 'samsung-galaxy-s20-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/uki2fio8jrgravmdj99r.jpg', newImg: null }, // duplicate_cross_brand
   { slug: 'samsung-galaxy-s3-mini-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/kqppn8cwodmfchnk9ff5.jpg', newImg: 'https://noyontelecom.com/images/products/samsung-galaxy-s3-mini-back-glass.jpg' }, // whole_phone_render_part_only
   { slug: 'samsung-galaxy-s4-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ew31wpe60zdcxrcajzuy.png', newImg: null }, // messed_photo_crop_or_screenshot
@@ -332,7 +332,7 @@ export const IMAGE_FIXES = [
   { slug: 'tecno-pova-7-middle-frame', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/mdwbzycwwvzd5hjeqmug.jpg', newImg: null }, // wrong_part_whole_phone_promo_not_part
   { slug: 'tecno-pova-7-pro-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/fukoysp3c8jodjfbv1nh.jpg', newImg: null }, // wrong_part_whole_phone_promo_not_part
   { slug: 'tecno-pova-7-ultra-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/vavmalxwppc9sjsvnaoy.jpg', newImg: null }, // wrong_part_whole_phone_not_camera
-  { slug: 'tecno-pova-slim-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/dxa6da70gus4i98nfkjv.jpg', newImg: null }, // duplicate_cross_brand_near_identical
+  { slug: 'tecno-pova-slim-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/dxa6da70gus4i98nfkjv.jpg', newImg: 'https://noyontelecom.com/images/products/tecno-pova-slim-back-camera.jpg' }, // duplicate_cross_brand_near_identical
   { slug: 'tecno-spark-20-pro-5g-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/oop83xek2wtahaijcp6d.jpg', newImg: 'https://noyontelecom.com/images/products/tecno-spark-20-pro-5g-back-glass.jpg' }, // whole_phone_render_part_only
   { slug: 'tecno-spark-40-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/jlkswfyat48zy7lk0so0.jpg', newImg: null }, // wrong_part_whole_phone_not_camera
   { slug: 'tecno-spark-40-pro-middle-frame', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/wg23jawcnyfscxkmcaep.jpg', newImg: null }, // wrong_part_whole_phone_promo_not_part
@@ -344,7 +344,7 @@ export const IMAGE_FIXES = [
   { slug: 'vivo-iqoo-11s-charging-port', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/oi2syizo3zp9nw8ilwfm.jpg', newImg: null }, // watermark
   { slug: 'vivo-iqoo-neo10-pro-plus-china-charging-port', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/rphxm6c01afsjsl8ulqk.jpg', newImg: null }, // watermark
   { slug: 'vivo-iqoo-neo10-pro-plus-china-middle-frame', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/sf8een3acopu1ln8etvw.jpg', newImg: null }, // wrong_part_whole_phone_promo_not_part
-  { slug: 'vivo-iqoo-neo11-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/fbp5mcuwxeltnwwgyhai.jpg', newImg: null }, // messed_photo_crop_or_screenshot
+  { slug: 'vivo-iqoo-neo11-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/fbp5mcuwxeltnwwgyhai.jpg', newImg: 'https://noyontelecom.com/images/products/vivo-iqoo-neo11-display.jpg' }, // messed_photo_crop_or_screenshot
   { slug: 'vivo-iqoo-neo8-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/wtjkyqswr9ucxvr1ngpd.jpg', newImg: null }, // wrong_part_whole_phone_promo_not_part
   { slug: 'vivo-iqoo-neo9s-pro-charging-port', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ixjxj9pjjjx88mlsnkzp.jpg', newImg: null }, // duplicate_cross_brand_near_identical
   { slug: 'vivo-iqoo-z10-turbo-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/it5f6nkglvif1vduu8hx.jpg', newImg: null }, // duplicate_cross_brand
@@ -409,7 +409,7 @@ export const IMAGE_FIXES = [
   { slug: 'vivo-y21-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/nicimlbu12vcfoudv7rg.jpg', newImg: null }, // promo_overlay_own_logo_duplicate_generic_display
   { slug: 'vivo-y21t-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/h8s3rpyi85ecuio5oi0j.jpg', newImg: null }, // messed_photo_crop_or_screenshot
   { slug: 'vivo-y22-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/c6ls5mu9gl0j6wha4jsd.jpg', newImg: null }, // promo_overlay_own_logo_duplicate_generic_display
-  { slug: 'vivo-y22s-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/jfjpxboclefnrf3fbicv.jpg', newImg: null }, // duplicate_cross_brand_near_identical
+  { slug: 'vivo-y22s-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/jfjpxboclefnrf3fbicv.jpg', newImg: 'https://noyontelecom.com/images/products/vivo-y22s-back-camera.jpg' }, // duplicate_cross_brand_near_identical
   { slug: 'vivo-y29-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/iucdnrimfudl0h1d9ayo.jpg', newImg: null }, // duplicate_cross_brand_front_back
   { slug: 'vivo-y29s-middle-frame', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/tbvi40hag7f9lwap3rpa.jpg', newImg: null }, // wrong_part_whole_phone_promo_not_part
   { slug: 'vivo-y3-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/h8we0m8i4xtk7bpnxkdy.jpg', newImg: null }, // duplicate_cross_brand
@@ -432,21 +432,21 @@ export const IMAGE_FIXES = [
   { slug: 'vivo-y85-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/rubywogdlrm2vmunhfaj.jpg', newImg: null }, // messed_photo_crop_or_screenshot
   { slug: 'vivo-y93-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/kuvjbhordnufwtiogiua.jpg', newImg: null }, // duplicate_cross_brand
   { slug: 'vivo-y95-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/xdlfxunffel7o0z6kz4q.jpg', newImg: null }, // watermark
-  { slug: 'vivo-y97-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/fgkl1gnyuvv6rgngjc05.jpg', newImg: null }, // duplicate_cross_brand
+  { slug: 'vivo-y97-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/fgkl1gnyuvv6rgngjc05.jpg', newImg: 'https://noyontelecom.com/images/products/vivo-y97-back-camera.jpg' }, // duplicate_cross_brand
   { slug: 'xiaomi-civi-3-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/jkp11hok7evfda8h8k8r.jpg', newImg: null }, // duplicate_cross_brand_near_identical
   { slug: 'xiaomi-civi-4-pro-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/taxn0voytgnzgphlqkm4.jpg', newImg: null }, // promo_overlay_model_text_banner
   { slug: 'xiaomi-civi-5-pro-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/fatmvflq093l6z9zionh.jpg', newImg: null }, // duplicate_cross_brand
   { slug: 'xiaomi-civi-5-pro-front-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/sv67187kbpkfsasbdw0h.jpg', newImg: null }, // promo_overlay_brand_border
-  { slug: 'xiaomi-mi-10-5g-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/d4nflws6eryaug4r8yng.jpg', newImg: null }, // duplicate_cross_brand_near_identical
+  { slug: 'xiaomi-mi-10-5g-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/d4nflws6eryaug4r8yng.jpg', newImg: 'https://noyontelecom.com/images/products/xiaomi-mi-10-5g-back-camera.jpg' }, // duplicate_cross_brand_near_identical
   { slug: 'xiaomi-mi-10-ultra-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/wm9ghiy3omj29syubxgm.jpg', newImg: 'https://noyontelecom.com/images/products/xiaomi-mi-10-ultra-back-glass.jpg' }, // whole_phone_render_part_only
   { slug: 'xiaomi-mi-10i-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/hvi8zjvtiniycax6cffu.jpg', newImg: 'https://noyontelecom.com/images/products/xiaomi-mi-10i-back-glass.jpg' }, // whole_phone_render_part_only
   { slug: 'xiaomi-mi-10s-middle-frame', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/yysxxblrt6uqujobutum.jpg', newImg: null }, // wrong_part_whole_phone_promo_not_part
   { slug: 'xiaomi-mi-4-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/tltz3bpevtfncixstiez.jpg', newImg: null }, // promo_overlay_collage_text
   { slug: 'xiaomi-mi-5-plus-middle-frame', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/v2ozl84lzvgw0lqix8wc.jpg', newImg: null }, // wrong_part_whole_phone_promo_not_part
-  { slug: 'xiaomi-mi-5s-plus-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/vhio9bqdifd2vxua5hi1.jpg', newImg: null }, // duplicate_cross_brand
+  { slug: 'xiaomi-mi-5s-plus-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/vhio9bqdifd2vxua5hi1.jpg', newImg: 'https://noyontelecom.com/images/products/xiaomi-mi-5s-plus-back-camera.jpg' }, // duplicate_cross_brand
   { slug: 'xiaomi-mi-8-front-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/mfzuqpvk5ch5wdhmirnb.jpg', newImg: null }, // duplicate_front_back_same_image
   { slug: 'xiaomi-mi-8-se-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/y4mzrddnugdkug0mv5w5.jpg', newImg: 'https://noyontelecom.com/images/products/xiaomi-mi-8-se-back-glass.jpg' }, // whole_phone_render_part_only
-  { slug: 'xiaomi-mi-9-lite-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/iivuckzsyqhh9gt3lyon.jpg', newImg: null }, // duplicate_cross_brand
+  { slug: 'xiaomi-mi-9-lite-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/iivuckzsyqhh9gt3lyon.jpg', newImg: 'https://noyontelecom.com/images/products/xiaomi-mi-9-lite-back-camera.jpg' }, // duplicate_cross_brand
   { slug: 'xiaomi-mi-9-se-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ust7y7e1q8mrdwjwofao.jpg', newImg: null }, // duplicate_cross_brand_near_identical
   { slug: 'xiaomi-mi-a3-sim-tray', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/qz95hlbzz27rfo1nx0ql.jpg', newImg: null }, // watermark
   { slug: 'xiaomi-mi-max-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/if0iqml64gkpl9ehampx.jpg', newImg: 'https://noyontelecom.com/images/products/xiaomi-mi-max-back-glass.jpg' }, // whole_phone_render_part_only
@@ -457,7 +457,7 @@ export const IMAGE_FIXES = [
   { slug: 'xiaomi-redmi-10x-pro-5g-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/uxwc499qnaquagckhktu.jpg', newImg: 'https://noyontelecom.com/images/products/xiaomi-redmi-10x-pro-5g-back-glass.jpg' }, // whole_phone_render_part_only
   { slug: 'xiaomi-redmi-12-logic-board', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/tbb75onpfptjuivswoyx.jpg', newImg: null }, // promo_overlay_package_photo
   { slug: 'xiaomi-redmi-13-front-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/vkiwlqo80wsgvowfn6my.jpg', newImg: null }, // promo_overlay_collage_text
-  { slug: 'xiaomi-redmi-15-4g-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/pofnylmnh4ueag5xmedp.jpg', newImg: null }, // wrong_part_whole_phone_not_camera
+  { slug: 'xiaomi-redmi-15-4g-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/pofnylmnh4ueag5xmedp.jpg', newImg: 'https://noyontelecom.com/images/products/xiaomi-redmi-15-4g-back-camera.jpg' }, // wrong_part_whole_phone_not_camera
   { slug: 'xiaomi-redmi-15-back-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/whqbcza2olfkcfwn3lpa.jpg', newImg: 'https://noyontelecom.com/images/products/xiaomi-redmi-15-back-camera.jpg' }, // wrong_part_whole_phone_not_camera
   { slug: 'xiaomi-redmi-15c-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/qzkxkkcmnnhzauigdjaz.jpg', newImg: 'https://noyontelecom.com/images/products/xiaomi-redmi-15c-back-glass.jpg' }, // whole_phone_render_part_only
   { slug: 'xiaomi-redmi-3-sim-tray', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ajabpxitrrz4fdl0vsqu.jpg', newImg: null }, // promo_overlay_brand_border
@@ -1274,7 +1274,7 @@ export const IMAGE_FIXES = [
   { slug: 'infinix-note-30-pro-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/omqbbmmdnezymiew00fx.jpg', newImg: null }, // round4 audit sev2 collage_grid_or_supplier_chart
   { slug: 'infinix-note-30i-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/jqakknwnvjvcusb4ot0h.jpg', newImg: null }, // round4 audit sev2 collage_grid_or_supplier_chart
   { slug: 'infinix-note-50s-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/yjholmaqvvtrmlgibmci.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
-  { slug: 'infinix-note-50x-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/wrvm6ufnoa183fcok1tf.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
+  { slug: 'infinix-note-50x-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/wrvm6ufnoa183fcok1tf.jpg', newImg: 'https://noyontelecom.com/images/products/infinix-note-50x-display.jpg' }, // round4 audit sev2 exact_duplicate_cross_brand_generic
   { slug: 'infinix-note-6-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/vbrx0rsh8cry2pxe3usr.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
   { slug: 'infinix-note-7-lite-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/bt8lnw2b4urqxnryzzse.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'infinix-note-8-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/caxwvs0nb2mqghpyjgp5.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
@@ -1284,7 +1284,7 @@ export const IMAGE_FIXES = [
   { slug: 'infinix-smart-hd-2021-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/so8jrasnvydqiofsqmvc.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'infinix-zero-20-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/e5kvf8e0m52tv4bm2b0u.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'infinix-zero-30-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/aybc0acie7pjsjx1otcq.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
-  { slug: 'infinix-zero-40-4g-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/wdftg8dub07jgqdqbll6.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
+  { slug: 'infinix-zero-40-4g-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/wdftg8dub07jgqdqbll6.jpg', newImg: 'https://noyontelecom.com/images/products/infinix-zero-40-4g-display.jpg' }, // round4 audit sev2 exact_duplicate_cross_brand_generic
   { slug: 'infinix-zero-5g-2023-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/fff15wuaomenirwndzg8.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'infinix-zero-5g-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/xnj3s4vq5u7qgfij9pqe.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'infinix-zero-6-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/cptud3su47gdqtkiyhih.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
@@ -1328,14 +1328,14 @@ export const IMAGE_FIXES = [
   { slug: 'oneplus-pad-2-pro-sim-tray', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/tcooxnogznmzhaodcok6.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
   { slug: 'oneplus-pad-lite-sim-tray', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/bebhyewr2vfkkww04zcu.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
   { slug: 'oppo-a1-pro-camera-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/uk43zbqbnhl7vrj4qky4.jpg', newImg: null }, // round4 audit sev2 collage_grid_or_supplier_chart
-  { slug: 'oppo-a11k-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ncbpvmb1yz8jdvodkcij.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
+  { slug: 'oppo-a11k-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ncbpvmb1yz8jdvodkcij.jpg', newImg: 'https://noyontelecom.com/images/products/oppo-a11k-ear-speaker.jpg' }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'oppo-a12s-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/qanbi1aljiy44rs492ez.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
-  { slug: 'oppo-a16k-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/v3ee0opez7b5zehuyc2d.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
+  { slug: 'oppo-a16k-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/v3ee0opez7b5zehuyc2d.jpg', newImg: 'https://noyontelecom.com/images/products/oppo-a16k-ear-speaker.jpg' }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'oppo-a17k-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ljktwmyrytounvzqgjql.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
-  { slug: 'oppo-a1k-realme-c2-charging-port', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/uuuyfpqg3xf1mmiwgjok.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
+  { slug: 'oppo-a1k-realme-c2-charging-port', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/uuuyfpqg3xf1mmiwgjok.jpg', newImg: 'https://noyontelecom.com/images/products/oppo-a1k-realme-c2-charging-port.jpg' }, // round4 audit sev2 exact_duplicate_cross_brand_generic
   { slug: 'oppo-a1x-charging-port', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ouyhkjw1ffp2fty4umur.jpg', newImg: null }, // round4 audit sev2 collage_grid_or_supplier_chart
-  { slug: 'oppo-a1x-motherboard-flex-cable', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ba5s8rv23p27yqvmjhat.jpg', newImg: null }, // round4 audit sev2 collage_grid_or_supplier_chart
-  { slug: 'oppo-a3s-realme-c1-charging-port', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/tpb72nap2a12qadi3yb7.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
+  { slug: 'oppo-a1x-motherboard-flex-cable', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ba5s8rv23p27yqvmjhat.jpg', newImg: 'https://noyontelecom.com/images/products/oppo-a1x-motherboard-flex-cable.jpg' }, // round4 audit sev2 collage_grid_or_supplier_chart
+  { slug: 'oppo-a3s-realme-c1-charging-port', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/tpb72nap2a12qadi3yb7.jpg', newImg: 'https://noyontelecom.com/images/products/oppo-a3s-realme-c1-charging-port.jpg' }, // round4 audit sev2 exact_duplicate_cross_brand_generic
   { slug: 'oppo-a3x-sim-tray', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/xg23msuguzp4s4zvva1d.jpg', newImg: null }, // round4 audit sev2 collage_grid_or_supplier_chart
   { slug: 'oppo-a54-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/jqxmbvlmaykuyg2edx5x.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
   { slug: 'oppo-a55s-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/adpmb48xbuqff8taruhi.jpg', newImg: null }, // round4 audit sev1 visually_confirmed_watermark_promo_text
@@ -1343,10 +1343,10 @@ export const IMAGE_FIXES = [
   { slug: 'oppo-a56s-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/lb3sy2mjow4aep6701lz.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'oppo-a56s-sim-tray', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ny8ibyq9cdwsmraqbuxl.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'oppo-a5s-charging-port', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/hngwjlm8hiqjo5ysgq5w.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
-  { slug: 'oppo-a5x-4g-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/zqpsh8qrzokxsnrydbeg.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
+  { slug: 'oppo-a5x-4g-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/zqpsh8qrzokxsnrydbeg.jpg', newImg: 'https://noyontelecom.com/images/products/oppo-a5x-4g-display.jpg' }, // round4 audit sev2 exact_duplicate_cross_brand_generic
   { slug: 'oppo-f1-plus-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/orudmga3r2tz0vy5znrc.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
-  { slug: 'oppo-f17-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/zkgnlbpsejxyvohx5b5e.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
-  { slug: 'oppo-f21-pro-5g-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/zej9fij6glysgxco7icv.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
+  { slug: 'oppo-f17-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/zkgnlbpsejxyvohx5b5e.jpg', newImg: 'https://noyontelecom.com/images/products/oppo-f17-ear-speaker.jpg' }, // round4 audit sev2 exact_duplicate_cross_brand_generic
+  { slug: 'oppo-f21-pro-5g-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/zej9fij6glysgxco7icv.jpg', newImg: 'https://noyontelecom.com/images/products/oppo-f21-pro-5g-ear-speaker.jpg' }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'oppo-f29-sim-tray', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/dlitizjydhgu89wuxuzy.jpg', newImg: null }, // round4 audit sev2 collage_grid_or_supplier_chart
   { slug: 'oppo-f7-motherboard-flex-cable', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/vs7br5c6wkynya2mggyb.jpg', newImg: null }, // round4 audit sev1 visually_confirmed_watermark_promo_text
   { slug: 'oppo-k10-5g-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/odbwbk78kpfi2vkho2up.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
@@ -1362,8 +1362,8 @@ export const IMAGE_FIXES = [
   { slug: 'realme-10t-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/xln7owcra1yb8s1hiiln.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'realme-10t-motherboard-flex-cable', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/pekuxxhuqwdmzmy25itd.jpg', newImg: null }, // round4 audit sev1 visually_confirmed_watermark_promo_text
   { slug: 'realme-11-5g-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/pauvurdik3jkdvngrpkl.jpg', newImg: null }, // round4 audit sev2 collage_grid_or_supplier_chart
-  { slug: 'realme-c1-oppo-a3s-charging-port', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/kvizdixkuwsqjoypna6f.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
-  { slug: 'realme-c2-oppo-a1k-charging-port', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/wllnezmoaifosgiuqbh5.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
+  { slug: 'realme-c1-oppo-a3s-charging-port', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/kvizdixkuwsqjoypna6f.jpg', newImg: 'https://noyontelecom.com/images/products/realme-c1-oppo-a3s-charging-port.jpg' }, // round4 audit sev2 exact_duplicate_cross_brand_generic
+  { slug: 'realme-c2-oppo-a1k-charging-port', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/wllnezmoaifosgiuqbh5.jpg', newImg: 'https://noyontelecom.com/images/products/realme-c2-oppo-a1k-charging-port.jpg' }, // round4 audit sev2 exact_duplicate_cross_brand_generic
   { slug: 'realme-c20a-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/oc3iy9pxurgb2ytq87gx.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'realme-c30s-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/fnoqidtber8s64xec5cu.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'realme-c61-c63-c65-c67-sim-tray', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/dgzhf1bei4vutdkq2mug.jpg', newImg: null }, // round4 audit sev2 collage_grid_or_supplier_chart
@@ -1378,10 +1378,10 @@ export const IMAGE_FIXES = [
   { slug: 'realme-gt2-explorer-master-loudspeaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ytuwwsxynpqofv373gop.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'realme-gt5-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/nuhikacoludh7wuyxebq.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'realme-narzo-70x-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/l1jj8g0l862tgxuzij03.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
-  { slug: 'realme-narzo-70x-sim-tray', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/kbnhangdf5tgye3qhshk.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
+  { slug: 'realme-narzo-70x-sim-tray', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/kbnhangdf5tgye3qhshk.jpg', newImg: 'https://noyontelecom.com/images/products/realme-narzo-70x-sim-tray.jpg' }, // round4 audit sev2 exact_duplicate_cross_brand_generic
   { slug: 'realme-narzo-80x-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/qj4i8pdptprgdswqw6k4.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
   { slug: 'realme-narzo-90-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/y9op6ehmtwgb70y0xofb.jpg', newImg: null }, // round4 audit sev1 visually_confirmed_watermark_promo_text
-  { slug: 'realme-p3x-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/pfvb2hmierwpfphkrviq.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
+  { slug: 'realme-p3x-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/pfvb2hmierwpfphkrviq.jpg', newImg: 'https://noyontelecom.com/images/products/realme-p3x-display.jpg' }, // round4 audit sev2 exact_duplicate_cross_brand_generic
   { slug: 'realme-q3s-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/rm9jcdb9gbdstihdv3ko.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
   { slug: 'realme-q3s-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/u1ywc7jnpdlbe4iev8gx.jpg', newImg: null }, // round4 audit sev2 collage_grid_or_supplier_chart
   { slug: 'realme-q3t-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ygkjv5wsj0cq6c6yhj8a.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
@@ -1393,22 +1393,22 @@ export const IMAGE_FIXES = [
   { slug: 'realme-v25-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/uzyebyzys3apkw0lp49g.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
   { slug: 'realme-v25-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ixa8319cx3sb8wnkcsed.jpg', newImg: null }, // round4 audit sev1 collage_grid_or_supplier_chart;visually_confirmed_watermark_promo_text
   { slug: 'realme-v30-motherboard-flex-cable', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/sgbeoehsdsfqvwzwplr8.jpg', newImg: null }, // round4 audit sev1 visually_confirmed_watermark_promo_text
-  { slug: 'realme-v60-pro-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ihwco7g0drgoe5d6efm1.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
-  { slug: 'realme-x-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/nlnlqbqnrhbexmqipbog.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
+  { slug: 'realme-v60-pro-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ihwco7g0drgoe5d6efm1.jpg', newImg: 'https://noyontelecom.com/images/products/realme-v60-pro-display.jpg' }, // round4 audit sev2 exact_duplicate_cross_brand_generic
+  { slug: 'realme-x-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/nlnlqbqnrhbexmqipbog.jpg', newImg: 'https://noyontelecom.com/images/products/realme-x-ear-speaker.jpg' }, // round4 audit sev2 exact_duplicate_cross_brand_generic
   { slug: 'samsung-galaxy-a55-front-camera', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/xvafby4squwv2wiyqjfl.jpg', newImg: null }, // round4 audit sev1 collage_grid_or_supplier_chart;visually_confirmed_watermark_promo_text
   { slug: 'samsung-galaxy-a8-2016-motherboard-flex-cable', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/nfxhm7ul7irntdpgfnnl.jpg', newImg: null }, // round4 audit sev1 visually_confirmed_watermark_promo_text
   { slug: 'samsung-galaxy-a8-plus-2018-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/wrclkypaq8aagxvf1ofx.jpg', newImg: null }, // round4 audit sev1 exact_duplicate_different_part_type
-  { slug: 'samsung-galaxy-f04-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ahj9iwafzhtp4q9ccamx.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
+  { slug: 'samsung-galaxy-f04-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ahj9iwafzhtp4q9ccamx.jpg', newImg: 'https://noyontelecom.com/images/products/samsung-galaxy-f04-ear-speaker.jpg' }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'samsung-galaxy-f14-camera-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/diu2x9ovteddyhssc6av.jpg', newImg: null }, // round4 audit sev1 visually_confirmed_watermark_promo_text
-  { slug: 'samsung-galaxy-f34-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/wqaaiztumemtisgiftyb.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
+  { slug: 'samsung-galaxy-f34-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/wqaaiztumemtisgiftyb.jpg', newImg: 'https://noyontelecom.com/images/products/samsung-galaxy-f34-ear-speaker.jpg' }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'samsung-galaxy-j6-prime-loudspeaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/cd4qs5rwb26t1z3gku5i.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
   { slug: 'samsung-galaxy-j8-2018-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/vhezidanoyzbmecressn.jpg', newImg: null }, // round4 audit sev1 visually_confirmed_watermark_promo_text
-  { slug: 'samsung-galaxy-m04-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/dbsms3pdsghecxtp3ygi.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
+  { slug: 'samsung-galaxy-m04-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/dbsms3pdsghecxtp3ygi.jpg', newImg: 'https://noyontelecom.com/images/products/samsung-galaxy-m04-ear-speaker.jpg' }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'samsung-galaxy-m33-5g-m336-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ogcv92bzl8rouc78xcvc.jpg', newImg: null }, // round4 audit sev1 exact_duplicate_cross_brand_generic;visually_confirmed_watermark_promo_text
   { slug: 'samsung-galaxy-m53-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/wnnwbybmyj5h8kr0pykk.jpg', newImg: null }, // round4 audit sev1 visually_confirmed_watermark_promo_text
-  { slug: 'samsung-galaxy-s20-fe-2022-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/qlema3lvxgqyj7u9ryu1.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
+  { slug: 'samsung-galaxy-s20-fe-2022-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/qlema3lvxgqyj7u9ryu1.jpg', newImg: 'https://noyontelecom.com/images/products/samsung-galaxy-s20-fe-2022-ear-speaker.jpg' }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'samsung-galaxy-tab-s6-lite-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/tj5ctrrmkqanaap6ov6s.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
-  { slug: 'samsung-galaxy-z-flip7-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/xvxprefocbqcnlfyfqx9.jpg', newImg: null }, // round4 audit sev1 visually_confirmed_wrong_or_blank
+  { slug: 'samsung-galaxy-z-flip7-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/xvxprefocbqcnlfyfqx9.jpg', newImg: 'https://noyontelecom.com/images/products/samsung-galaxy-z-flip7-display.jpg' }, // round4 audit sev1 visually_confirmed_wrong_or_blank
   { slug: 'tecno-camon-15-pro-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/njmcocwfux5ipqrvybx6.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'tecno-camon-17p-loudspeaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/shvajexgrkojrsjcvoep.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'tecno-camon-40-pro-4g-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/orcnxytbaj57zkwxmrgx.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
@@ -1432,7 +1432,7 @@ export const IMAGE_FIXES = [
   { slug: 'tecno-spark-go-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/hyx0vcrtgauuxseifaj0.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
   { slug: 'tecno-spark-power-2-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/obvt5zcgwjkxr7drmbmf.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'tecno-spark-slim-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/fzmol27xougcfmyamskj.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
-  { slug: 'vivo-iqoo-11-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/q7saufdmzvy4fewrpftr.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
+  { slug: 'vivo-iqoo-11-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/q7saufdmzvy4fewrpftr.jpg', newImg: 'https://noyontelecom.com/images/products/vivo-iqoo-11-ear-speaker.jpg' }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'vivo-iqoo-neo-7-loudspeaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/syr1qihkqfb42iu8crkk.jpg', newImg: null }, // round4 audit sev1 exact_duplicate_different_part_type
   { slug: 'vivo-iqoo-neo-7-pro-sim-tray', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/w7oqjo9ouzzfh56z1xwg.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'vivo-nex-a-charging-port', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/c0c0e8mooko3fvrs2vwi.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
@@ -1457,7 +1457,7 @@ export const IMAGE_FIXES = [
   { slug: 'vivo-x200s-charging-port', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/wvtw2kerqogw8wy2meh9.jpg', newImg: null }, // round4 audit sev2 collage_grid_or_supplier_chart
   { slug: 'vivo-y02-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/gayofb80ee0k307urima.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'vivo-y02s-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/mqs7p8aapcdz58afw48t.jpg', newImg: null }, // round4 audit sev2 collage_grid_or_supplier_chart
-  { slug: 'vivo-y03t-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/nednl59lxhbabpq9ob5w.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
+  { slug: 'vivo-y03t-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/nednl59lxhbabpq9ob5w.jpg', newImg: 'https://noyontelecom.com/images/products/vivo-y03t-display.jpg' }, // round4 audit sev2 exact_duplicate_cross_brand_generic
   { slug: 'vivo-y100-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/pzbt4zr1oujfnbiccyou.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'vivo-y11-2023-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/puo6udy4umoftca9xhbk.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'vivo-y12-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/wwa8qbzrcwoyucbx7vxb.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
