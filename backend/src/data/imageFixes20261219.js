@@ -364,7 +364,7 @@ export const IMAGE_FIXES = [
   { slug: 'vivo-s15-middle-frame', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/vprq6g1zhw80zausudxo.jpg', newImg: null }, // wrong_part_whole_phone_promo_not_part
   { slug: 'vivo-s15-pro-middle-frame', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/cel3zmrrwieunhm8cxiv.jpg', newImg: null }, // wrong_part_whole_phone_promo_not_part
   { slug: 'vivo-s15-pro-sim-tray', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ydl43ptrqywilbuyv95k.jpg', newImg: null }, // duplicate_cross_brand
-  { slug: 'vivo-s15e-camera-glass', wrongImg: 'https://noyontelecom.com/images/products/vivo-s15e-camera-glass.jpg', newImg: null }, // wrong_part_whole_phone_promo_not_part
+  { slug: 'vivo-s15e-camera-glass', wrongImg: 'https://noyontelecom.com/images/products/vivo-s15e-camera-glass.jpg', newImg: 'https://noyontelecom.com/images/products/vivo-s15e-camera-glass.jpg' }, // wrong_part_whole_phone_promo_not_part
   { slug: 'vivo-s16e-middle-frame', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/xqcwjfcay6sjtux37my3.jpg', newImg: null }, // wrong_part_whole_phone_promo_not_part
   { slug: 'vivo-t2x-camera-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/wqrfmvlydljupuhh1zwx.jpg', newImg: null }, // promo_overlay_collage_text
   { slug: 'vivo-t4-middle-frame', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/zuhgoc9x0xbg4zxjavcs.jpg', newImg: null }, // wrong_part_whole_phone_promo_not_part
@@ -1415,7 +1415,7 @@ export const IMAGE_FIXES = [
   { slug: 'tecno-camon-i4-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/tmugwqxzc8hcnhby8ojy.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
   { slug: 'tecno-phantom-x2-pro-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/bvdwkzcbzhqw2oggjjuw.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'tecno-pouvoir-3-air-charging-port', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/x7ldsf57fkgzfurz7fzr.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
-  { slug: 'tecno-pouvoir-4-camera-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/tecno-pouvoir-4-camera-glass.jpg', newImg: null }, // round4 audit sev2 collage_grid_or_supplier_chart
+  { slug: 'tecno-pouvoir-4-camera-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/tecno-pouvoir-4-camera-glass.jpg', newImg: 'https://noyontelecom.com/images/products/tecno-pouvoir-4-camera-glass.jpg' }, // round4 audit sev2 collage_grid_or_supplier_chart
   { slug: 'tecno-pova-slim-display', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/vpgv68frjnb0egf4hlc0.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
   { slug: 'tecno-spark-10-pro-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/f49nyjautn3byryr6v0o.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
   { slug: 'tecno-spark-3-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/brijvuqkfbejxwrlv2cu.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
@@ -1440,12 +1440,12 @@ export const IMAGE_FIXES = [
   { slug: 'vivo-pad5-pro-sim-tray', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/gs5w9vgiodkr2f2osjam.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
   { slug: 'vivo-pad5-sim-tray', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/uo5v5srkrudejd2clpiv.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
   { slug: 'vivo-s1-pro-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/mmaz866bbpiooopdnkck.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
-  { slug: 'vivo-s15-camera-glass', wrongImg: 'https://noyontelecom.com/images/products/vivo-s15-camera-glass.jpg', newImg: null }, // round4 audit sev1 visually_confirmed_wrong_or_blank
+  { slug: 'vivo-s15-camera-glass', wrongImg: 'https://noyontelecom.com/images/products/vivo-s15-camera-glass.jpg', newImg: 'https://noyontelecom.com/images/products/vivo-s15-camera-glass.jpg' }, // round4 audit sev1 visually_confirmed_wrong_or_blank
   { slug: 'vivo-s15e-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/voym9eqbzqtlsyo7ewqy.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'vivo-s16-pro-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/gqtmciutzhwopo1ocwgj.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'vivo-s16e-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ybxtfsexafggaoot6q1y.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'vivo-s17-pro-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/tlwy1robdiox7dzk0mhp.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
-  { slug: 'vivo-t4-front-camera', wrongImg: 'https://noyontelecom.com/images/products/vivo-t4-front-camera.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
+  { slug: 'vivo-t4-front-camera', wrongImg: 'https://noyontelecom.com/images/products/vivo-t4-front-camera.jpg', newImg: 'https://noyontelecom.com/images/products/vivo-t4-front-camera.jpg' }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'vivo-t4x-charging-port', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/hst5pmrige8feviixmu5.jpg', newImg: null }, // round4 audit sev2 collage_grid_or_supplier_chart
   { slug: 'vivo-u20-loudspeaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/rinpffcjqylj8up4fu0o.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
   { slug: 'vivo-u3-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/wzcujl1b4tzaza6y3tea.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
@@ -1490,7 +1490,7 @@ export const IMAGE_FIXES = [
   { slug: 'xiaomi-poco-x2-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/bccg3i0m7vdzfehfv0ep.jpg', newImg: null }, // round4 audit sev1 exact_duplicate_different_part_type;near_identical_duplicate_diff_bytes
   { slug: 'xiaomi-redmi-9-prime-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/dkesefhtgobfnoledinh.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
   { slug: 'xiaomi-redmi-9i-sport-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/hmyu8xzuhhuqh4wbaku4.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
-  { slug: 'xiaomi-redmi-a3x-camera-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/xiaomi-redmi-a3x-camera-glass.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
+  { slug: 'xiaomi-redmi-a3x-camera-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/xiaomi-redmi-a3x-camera-glass.jpg', newImg: 'https://noyontelecom.com/images/products/xiaomi-redmi-a3x-camera-glass.jpg' }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'xiaomi-redmi-note-11e-camera-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/r2io6c53j64kfo3uj0wc.jpg', newImg: null }, // round4 audit sev2 collage_grid_or_supplier_chart
   { slug: 'xiaomi-redmi-note-11e-pro-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/vnt9qucud2zimkihzduc.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic;near_identical_duplicate_diff_bytes
   { slug: 'xiaomi-redmi-note-2-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/m6nf4zt5te4ff4eqkiwa.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
@@ -1517,3 +1517,4 @@ export const IMAGE_FIXES = [
 // (275 appended above + 3 prior entries repointed at their current
 // self-hosted wrong image and cleared). Severity-3 rows untouched.
 // 2026-12-25 round4 final manifest 301: last 23 photos (11 replacements above, 12 imageless restores).
+// 2026-12-26 round5: 5 cleared slugs got verified exact photos; fix now points to new self-hosted file instead of clearing (boot race).
