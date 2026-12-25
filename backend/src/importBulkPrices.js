@@ -11,6 +11,10 @@
 // Round 3 (bulkPricesRound3.json.gz, 241 rows): strict per-row fetched
 // prices only from Brothers Mobile + Nur Telecom + WeFixFast BD; the
 // template-inferred Brothers rows were deliberately NOT shipped.
+// Round 4 (bulkPricesRound4.json.gz, 1,589 rows, 2026-12-25): exact
+// model+part BD listings from mobile.com.bd (1,436; template-uniform
+// part prices on individually verified exact listings), mobileparts.com.bd
+// (133) and Nur Telecom (20); etel still blocked. Same minus-100/200 rule.
 // Products with no verified BD price stay draft (never ৳0).
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
@@ -22,7 +26,7 @@ import { invalidateProductCache } from './utils/cache.js';
 
 export async function importBulkPrices() {
   const here = dirname(fileURLToPath(import.meta.url));
-  const rows = ['data/bulkPrices20261219.json.gz', 'data/bulkPricesRound2.json.gz', 'data/bulkPricesRound3.json.gz']
+  const rows = ['data/bulkPrices20261219.json.gz', 'data/bulkPricesRound2.json.gz', 'data/bulkPricesRound3.json.gz', 'data/bulkPricesRound4.json.gz']
     .flatMap((file) => JSON.parse(gunzipSync(readFileSync(join(here, file))).toString('utf8')));
   let updated = 0;
   for (const row of rows) {
