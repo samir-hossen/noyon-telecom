@@ -116,7 +116,20 @@ export const IMAGE_RESTORE_SLUGS = [
   'realme-q5i-camera-glass',
   'tecno-camon-11-camera-glass',
   'vivo-iqoo-z9-turbo-back-camera',
+  'infinix-hot-50-pro-4g-back-camera',
+  'samsung-galaxy-m62-front-camera',
+  'vivo-x200-pro-front-camera',
+  'honor-80-se-front-camera',
+  'oppo-find-x8s-plus-back-camera',
+  'samsung-galaxy-m55s-front-camera',
+  'infinix-xpad-gt-charging-port',
+  'tecno-camon-18-p-camera-glass',
+  'samsung-galaxy-j7-neo-camera-glass',
+  'tecno-camon-40-pro-front-camera',
+  'vivo-s17e-camera-glass',
+  'vivo-iqoo-z8x-ear-speaker',
 ];
+// 2026-12-25 round2 batchA 12 verified.
 // 2026-12-25 real-pic round: 63 verified exact model+part photos for
 // imageless products, contact-sheet checked, banners/watermarks cropped.
 
