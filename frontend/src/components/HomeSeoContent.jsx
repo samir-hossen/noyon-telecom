@@ -43,6 +43,20 @@ export default function HomeSeoContent() {
             <Link to="/brand/oppo">Oppo parts</Link>
             <Link to="/brand/vivo">Vivo parts</Link>
             <Link to="/brand/realme">Realme parts</Link>
+            <Link to="/brand/infinix">Infinix parts</Link>
+            <Link to="/brand/honor">Honor parts</Link>
+            <Link to="/brand/tecno">Tecno parts</Link>
+            <Link to="/brand/motorola">Motorola parts</Link>
+            <Link to="/brand/oneplus">OnePlus parts</Link>
+            <Link to="/brand/huawei">Huawei parts</Link>
+            <Link to="/brand/nokia">Nokia parts</Link>
+            <Link to="/brand/itel">itel parts</Link>
+            <Link to="/brand/google-pixel">Google Pixel parts</Link>
+            <Link to="/brand/nothing">Nothing parts</Link>
+            <Link to="/brand/htc">HTC parts</Link>
+            <Link to="/brand/sony">Sony parts</Link>
+            <Link to="/brand/asus">Asus parts</Link>
+            <Link to="/brand/blackberry">BlackBerry parts</Link>
           </nav>
         </div>
 
@@ -58,6 +72,10 @@ export default function HomeSeoContent() {
             <Link to="/delivery-policy/">Delivery information</Link>
             <Link to="/warranty-policy/">Warranty policy</Link>
             <Link to="/contact/">Contact Noyon Telecom</Link>
+            <Link to="/blog/">Buying guides</Link>
+            <Link to="/blog/delivery-warranty-return-guide/">Delivery &amp; warranty guide</Link>
+            <Link to="/blog/gulistan-theke-paikari-mobile-parts-kena-delivery-guide/">Wholesale guide (Gulistan)</Link>
+            <Link to="/blog/iphone-samsung-display-dam-guide/">iPhone &amp; Samsung display prices</Link>
           </nav>
         </div>
       </div>

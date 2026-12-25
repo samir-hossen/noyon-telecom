@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { productFaq, brandIntro, productGuides } from './content.js';
+import { productFaq, brandIntro, productGuides, brandGuides } from './content.js';
 
 // Rows shaped like the live products (api.noyontelecom.com, 2026-12-05):
 // real names, grades and prices — no price invented here.
@@ -104,7 +104,10 @@ test('price guides are linked from display, charging-logic and camera product pa
   // display category + default (home/shop) must link delivery + charging.
   assert.ok(paths('display').includes('/blog/delivery-warranty-return-guide/'));
   assert.ok(paths('charging-logic').includes('/blog/delivery-warranty-return-guide/'));
-  for (const p of ['/blog/brand-onujayi-mobile-display-dam-guide/', '/blog/charging-logic-charging-port-dam-guide/', '/blog/mobile-camera-dam-guide/', '/blog/ek-pis-display-parts-khucra-kena-guide/', '/blog/delivery-warranty-return-guide/', '/blog/mobile-back-glass-dam-guide/']) {
+  for (const p of ['/blog/brand-onujayi-mobile-display-dam-guide/', '/blog/charging-logic-charging-port-dam-guide/', '/blog/mobile-camera-dam-guide/', '/blog/ek-pis-display-parts-khucra-kena-guide/', '/blog/delivery-warranty-return-guide/', '/blog/mobile-back-glass-dam-guide/', '/blog/iphone-samsung-display-dam-guide/', '/blog/gulistan-theke-paikari-mobile-parts-kena-delivery-guide/']) {
     assert.ok(paths(null).includes(p), `default guides missing ${p}`);
   }
+  const appleBrandGuidePaths = brandGuides('Apple').map((g) => g.path);
+  assert.ok(appleBrandGuidePaths.includes('/blog/iphone-samsung-display-dam-guide/'));
+  assert.ok(appleBrandGuidePaths.includes('/blog/gulistan-theke-paikari-mobile-parts-kena-delivery-guide/'));
 });

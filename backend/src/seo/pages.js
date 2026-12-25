@@ -4,7 +4,7 @@
 // Used by the server-rendered HTML (routes/seo.routes.js → seo/html.js) and,
 // as JSON, by the storefront (GET /api/seo/page), so both show the same text.
 import prisma from '../prismaClient.js';
-import { ALL_CATEGORIES, ALL_BRANDS, isDisabledCategory, findDisabledCategory, DISABLED_CATEGORIES_LOWER, brandDbValues } from '../config/catalog.js';
+import { ALL_CATEGORIES, ALL_BRANDS, isDisabledCategory, findDisabledCategory, DISABLED_CATEGORIES_LOWER, brandDbValues, inferBrand } from '../config/catalog.js';
 import { slugify, productPath } from '../utils/slug.js';
 import { buildProductWhere, buildProductOrderBy, storefrontWhere } from '../utils/productQuery.js';
 import { isPricePublished } from '../utils/serialize.js';
@@ -294,12 +294,16 @@ async function productPage(slug) {
   const faq = content.productFaq(row);
   // Home › Samsung › Samsung Display › Galaxy A15 Display — links the
   // brand and brand+part pages (Shop › Display when the brand isn't listed).
-  const brandName = row.brand ? brandFromSlug(slugify(row.brand)) : null;
-  const crumbs = brandName
+  // Use inferBrand() fallback when legacy imports (e.g., iPad parts) have brand=null
+  // so Product JSON-LD still includes the required Brand identifier.
+  const resolvedBrand = inferBrand(row);
+  const canonicalBrand = resolvedBrand ? brandFromSlug(slugify(resolvedBrand)) : null;
+  const brandName = canonicalBrand || resolvedBrand || null;
+  const crumbs = canonicalBrand
     ? [
       { name: 'Home', path: '/' },
-      { name: brandName, path: `/brand/${slugify(brandName)}` },
-      { name: `${brandName} ${row.category}`, path: `/brand/${slugify(brandName)}/${slugify(row.category)}` },
+      { name: canonicalBrand, path: `/brand/${slugify(canonicalBrand)}` },
+      { name: `${canonicalBrand} ${row.category}`, path: `/brand/${slugify(canonicalBrand)}/${slugify(row.category)}` },
       { name: row.name, path },
     ]
     : [
@@ -318,7 +322,7 @@ async function productPage(slug) {
     // g:brand) — Product rich results expect a brand; the
     // additionalProperty below keeps the "compatible" meaning explicit.
     brand: brandName ? { '@type': 'Brand', name: brandName } : undefined,
-    additionalProperty: row.brand ? [{ '@type': 'PropertyValue', name: 'Compatible phone brand', value: row.brand }] : undefined,
+    additionalProperty: brandName ? [{ '@type': 'PropertyValue', name: 'Compatible phone brand', value: brandName }] : undefined,
     category: `Mobile Phone Parts > ${row.category}`,
     // Imageless priced products shipped Product schema with no image ->
     // Search Console merchant-listing "missing image" invalids (31 on
@@ -345,6 +349,7 @@ async function productPage(slug) {
           // feed (backend/src/routes/feed.routes.js) — Google flagged
           // the contradiction the last time they disagreed (see 93f5630).
           availability: 'https://schema.org/InStock',
+          validFrom: new Date().toISOString().slice(0, 10),
           priceValidUntil: new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10),
           itemCondition: 'https://schema.org/NewCondition',
           eligibleQuantity: { '@type': 'QuantitativeValue', minValue: row.moq || 1 },

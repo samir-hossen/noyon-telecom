@@ -62,3 +62,19 @@ export function categoryFromSlug(slug) {
 export function brandFromSlug(slug) {
   return ALL_BRANDS.find((b) => slugify(b) === slug) || null;
 }
+
+// Mirrors backend/src/config/catalog.js#inferBrand so rendered Product JSON-LD
+// and breadcrumbs stay identical to SSR when legacy rows omit `brand`.
+export function inferBrand(product) {
+  if (!product) return null;
+  const raw = String(product.brand || '').trim();
+  if (raw) {
+    if (raw.toLowerCase() === 'google') return 'Google Pixel';
+    const matched = ALL_BRANDS.find((b) => b.toLowerCase() === raw.toLowerCase());
+    return matched || raw;
+  }
+  const name = String(product.name || '').trim();
+  if (/^i(phone|pad)\b/i.test(name)) return 'Apple';
+  if (/^google(\s+pixel)?\b/i.test(name)) return 'Google Pixel';
+  return ALL_BRANDS.find((b) => name.toLowerCase().startsWith(`${b.toLowerCase()} `)) || null;
+}

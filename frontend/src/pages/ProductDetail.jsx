@@ -14,7 +14,7 @@ import FAQAccordion from '../components/FAQAccordion.jsx';
 import PartTile from '../components/PartTile.jsx';
 import { trackViewItem, trackRequestQuote, trackWhatsappClick } from '../ecommerce.js';
 import { productUrl } from '../utils/slug';
-import { categoryUrl, brandUrl, brandCategoryUrl, brandFromSlug } from '../utils/taxonomy';
+import { categoryUrl, brandUrl, brandCategoryUrl, brandFromSlug, inferBrand } from '../utils/taxonomy';
 import { slugify } from '../utils/slug';
 import { hasPublicPrice, priceRequestLink, stockRequestLink, orderRequestLink, quoteRequestPath, whatsappLink } from '../utils/whatsapp';
 import { partPreviewPath } from '../utils/partPhoto';
@@ -69,7 +69,8 @@ function buildMetaDescription(product, t) {
 // Home › Samsung › Samsung Display › Galaxy A15 Display — same as the
 // server-rendered page (Shop › Display when the brand isn't one we list).
 function crumbsFor(product) {
-  const brand = product.brand ? brandFromSlug(slugify(product.brand)) : null;
+  const resolved = inferBrand(product);
+  const brand = resolved ? brandFromSlug(slugify(resolved)) : null;
   return brand
     ? [
       { name: 'Home', path: '/' },
@@ -276,8 +277,16 @@ export default function ProductDetail() {
                   description: String(product.desc || '').split(/\n\s*\n/)[0] || product.name,
                   image: productImages.length ? productImages.map((img) => resolveImg(img)) : [`${window.location.origin}${partPreviewPath(product)}`],
                   sku: product.sku || undefined,
-                  brand: product.brand ? { '@type': 'Brand', name: product.brand } : undefined,
-                  additionalProperty: product.brand ? [{ '@type': 'PropertyValue', name: 'Compatible phone brand', value: product.brand }] : undefined,
+                  brand: (() => {
+                    const resolved = inferBrand(product);
+                    const canonical = resolved ? (brandFromSlug(slugify(resolved)) || resolved) : null;
+                    return canonical ? { '@type': 'Brand', name: canonical } : undefined;
+                  })(),
+                  additionalProperty: (() => {
+                    const resolved = inferBrand(product);
+                    const canonical = resolved ? (brandFromSlug(slugify(resolved)) || resolved) : null;
+                    return canonical ? [{ '@type': 'PropertyValue', name: 'Compatible phone brand', value: canonical }] : undefined;
+                  })(),
                   category: `Mobile Phone Parts > ${product.category}`,
                   offers: {
                     // Several grades = one AggregateOffer from the cheapest to the dearest.
@@ -295,6 +304,7 @@ export default function ProductDetail() {
                     // availability kept failing validation even though the
                     // SSR markup had them.
                     availability: 'https://schema.org/InStock',
+                    validFrom: new Date().toISOString().slice(0, 10),
                     priceValidUntil: new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10),
                     itemCondition: 'https://schema.org/NewCondition',
                     eligibleQuantity: {

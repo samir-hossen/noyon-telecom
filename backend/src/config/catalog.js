@@ -56,6 +56,23 @@ export function canonicalBrandName(dbBrand) {
   return dbBrand;
 }
 
+// Resolves a product's compatible brand from `brand` when set (normalizing
+// aliases like Google/itel) or from its title when legacy imports left it empty
+// (e.g., iPad / iPhone parts with brand=null -> Apple).
+export function inferBrand(product) {
+  if (!product) return null;
+  const rawBrand = String(product.brand || '').trim();
+  if (rawBrand) {
+    const canonical = canonicalBrandName(rawBrand);
+    const matched = ALL_BRANDS.find((b) => b.toLowerCase() === canonical.toLowerCase());
+    return matched || canonical;
+  }
+  const name = String(product.name || '').trim();
+  if (/^i(phone|pad)\b/i.test(name)) return 'Apple';
+  if (/^google(\s+pixel)?\b/i.test(name)) return 'Google Pixel';
+  return ALL_BRANDS.find((b) => name.toLowerCase().startsWith(`${b.toLowerCase()} `)) || null;
+}
+
 export const ACTIVE_CATEGORIES = ALL_CATEGORIES.filter((c) => !isDisabledCategory(c));
 
 // Prisma `where` fragment that keeps switched-off categories out of every

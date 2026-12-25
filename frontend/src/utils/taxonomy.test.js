@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { categoryUrl, brandUrl, categoryFromSlug, brandFromSlug } from './taxonomy.js';
+import { categoryUrl, brandUrl, categoryFromSlug, brandFromSlug, inferBrand } from './taxonomy.js';
 
 describe('categoryUrl / brandUrl', () => {
   it('builds a clean path from a real category/brand name', () => {
@@ -18,6 +18,8 @@ describe('categoryFromSlug / brandFromSlug', () => {
   it('returns null for a slug that matches no known category/brand', () => {
     expect(categoryFromSlug('not-a-real-category')).toBe(null);
     expect(brandFromSlug('not-a-real-brand')).toBe(null);
+    expect(inferBrand({ brand: null, name: 'iPad Pro 9.7 2018 Display' })).toBe('Apple');
+    expect(inferBrand({ brand: 'Google', name: 'Pixel 7 Pro Display' })).toBe('Google Pixel');
   });
 });
 

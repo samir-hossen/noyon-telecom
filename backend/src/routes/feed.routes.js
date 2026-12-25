@@ -4,7 +4,7 @@ import { escapeXml, SITE_URL } from './sitemap.routes.js';
 import { getOrSet } from '../utils/cache.js';
 import { productPath } from '../utils/slug.js';
 import { storefrontWhere } from '../utils/productQuery.js';
-import { ALL_BRANDS } from '../config/catalog.js';
+import { inferBrand } from '../config/catalog.js';
 
 const router = Router();
 
@@ -68,20 +68,13 @@ export function feedDescription(product) {
   return text;
 }
 
-// g:brand is the phone brand the part fits (the product's own brand
-// field; derived from the name only when the field is empty). These are
-// replacement parts with no manufacturer GTIN/MPN anywhere in the data —
+// g:brand is the phone brand the part fits (via catalog.js#inferBrand —
+// derived from the name when the field is empty). These are replacement
+// parts with no manufacturer GTIN/MPN anywhere in the data —
 // identifier_exists=no states that honestly instead of inventing one.
 // Shipping mirrors the configured Merchant Center rates and the product
 // page shippingDetails schema (Inside Dhaka ৳100, Outside Dhaka ৳120) so
 // feed, schema and account settings tell one story.
-function feedBrand(product) {
-  if (product.brand) return product.brand;
-  const name = String(product.name || '');
-  if (/^i(phone|pad)\b/i.test(name)) return 'Apple';
-  return ALL_BRANDS.find((b) => name.toLowerCase().startsWith(`${b.toLowerCase()} `)) || null;
-}
-
 export function buildMerchantFeedXml({ products, siteUrl, generatedAt = new Date() }) {
   const items = products
     // g:image_link is a required field per Google's feed spec — a
@@ -97,7 +90,7 @@ export function buildMerchantFeedXml({ products, siteUrl, generatedAt = new Date
     .map((p) => {
       const link = `${siteUrl}${productPath(p)}`;
       const image = p.img.startsWith('http') ? p.img : `${siteUrl}${p.img}`;
-      const brand = feedBrand(p);
+      const brand = inferBrand(p);
       return `    <item>
       <g:id>${escapeXml(p.id)}</g:id>
       <title>${escapeXml(p.name)}</title>
