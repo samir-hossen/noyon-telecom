@@ -138,6 +138,25 @@ function displayGrades(display) {
   return listText(parts);
 }
 
+// Money-keyword phrase per category: buyers search "<part> price in
+// Bangladesh" (display proved it in GSC), so every category title/meta/H1
+// leads with that phrase instead of only "wholesale & retail".
+const PRICE_PHRASE = {
+  display: 'Mobile Display', 'upper glass': 'Display Upper Glass',
+  'charging logic': 'Mobile Charging Logic', 'back glass': 'Mobile Back Glass',
+  oled: 'OLED Display', lcd: 'LCD Display', touch: 'Mobile Touch Screen',
+  housing: 'Mobile Housing & Backshell', frame: 'Mobile Middle Frame',
+  camera: 'Mobile Camera', speaker: 'Mobile Speaker', microphone: 'Mobile Microphone',
+  flex: 'Mobile Flex Cable', 'logic board': 'Mobile Logic Board',
+  motherboard: 'Mobile Motherboard', ic: 'Mobile IC Chip', cpu: 'Mobile CPU',
+  buttons: 'Mobile Button', 'sim tray': 'Mobile SIM Tray',
+  fingerprint: 'Mobile Fingerprint Sensor', 'face id': 'Mobile Face ID Module',
+  'repair tools': 'Mobile Repair Tools', accessories: 'Mobile Accessories',
+};
+export function pricePhrase(category) {
+  return PRICE_PHRASE[key(category)] || `Mobile ${category}`;
+}
+
 export function categoryHead(category, page = 1, display = null) {
   const seo = CATEGORY_SEO[key(category)];
   const base = seo ? seo.title : `${category} Wholesale & Retail in Bangladesh`;
@@ -157,14 +176,15 @@ export function categoryHead(category, page = 1, display = null) {
       h1: seo ? seo.h1 : base,
     };
   }
+  const phrase = pricePhrase(category);
   return {
-    title: pageTitle(base, page),
+    title: pageTitle(`${phrase} Price in Bangladesh — Wholesale & Retail`, page),
     description: fitDescription([
+      `${phrase} price in Bangladesh — wholesale & retail ${pluralCategory(category)} by exact model, Gulistan, Dhaka. Pre-tested, 7-day testing warranty.`,
+      `${phrase} price in Bangladesh — wholesale & retail, pre-tested, 7-day testing warranty.`,
       seo?.desc,
-      `Wholesale & retail ${pluralCategory(category)} for retail customers, repair shops and dealers in Bangladesh. Pre-tested, 7-day testing warranty, fast delivery across Bangladesh.`,
-      `Wholesale & retail ${pluralCategory(category)} in Bangladesh. Pre-tested, 7-day testing warranty.`,
     ], page),
-    h1: seo ? seo.h1 : base,
+    h1: `${phrase} Price — Wholesale & Retail in Bangladesh`,
   };
 }
 
@@ -175,7 +195,7 @@ export function categoryIntro(category, display = null) {
   if (key(category) === 'display' && display?.cheapestPrice > 0) {
     return `The mobile display price in Bangladesh starts at ${formatTaka(display.cheapestPrice)} at Noyon Telecom (wholesale & retail, Gulistan, Dhaka) — ${displayGrades(display)} displays, pre-tested with a 7-day testing warranty. ${base}`;
   }
-  return base;
+  return `Check the ${pricePhrase(category).toLowerCase()} price in Bangladesh by exact model below at Noyon Telecom (wholesale & retail, Gulistan, Dhaka) — single pieces at retail, wholesale rates for repair shops and dealers. ${base}`;
 }
 
 export function categoryFaq(category, brands = [], display = null, brand = null) {
@@ -190,7 +210,7 @@ export function categoryFaq(category, brands = [], display = null, brand = null)
       a: `${brands.length ? `We list ${parts} for ${listText(brands.slice(0, 8))}${brands.length > 8 ? ' and more brands' : ''}. ` : ''}Each product page names the exact model it fits. If you can't find your model, message us on WhatsApp with the model number.`,
     },
     {
-      q: isDisplayPriced ? `What is the ${brand ? `${brand} ` : 'mobile '}display price in Bangladesh?` : `What is the wholesale & retail price of ${parts}?`,
+      q: isDisplayPriced ? `What is the ${brand ? `${brand} ` : 'mobile '}display price in Bangladesh?` : `What is the ${brand ? `${brand} ` : ''}${pricePhrase(category).toLowerCase()} price in Bangladesh?`,
       a: isDisplayPriced
         ? `The ${brand ? `${brand} ` : 'mobile '}display price in Bangladesh starts at ${formatTaka(display.cheapestPrice)} at Noyon Telecom (wholesale & retail, Gulistan, Dhaka). Prices depend on the model and quality grade and change with stock — message us on WhatsApp with the model and quantity for today's wholesale & retail price.`
         : 'Prices depend on the model and quality grade and change with stock. Where a price is not shown, message us on WhatsApp with the model and quantity and we will reply with today\'s wholesale & retail price.',
@@ -319,10 +339,10 @@ export function brandCategoryHead(brand, category, count = 0, page = 1, display 
       key(category) === 'display' && display?.cheapestPrice > 0
         ? `${brand} display price in Bangladesh starts at ${formatTaka(display.cheapestPrice)} — wholesale & retail${grades ? ` ${grades}` : ''} displays${count ? ` for ${count} models` : ''}. Pre-tested, 7-day testing warranty.`
         : null,
-      `Wholesale & retail ${brand} ${parts}${count ? ` for ${count} models` : ''} in Bangladesh, for retail customers, repair shops and dealers. Pre-tested, 7-day testing warranty.`,
+      `${brand} ${pricePhrase(category).replace(/^Mobile /, '').toLowerCase()} price in Bangladesh — wholesale & retail${count ? ` for ${count} models` : ''}. Pre-tested, 7-day testing warranty, Gulistan, Dhaka.`,
       `Wholesale & retail ${brand} ${parts} in Bangladesh. Pre-tested, 7-day testing warranty, fast delivery.`,
     ], page),
-    h1: `${brand} ${category} — Wholesale & Retail in Bangladesh`,
+    h1: `${brand} ${category} Price — Wholesale & Retail in Bangladesh`,
   };
 }
 

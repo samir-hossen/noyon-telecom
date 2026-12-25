@@ -29,12 +29,13 @@ test('display category head with live range data: price phrase in title and meta
   assert.equal(head.h1, 'Mobile Display Wholesale & Retail in Bangladesh');
 });
 
-test('display category head without range data, and other categories, are unchanged', () => {
+test('category heads lead with the price phrase even without range data', () => {
   const noData = categoryHead('Display');
-  assert.equal(noData.title, 'Mobile Display Wholesale & Retail in Bangladesh | Noyon Telecom');
-  assert.equal(noData.description, 'Wholesale & retail smartphone displays in Bangladesh — IPS/LCD, OLED and original grades. Pre-tested, 7-day testing warranty, from Gulistan, Dhaka.');
+  assert.equal(noData.title, 'Mobile Display Price in Bangladesh — Wholesale & Retail');
+  assert.match(noData.description, /^Mobile Display price in Bangladesh/);
   const camera = categoryHead('Camera', 1, DISPLAY);
-  assert.equal(camera.title, 'Mobile Camera Module Wholesale & Retail in Bangladesh');
+  assert.equal(camera.title, 'Mobile Camera Price in Bangladesh — Wholesale & Retail');
+  assert.match(camera.description, /^Mobile Camera price in Bangladesh/);
   assert.doesNotMatch(camera.description, /display price in Bangladesh/);
 });
 
@@ -57,8 +58,8 @@ test('display category intro leads with the price sentence from live data', () =
   // The existing intro text is kept after the new sentence.
   assert.match(intro, /buy a single display at retail/);
   const noData = categoryIntro('Display');
-  assert.doesNotMatch(noData, /display price in Bangladesh/);
-  assert.match(noData, /^Noyon Telecom imports and stocks mobile phone display assemblies/);
+  assert.match(noData, /^Check the mobile display price in Bangladesh by exact model below/);
+  assert.match(noData, /Noyon Telecom imports and stocks mobile phone display assemblies/);
 });
 
 test('display category FAQ price question states the price', () => {
@@ -68,8 +69,8 @@ test('display category FAQ price question states the price', () => {
   assert.match(price.a, /The mobile display price in Bangladesh starts at ৳549 at Noyon Telecom \(wholesale & retail, Gulistan, Dhaka\)/);
   assert.match(price.a, /Prices depend on the model and quality grade/);
   const noData = categoryFaq('Display', ['Samsung']);
-  const oldPrice = noData.find((f) => f.q === 'What is the wholesale & retail price of displays?');
-  assert.ok(oldPrice, 'without range data the generic price question stays');
+  const oldPrice = noData.find((f) => f.q === 'What is the mobile display price in Bangladesh?');
+  assert.ok(oldPrice, 'without range data the price question stays, without a figure');
   assert.doesNotMatch(oldPrice.a, /৳/);
 });
 
