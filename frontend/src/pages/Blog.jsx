@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
 import { usePageMeta } from '../hooks/usePageTitle';
-import { getAllPosts, BLOG_PAGE, blogIndexJsonLd } from '../content/blogPosts';
+import { getAllPosts, isPostDisabled, BLOG_PAGE, blogIndexJsonLd } from '../content/blogPosts';
 
 export default function Blog() {
-  const posts = [...getAllPosts()].sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
+  const posts = [...getAllPosts()]
+    .filter((p) => !isPostDisabled(p))
+    .sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
 
   usePageMeta(
     BLOG_PAGE.title,

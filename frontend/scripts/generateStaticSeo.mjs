@@ -5,7 +5,7 @@
 // article text and BlogPosting schema with zero runtime/server cost.
 import fs from 'node:fs';
 import path from 'node:path';
-import blogPosts, { BLOG_PAGE, blogIndexJsonLd, postFaq } from '../src/content/blogPosts.js';
+import blogPosts, { BLOG_PAGE, blogIndexJsonLd, isPostDisabled, postFaq } from '../src/content/blogPosts.js';
 import { GOOGLE_BUSINESS_URL, BUSINESS_ADDRESS_EN, businessPageJsonLd } from '../src/content/businessInfo.js';
 import { BUSINESS_HOURS } from '../src/content/businessHours.js';
 import translations from '../src/i18n/translations.js';
@@ -51,11 +51,12 @@ function stripHomepageCollectionJsonLd(html) {
   return html.replace(/<script\s+type="application\/ld\+json"\s+id="ld-json-homepage-collection"[^>]*>[\s\S]*?<\/script>\s*/gi, '');
 }
 
-function buildHead(base, { title, description, canonical, type = 'article', jsonLd = [] }) {
+function buildHead(base, { title, description, canonical, type = 'article', noindex = false, jsonLd = [] }) {
   let html = stripHomepageCollectionJsonLd(base).replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
   // These routes never render the home hero; don't download its image here.
   html = html.replace(/<link\b(?=[^>]*rel="preload")(?=[^>]*as="image")[^>]*>\s*/gi, '');
   html = setMeta(html, 'name', 'description', description);
+  if (noindex) html = setMeta(html, 'name', 'robots', 'noindex, follow');
   html = setMeta(html, 'property', 'og:type', type);
   html = setMeta(html, 'property', 'og:title', title);
   html = setMeta(html, 'property', 'og:description', description);
@@ -210,15 +211,17 @@ for (const post of blogPosts) {
     title: `${post.title} — Noyon Telecom`,
     description: post.metaDescription,
     canonical,
+    noindex: isPostDisabled(post),
     jsonLd: [articleLd(post), ...(postFaqLd ? [postFaqLd] : []), breadcrumbLd(post)],
   });
   html = setRoot(html, articleBody(post));
   writeRoute(`/blog/${post.slug}`, html);
 }
 
+const activePosts = blogPosts.filter((post) => !isPostDisabled(post));
 const blogDescription = BLOG_PAGE.description;
 const blogUrl = `${SITE_URL}/blog/`;
-const sortedPosts = [...blogPosts].sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
+const sortedPosts = [...activePosts].sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
 let blogHtml = buildHead(shell, { title: `${BLOG_PAGE.title} — Noyon Telecom`, description: blogDescription, canonical: blogUrl, type: 'website', jsonLd: [blogIndexJsonLd(sortedPosts)] });
 blogHtml = setRoot(blogHtml, `<main class="container" style="padding-bottom:60px"><header class="page-header"><h1 class="page-title">${escapeHtml(BLOG_PAGE.title)}</h1><p>${escapeHtml(blogDescription)}</p></header><ul class="ssr-product-list">${sortedPosts.map((post) => `<li><h2><a href="/blog/${escapeHtml(post.slug)}/">${escapeHtml(post.title)}</a></h2><p>${escapeHtml(post.excerpt)}</p></li>`).join('')}</ul><p><a href="/shop">সব মোবাইল পার্টস ক্যাটালগ</a> · <a href="/category/display">সব মোবাইল ডিসপ্লে</a> · <a href="/blog/feed.xml">RSS ফিড</a></p></main>`);
 writeRoute('/blog', blogHtml);
@@ -226,7 +229,7 @@ writeRoute('/blog', blogHtml);
 // RSS gives search/answer engines and legitimate aggregators a lightweight,
 // chronological discovery source. It can also be submitted to publisher and
 // feed directories without exposing private catalog or account data.
-const rssItems = blogPosts.map((post) => {
+const rssItems = activePosts.map((post) => {
   const url = `${SITE_URL}/blog/${post.slug}/`;
   const plainText = post.content.map((block) => block.text || block.items?.map((item) => (typeof item === 'string' ? item : `${item.name} ${item.price}`)).join(' ') || '').join(' ');
   return `    <item>
@@ -395,7 +398,7 @@ ${llmsCatalogLinks}
 
 ## Guides
 
-${blogPosts.map((post) => `- [${post.title}](${SITE_URL}/blog/${post.slug}/): ${post.metaDescription}`).join('\n')}
+${activePosts.map((post) => `- [${post.title}](${SITE_URL}/blog/${post.slug}/): ${post.metaDescription}`).join('\n')}
 
 ## Policies
 
@@ -414,7 +417,7 @@ ${Object.keys(POLICY_PAGES).map((key) => {
 fs.writeFileSync(path.join(DIST, 'llms.txt'), llms);
 
 // llms-full.txt: full guide text so AI agents can quote answers directly.
-const guideText = blogPosts.map((post) => {
+const guideText = activePosts.map((post) => {
   const body = post.content.map((block) => {
     if (block.type === 'h2') return `## ${block.text}`;
     if (block.type === 'ul') return block.items.map((item) => `- ${item}`).join('\n');

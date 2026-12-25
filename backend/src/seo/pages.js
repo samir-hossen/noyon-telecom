@@ -108,6 +108,8 @@ function collectionLd(name, path, items) {
       '@type': 'CollectionPage',
       name,
       url: absoluteUrl(path),
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      about: { '@id': `${SITE_URL}/#store` },
       mainEntity: {
         '@type': 'ItemList',
         itemListElement: items.slice(0, 24).map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluteUrl(p.path) })),
@@ -587,8 +589,8 @@ async function categoryPage(slug, page) {
   const isDisplay = slugify(category) === 'display';
   const [list, brands, models, display] = await Promise.all([
     listProducts(where, page),
-    getOrSet(`seo:brands-in:${category}`, 300, () => brandsInCategory(category)),
-    getOrSet(`seo:models-in:${category}`, 300, () => modelsForCategory(category)),
+    getOrSet(`seo:brands-in:${category}`, 900, () => brandsInCategory(category)),
+    getOrSet(`seo:models-in:${category}`, 900, () => modelsForCategory(category)),
     // Display range facts for the price-led title/intro/FAQ (see
     // categoryDisplayInfo); other categories don't use them.
     isDisplay ? getOrSet('seo:display-for:category', 900, () => categoryDisplayInfo()) : null,
@@ -627,8 +629,8 @@ async function brandPage(brandSlug, page) {
   const where = buildProductWhere({ brand, status: 'published', storefront: true });
   const [list, categories, models, display] = await Promise.all([
     listProducts(where, page),
-    getOrSet(`seo:cats-for:${brand}`, 300, () => categoriesForBrand(brand)),
-    getOrSet(`seo:models-for:${brand}`, 300, () => modelsForBrand(brand)),
+    getOrSet(`seo:cats-for:${brand}`, 900, () => categoriesForBrand(brand)),
+    getOrSet(`seo:models-for:${brand}`, 900, () => modelsForBrand(brand)),
     getOrSet(`seo:display-for:${brand}`, 900, () => brandDisplayInfo(brand)),
   ]);
   if (list.total === 0 && page === 1) return { status: 301, location: `/brand/${slugify(brand)}` };
@@ -670,7 +672,7 @@ async function brandCategoryPage(brandSlug, categorySlug, page) {
   const isDisplay = slugify(category) === 'display';
   const [list, models, display] = await Promise.all([
     listProducts(where, page),
-    getOrSet(`seo:models-for:${brand}:${category}`, 300, () => modelsForBrand(brand, category)),
+    getOrSet(`seo:models-for:${brand}:${category}`, 900, () => modelsForBrand(brand, category)),
     // Same cached range facts as the brand page, for the price-led
     // meta/intro/FAQ on /brand/<brand>/display.
     isDisplay ? getOrSet(`seo:display-for:${brand}`, 900, () => brandDisplayInfo(brand)) : null,
@@ -747,7 +749,7 @@ async function modelPage(slug) {
   // Sibling model hubs of the same brand: model pages previously linked no
   // other model, weakening crawl paths into the 2,375 model hubs.
   const relatedModels = brand
-    ? (await getOrSet(`seo:models-for:${brand}`, 300, () => modelsForBrand(brand)))
+    ? (await getOrSet(`seo:models-for:${brand}`, 900, () => modelsForBrand(brand)))
         .filter((m) => m.slug !== slug)
         .slice(0, 24)
         .map((m) => ({ ...m, path: `/model/${m.slug}` }))
@@ -799,7 +801,7 @@ async function shopPageModel(page) {
   const where = buildProductWhere({ status: 'published', storefront: true });
   const [list, brands, models] = await Promise.all([
     listProducts(where, page),
-    getOrSet('seo:brands-all', 300, () => brandsAll()),
+    getOrSet('seo:brands-all', 900, () => brandsAll()),
     // Shop linked brands/categories/products but zero model hubs, so the
     // 2,349 model pages relied on category/brand pages alone for crawl
     // discovery. Link the deepest model hubs from /shop across pages too.
@@ -812,7 +814,7 @@ async function shopPageModel(page) {
   return {
     status: 200,
     kind: 'shop',
-    head: { title: 'Mobile Spare Parts Price in Bangladesh — Wholesale & Retail | Noyon Telecom', description: 'Mobile spare parts price in Bangladesh — displays, back glass, cameras, charging logic, SIM trays and more at Noyon Telecom, Gulistan, Dhaka. Retail single pieces (খুচরা) and wholesale prices for repair shops and dealers.', canonical: withPage(path, page) },
+    head: { title: 'Mobile Spare Parts Price in Bangladesh — Noyon Telecom', description: 'Mobile spare parts price in Bangladesh — displays, back glass, cameras & charging logic at Noyon Telecom, Gulistan, Dhaka. Wholesale & retail.', canonical: withPage(path, page) },
     h1: 'Mobile Phone Spare Parts Price — Wholesale & Retail in Bangladesh',
     intro: 'Wholesale & retail mobile phone spare parts for retail customers, repair shops and dealers across Bangladesh — displays for all models, back glass, cameras, charging logic, SIM trays, speakers and frames, pre-tested before dispatch with a 7-day testing warranty.',
     breadcrumb: crumbs,
@@ -848,7 +850,7 @@ export function contactPage() {
   return {
     status: 200,
     kind: 'contact',
-    head: { title: 'Contact Noyon Telecom | Wholesale & Retail Mobile Parts, Gulistan, Dhaka', description: 'Contact Noyon Telecom — wholesale & retail mobile phone spare parts, 4/181 (5th Floor), Gulistan Shopping Complex, 2 B.B Avenue, Gulistan, Dhaka 1000. Call 01560-047377. Open Saturday to Thursday 09:00–20:00, closed Friday.', canonical: path },
+    head: { title: 'Contact Noyon Telecom — Gulistan, Dhaka (01560-047377)', description: 'Visit Noyon Telecom at 4/181 Gulistan Shopping Complex, Dhaka 1000. Call or WhatsApp 01560-047377 (Sat–Thu 09:00–20:00) for wholesale & retail parts.', canonical: path },
     h1: 'Contact Noyon Telecom',
     breadcrumb: crumbs,
     jsonLd: [
@@ -863,6 +865,8 @@ export function contactPage() {
           alternateName: ['Noyon Telecom BD', 'নয়ন টেলিকম', 'Noyon Telicom', 'Noyon Telecome', 'Nayon Telecom'],
           url: SITE_URL,
           telephone: '+8801560047377',
+          currenciesAccepted: 'BDT',
+          paymentAccepted: 'Cash on Delivery, Online Payment',
           address: { '@type': 'PostalAddress', streetAddress: '4/181 (5th Floor), Gulistan Shopping Complex, 2 B.B Avenue, Gulistan', addressLocality: 'Dhaka', postalCode: '1000', addressCountry: 'BD' },
           // GBP pin, verified 2026-12-05 against the public Maps listing
           // (place_id 2596205877564379, cid 13875304182215759800) — the
@@ -893,8 +897,8 @@ export function requestQuotePage({ noindex = false } = {}) {
     status: 200,
     kind: 'request-quote',
     head: {
-      title: 'Request a Wholesale Quote | Noyon Telecom, Gulistan, Dhaka',
-      description: 'Request wholesale and bulk pricing for mobile phone spare parts from Noyon Telecom, Gulistan, Dhaka. Retail single-piece orders are available directly on every product page. WhatsApp 01560-047377.',
+      title: 'Request a Wholesale Quote — Noyon Telecom, Dhaka',
+      description: 'Request wholesale mobile spare parts pricing from Noyon Telecom, Gulistan, Dhaka. Retail 1pc orders open on product pages. WhatsApp 01560-047377.',
       canonical: path,
       ...(noindex ? { robots: 'noindex, follow' } : {}),
     },
@@ -947,7 +951,7 @@ async function homePageModel() {
   return {
     status: 200,
     kind: 'home',
-    head: { title: 'Wholesale & Retail Mobile Phone Spare Parts in Bangladesh — Noyon Telecom', description: 'Noyon Telecom sells wholesale & retail (পাইকারি ও খুচরা) mobile phone spare parts in Bangladesh — single displays and parts for retail customers, wholesale rates for repair shops, service centres and dealers. Pre-tested before dispatch, 7-day testing warranty.', canonical: '/' },
+    head: { title: 'Wholesale & Retail Mobile Spare Parts Bangladesh — Noyon Telecom', description: 'Noyon Telecom — wholesale & retail (পাইকারি ও খুচরা) mobile phone spare parts in Bangladesh. 1pc retail & bulk dealer rates, 7-day warranty, Gulistan Dhaka.', canonical: '/' },
     h1: 'Noyon Telecom — Wholesale & Retail Mobile Phone Spare Parts in Bangladesh',
     intro: 'Noyon Telecom (নয়ন টেলিকম / Nayon Telecom) supplies wholesale & retail (পাইকারি ও খুচরা) mobile phone spare parts across Bangladesh — single pieces for retail customers, wholesale rates for repair shops, service centres and dealers — displays for all models, back glass, cameras, charging logic, SIM trays, speakers and frames from our shop at Gulistan Shopping Complex, Dhaka, pre-tested before dispatch with a 7-day testing warranty.',
     categories,

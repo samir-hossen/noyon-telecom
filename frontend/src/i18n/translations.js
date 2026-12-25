@@ -147,8 +147,8 @@ const translations = {
     'rq.sending': 'Sending…',
     'rq.sendQuoteRequest': 'Send quote request',
 
-    'contact.pageTitle': 'Contact Us',
-    'contact.pageMeta': 'Get in touch with the Noyon Telecom team for support, orders, or general questions.',
+    'contact.pageTitle': 'Contact Us — Gulistan, Dhaka (01560-047377)',
+    'contact.pageMeta': 'Visit Noyon Telecom at 4/181 Gulistan Shopping Complex, Dhaka 1000 or call/WhatsApp +880 1560-047377 (Sat–Thu 9am–8pm) for wholesale & retail mobile parts.',
     'contact.messageSent': "Message sent — we'll get back to you soon!",
     'contact.eyebrow': "We're here to help",
     'contact.titleTop': 'Get in',
@@ -205,8 +205,8 @@ const translations = {
     'faq5.q': 'How can I place a bulk order or request a quote?',
     'faq5.a': 'Use the "Request Quote" button on any product page, or message us directly on WhatsApp with your parts list for a fast wholesale quotation.',
 
-    'about.pageTitle': 'About Us',
-    'about.pageMeta': "Noyon Telecom is Bangladesh's wholesale & retail mobile phone spare parts supplier — single-piece retail orders for individual customers, wholesale rates for dealers, repair shops and service centers.",
+    'about.pageTitle': 'About Noyon Telecom (Gulistan, Dhaka)',
+    'about.pageMeta': 'Noyon Telecom (নয়ন টেলিকম / Nayon Telecom), est. 2016 in Gulistan, Dhaka — wholesale & retail mobile phone spare parts in Bangladesh (1pc retail & bulk).',
     'about.eyebrow': 'Who we are',
     'about.titleTop': 'About',
     'about.titleEm': 'Noyon Telecom',

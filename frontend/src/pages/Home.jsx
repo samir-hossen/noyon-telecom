@@ -50,8 +50,8 @@ export default function Home() {
   // Bangla stays in the UI only. Kept in sync with the static tags in
   // index.html, which non-JS crawlers see first.
   usePageMeta(
-    'Wholesale & Retail Mobile Phone Spare Parts in Bangladesh',
-    'Wholesale & retail (পাইকারি ও খুচরা) mobile phone spare parts in Bangladesh — single displays and parts for retail customers, wholesale rates for repair shops and dealers.',
+    'Wholesale & Retail Mobile Spare Parts Bangladesh',
+    'Noyon Telecom — wholesale & retail (পাইকারি ও খুচরা) mobile phone spare parts in Bangladesh. 1pc retail & bulk dealer rates, 7-day warranty, Gulistan Dhaka.',
     undefined,
     undefined,
     [
@@ -74,8 +74,8 @@ export default function Home() {
           '@type': 'WebPage',
           '@id': `${window.location.origin}/#webpage`,
           url: `${window.location.origin}/`,
-          name: 'Wholesale & Retail Mobile Phone Spare Parts in Bangladesh',
-          description: 'Wholesale & retail (পাইকারি ও খুচরা) mobile phone spare parts in Bangladesh — single displays and parts for retail customers, wholesale rates for repair shops and dealers.',
+          name: 'Wholesale & Retail Mobile Spare Parts in Bangladesh',
+          description: 'Noyon Telecom — wholesale & retail (পাইকারি ও খুচরা) mobile phone spare parts in Bangladesh. 1pc retail & bulk dealer rates, 7-day warranty, Gulistan Dhaka.',
           isPartOf: { '@id': `${window.location.origin}/#website` },
           about: { '@id': `${window.location.origin}/#store` },
           primaryImageOfPage: {

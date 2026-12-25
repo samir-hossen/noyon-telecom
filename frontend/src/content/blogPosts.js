@@ -14,11 +14,13 @@
 // (linked product list, `items` are { slug, name, price } — prices are
 // copied from the live product page on the day the guide is written and
 // the guide text says so; the product page itself is the current price).
+import { isDisabledCategory } from '../utils/taxonomy.js';
+
 const blogPosts = [
   {
     slug: 'oled-vs-lcd-display-kena-guide',
     relatedCategories: ['Display'],
-    relatedSlugs: ['original-vs-copy-battery-chenar-upay'],
+    relatedSlugs: ['original-vs-copy-display-chenar-upay', 'brand-onujayi-mobile-display-dam-guide'],
     title: 'OLED নাকি LCD ডিসপ্লে — পাইকারি কেনার আগে যা জানা জরুরি',
     metaDescription: 'OLED ও LCD মোবাইল ডিসপ্লের মধ্যে পার্থক্য, কোনটা কোন ফোনের জন্য উপযুক্ত, আর পাইকারি অর্ডার করার আগে কোয়ালিটি যাচাইয়ের সহজ উপায়।',
     publishedDate: '2026-08-01',
@@ -34,7 +36,7 @@ const blogPosts = [
       ] },
       { type: 'h2', text: 'পাইকারি কেনার আগে যা যাচাই করবেন' },
       { type: 'p', text: 'শুধু দাম কম দেখে অর্ডার করলে পরে কাস্টমার রিটার্ন বাড়ে। অর্ডার করার আগে সাপ্লায়ারের কাছে জিজ্ঞেস করুন প্যানেলটা "অরিজিনাল রিফার্বিশড" নাকি সম্পূর্ণ "কপি/কম্প্যাটিবল" — দুটোর দাম এবং টাচ রেসপন্স আলাদা হওয়াই স্বাভাবিক, কিন্তু কাস্টমারকে বিক্রির সময় এই পার্থক্যটা স্পষ্ট করে বলা উচিত যাতে পরে অভিযোগ না আসে। সম্ভব হলে প্রতিটা ব্যাচ থেকে ২-৩টা ইউনিট হাতে-কলমে টাচ সেনসিটিভিটি আর কালার একুরেসি টেস্ট করে নিন।' },
-      { type: 'p', text: 'নয়ন টেলিকমে আমরা প্রতিটা ডিসপ্লে ক্যাটাগরি (OLED, LCD দুই-ই) আলাদাভাবে সাজিয়ে রাখি, যাতে আপনি ব্র্যান্ড ও মডেল অনুযায়ী সঠিক প্যানেল সহজে খুঁজে পান।' },
+      { type: 'p', text: 'নয়ন টেলিকমে আমরা প্রতিটা ডিসপ্লে মডেলের অরিজিনাল, হাই-কপি ও IPS/LCD গ্রেড স্পষ্টভাবে উল্লেখ করে রাখি, যাতে আপনি ব্র্যান্ড ও মডেল অনুযায়ী সঠিক ডিসপ্লে সহজে খুঁজে পান।' },
     ],
   },
   {
@@ -63,7 +65,7 @@ const blogPosts = [
   {
     slug: 'charging-port-noshto-hoyar-karon',
     relatedCategories: ['Charging Logic', 'Flex'],
-    relatedSlugs: ['original-vs-copy-battery-chenar-upay'],
+    relatedSlugs: ['charging-logic-board-kenar-guide', 'charging-logic-charging-port-dam-guide'],
     title: 'চার্জিং পোর্ট নষ্ট হওয়ার প্রধান কারণ ও সমাধান',
     metaDescription: 'মোবাইলের চার্জিং পোর্ট কেন নষ্ট হয়, কোন কোন লক্ষণ দেখে বোঝা যায় পোর্ট বদলানো দরকার, আর সার্ভিসিং-এর সময় কী কী খেয়াল রাখবেন।',
     publishedDate: '2026-08-18',
@@ -1582,6 +1584,10 @@ export function postFaq(post) {
     }
   });
   return faq;
+}
+
+export function isPostDisabled(post) {
+  return Boolean(post?.relatedCategories?.length && post.relatedCategories.every((cat) => isDisabledCategory(cat)));
 }
 
 export default blogPosts;

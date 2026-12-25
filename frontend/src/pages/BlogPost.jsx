@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { getPostBySlug, getAllPosts, postFaq } from '../content/blogPosts';
+import { getPostBySlug, getAllPosts, isPostDisabled, postFaq } from '../content/blogPosts';
 import { usePageMeta } from '../hooks/usePageTitle';
 import { categoryUrl, brandUrl, isDisabledCategory, relatedBrandsForPost } from '../utils/taxonomy';
 
@@ -34,6 +34,8 @@ export default function BlogPost() {
   const post = getPostBySlug(slug);
   const relatedBrands = relatedBrandsForPost(post);
   const origin = window.location.origin;
+
+  const slugDisabled = isPostDisabled(post);
 
   usePageMeta(
     post ? post.title : 'গাইড পাওয়া যায়নি',
@@ -83,7 +85,7 @@ export default function BlogPost() {
           },
         ]
       : undefined,
-    !post,
+    !post || slugDisabled,
     { ogType: post ? 'article' : 'website' }
   );
 

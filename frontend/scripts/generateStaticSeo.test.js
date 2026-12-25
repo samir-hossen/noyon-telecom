@@ -58,12 +58,19 @@ it('builds readable canonical policy pages and guide links without a catalog ser
     expect(home).toContain('<meta property="og:url" content="https://noyontelecom.com/" />');
     const appShell = readFileSync(join(directory, 'dist/app.html'), 'utf8');
     expect(appShell).not.toContain('rel="canonical"');
-    // llms.txt links only categories that actually have products.
+    // llms.txt links only categories that actually have products, and excludes disabled battery guides.
     const llms = readFileSync(join(directory, 'dist/llms.txt'), 'utf8');
     expect(llms).toContain('/category/display');
+    expect(llms).not.toContain('original-vs-copy-battery-chenar-upay');
     for (const slug of ['accessories', 'buttons', 'cpu', 'face-id', 'fingerprint', 'housing', 'ic', 'lcd', 'microphone', 'motherboard', 'oled', 'repair-tools', 'touch']) {
       expect(llms).not.toContain(`/category/${slug}`);
     }
+    const batteryGuide = readFileSync(join(directory, 'dist/blog/original-vs-copy-battery-chenar-upay/index.html'), 'utf8');
+    expect(batteryGuide).toContain('content="noindex, follow"');
+    const blogIndex = readFileSync(join(directory, 'dist/blog/index.html'), 'utf8');
+    expect(blogIndex).not.toContain('original-vs-copy-battery-chenar-upay');
+    const feedXml = readFileSync(join(directory, 'dist/blog/feed.xml'), 'utf8');
+    expect(feedXml).not.toContain('original-vs-copy-battery-chenar-upay');
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
