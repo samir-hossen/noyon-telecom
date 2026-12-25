@@ -18,6 +18,8 @@
 // Round 5 (bulkPricesRound5.json.gz, 4 rows, 2026-12-26): mobileparts.com.bd
 // exact motherboard-flex listings; etel still connection-blocked, Brothers
 // suspended, WeFixFast bot-check. Same minus-100 rule.
+// Round 6 (bulkPricesRound6.json.gz, 18 rows, 2026-12-26): mobile.com.bd
+// exact front/back-camera, middle-frame, display listings, each page fetched.
 // Products with no verified BD price stay draft (never ৳0).
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
@@ -29,7 +31,7 @@ import { invalidateProductCache } from './utils/cache.js';
 
 export async function importBulkPrices() {
   const here = dirname(fileURLToPath(import.meta.url));
-  const rows = ['data/bulkPrices20261219.json.gz', 'data/bulkPricesRound2.json.gz', 'data/bulkPricesRound3.json.gz', 'data/bulkPricesRound4.json.gz', 'data/bulkPricesRound5.json.gz']
+  const rows = ['data/bulkPrices20261219.json.gz', 'data/bulkPricesRound2.json.gz', 'data/bulkPricesRound3.json.gz', 'data/bulkPricesRound4.json.gz', 'data/bulkPricesRound5.json.gz', 'data/bulkPricesRound6.json.gz']
     .flatMap((file) => JSON.parse(gunzipSync(readFileSync(join(here, file))).toString('utf8')));
   let updated = 0;
   for (const row of rows) {
