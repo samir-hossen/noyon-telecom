@@ -560,6 +560,21 @@ const GUIDES_BY_CATEGORY = {
 };
 const GUIDES_DEFAULT = [GUIDE_WHERE_TO_BUY, GUIDE_PRICE_LIST, GUIDE_FITTING_COST, GUIDE_GRADE_PRICE, GUIDE_BRAND_DISPLAY_PRICE, GUIDE_CHARGING_PRICE, GUIDE_CAMERA_PRICE, GUIDE_BACK_GLASS_PRICE, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY, GUIDE_WHOLESALE_7, GUIDE_GULISTAN_DELIVERY];
 
+// Search Console opportunity displays (28d to 2026-12-23): high impressions
+// at positions 4-9, so home/shop/display-category link them with the exact
+// "<model> display price in Bangladesh" anchor buyers search for.
+export const POPULAR_DISPLAYS = [
+  ['OnePlus 10 Pro', 'oneplus-10-pro-display'],
+  ['Infinix Hot 60 Pro Plus', 'infinix-hot-60-pro-plus-display'],
+  ['Infinix Hot 50 Pro Plus', 'infinix-hot-50-pro-plus-display'],
+  ['Infinix Hot 60 Pro', 'infinix-hot-60-pro-display'],
+  ['Tecno Camon 40 Pro', 'tecno-camon-40-pro-display'],
+  ['Motorola Moto G85', 'motorola-moto-g85-display'],
+  ['Google Pixel 6 Pro', 'google-pixel-6-pro-display'],
+  ['Samsung Galaxy A15', 'samsung-galaxy-a15-display'],
+  ['Samsung Galaxy A16', 'samsung-galaxy-a16-display'],
+].map(([name, slug]) => ({ name: `${name} Display Price in Bangladesh`, path: `/product/${slug}` }));
+
 export function productGuides(categorySlug) {
   return GUIDES_BY_CATEGORY[(categorySlug || '').toLowerCase()] || GUIDES_DEFAULT;
 }

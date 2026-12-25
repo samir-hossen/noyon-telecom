@@ -582,6 +582,7 @@ async function categoryPage(slug, page) {
     brands: brands.map((b) => ({ name: b, path: `/brand/${slugify(b)}/${slug}` })),
     models: models.slice(0, 120).map((m) => ({ ...m, path: `/model/${m.slug}` })),
     guides: content.productGuides(slug),
+    ...(isDisplay && page === 1 ? { popular: content.POPULAR_DISPLAYS } : {}),
     // Sibling categories ("Parts by type") — the category pages previously
     // linked no other category (SEO P3); the shop page already carries this list.
     categories: ALL_CATEGORIES.filter((c) => !isDisabledCategory(c)).map((c) => ({ name: c, path: `/category/${slugify(c)}` })),
@@ -784,6 +785,7 @@ async function shopPageModel(page) {
     brands: brands.map((b) => ({ name: b, path: `/brand/${slugify(b)}` })),
     models: models.slice(0, 120).map((m) => ({ ...m, path: `/model/${m.slug}` })),
     guides: content.productGuides(null),
+    ...(page === 1 ? { popular: content.POPULAR_DISPLAYS } : {}),
     ...(page === 1 ? { faq: [
       { q: 'Can I buy a single piece (retail)?', a: 'Yes. Noyon Telecom sells wholesale and retail (পাইকারি ও খুচরা) — retail customers can order 1 piece at the price shown on the product page, with cash on delivery across Bangladesh.' },
       { q: 'How do repair shops get wholesale prices?', a: 'Repair shops, dealers and service centres get wholesale and bulk rates via a free dealer account, the quote-request page, or WhatsApp at 01560-047377.' },
@@ -896,6 +898,7 @@ async function homePageModel() {
     categories,
     brands,
     guides: content.productGuides(null),
+    popular: content.POPULAR_DISPLAYS,
     products: list.products,
     totalPages: 1,
     page: 1,
