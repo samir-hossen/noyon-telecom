@@ -55,7 +55,7 @@ export function productSeo(p) {
   const original = grades.find((g) => g.label === 'Original') || null;
   return {
     title: buildProductTitle(p.name, panel),
-    description: buildProductMetaDescription(p.name, grades[0]?.price ?? publicPrice, { from: grades.length > 1, panel, originalPrice: original?.price ?? null, isDisplay: slugify(p.category) === 'display' }),
+    description: buildProductMetaDescription(p.name, grades[0]?.price ?? publicPrice, { from: grades.length > 1, panel, originalPrice: grades.length > 1 ? (original?.price ?? null) : null, isDisplay: slugify(p.category) === 'display' }),
     h1: buildProductH1(p.name),
   };
 }
@@ -939,7 +939,7 @@ async function homePageModel() {
     kind: 'home',
     head: { title: 'Wholesale & Retail Mobile Phone Spare Parts in Bangladesh — Noyon Telecom', description: 'Noyon Telecom sells wholesale & retail (পাইকারি ও খুচরা) mobile phone spare parts in Bangladesh — single displays and parts for retail customers, wholesale rates for repair shops, service centres and dealers. Pre-tested before dispatch, 7-day testing warranty.', canonical: '/' },
     h1: 'Noyon Telecom — Wholesale & Retail Mobile Phone Spare Parts in Bangladesh',
-    intro: 'Wholesale & retail (পাইকারি ও খুচরা) mobile phone spare parts across Bangladesh — single pieces for retail customers, wholesale rates for repair shops, service centres and dealers — displays for all models, back glass, cameras, charging logic, SIM trays, speakers and frames from our shop at Gulistan Shopping Complex, Dhaka, pre-tested before dispatch with a 7-day testing warranty.',
+    intro: 'Noyon Telecom (নয়ন টেলিকম / Nayon Telecom) supplies wholesale & retail (পাইকারি ও খুচরা) mobile phone spare parts across Bangladesh — single pieces for retail customers, wholesale rates for repair shops, service centres and dealers — displays for all models, back glass, cameras, charging logic, SIM trays, speakers and frames from our shop at Gulistan Shopping Complex, Dhaka, pre-tested before dispatch with a 7-day testing warranty.',
     categories,
     brands,
     guides: content.productGuides(null),

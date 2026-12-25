@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { productFaq, brandIntro, productGuides, brandGuides } from './content.js';
+import { productFaq, brandIntro, modelIntro, productGuides, brandGuides } from './content.js';
 
 // Rows shaped like the live products (api.noyontelecom.com, 2026-12-05):
 // real names, grades and prices — no price invented here.
@@ -28,6 +28,9 @@ test('product FAQ states the price in the exact query phrase', () => {
   const price = faq.find((f) => f.q === 'What is the Samsung Galaxy M12 display price in Bangladesh?');
   assert.ok(price, 'price question uses the searched phrase');
   assert.match(price.a, /The Samsung Galaxy M12 display price in Bangladesh is ৳999 at Noyon Telecom/);
+  const bnPrice = faq.find((f) => f.q === 'Samsung Galaxy M12 ডিসপ্লের দাম কত?');
+  assert.ok(bnPrice, 'Bangla price FAQ included for published displays');
+  assert.match(bnPrice.a, /৳999/);
   // The old never-states-a-price question is gone for published displays.
   assert.equal(faq.some((f) => f.q === 'What is the price of this Samsung Galaxy M12 Display?'), false);
 
@@ -110,4 +113,6 @@ test('price guides are linked from display, charging-logic and camera product pa
   const appleBrandGuidePaths = brandGuides('Apple').map((g) => g.path);
   assert.ok(appleBrandGuidePaths.includes('/blog/iphone-samsung-display-dam-guide/'));
   assert.ok(appleBrandGuidePaths.includes('/blog/gulistan-theke-paikari-mobile-parts-kena-delivery-guide/'));
+  const mi = modelIntro('Samsung Galaxy A15', ['Display', 'Back Glass'], [{ category: 'Display', part: 'display', count: 1, minPrice: 1299 }]);
+  assert.match(mi, /Samsung Galaxy A15 display price in Bangladesh starts at ৳1,299 at Noyon Telecom\./);
 });

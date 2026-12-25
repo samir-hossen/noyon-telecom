@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { resolvePage, contactPage } from './pages.js';
+import { resolvePage, contactPage, productSeo } from './pages.js';
 
 test('invalid crawl URLs return a noindex 404 before any database lookup', async () => {
   for (const [path, page] of [
@@ -58,4 +58,13 @@ test('contact store JSON-LD matches the GBP listing (NAP + pin + Maps link)', ()
     'https://www.google.com/maps?cid=13875304182215759800',
     'https://www.instagram.com/noyontelecom2.0',
   ]);
+});
+
+test('single-grade Original display meta does not repeat the same price twice', () => {
+  const seo = productSeo({
+    name: 'Honor 600 Display', category: 'Display', categories: ['Display'],
+    price: 11799, priceStatus: 'published', qualityOptions: [{ label: 'Original', price: 11799 }],
+  });
+  assert.doesNotMatch(seo.description, /৳11,799, Original ৳11,799/);
+  assert.match(seo.description, /wholesale & retail, ৳11,799\. Single piece/);
 });

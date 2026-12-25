@@ -3020,6 +3020,10 @@ a.card-cta { display: block; text-align: center; text-decoration: none; }
 .home-seo-grid p { font-size: 0.9rem; margin: 0 0 16px; }
 .home-seo-grid nav { display: flex; flex-wrap: wrap; gap: 9px 14px; }
 .home-seo-grid a { color: var(--berry-text); font-size: 0.88rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.home-seo-popular { margin-top: 22px; padding: 20px 24px; border: 1px solid var(--line); border-radius: var(--radius-md); background: #fff; }
+.home-seo-popular h3 { font-family: var(--font-display); font-size: 1.05rem; margin: 0 0 12px; }
+.home-seo-popular nav { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.home-seo-popular a { color: var(--berry-text); font-size: 0.84rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 800px) { .home-seo-grid { grid-template-columns: 1fr; gap: 14px; } }
 
 /* ---------- Product tile until a real photo is added ---------- */

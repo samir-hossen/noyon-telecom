@@ -376,8 +376,9 @@ export function modelHead(model, parts = []) {
 
 export function modelIntro(model, parts = [], stats = []) {
   const priced = stats.filter((x) => x.minPrice > 0);
+  const displayStat = stats.find((x) => x.category === 'Display' && x.minPrice > 0);
   const priceLine = priced.length
-    ? `Published prices on this page: ${priced.map((x) => `${model} ${inSentence(x.part)} from ${formatTaka(x.minPrice)}`).join(', ')}.`
+    ? `${displayStat ? `${model} display price in Bangladesh starts at ${formatTaka(displayStat.minPrice)} at Noyon Telecom. ` : ''}Published prices on this page: ${priced.map((x) => `${model} ${inSentence(x.part)} from ${formatTaka(x.minPrice)}`).join(', ')}.`
     : '';
   const countLine = stats.length
     ? `We currently list ${stats.reduce((n, x) => n + x.count, 0)} ${model} parts across ${stats.length} part ${stats.length === 1 ? 'type' : 'types'} (${stats.map((x) => `${x.count} ${inSentence(x.part)}`).join(', ')}).`
@@ -453,6 +454,14 @@ export function productFaq(row) {
         : `This ${part} is listed for the model named on this page. Check the Compatibility section and match your model number in Settings → About phone; if in doubt, send us a photo of the old part on WhatsApp.`,
     },
     priceFaq,
+    ...(isDisplay && published && lowest > 0
+      ? [{
+        q: `${modelLabel} ডিসপ্লের দাম কত?`,
+        a: grades.length > 1
+          ? `Noyon Telecom-এ ${modelLabel} ডিসপ্লের দাম বাংলাদেশে ${formatTaka(lowest)} থেকে শুরু (পাইকারি ও খুচরা); ${listText(grades.slice(1).map((g) => `${g.label} ${formatTaka(g.price)}`))}. প্রতিটি ডিসপ্লে টেস্ট করা ও ৭ দিনের টেস্টিং ওয়ারেন্টিসহ পাওয়া যায়।`
+          : `Noyon Telecom-এ ${modelLabel} ডিসপ্লের দাম বাংলাদেশে ${formatTaka(lowest)} (পাইকারি ও খুচরা)। প্রতিটি ডিসপ্লে টেস্ট করা ও ৭ দিনের টেস্টিং ওয়ারেন্টিসহ পাওয়া যায়।`,
+      }]
+      : []),
     // The LCD question only where the panel really is LCD. For a multi-grade
     // product whose LCD-ness is only the budget IPS grade, the answer says
     // so instead of claiming the whole product is an LCD.
@@ -558,32 +567,56 @@ const GUIDES_BY_CATEGORY = {
   'sim-tray': [GUIDE_SIM_LOGIC_PRICE, GUIDE_DELIVERY_WARRANTY],
   'logic-board': [GUIDE_SIM_LOGIC_PRICE, GUIDE_CHARGING_PRICE, GUIDE_DELIVERY_WARRANTY],
 };
-const GUIDES_DEFAULT = [GUIDE_WHERE_TO_BUY, GUIDE_PRICE_LIST, GUIDE_FITTING_COST, GUIDE_GRADE_PRICE, GUIDE_BRAND_DISPLAY_PRICE, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_CHARGING_PRICE, GUIDE_CAMERA_PRICE, GUIDE_BACK_GLASS_PRICE, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY, GUIDE_WHOLESALE_7, GUIDE_GULISTAN_DELIVERY];
+const GUIDES_DEFAULT = [GUIDE_WHERE_TO_BUY, GUIDE_PRICE_LIST, GUIDE_FITTING_COST, GUIDE_GRADE_PRICE, GUIDE_BRAND_DISPLAY_PRICE, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_CHARGING_PRICE, GUIDE_CAMERA_PRICE, GUIDE_BACK_GLASS_PRICE, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY, GUIDE_WHOLESALE_7, GUIDE_GULISTAN_DELIVERY];
 
-// Search Console opportunity displays (28d to 2026-12-23): high impressions
-// at positions 4-9, so home/shop/display-category link them with the exact
-// "<model> display price in Bangladesh" anchor buyers search for.
+// Search Console opportunity displays (3-month Web queries & pages): high
+// impressions at positions 3-11, so home/shop/display-category link them with
+// the exact "<model> display price in Bangladesh" anchor buyers search for.
 export const POPULAR_DISPLAYS = [
-  ['OnePlus 10 Pro', 'oneplus-10-pro-display'],
   ['Infinix Hot 60 Pro Plus', 'infinix-hot-60-pro-plus-display'],
-  ['Infinix Hot 50 Pro Plus', 'infinix-hot-50-pro-plus-display'],
-  ['Infinix Hot 60 Pro', 'infinix-hot-60-pro-display'],
-  ['Tecno Camon 40 Pro', 'tecno-camon-40-pro-display'],
   ['Motorola Moto G85', 'motorola-moto-g85-display'],
+  ['Tecno Spark 40 Pro', 'tecno-spark-40-pro-display'],
+  ['Infinix Hot 60 Pro', 'infinix-hot-60-pro-display'],
+  ['OnePlus 10 Pro', 'oneplus-10-pro-display'],
+  ['Infinix Hot 50 Pro Plus', 'infinix-hot-50-pro-plus-display'],
+  ['Xiaomi Redmi 13C', 'xiaomi-redmi-13c-display'],
+  ['Infinix Smart 9', 'infinix-smart-9-display'],
+  ['Tecno Camon 40', 'tecno-camon-40-display'],
+  ['Infinix Hot 50 Pro 4G', 'infinix-hot-50-pro-4g-display'],
+  ['Infinix Smart 8', 'infinix-smart-8-display'],
+  ['Tecno Camon 40 Pro 4G', 'tecno-camon-40-pro-4g-display'],
+  ['Infinix Smart 10', 'infinix-smart-10-display'],
+  ['Realme C75', 'realme-c75-display'],
+  ['Oppo Reno 8T 4G', 'oppo-reno-8t-4g-display'],
+  ['Itel S25', 'itel-s25-display'],
+  ['Realme C61', 'realme-c61-display'],
+  ['Honor X6c', 'honor-x6c-display'],
   ['Google Pixel 6 Pro', 'google-pixel-6-pro-display'],
+  ['Itel S23', 'itel-s23-display'],
+  ['Oppo A3x 4G', 'oppo-a3x-4g-display'],
+  ['Oppo A3x', 'oppo-a3x-display'],
+  ['Xiaomi Poco X3 Pro', 'xiaomi-poco-x3-pro-display'],
+  ['Oppo A5x 4G', 'oppo-a5x-4g-display'],
+  ['Infinix Hot 60i', 'infinix-hot-60i-display'],
+  ['Infinix Hot 50 4G', 'infinix-hot-50-4g-display'],
+  ['Honor X9c', 'honor-x9c-display'],
+  ['Tecno Camon 40 Pro', 'tecno-camon-40-pro-display'],
+  ['Oppo A60', 'oppo-a60-display'],
+  ['Infinix Hot 50', 'infinix-hot-50-display'],
+  ['Xiaomi Mi 11 Ultra', 'xiaomi-mi-11-ultra-display'],
+  ['Infinix GT 30 Pro', 'infinix-gt-30-pro-display'],
+  ['OnePlus Nord N30 SE', 'oneplus-nord-n30-se-display'],
+  ['Vivo Y19s Pro', 'vivo-y19s-pro-display'],
+  ['Vivo V40 Lite', 'vivo-v40-lite-display'],
+  ['Realme Narzo 50', 'realme-narzo-50-display'],
+  ['Tecno Spark 40C', 'tecno-spark-40c-display'],
   ['Samsung Galaxy A15', 'samsung-galaxy-a15-display'],
   ['Samsung Galaxy A16', 'samsung-galaxy-a16-display'],
   ['Infinix Zero Ultra', 'infinix-zero-ultra-display'],
-  ['Oppo A3x', 'oppo-a3x-display'],
-  ['Infinix Smart 9', 'infinix-smart-9-display'],
-  ['Realme C75', 'realme-c75-display'],
   ['Honor 600', 'honor-600-display'],
   ['Xiaomi Redmi Note 14 Pro', 'xiaomi-redmi-note-14-pro-display'],
   ['Oppo Find X5 Pro', 'oppo-find-x5-pro-display'],
-  ['Xiaomi Redmi 13C', 'xiaomi-redmi-13c-display'],
-  ['Realme C61', 'realme-c61-display'],
   ['Realme C53', 'realme-c53-display'],
-  ['Itel S23', 'itel-s23-display'],
   ['Xiaomi Mi A3', 'xiaomi-mi-a3-display'],
 ].map(([name, slug]) => ({ name: `${name} Display Price in Bangladesh`, path: `/product/${slug}` }));
 
@@ -627,5 +660,5 @@ export function brandGuides(brand) {
   const key = String(brand || '').toLowerCase();
   const own = GUIDES_BY_BRAND[key];
   const extras = key === 'apple' || key === 'iphone' || key === 'samsung' ? [GUIDE_IPHONE_SAMSUNG_PRICE] : [];
-  return [own, ...extras, GUIDE_BRAND_DISPLAY_PRICE, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY, GUIDE_GULISTAN_DELIVERY].filter(Boolean);
+  return [own, ...extras, GUIDE_BRAND_DISPLAY_PRICE, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY, GUIDE_GULISTAN_DELIVERY].filter(Boolean);
 }
