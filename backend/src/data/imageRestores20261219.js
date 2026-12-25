@@ -551,6 +551,17 @@ export const IMAGE_RESTORE_SLUGS = [
   'xiaomi-mix-4-middle-frame',
   'xiaomi-redmi-13-front-camera',
   'xiaomi-redmi-note-15-loudspeaker',
+  'huawei-mediapad-t3-middle-frame',
+  'huawei-nova-14-pro-middle-frame',
+  'oppo-pad-se-display',
+  'samsung-galaxy-m06-middle-frame',
+  'tecno-camon-40-premier-middle-frame',
+  'vivo-iqoo-z10x-middle-frame',
+  'vivo-y20-y52s-display',
+  'vivo-y52t-middle-frame',
+  'vivo-y73t-middle-frame',
+  'xiaomi-civi-4-pro-display',
+  'xiaomi-redmi-12-logic-board',
 ];
 // 2026-12-25 round2 batchA 12 verified.
 // 2026-12-25 real-pic round: 63 verified exact model+part photos for
@@ -561,3 +572,4 @@ export const IMAGE_RESTORE_SLUGS = [
 // appended above. Removed 5 slugs whose restored photo the round4
 // audit confirmed wrong/duplicate (severity1-2, cleared in imageFixes)
 // so a later boot cannot refill the cleared wrong image: honor-play4-pro-back-camera, honor-play4-pro-front-camera, huawei-nova-y63-front-camera, vivo-s15-camera-glass, vivo-t4-front-camera.
+// 2026-12-25 round4 final manifest 301: 12 imageless restores appended above.
