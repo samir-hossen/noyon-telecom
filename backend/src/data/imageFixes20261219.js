@@ -60,4 +60,5 @@ export const IMAGE_FIXES = [
   { slug: 'infinix-note-30-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/klauy40dvdfyvwcdgndt.jpg', newImg: 'https://noyontelecom.com/images/products/infinix-note-30-back-glass.jpg' },
   { slug: 'oppo-a76-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/vf2j570kaikqwmmjomkc.jpg', newImg: 'https://noyontelecom.com/images/products/oppo-a76-back-glass.jpg' },
   { slug: 'oppo-k10x-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/ethttnfzw7pra3uevs06.jpg', newImg: 'https://noyontelecom.com/images/products/oppo-k10x-back-glass.jpg' },
+  { slug: 'samsung-galaxy-j8-2018-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/i6addfoz2bjfebiwsocl.jpg', newImg: 'https://noyontelecom.com/images/products/samsung-galaxy-j8-2018-back-glass.jpg' },
 ];
