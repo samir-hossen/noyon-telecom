@@ -811,6 +811,23 @@ export const IMAGE_RESTORE_SLUGS = [
   'xiaomi-mi-5s-plus-back-camera',
   'xiaomi-mi-9-lite-back-camera',
   'xiaomi-redmi-15-4g-back-camera',
+  'honor-x5-back-camera',
+  'huawei-p7-camera-glass',
+  'km4-display',
+  'km5-display',
+  'motorola-one-charging-port',
+  'oppo-f1-plus-ear-speaker',
+  'samsung-galaxy-a60-back-camera',
+  'tecno-spark-8p-ear-speaker',
+  'vivo-u3-middle-frame',
+  'vivo-v25-ear-speaker',
+  'vivo-y02s-ear-speaker',
+  'vivo-y12-ear-speaker',
+  'vivo-y27-ear-speaker',
+  'xiaomi-redmi-9i-sport-ear-speaker',
+  'xiaomi-redmi-note-11e-pro-ear-speaker',
+  'xiaomi-redmi-note-2-ear-speaker',
+  'xiaomi-redmi-poco-x6-pro-5g-redmi-k70e-charging-port',
 ];
 // 2026-12-25 round2 batchA 12 verified.
 // 2026-12-25 real-pic round: 63 verified exact model+part photos for
@@ -824,3 +841,4 @@ export const IMAGE_RESTORE_SLUGS = [
 // 2026-12-25 round4 final manifest 301: 12 imageless restores appended above.
 // 2026-12-26 round5: 172 verified exact photos for imageless products appended above.
 // 2026-12-26 round6: 72 verified exact photos appended above.
+// 2026-12-26 round7: 17 verified exact photos appended above (7 priced gap190 -> feed).
