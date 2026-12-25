@@ -1497,6 +1497,18 @@ export const IMAGE_FIXES = [
   { slug: 'xiaomi-redmi-poco-x6-pro-5g-redmi-k70e-charging-port', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/japrthuqf63cpilc9maw.jpg', newImg: null }, // round4 audit sev1 visually_confirmed_watermark_promo_text
   { slug: 'xiaomi-redmi-turbo-4-pro-sim-tray', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/czwmcootrwbfh8l6r6jo.jpg', newImg: null }, // round4 audit sev2 collage_grid_or_supplier_chart
   { slug: 'xiaomi-redmi-y3-ear-speaker', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/z6jvzbzlocqyzeuxoeqf.jpg', newImg: null }, // round4 audit sev2 exact_duplicate_cross_brand_generic
+  { slug: 'asus-rog-phone-9-pro-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/gtc5j4ruxvqfak2ahjw9.jpg', newImg: 'https://noyontelecom.com/images/products/asus-rog-phone-9-pro-back-glass.jpg' }, // round4 final-301 verified exact replacement
+  { slug: 'google-pixel-7-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/tiaq1g5leeldufsxdxm4.jpg', newImg: 'https://noyontelecom.com/images/products/google-pixel-7-back-glass.jpg' }, // round4 final-301 verified exact replacement
+  { slug: 'google-pixel-7-pro-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/olpvnrwv9p0bxrlpni8e.jpg', newImg: 'https://noyontelecom.com/images/products/google-pixel-7-pro-back-glass.jpg' }, // round4 final-301 verified exact replacement
+  { slug: 'google-pixel-8-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/bvl1rmzczmjebchbtp8l.jpg', newImg: 'https://noyontelecom.com/images/products/google-pixel-8-back-glass.jpg' }, // round4 final-301 verified exact replacement
+  { slug: 'huawei-honor-8-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/cqq4ne1tyzdw1yzsxvkj.jpg', newImg: 'https://noyontelecom.com/images/products/huawei-honor-8-back-glass.jpg' }, // round4 final-301 verified exact replacement
+  { slug: 'huawei-pura-80-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/cx0qxbyrn1phgcboyg7k.jpg', newImg: 'https://noyontelecom.com/images/products/huawei-pura-80-back-glass.jpg' }, // round4 final-301 verified exact replacement
+  { slug: 'samsung-galaxy-j6-2018-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/kwkwi3tkh4q8sqjaang5.jpg', newImg: 'https://noyontelecom.com/images/products/samsung-galaxy-j6-2018-back-glass.jpg' }, // round4 final-301 verified exact replacement
+  { slug: 'tecno-pova-4-pro-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/tjghb3f6krqjkdb24pmf.jpg', newImg: 'https://noyontelecom.com/images/products/tecno-pova-4-pro-back-glass.jpg' }, // round4 final-301 verified exact replacement
+  { slug: 'vivo-y21e-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/kpvqjkz3apu3amgte6dq.jpg', newImg: 'https://noyontelecom.com/images/products/vivo-y21e-back-glass.jpg' }, // round4 final-301 verified exact replacement
+  { slug: 'vivo-y31-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/zarzodk05wite87aefra.jpg', newImg: 'https://noyontelecom.com/images/products/vivo-y31-back-glass.jpg' }, // round4 final-301 verified exact replacement
+  { slug: 'xiaomi-civi-4-pro-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/uf5dcno1nyjybgthlkpa.jpg', newImg: 'https://noyontelecom.com/images/products/xiaomi-civi-4-pro-back-glass.jpg' }, // round4 final-301 verified exact replacement
+  { slug: 'xiaomi-mi-11i-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/xu34a00glgx2rmzwgnbo.jpg', newImg: 'https://noyontelecom.com/images/products/xiaomi-mi-11i-back-glass.jpg' }, // round4 final-301 verified exact replacement
 ];
 // 2026-12-25 round2 fixes.
 // 2026-12-25 round3 back-glass part-only replacements.
@@ -1504,3 +1516,4 @@ export const IMAGE_FIXES = [
 // confirmed wrong/watermark/duplicate clears with no replacement
 // (275 appended above + 3 prior entries repointed at their current
 // self-hosted wrong image and cleared). Severity-3 rows untouched.
+// 2026-12-25 round4 final manifest 301: last 23 photos (11 replacements above, 12 imageless restores).
