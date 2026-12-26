@@ -33,6 +33,10 @@
 // drafts priced from same-model Nur Telecom charging logic board prices,
 // owner-approved 2026-12-26 (69 product-page verified + 360 category-card;
 // 1 over-cap ৳1,999 row excluded). Same minus-100 rule.
+// Round 12 (bulkPricesRound12.json.gz, 39 rows, 2026-12-26): remaining
+// charging-port drafts from mobile.com.bd main charging-logic listings,
+// each page fetched, exact model verified. Seller (-nt) listings held
+// for owner decision (inflated in rounds 4-6). Same minus-100 rule.
 // Products with no verified BD price stay draft (never ৳0).
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
@@ -44,7 +48,7 @@ import { invalidateProductCache } from './utils/cache.js';
 
 export async function importBulkPrices() {
   const here = dirname(fileURLToPath(import.meta.url));
-  const rows = ['data/bulkPrices20261219.json.gz', 'data/bulkPricesRound2.json.gz', 'data/bulkPricesRound3.json.gz', 'data/bulkPricesRound4.json.gz', 'data/bulkPricesRound5.json.gz', 'data/bulkPricesRound6.json.gz', 'data/bulkPricesRound8.json.gz', 'data/bulkPricesRound9.json.gz', 'data/bulkPricesRound10.json.gz', 'data/bulkPricesRound11.json.gz']
+  const rows = ['data/bulkPrices20261219.json.gz', 'data/bulkPricesRound2.json.gz', 'data/bulkPricesRound3.json.gz', 'data/bulkPricesRound4.json.gz', 'data/bulkPricesRound5.json.gz', 'data/bulkPricesRound6.json.gz', 'data/bulkPricesRound8.json.gz', 'data/bulkPricesRound9.json.gz', 'data/bulkPricesRound10.json.gz', 'data/bulkPricesRound11.json.gz', 'data/bulkPricesRound12.json.gz']
     .flatMap((file) => JSON.parse(gunzipSync(readFileSync(join(here, file))).toString('utf8')));
   let updated = 0;
   for (const row of rows) {
