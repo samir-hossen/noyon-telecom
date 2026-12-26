@@ -29,6 +29,12 @@ export function formatTaka(amount) {
 //     ("Many buyers search for this part as the {Model} LCD"), which is
 //     verifiable from Search Console and mislabels nothing.
 export function detectPanelType({ name = '', categories = [], qualityOptions = [] } = {}) {
+  const cats = (Array.isArray(categories) ? categories : [categories]).map((c) => String(c || '').trim().toLowerCase()).filter(Boolean);
+  // Panel type only exists for a display. Without this guard the iPhone
+  // rule below labelled every old-iPhone part "(LCD)" in the <title> —
+  // "iPhone 7 SIM Tray (LCD)", "iPhone 6 Back Camera (LCD)" (audit
+  // 2026-12-26). No categories at all keeps the old name-only behaviour.
+  if (cats.length && !cats.some((c) => ['display', 'oled', 'lcd'].includes(c))) return 'unknown';
   const haystack = [name, ...(Array.isArray(categories) ? categories : [categories])].join(' ').toLowerCase();
   if (/amoled|oled/.test(haystack)) return 'oled';
   // iPhones: Apple moved the main line to OLED with iPhone X, so the model
@@ -369,6 +375,28 @@ export function augmentProductDescription(desc, { name = '', panel = 'unknown', 
   const parts = clean.split(/\n\s*\n/);
   parts[0] = `${parts[0].trim()} ${lead}`;
   return parts.join('\n\n');
+}
+
+// Product JSON-LD description: the first paragraph of the (possibly
+// price-augmented) description, made price-aware. Stored single-paragraph
+// descriptions end in "ask on WhatsApp for today's price" — right for a
+// draft, wrong in schema next to a published Offer price (audit
+// 2026-12-26, priced-imageless sample). When a price is published, swap
+// the ask-for-price wording for confirm-stock wording (same swap the
+// Merchant feed makes) and state the price unless the paragraph already
+// does. No published price: text passes through untouched.
+export function buildSchemaDescription(desc, { name = '', price = null, from = false } = {}) {
+  const first = String(desc || '').split(/\n\s*\n/)[0].trim();
+  if (!(price > 0)) return first || name;
+  const clean = (first || name)
+    .replace(/Ask on WhatsApp for today's price and stock/g, 'Confirm stock and order on WhatsApp')
+    .replace(/ask on WhatsApp for today's price and stock/g, 'confirm stock and order on WhatsApp')
+    .replace(/Ask on WhatsApp for today's price/g, 'Confirm stock and order on WhatsApp')
+    .replace(/ask on WhatsApp for today's price/g, 'confirm stock and order on WhatsApp')
+    .replace(/Ask for today's price on WhatsApp/g, 'Confirm stock and order on WhatsApp')
+    .replace(/দাম জানতে WhatsApp করুন/g, 'WhatsApp-এ অর্ডার করুন');
+  if (clean.includes(formatTaka(price)) || /price in Bangladesh/i.test(clean)) return clean;
+  return `${clean} ${name} price in Bangladesh ${from ? 'from ' : ''}${formatTaka(price)} at Noyon Telecom — wholesale & retail, single piece available, pre-tested with a 7-day testing warranty.`;
 }
 
 // ---------- Products added in the admin panel ----------

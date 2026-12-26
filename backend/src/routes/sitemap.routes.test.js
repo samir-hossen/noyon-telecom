@@ -82,3 +82,26 @@ test('buildPagesSitemapXml', async (t) => {
     assert.doesNotMatch(withoutPairs, /\/brand\/[a-z-]+\/[a-z-]+</);
   });
 });
+
+test('buildPagesSitemapXml: every entry carries a lastmod (policy + alias brands)', () => {
+  const xml = buildPagesSitemapXml({
+    siteUrl: 'https://example.com',
+    categories: ['Display'],
+    brands: ['Google Pixel', 'Itel'],
+    brandCategoryPairs: [
+      { brand: 'Google Pixel', category: 'Display', lastmod: '2026-12-26T00:00:00.000Z' },
+      { brand: 'Itel', category: 'Display', lastmod: '2026-12-26T00:00:00.000Z' },
+    ],
+    lastmod: {
+      all: '2026-12-26T00:00:00.000Z',
+      category: new Map([['Display', '2026-12-26T00:00:00.000Z']]),
+      brand: new Map([['Google Pixel', '2026-12-26T00:00:00.000Z'], ['Itel', '2026-12-26T00:00:00.000Z']]),
+    },
+  });
+  const entries = xml.match(/<url>[\s\S]*?<\/url>/g) || [];
+  assert.ok(entries.length > 0);
+  for (const e of entries) assert.match(e, /<lastmod>/, e);
+  for (const slug of ['delivery-policy', 'warranty-policy', 'refund-policy', 'privacy-policy', 'terms']) {
+    assert.match(xml, new RegExp(`<loc>https://example\\.com/${slug}/</loc>\\s*<lastmod>`));
+  }
+});
