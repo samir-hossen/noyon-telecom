@@ -828,6 +828,25 @@ export const IMAGE_RESTORE_SLUGS = [
   'xiaomi-redmi-note-11e-pro-ear-speaker',
   'xiaomi-redmi-note-2-ear-speaker',
   'xiaomi-redmi-poco-x6-pro-5g-redmi-k70e-charging-port',
+  'honor-8a-prime-back-camera',
+  'kl4-display',
+  'kl5-display',
+  'oneplus-ace-racing-camera-glass',
+  'oppo-reno4-f-ear-speaker',
+  'realme-c30s-ear-speaker',
+  'realme-p3-pro-middle-frame',
+  'samsung-galaxy-tab-s6-lite-ear-speaker',
+  'tecno-spark-3-ear-speaker',
+  'vivo-iqoo-neo-7-pro-sim-tray',
+  'vivo-iqoo-z9-front-camera',
+  'vivo-pad5-sim-tray',
+  'vivo-s15e-ear-speaker',
+  'vivo-v27e-ear-speaker',
+  'vivo-x100s-pro-sim-tray',
+  'vivo-y55s-2023-ear-speaker',
+  'x6516-display',
+  'x6720-display',
+  'xiaomi-pad-7-ultra-sim-tray',
 ];
 // 2026-12-25 round2 batchA 12 verified.
 // 2026-12-25 real-pic round: 63 verified exact model+part photos for
@@ -842,3 +861,4 @@ export const IMAGE_RESTORE_SLUGS = [
 // 2026-12-26 round5: 172 verified exact photos for imageless products appended above.
 // 2026-12-26 round6: 72 verified exact photos appended above.
 // 2026-12-26 round7: 17 verified exact photos appended above (7 priced gap190 -> feed).
+// 2026-12-26 round8: 19 verified exact photos appended above.
