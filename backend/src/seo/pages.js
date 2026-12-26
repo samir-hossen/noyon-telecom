@@ -625,6 +625,7 @@ async function categoryPage(slug, page) {
 async function brandPage(brandSlug, page) {
   const brand = brandFromSlug(brandSlug);
   if (!brand) return notFoundPage();
+  if (slugify(brand) !== brandSlug) return { status: 301, location: withPage(`/brand/${slugify(brand)}`, page) };
   const path = `/brand/${slugify(brand)}`;
   const where = buildProductWhere({ brand, status: 'published', storefront: true });
   const [list, categories, models, display] = await Promise.all([
@@ -633,7 +634,7 @@ async function brandPage(brandSlug, page) {
     getOrSet(`seo:models-for:${brand}`, 900, () => modelsForBrand(brand)),
     getOrSet(`seo:display-for:${brand}`, 900, () => brandDisplayInfo(brand)),
   ]);
-  if (list.total === 0 && page === 1) return { status: 301, location: `/brand/${slugify(brand)}` };
+  if (list.total === 0 && page === 1) return { status: 301, location: '/shop' };
   if (list.total === 0 || page > list.totalPages) return notFoundPage();
   const head = content.brandHead(brand, categories, page, display);
   const faq = content.brandFaq(brand, categories, display);
@@ -666,6 +667,7 @@ async function brandCategoryPage(brandSlug, categorySlug, page) {
   const brand = brandFromSlug(brandSlug);
   const category = categoryFromSlug(categorySlug);
   if (!brand || !category) return notFoundPage();
+  if (slugify(brand) !== brandSlug) return { status: 301, location: withPage(`/brand/${slugify(brand)}/${categorySlug}`, page) };
   if (isDisabledCategory(category)) return { status: 301, location: `/brand/${brandSlug}` };
   const path = `/brand/${slugify(brand)}/${categorySlug}`;
   const where = buildProductWhere({ brand, category, status: 'published', storefront: true });
@@ -792,6 +794,9 @@ async function modelPage(slug) {
 // so Google saw no H1 or products there. Server-render it like the
 // category pages: first page of the whole catalog + category links.
 export async function shopPage(page) {
+  const p = pageNumber(page);
+  if (p === null) return notFoundPage();
+  page = p;
   // Page-model cache like category/brand/product SSR (seo: keys get
   // stale-while-revalidate): /shop was the only listing page hitting
   // the DB on every request, making it the slowest page (~0.8-1.0s).
@@ -814,7 +819,7 @@ async function shopPageModel(page) {
   return {
     status: 200,
     kind: 'shop',
-    head: { title: 'Mobile Spare Parts Price in Bangladesh — Noyon Telecom', description: 'Mobile spare parts price in Bangladesh — displays, back glass, cameras & charging logic at Noyon Telecom, Gulistan, Dhaka. Wholesale & retail.', canonical: withPage(path, page) },
+    head: { title: page > 1 ? `Mobile Spare Parts Price in Bangladesh — Page ${page} — Noyon Telecom` : 'Mobile Spare Parts Price in Bangladesh — Noyon Telecom', description: 'Mobile spare parts price in Bangladesh — displays, back glass, cameras & charging logic at Noyon Telecom, Gulistan, Dhaka. Wholesale & retail.', canonical: withPage(path, page) },
     h1: 'Mobile Phone Spare Parts Price — Wholesale & Retail in Bangladesh',
     intro: 'Wholesale & retail mobile phone spare parts for retail customers, repair shops and dealers across Bangladesh — displays for all models, back glass, cameras, charging logic, SIM trays, speakers and frames, pre-tested before dispatch with a 7-day testing warranty.',
     breadcrumb: crumbs,
@@ -978,6 +983,10 @@ export async function resolvePage(pathname, { page } = {}) {
     return notFoundPage();
   }
   const [kind] = parts;
+  const lowerParts = parts.map((part) => part.toLowerCase());
+  if (lowerParts.join('/') !== parts.join('/')) {
+    return { status: 301, location: `/${lowerParts.join('/')}${p > 1 ? `?page=${p}` : ''}` };
+  }
   if (!['product', 'category', 'brand', 'model'].includes(kind)
     || parts.length < 2 || parts.length > 3
     || parts.some((part) => part.includes('/') || part.includes('\\') || [...part].some((char) => char.charCodeAt(0) < 32))) return notFoundPage();

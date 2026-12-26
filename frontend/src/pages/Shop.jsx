@@ -142,10 +142,10 @@ export default function Shop() {
       : seoForThisPage
       ? seoForThisPage.head.title
       : category !== 'All'
-      ? `${category} Wholesale in Bangladesh`
+      ? `${category} Price in Bangladesh — Wholesale & Retail`
       : brand !== 'All'
-      ? `${brand} Mobile Parts Wholesale in Bangladesh`
-      : t('shop.pageTitleDefault'),
+      ? `${brand} Mobile Parts Price in Bangladesh — Wholesale & Retail`
+      : 'Mobile Spare Parts Price in Bangladesh',
     seoForThisPage
       ? seoForThisPage.head.description
       : activeFilterName
@@ -302,7 +302,7 @@ export default function Shop() {
           ) : seoForThisPage ? (
             seoForThisPage.h1
           ) : category !== 'All' ? (
-            `${category} Wholesale in Bangladesh`
+            `${category} Price in Bangladesh — Wholesale & Retail`
           ) : brand !== 'All' ? (
             `${brand} ${t('shop.partsSuffix')}`
           ) : (
