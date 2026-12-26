@@ -123,10 +123,11 @@ export function buildPagesSitemapXml({ siteUrl, categories: allCategories, brand
 // them after rendering the product page's JavaScript.
 export function buildProductsSitemapXml({ siteUrl, products }) {
   const urls = products.map((p) => {
-    const image = p.img
-      ? `\n    <image:image>\n      <image:loc>${escapeXml(p.img)}</image:loc>\n      <image:title>${escapeXml(p.name)}</image:title>\n    </image:image>`
+    const img = p.img && !p.img.startsWith('/images/placeholders/') && !p.img.startsWith('/images/parts/') ? (p.img.startsWith('http') ? p.img : `${siteUrl}${p.img}`) : '';
+    const image = img
+      ? `\n    <image:image>\n      <image:loc>${escapeXml(img)}</image:loc>\n      <image:title>${escapeXml(p.name)}</image:title>\n    </image:image>`
       : '';
-    return `  <url>\n    <loc>${escapeXml(`${siteUrl}${productPath(p)}`)}</loc>\n    <lastmod>${new Date(p.updatedAt || p.createdAt).toISOString()}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${p.priceStatus === 'published' ? '0.7' : '0.4'}</priority>${image}\n  </url>`;
+    return `  <url>\n    <loc>${escapeXml(`${siteUrl}${productPath(p)}`)}</loc>\n    <lastmod>${new Date(p.updatedAt || p.createdAt).toISOString().slice(0, 10)}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${p.priceStatus === 'published' ? '0.7' : '0.4'}</priority>${image}\n  </url>`;
   }).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls}\n</urlset>`;
 }
