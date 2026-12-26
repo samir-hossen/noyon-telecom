@@ -522,6 +522,18 @@ async function categoryDisplayInfo() {
   return { cheapestPrice: cheapest.price, hasLcd: Boolean(flag?.hasLcd), hasOriginal: Boolean(flag?.hasOriginal) };
 }
 
+// Cheapest published price + priced count for any category (optionally one
+// brand), so every category/brand-category meta, intro and FAQ can state a
+// real "from ৳X" instead of only Display pages doing so. Cached 900s by callers.
+async function priceStats(category, brand = null) {
+  const where = buildProductWhere({ ...(brand ? { brand } : {}), category, status: 'published', priceStatus: 'published', storefront: true });
+  const [cheapest, pricedCount] = await Promise.all([
+    prisma.product.findFirst({ where, orderBy: [{ price: 'asc' }, { createdAt: 'desc' }], select: { price: true } }),
+    prisma.product.count({ where }),
+  ]);
+  return cheapest ? { cheapestPrice: cheapest.price, pricedCount } : null;
+}
+
 async function brandsAll() {
   const rows = await prisma.$queryRaw`
     SELECT brand, count(*)::int AS n FROM "Product"
@@ -587,24 +599,23 @@ async function categoryPage(slug, page) {
   const path = `/category/${slug}`;
   const where = buildProductWhere({ category, status: 'published', storefront: true });
   const isDisplay = slugify(category) === 'display';
-  const [list, brands, models, display] = await Promise.all([
+  const [list, brands, models, display, stats] = await Promise.all([
     listProducts(where, page),
     getOrSet(`seo:brands-in:${category}`, 900, () => brandsInCategory(category)),
     getOrSet(`seo:models-in:${category}`, 900, () => modelsForCategory(category)),
-    // Display range facts for the price-led title/intro/FAQ (see
-    // categoryDisplayInfo); other categories don't use them.
     isDisplay ? getOrSet('seo:display-for:category', 900, () => categoryDisplayInfo()) : null,
+    isDisplay ? null : getOrSet(`seo:stats:${category}`, 900, () => priceStats(category)),
   ]);
   if (list.total === 0 || page > list.totalPages) return notFoundPage();
-  const head = content.categoryHead(category, page, display);
-  const faq = content.categoryFaq(category, brands, display);
+  const head = content.categoryHead(category, page, display, stats);
+  const faq = content.categoryFaq(category, brands, display, null, stats);
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }, { name: category, path }];
   return {
     status: 200,
     kind: 'category',
     head: { title: head.title, description: head.description, canonical: withPage(path, page) },
     h1: head.h1,
-    intro: content.categoryIntro(category, display),
+    intro: content.categoryIntro(category, display, stats),
     faq,
     breadcrumb: crumbs,
     brands: brands.map((b) => ({ name: b, path: `/brand/${slugify(b)}/${slug}` })),
@@ -672,24 +683,23 @@ async function brandCategoryPage(brandSlug, categorySlug, page) {
   const path = `/brand/${slugify(brand)}/${categorySlug}`;
   const where = buildProductWhere({ brand, category, status: 'published', storefront: true });
   const isDisplay = slugify(category) === 'display';
-  const [list, models, display] = await Promise.all([
+  const [list, models, display, stats] = await Promise.all([
     listProducts(where, page),
     getOrSet(`seo:models-for:${brand}:${category}`, 900, () => modelsForBrand(brand, category)),
-    // Same cached range facts as the brand page, for the price-led
-    // meta/intro/FAQ on /brand/<brand>/display.
     isDisplay ? getOrSet(`seo:display-for:${brand}`, 900, () => brandDisplayInfo(brand)) : null,
+    isDisplay ? null : getOrSet(`seo:stats:${brand}:${category}`, 900, () => priceStats(category, brand)),
   ]);
   if (list.total === 0 && page === 1) return { status: 301, location: `/brand/${slugify(brand)}` };
   if (list.total === 0 || page > list.totalPages) return notFoundPage();
-  const head = content.brandCategoryHead(brand, category, list.total, page, display);
-  const faq = content.categoryFaq(category, [brand], display, brand);
+  const head = content.brandCategoryHead(brand, category, list.total, page, display, stats);
+  const faq = content.categoryFaq(category, [brand], display, brand, stats);
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }, { name: brand, path: `/brand/${slugify(brand)}` }, { name: `${brand} ${category}`, path }];
   return {
     status: 200,
     kind: 'brand-category',
     head: { title: head.title, description: head.description, canonical: withPage(path, page) },
     h1: head.h1,
-    intro: content.brandCategoryIntro(brand, category, list.total, models.slice(0, 4).map((m) => m.name), display),
+    intro: content.brandCategoryIntro(brand, category, list.total, models.slice(0, 4).map((m) => m.name), display, stats),
     faq,
     breadcrumb: crumbs,
     models: pagedModels(models, page),
@@ -967,7 +977,7 @@ async function homePageModel() {
     totalPages: 1,
     page: 1,
     basePath: '/',
-    jsonLd: [collectionLd('Most popular mobile phone spare parts', '/', list.products)],
+    jsonLd: [collectionLd('Most popular mobile phone spare parts', '/', list.products), faqLd(content.HOME_FAQ)],
   };
 }
 

@@ -157,7 +157,7 @@ export function pricePhrase(category) {
   return PRICE_PHRASE[key(category)] || `Mobile ${category}`;
 }
 
-export function categoryHead(category, page = 1, display = null) {
+export function categoryHead(category, page = 1, display = null, stats = null) {
   const seo = CATEGORY_SEO[key(category)];
   const base = seo ? seo.title : `${category} Wholesale & Retail in Bangladesh`;
   // Display category: the exact query phrase "display price in Bangladesh"
@@ -180,6 +180,7 @@ export function categoryHead(category, page = 1, display = null) {
   return {
     title: pageTitle(`${phrase} Price in Bangladesh — Wholesale & Retail`, page),
     description: fitDescription([
+      stats?.cheapestPrice > 0 ? `${phrase} price in Bangladesh from ${formatTaka(stats.cheapestPrice)} — wholesale & retail${stats.pricedCount ? `, ${stats.pricedCount} priced models` : ''}. Pre-tested, 7-day testing warranty, Gulistan, Dhaka.` : null,
       `${phrase} price in Bangladesh — wholesale & retail ${pluralCategory(category)} by exact model, Gulistan, Dhaka. Pre-tested, 7-day testing warranty.`,
       `${phrase} price in Bangladesh — wholesale & retail, pre-tested, 7-day testing warranty.`,
       seo?.desc,
@@ -188,17 +189,20 @@ export function categoryHead(category, page = 1, display = null) {
   };
 }
 
-export function categoryIntro(category, display = null) {
+export function categoryIntro(category, display = null, stats = null) {
   const base = CATEGORY_INTRO[key(category)] || `Noyon Telecom supplies ${pluralCategory(category)} wholesale & retail to retail customers, repair shops, service centers and dealers across Bangladesh. Every listing names the exact phone model it fits. Parts are pre-tested before dispatch, carry a 7-day testing warranty and are delivered within 24–48 hours inside Dhaka and by courier across Bangladesh.`;
   // Display category: lead with the price sentence buyers search for, with
   // the cheapest published Display price from the live range data.
   if (key(category) === 'display' && display?.cheapestPrice > 0) {
     return `The mobile display price in Bangladesh starts at ${formatTaka(display.cheapestPrice)} at Noyon Telecom (wholesale & retail, Gulistan, Dhaka) — ${displayGrades(display)} displays, pre-tested with a 7-day testing warranty. ${base}`;
   }
-  return `Check the ${pricePhrase(category).toLowerCase()} price in Bangladesh by exact model below at Noyon Telecom (wholesale & retail, Gulistan, Dhaka) — single pieces at retail, wholesale rates for repair shops and dealers. ${base}`;
+  const lead = stats?.cheapestPrice > 0
+    ? `The ${pricePhrase(category).toLowerCase()} price in Bangladesh starts at ${formatTaka(stats.cheapestPrice)} at Noyon Telecom${stats.pricedCount ? ` across ${stats.pricedCount} priced models` : ''} (wholesale & retail, Gulistan, Dhaka) — single pieces at retail, wholesale rates for repair shops and dealers.`
+    : `Check the ${pricePhrase(category).toLowerCase()} price in Bangladesh by exact model below at Noyon Telecom (wholesale & retail, Gulistan, Dhaka) — single pieces at retail, wholesale rates for repair shops and dealers.`;
+  return `${lead} ${base}`;
 }
 
-export function categoryFaq(category, brands = [], display = null, brand = null) {
+export function categoryFaq(category, brands = [], display = null, brand = null, stats = null) {
   const parts = pluralCategory(category);
   // Display category: the price question states the price, using the exact
   // query phrase and the cheapest published Display price from live data.
@@ -213,7 +217,9 @@ export function categoryFaq(category, brands = [], display = null, brand = null)
       q: isDisplayPriced ? `What is the ${brand ? `${brand} ` : 'mobile '}display price in Bangladesh?` : `What is the ${brand ? `${brand} ` : ''}${pricePhrase(category).toLowerCase()} price in Bangladesh?`,
       a: isDisplayPriced
         ? `The ${brand ? `${brand} ` : 'mobile '}display price in Bangladesh starts at ${formatTaka(display.cheapestPrice)} at Noyon Telecom (wholesale & retail, Gulistan, Dhaka). Prices depend on the model and quality grade and change with stock — message us on WhatsApp with the model and quantity for today's wholesale & retail price.`
-        : 'Prices depend on the model and quality grade and change with stock. Where a price is not shown, message us on WhatsApp with the model and quantity and we will reply with today\'s wholesale & retail price.',
+        : stats?.cheapestPrice > 0
+          ? `The ${brand ? `${brand} ` : ''}${pricePhrase(category).toLowerCase()} price in Bangladesh starts at ${formatTaka(stats.cheapestPrice)} at Noyon Telecom (wholesale & retail, Gulistan, Dhaka). Prices depend on the model and quality grade — message us on WhatsApp with the model and quantity for today's price.`
+          : 'Prices depend on the model and quality grade and change with stock. Where a price is not shown, message us on WhatsApp with the model and quantity and we will reply with today\'s wholesale & retail price.',
     },
     {
       q: `Can I buy a single piece at retail?`,
@@ -328,7 +334,7 @@ export function brandFaq(brand, categories = [], display = null) {
 }
 
 // ---------- brand + category pages ----------
-export function brandCategoryHead(brand, category, count = 0, page = 1, display = null) {
+export function brandCategoryHead(brand, category, count = 0, page = 1, display = null, stats = null) {
   const parts = pluralCategory(category);
   const grades = brandDisplayGrades(display);
   return {
@@ -339,6 +345,7 @@ export function brandCategoryHead(brand, category, count = 0, page = 1, display 
       key(category) === 'display' && display?.cheapestPrice > 0
         ? `${brand} display price in Bangladesh starts at ${formatTaka(display.cheapestPrice)} — wholesale & retail${grades ? ` ${grades}` : ''} displays${count ? ` for ${count} models` : ''}. Pre-tested, 7-day testing warranty.`
         : null,
+      stats?.cheapestPrice > 0 ? `${brand} ${pricePhrase(category).replace(/^Mobile /, '').toLowerCase()} price in Bangladesh from ${formatTaka(stats.cheapestPrice)} — wholesale & retail${count ? ` for ${count} models` : ''}. Pre-tested, 7-day testing warranty.` : null,
       `${brand} ${pricePhrase(category).replace(/^Mobile /, '').toLowerCase()} price in Bangladesh — wholesale & retail${count ? ` for ${count} models` : ''}. Pre-tested, 7-day testing warranty, Gulistan, Dhaka.`,
       `Wholesale & retail ${brand} ${parts} in Bangladesh. Pre-tested, 7-day testing warranty, fast delivery.`,
     ], page),
@@ -346,13 +353,15 @@ export function brandCategoryHead(brand, category, count = 0, page = 1, display 
   };
 }
 
-export function brandCategoryIntro(brand, category, count = 0, sampleModels = [], display = null) {
+export function brandCategoryIntro(brand, category, count = 0, sampleModels = [], display = null, stats = null) {
   const parts = pluralCategory(category);
   const grades = brandDisplayGrades(display);
   return [
     key(category) === 'display' && display?.cheapestPrice > 0
       ? `The ${brand} display price in Bangladesh starts at ${formatTaka(display.cheapestPrice)} at Noyon Telecom (wholesale & retail, Gulistan, Dhaka) — ${grades ? `${grades} ` : ''}displays, pre-tested with a 7-day testing warranty.`
-      : '',
+      : stats?.cheapestPrice > 0
+        ? `The ${brand} ${pricePhrase(category).replace(/^Mobile /, '').toLowerCase()} price in Bangladesh starts at ${formatTaka(stats.cheapestPrice)} at Noyon Telecom (wholesale & retail, Gulistan, Dhaka), pre-tested with a 7-day testing warranty.`
+        : '',
     `Noyon Telecom lists ${count ? `${count} ` : ''}${brand} ${parts} wholesale & retail${sampleModels.length ? `, including ${listText(sampleModels.slice(0, 4))}` : ''}.`,
     'Each product page names the exact model it fits.',
     CATEGORY_TIP[key(category)] || '',
@@ -662,3 +671,13 @@ export function brandGuides(brand) {
   const extras = key === 'apple' || key === 'iphone' || key === 'samsung' ? [GUIDE_IPHONE_SAMSUNG_PRICE] : [];
   return [own, ...extras, GUIDE_BRAND_DISPLAY_PRICE, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY, GUIDE_GULISTAN_DELIVERY].filter(Boolean);
 }
+
+// Homepage FAQ, identical to the visible FAQAccordion copy (translations
+// faq1-faq5) so FAQPage schema matches the page. Keep in sync.
+export const HOME_FAQ = [
+  { q: "Do you sell to individual retail customers?", a: "Yes — Noyon Telecom sells both wholesale (পাইকারি) and retail (খুচরা). Individual customers can buy a single piece at the price shown on the product page; dealers, repair shops and service centers get wholesale/bulk rates via dealer account, quote request or WhatsApp." },
+  { q: "How do I get dealer pricing?", a: "Register a free dealer account from the \"Become a Dealer\" link. Once approved (usually within 24 hours), dealer pricing and bulk discounts automatically apply to your account." },
+  { q: "What's the minimum order quantity (MOQ)?", a: "MOQ varies by product and is shown on every product page. Many accessories and small parts have an MOQ of 5–10 units; larger components like displays are often MOQ 1." },
+  { q: "Do parts come with a warranty?", a: "Yes — warranty terms vary by product category (e.g. displays and other parts carry a 7-day testing warranty). Full terms are listed on each product page." },
+  { q: "How can I place a bulk order or request a quote?", a: "Use the \"Request Quote\" button on any product page, or message us directly on WhatsApp with your parts list for a fast wholesale quotation." },
+];

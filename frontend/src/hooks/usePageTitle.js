@@ -103,8 +103,12 @@ export function usePageMeta(title, description, image, canonicalPath, jsonLd, no
     // Build-time page data belongs only to the initial URL. React supplies
     // the active route's schema below, including after client navigation.
     document.querySelectorAll('script[data-static-seo], script[id^="static-blog-jsonld-"]').forEach((node) => node.remove());
+    if (window.location.pathname === '/') {
+      document.getElementById('ld-json-homepage-faq')?.remove();
+    }
     if (window.location.pathname !== '/') {
       document.getElementById('ld-json-homepage-collection')?.remove();
+      document.getElementById('ld-json-homepage-faq')?.remove();
     }
     const fullTitle = title ? (exactTitle ? title : title + ' — ' + SITE_NAME) : DEFAULT_TITLE;
     const desc = description || DEFAULT_DESCRIPTION;

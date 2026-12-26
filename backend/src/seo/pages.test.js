@@ -66,7 +66,7 @@ test('single-grade Original display meta does not repeat the same price twice', 
     price: 11799, priceStatus: 'published', qualityOptions: [{ label: 'Original', price: 11799 }],
   });
   assert.doesNotMatch(seo.description, /৳11,799, Original ৳11,799/);
-  assert.match(seo.description, /wholesale & retail, ৳11,799\. Single piece/);
+  assert.match(seo.description, /price in Bangladesh ৳11,799 — wholesale & retail/);
 });
 
 test('pagedModels rotates distinct slices across pages without leaving >120 models orphaned', () => {
