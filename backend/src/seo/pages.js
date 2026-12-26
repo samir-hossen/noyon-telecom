@@ -789,14 +789,22 @@ async function modelPage(slug) {
     const token = String(name || '').toLowerCase().split(/\s+/)[1] || '';
     return token.replace(/\d+/g, '') || token.replace(/\D+/g, '');
   };
+  const ownSeries = seriesOf(name);
+  // Numbered series (OnePlus 10 Pro, iPhone 15, Pixel 6): nearest numbers
+  // first (9/11 before 3/5), not just the exact number.
+  const seriesRank = (m) => {
+    const other = seriesOf(m.name);
+    if (other && other === ownSeries) return 0;
+    if (/^\d+$/.test(ownSeries) && /^\d+$/.test(other)) return Math.min(2, Math.abs(Number(other) - Number(ownSeries)));
+    return 2;
+  };
   const popularModelSlugs = new Set(content.popularForBrand(brand).map((m) => m.path.replace('/product/', '').replace(/-display$/, '')));
   const relatedModels = brand
     ? (await getOrSet(`seo:models-for:${brand}`, 900, () => modelsForBrand(brand)))
         .filter((m) => m.slug !== slug)
         .map((m) => ({
           ...m,
-          rank: (seriesOf(m.name) && seriesOf(m.name) === seriesOf(name) ? 0 : 2)
-            + (popularModelSlugs.has(m.slug) ? 0 : 1),
+          rank: seriesRank(m) + (popularModelSlugs.has(m.slug) ? 0 : 1),
         }))
         .sort((a, b) => a.rank - b.rank || b.count - a.count || a.name.localeCompare(b.name, 'en', { numeric: true }))
         .slice(0, 24)
