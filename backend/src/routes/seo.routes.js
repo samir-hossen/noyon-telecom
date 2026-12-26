@@ -30,6 +30,20 @@ function dbDownFallback(req, res, err) {
 // calls it cross-origin).
 seoHtmlRouter.use((req, res, next) => { res.set('Vary', 'Accept-Encoding'); next(); });
 
+// Trailing-slash duplicates: /shop/, /product/<slug>/, /category/<slug>/
+// served the same 200 page as the canonical no-slash URL (canonical tag
+// pointed at no-slash, but crawlers still spent budget on both). 301 to
+// the canonical form, preserving the query string. Static slash-canonical
+// pages (/about/, /blog/...) never reach this router.
+seoHtmlRouter.use((req, res, next) => {
+  if (req.method === 'GET' && req.path.length > 1 && req.path.endsWith('/') && !req.path.startsWith('/spa/')) {
+    const query = req.originalUrl.includes('?') ? `?${req.originalUrl.split('?').slice(1).join('?')}` : '';
+    res.set('Cache-Control', 'public, max-age=3600');
+    return res.redirect(301, `${req.path.replace(/\/+$/, '')}${query}`);
+  }
+  return next();
+});
+
 seoHtmlRouter.get(['/product/:a', '/category/:a', '/category/:a/:b', '/brand/:a', '/brand/:a/:b', '/model/:a'], async (req, res, next) => {
   try {
     const model = await resolvePage(req.path, { page: req.query.page });

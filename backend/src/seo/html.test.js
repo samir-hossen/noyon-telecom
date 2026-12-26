@@ -207,3 +207,10 @@ test('listing SSR renders crawl link sections (PR #51)', () => {
   assert.match(category, /Buying guides/);
   assert.match(category, /href="\/blog\/mobile-back-glass-dam-guide\/"/);
 });
+
+test('product page preloads its photo; listing pages do not', () => {
+  const withImage = productModel();
+  withImage.head = { ...withImage.head, image: 'https://img.noyontelecom.com/x.jpg' };
+  assert.match(renderPage(SHELL, withImage), /<link rel="preload" as="image" fetchpriority="high" href="https:\/\/img\.noyontelecom\.com\/x\.jpg" \/>/);
+  assert.doesNotMatch(renderPage(SHELL, productModel()), /rel="preload" as="image" fetchpriority/);
+});
