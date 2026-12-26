@@ -103,6 +103,8 @@ function paginationHtml(model) {
   const links = [];
   if (model.page > 1) links.push(`<a rel="prev" href="${escapeHtml(model.page === 2 ? model.basePath : `${model.basePath}?page=${model.page - 1}`)}">← Previous</a>`);
   links.push(`<span>Page ${model.page} of ${model.totalPages}</span>`);
+  const jumps = [...new Set([1, 10, 20, 50, 100, model.totalPages])].filter((n) => n >= 1 && n <= model.totalPages && Math.abs(n - model.page) > 1);
+  for (const n of jumps) links.push(`<a href="${escapeHtml(n === 1 ? model.basePath : `${model.basePath}?page=${n}`)}">${n}</a>`);
   if (model.page < model.totalPages) links.push(`<a rel="next" href="${escapeHtml(`${model.basePath}?page=${model.page + 1}`)}">Next →</a>`);
   return `<nav class="pagination">${links.join(' ')}</nav>`;
 }

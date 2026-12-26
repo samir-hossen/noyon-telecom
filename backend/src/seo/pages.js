@@ -604,7 +604,7 @@ function aggregateModels(rows) {
       bySlug.set(slug, e);
     }
   }
-  return [...bySlug.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'en', { numeric: true }));
+  return [...bySlug.values()].filter((m) => m.count >= 2).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'en', { numeric: true }));
 }
 
 // Rotates slices of up to 120 model hubs across paginated Brand / Category
@@ -613,7 +613,8 @@ export function pagedModels(models, page = 1, perPage = 120) {
   const list = Array.isArray(models) ? models : [];
   if (!list.length) return [];
   const start = (Math.max(1, page) - 1) * perPage;
-  const slice = start < list.length ? list.slice(start, start + perPage) : list.slice(0, perPage);
+  const wrapped = list.length > perPage ? start % list.length : 0;
+  const slice = [...list.slice(wrapped, wrapped + perPage), ...list.slice(0, Math.max(0, wrapped + perPage - list.length))];
   return slice.map((m) => ({ ...m, path: `/model/${m.slug}` }));
 }
 

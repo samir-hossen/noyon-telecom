@@ -21,7 +21,7 @@ export function normalizeWhatsappNumber(value) {
 }
 
 export async function getWhatsappNumber() {
-  return getOrSet('settings:whatsappNumber', 60, async () => {
+  return getOrSet('settings:whatsappNumber', 900, async () => {
     const row = await prisma.setting.findUnique({ where: { key: 'whatsappNumber' } });
     return normalizeWhatsappNumber(row?.value) || DEFAULT_WHATSAPP_NUMBER;
   });

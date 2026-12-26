@@ -74,7 +74,7 @@ test('pagedModels rotates distinct slices across pages without leaving >120 mode
   assert.equal(pagedModels(all, 1).length, 120);
   assert.equal(pagedModels(all, 1)[0].path, '/model/m-0');
   assert.equal(pagedModels(all, 2)[0].path, '/model/m-120');
-  assert.equal(pagedModels(all, 3).length, 20);
+  assert.equal(pagedModels(all, 3).length, 120); // wraps so deep pages keep discovering
   assert.equal(pagedModels(all, 3)[0].path, '/model/m-240');
   assert.equal(contactPage().head.title.length <= 65, true);
   assert.equal(contactPage().head.description.length <= 160, true);
