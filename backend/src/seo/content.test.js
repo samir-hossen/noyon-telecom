@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { productFaq, brandIntro, modelIntro, productGuides, brandGuides } from './content.js';
+import { productFaq, brandIntro, modelIntro, modelHead, productGuides, brandGuides, modelGuides, popularForBrand } from './content.js';
 
 // Rows shaped like the live products (api.noyontelecom.com, 2026-12-05):
 // real names, grades and prices — no price invented here.
@@ -115,4 +115,41 @@ test('price guides are linked from display, charging-logic and camera product pa
   assert.ok(appleBrandGuidePaths.includes('/blog/gulistan-theke-paikari-mobile-parts-kena-delivery-guide/'));
   const mi = modelIntro('Samsung Galaxy A15', ['Display', 'Back Glass'], [{ category: 'Display', part: 'display', count: 1, minPrice: 1299 }]);
   assert.match(mi, /Samsung Galaxy A15 display price in Bangladesh starts at ৳1,299 at Noyon Telecom\./);
+});
+
+
+test('brand-aware display guides: own brand first, no other-brand guides', () => {
+  const oneplus = productGuides('display', 'OnePlus').map((g) => g.path);
+  assert.equal(oneplus[0], '/blog/oneplus-display-dam-guide/');
+  assert.equal(oneplus.some((p) => p.includes('samsung-display')), false);
+  assert.equal(oneplus.some((p) => p.includes('infinix-display')), false);
+  assert.ok(oneplus.length < 15, `expected a focused list, got ${oneplus.length}`);
+  // Category page (no brand) keeps every brand guide.
+  assert.ok(productGuides('display').length > 25);
+  // Google Pixel / Apple spellings resolve to their guides.
+  assert.equal(productGuides('display', 'Google Pixel')[0].path, '/blog/google-pixel-display-dam-guide/');
+  assert.equal(productGuides('display', 'Apple')[0].path, '/blog/iphone-display-dam-guide/');
+  assert.equal(brandGuides('Google Pixel')[0].path, '/blog/google-pixel-display-dam-guide/');
+});
+
+test('model hub guides and meta lead with the model own brand and price', () => {
+  const guides = modelGuides('Infinix', ['Display']).map((g) => g.path);
+  assert.equal(guides[0], '/blog/infinix-display-dam-guide/');
+  assert.equal(guides.some((p) => p.includes('samsung-display')), false);
+  const mixed = modelGuides('OnePlus', ['Speaker', 'Display', 'Back Glass']).map((g) => g.path);
+  assert.equal(mixed[0], '/blog/oneplus-display-dam-guide/');
+  assert.ok(mixed.includes('/blog/mobile-back-glass-dam-guide/'));
+  const head = modelHead('Infinix Hot 50 Pro Plus', ['Display'], [{ category: 'Display', part: 'display', count: 1, minPrice: 3499 }]);
+  assert.match(head.description, /^Infinix Hot 50 Pro Plus display price in Bangladesh starts at ৳3,499/);
+  const noPrice = modelHead('Infinix Hot 50 Pro Plus', ['Display'], []);
+  assert.doesNotMatch(noPrice.description, /starts at ৳/);
+});
+
+test('popularForBrand returns only that brand opportunity displays', () => {
+  const infinix = popularForBrand('Infinix');
+  assert.ok(infinix.length >= 8);
+  assert.ok(infinix.every((m) => m.path.startsWith('/product/infinix-')));
+  assert.ok(infinix.some((m) => m.path === '/product/infinix-hot-50-pro-plus-display'));
+  assert.deepEqual(popularForBrand('Walton'), []);
+  assert.ok(popularForBrand('Google Pixel').some((m) => m.path === '/product/google-pixel-6-pro-display'));
 });

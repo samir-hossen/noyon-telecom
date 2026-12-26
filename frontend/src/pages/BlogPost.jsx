@@ -1,7 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
 import { getPostBySlug, getAllPosts, isPostDisabled, postFaq } from '../content/blogPosts';
 import { usePageMeta } from '../hooks/usePageTitle';
-import { categoryUrl, brandUrl, isDisabledCategory, relatedBrandsForPost } from '../utils/taxonomy';
+import { categoryUrl, brandUrl, brandCategoryUrl, isDisabledCategory, relatedBrandsForPost } from '../utils/taxonomy';
+import { popularForBrand } from '../content/popularDisplays';
 
 function ContentBlock({ block, i }) {
   if (block.type === 'h2') return <h2 key={i} style={{ marginTop: 28, marginBottom: 10, fontSize: '1.2rem' }}>{block.text}</h2>;
@@ -134,14 +135,30 @@ export default function BlogPost() {
             <strong style={{ fontSize: '0.9rem' }}>সংশ্লিষ্ট ব্র্যান্ড ও পার্টস:</strong>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 10 }}>
               {relatedBrands.map((brand) => (
-                <Link key={brand} to={brandUrl(brand)} className="btn btn-outline btn-sm">
-                  {brand === 'Apple' ? 'iPhone / Apple' : brand} parts
-                </Link>
+                <span key={brand} style={{ display: 'contents' }}>
+                  <Link to={brandUrl(brand)} className="btn btn-outline btn-sm">
+                    {brand === 'Apple' ? 'iPhone / Apple' : brand} parts
+                  </Link>
+                  <Link to={brandCategoryUrl(brand, 'Display')} className="btn btn-outline btn-sm">
+                    {brand} displays
+                  </Link>
+                </span>
               ))}
             </div>
           </div>
         )}
       </div>
+
+      {relatedBrands.length === 1 && popularForBrand(relatedBrands[0]).length > 0 && (
+        <div className="form-panel wide" style={{ maxWidth: 760, marginTop: 20 }}>
+          <strong style={{ fontSize: '0.9rem' }}>Popular {relatedBrands[0]} display prices in Bangladesh:</strong>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 10 }}>
+            {popularForBrand(relatedBrands[0]).map((m) => (
+              <Link key={m.path} to={m.path} className="btn btn-outline btn-sm">{m.name}</Link>
+            ))}
+          </div>
+        </div>
+      )}
 
       {post.relatedSlugs?.length > 0 && (
         <div className="form-panel wide" style={{ maxWidth: 760, marginTop: 20 }}>

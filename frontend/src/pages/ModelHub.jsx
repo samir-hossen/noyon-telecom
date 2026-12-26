@@ -113,6 +113,46 @@ export default function ModelHub() {
         </section>
       )}
 
+      {/* Same link sections the SSR model hub carries, so they survive
+          JavaScript rendering: parts by type with price ranges, buying
+          guides, and sibling model hubs of the same brand. */}
+      {(page?.sections?.length > 0 || page?.guides?.length > 0 || page?.models?.length > 0) && (
+        <div className="form-panel wide shop-links-panel" style={{ marginTop: 28 }}>
+          {page.sections?.length > 0 && (
+            <>
+              <h2 style={{ fontSize: '1.1rem', marginBottom: 10 }}>{page.model?.name} parts by type — prices</h2>
+              <div className="cat-strip" style={{ marginBottom: 16 }}>
+                {page.sections.map((st) => (
+                  <Link key={st.category} className="cat-pill" to={st.brandCategoryPath || st.categoryPath}>
+                    {st.category} ({st.count}){st.minPrice ? ` — from ৳${st.minPrice.toLocaleString('en-US')}` : ''}
+                  </Link>
+                ))}
+              </div>
+            </>
+          )}
+          {page.models?.length > 0 && (
+            <>
+              <h2 style={{ fontSize: '1.1rem', marginBottom: 10 }}>Parts by phone model</h2>
+              <div className="cat-strip" style={{ marginBottom: 16 }}>
+                {page.models.map((m) => (
+                  <Link key={m.path} className="cat-pill" to={m.path}>{m.name}</Link>
+                ))}
+              </div>
+            </>
+          )}
+          {page.guides?.length > 0 && (
+            <>
+              <h2 style={{ fontSize: '1.1rem', marginBottom: 10 }}>Buying guides</h2>
+              <ul>
+                {page.guides.map((g) => (
+                  <li key={g.path}><Link to={g.path}>{g.title}</Link></li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+      )}
+
       {page?.faq?.length > 0 && (
         <div className="form-panel wide" style={{ marginTop: 28, marginBottom: 40 }}>
           <h2 style={{ fontSize: '1.2rem', marginBottom: 14 }}>{t('shop.faqTitle')}</h2>

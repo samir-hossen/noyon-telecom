@@ -371,10 +371,16 @@ export function brandCategoryIntro(brand, category, count = 0, sampleModels = []
 }
 
 // ---------- model hub pages (/model/<slug>) ----------
-export function modelHead(model, parts = []) {
+export function modelHead(model, parts = [], stats = []) {
+  const displayStat = stats.find((x) => x.category === 'Display' && x.minPrice > 0);
   return {
     title: pageTitle(`${model} Parts Price in Bangladesh — Wholesale & Retail`),
     description: fitDescription([
+      // The exact query phrase + the model's own cheapest published display
+      // price first: model hubs rank for "<model> display price in
+      // Bangladesh" (e.g. Infinix Hot 50 Pro Plus, Tecno Camon 40 Pro) but
+      // the meta never stated a price (2026-12-26 audit).
+      displayStat ? `${model} display price in Bangladesh starts at ${formatTaka(displayStat.minPrice)} — all ${model} parts wholesale & retail. Pre-tested, 7-day testing warranty.` : null,
       parts.length ? `All ${model} spare parts, wholesale & retail — ${listText(parts.slice(0, 5).map(inSentence))}. Pre-tested, 7-day testing warranty, Bangladesh.` : null,
       parts.length > 3 ? `All ${model} spare parts, wholesale & retail — ${listText(parts.slice(0, 3).map(inSentence))} and more. Pre-tested, 7-day warranty.` : null,
       `All ${model} spare parts, wholesale & retail in Bangladesh. Pre-tested, 7-day testing warranty, fast delivery.`,
@@ -629,12 +635,70 @@ export const POPULAR_DISPLAYS = [
   ['Xiaomi Mi A3', 'xiaomi-mi-a3-display'],
 ].map(([name, slug]) => ({ name: `${name} Display Price in Bangladesh`, path: `/product/${slug}` }));
 
-export function productGuides(categorySlug) {
-  return GUIDES_BY_CATEGORY[(categorySlug || '').toLowerCase()] || GUIDES_DEFAULT;
+// Brand key for guide/popular lookups: accepts a brand name ("Google
+// Pixel", "Itel") or slug ("google-pixel", "itel"); Apple/iPhone and
+// Google spellings collapse to the guide that exists for them.
+export function brandGuideKey(brand) {
+  const key = String(brand || '').toLowerCase().trim().replace(/\s+/g, '-');
+  if (key === 'apple') return 'iphone';
+  if (key === 'google') return 'google-pixel';
+  return key;
 }
 
-export function productGuide(categorySlug) {
-  return productGuides(categorySlug)[0];
+// The Search Console opportunity displays of one brand, exact-phrase
+// anchors — for that brand's page, its /display page and its price guide,
+// which previously carried no popular section at all (only home/shop and
+// the Display category did).
+export function popularForBrand(brand) {
+  const key = brandGuideKey(brand);
+  if (!key) return [];
+  const prefixes = key === 'iphone' ? ['iphone-', 'apple-'] : [`${key}-`];
+  return POPULAR_DISPLAYS.filter((m) => prefixes.some((pre) => m.path.startsWith(`/product/${pre}`)));
+}
+
+export function productGuides(categorySlug, brand = null) {
+  const slug = (categorySlug || '').toLowerCase();
+  // A display page that knows its brand links that brand's own price guide
+  // first and drops the other 19 brands' guides: every display product
+  // page previously linked all 32 guides with its own brand's buried
+  // mid-list, and brand/display pages linked 37 (2026-12-26 audit). The
+  // Display category page (no brand) keeps every brand guide — there all
+  // brands are relevant.
+  if (slug === 'display' && brand) {
+    const own = GUIDES_BY_BRAND[brandGuideKey(brand)];
+    const key = brandGuideKey(brand);
+    const general = GUIDES_BY_CATEGORY.display.filter((g) => !Object.values(GUIDES_BY_BRAND).includes(g)
+      && (g !== GUIDE_IPHONE_SAMSUNG_PRICE || key === 'iphone' || key === 'samsung'));
+    return [own, ...general].filter(Boolean);
+  }
+  return GUIDES_BY_CATEGORY[slug] || GUIDES_DEFAULT;
+}
+
+export function productGuide(categorySlug, brand = null) {
+  return productGuides(categorySlug, brand)[0];
+}
+
+// Guides for a model hub: the model's own brand display guide first (when
+// the model has a display listed), then one guide set per part type the
+// model actually has. Previously the first 4 category guides in count
+// order — an Infinix hub linked Samsung/Xiaomi/Vivo/Oppo guides and never
+// its own Infinix guide.
+export function modelGuides(brand, categories = []) {
+  const ordered = [...categories].sort((a, b) => (a === 'Display' ? -1 : b === 'Display' ? 1 : 0));
+  const lists = ordered.map((category) => productGuides(String(category).toLowerCase().replace(/[^a-z0-9]+/g, '-'), brand));
+  // Round-robin: each part type's first guide before any type's second, so
+  // a model with display + back glass + speaker links all three topics
+  // inside the cap instead of eight display guides.
+  const seen = new Map();
+  for (let i = 0; seen.size < 8; i += 1) {
+    let added = false;
+    for (const list of lists) {
+      const g = list[i];
+      if (g && !seen.has(g.path)) { seen.set(g.path, g); added = true; if (seen.size >= 8) break; }
+    }
+    if (!added) break;
+  }
+  return [...seen.values()];
 }
 
 // Guides for a brand page (and its /display page): the brand's own display
@@ -666,9 +730,9 @@ const GUIDES_BY_BRAND = {
   nothing: GUIDE_NOTHING_DISPLAY_PRICE,
 };
 export function brandGuides(brand) {
-  const key = String(brand || '').toLowerCase();
+  const key = brandGuideKey(brand);
   const own = GUIDES_BY_BRAND[key];
-  const extras = key === 'apple' || key === 'iphone' || key === 'samsung' ? [GUIDE_IPHONE_SAMSUNG_PRICE] : [];
+  const extras = key === 'iphone' || key === 'samsung' ? [GUIDE_IPHONE_SAMSUNG_PRICE] : [];
   return [own, ...extras, GUIDE_BRAND_DISPLAY_PRICE, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY, GUIDE_GULISTAN_DELIVERY].filter(Boolean);
 }
 
