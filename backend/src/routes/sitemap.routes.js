@@ -73,7 +73,7 @@ ${maps.map((m) => `  <sitemap>
 // Pure and DB-free (categories/brands passed in) so it's unit-testable
 // without a database — see sitemap.routes.test.js.
 // Bump when static pages/guides/templates change so crawlers recrawl them.
-const STATIC_CONTENT_LASTMOD = '2026-12-25T00:00:00.000Z';
+const STATIC_CONTENT_LASTMOD = '2026-12-26T00:00:00.000Z';
 
 export function buildPagesSitemapXml({ siteUrl, categories: allCategories, brands, brandCategoryPairs: allPairs = [], lastmod = {} }) {
   // Switched-off categories (Battery) never go in, whatever the caller passes.

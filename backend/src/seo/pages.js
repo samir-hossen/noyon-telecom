@@ -112,7 +112,7 @@ function collectionLd(name, path, items) {
       about: { '@id': `${SITE_URL}/#store` },
       mainEntity: {
         '@type': 'ItemList',
-        itemListElement: items.slice(0, 24).map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluteUrl(p.path) })),
+        itemListElement: items.slice(0, 24).map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: absoluteUrl(p.path) })),
       },
     },
   };
@@ -214,6 +214,18 @@ export function spaShellPage(path) {
     breadcrumb: [{ name: 'Home', path: '/' }],
     jsonLd: [],
   };
+}
+
+// "Popular <part> prices in Bangladesh" for a listing page: the page's own
+// most-viewed priced products (listProducts orders by viewCount) with the
+// exact "<model> <part> price in Bangladesh" anchor buyers search for.
+// Only the Display category had a popular section before; back glass,
+// charging logic, camera etc. had none (2026-12-26 audit). Anchors are the
+// real product names — no price is stated here, the product page does.
+function popularFromList(list, heading) {
+  const items = (list.products || []).filter((p) => p.price > 0).slice(0, 12)
+    .map((p) => ({ name: `${p.name} Price in Bangladesh`, path: p.path }));
+  return items.length >= 4 ? { popular: items, popularHeading: heading } : {};
 }
 
 function pageNumber(page) {
@@ -439,8 +451,8 @@ async function productPage(slug) {
     // Buying guides for this product's category (AI visibility) — the
     // storefront renders the same links from GET /api/seo/page. `guide`
     // stays as the first guide for older clients.
-    guide: content.productGuide(slugify(row.category)),
-    guides: content.productGuides(slugify(row.category)),
+    guide: content.productGuide(slugify(row.category), brandName),
+    guides: content.productGuides(slugify(row.category), brandName),
     faq,
     // Product markup only with a published price: Google treats a Product
     // without offers/reviews as an invalid item (thousands of Search Console
@@ -621,7 +633,11 @@ async function categoryPage(slug, page) {
     brands: brands.map((b) => ({ name: b, path: `/brand/${slugify(b)}/${slug}` })),
     models: pagedModels(models, page),
     guides: content.productGuides(slug),
-    ...(isDisplay && page === 1 ? { popular: content.POPULAR_DISPLAYS } : {}),
+    ...(page === 1
+      ? (isDisplay
+        ? { popular: content.POPULAR_DISPLAYS, popularHeading: 'Popular display prices in Bangladesh' }
+        : popularFromList(list, `Popular ${content.pluralCategory(category)} prices in Bangladesh`))
+      : {}),
     // Sibling categories ("Parts by type") — the category pages previously
     // linked no other category (SEO P3); the shop page already carries this list.
     categories: ALL_CATEGORIES.filter((c) => !isDisabledCategory(c)).map((c) => ({ name: c, path: `/category/${slugify(c)}` })),
@@ -666,6 +682,9 @@ async function brandPage(brandSlug, page) {
     categories: categories.map((c) => ({ ...c, path: `/brand/${slugify(brand)}/${slugify(c.name)}` })),
     models: pagedModels(models, page),
     guides: content.brandGuides(brand),
+    ...(page === 1 && content.popularForBrand(brand).length
+      ? { popular: content.popularForBrand(brand), popularHeading: `Popular ${brand} display prices in Bangladesh` }
+      : {}),
     ...list,
     page,
     basePath: path,
@@ -703,9 +722,12 @@ async function brandCategoryPage(brandSlug, categorySlug, page) {
     faq,
     breadcrumb: crumbs,
     models: pagedModels(models, page),
-    guides: isDisplay
-      ? [...content.brandGuides(brand), ...content.productGuides(categorySlug).filter((g) => !content.brandGuides(brand).some((b) => b.path === g.path))]
-      : content.productGuides(categorySlug),
+    guides: isDisplay ? content.productGuides(categorySlug, brand) : content.productGuides(categorySlug),
+    ...(page === 1
+      ? (isDisplay && content.popularForBrand(brand).length
+        ? { popular: content.popularForBrand(brand), popularHeading: `Popular ${brand} display prices in Bangladesh` }
+        : popularFromList(list, `Popular ${brand} ${content.pluralCategory(category)} prices in Bangladesh`))
+      : {}),
     ...list,
     page,
     basePath: path,
@@ -756,18 +778,32 @@ async function modelPage(slug) {
     statMap.set(r.category, e);
   }
   const stats = [...statMap.values()].sort((a, b) => b.count - a.count);
-  const guideMap = new Map();
-  for (const st of stats) for (const g of content.productGuides(slugify(st.category))) guideMap.set(g.path, g);
-  // Sibling model hubs of the same brand: model pages previously linked no
-  // other model, weakening crawl paths into the 2,375 model hubs.
+  // Sibling model hubs of the same brand, ranked so the models buyers
+  // actually search for come first: same series (Hot 50 -> Hot 60/Hot 50
+  // variants, Camon 40 -> Camon 40 Pro), then the Search Console
+  // opportunity displays of the brand, then deepest hubs. The old slice
+  // was effectively alphabetical (OnePlus 10 Pro linked OnePlus 3/3T/5…).
+  // Series word after the brand ("hot", "camon", "galaxy", "pixel"); a
+  // numeric series (OnePlus 10 Pro) falls back to its number ("10").
+  const seriesOf = (name) => {
+    const token = String(name || '').toLowerCase().split(/\s+/)[1] || '';
+    return token.replace(/\d+/g, '') || token.replace(/\D+/g, '');
+  };
+  const popularModelSlugs = new Set(content.popularForBrand(brand).map((m) => m.path.replace('/product/', '').replace(/-display$/, '')));
   const relatedModels = brand
     ? (await getOrSet(`seo:models-for:${brand}`, 900, () => modelsForBrand(brand)))
         .filter((m) => m.slug !== slug)
+        .map((m) => ({
+          ...m,
+          rank: (seriesOf(m.name) && seriesOf(m.name) === seriesOf(name) ? 0 : 2)
+            + (popularModelSlugs.has(m.slug) ? 0 : 1),
+        }))
+        .sort((a, b) => a.rank - b.rank || b.count - a.count || a.name.localeCompare(b.name, 'en', { numeric: true }))
         .slice(0, 24)
         .map((m) => ({ ...m, path: `/model/${m.slug}` }))
     : [];
   const path = `/model/${slug}`;
-  const head = content.modelHead(name, parts);
+  const head = content.modelHead(name, parts, stats);
   const faq = content.modelFaq(name, parts, stats);
   const crumbs = [{ name: 'Home', path: '/' }, ...(brand ? [{ name: brand, path: `/brand/${slugify(brand)}` }] : []), { name, path }];
   return {
@@ -788,7 +824,7 @@ async function modelPage(slug) {
       categoryPath: `/category/${slugify(st.category)}`,
       brandCategoryPath: brand ? `/brand/${slugify(brand)}/${slugify(st.category)}` : null,
     })),
-    guides: [...guideMap.values()].slice(0, 4),
+    guides: content.modelGuides(brand, stats.map((st) => st.category)),
     models: relatedModels,
     products: items,
     total: items.length,
@@ -837,7 +873,7 @@ async function shopPageModel(page) {
     brands: brands.map((b) => ({ name: b, path: `/brand/${slugify(b)}` })),
     models: pagedModels(models, page),
     guides: content.productGuides(null),
-    ...(page === 1 ? { popular: content.POPULAR_DISPLAYS } : {}),
+    ...(page === 1 ? { popular: content.POPULAR_DISPLAYS, popularHeading: 'Popular display prices in Bangladesh' } : {}),
     ...(page === 1 ? { faq: [
       { q: 'Can I buy a single piece (retail)?', a: 'Yes. Noyon Telecom sells wholesale and retail (পাইকারি ও খুচরা) — retail customers can order 1 piece at the price shown on the product page, with cash on delivery across Bangladesh.' },
       { q: 'How do repair shops get wholesale prices?', a: 'Repair shops, dealers and service centres get wholesale and bulk rates via a free dealer account, the quote-request page, or WhatsApp at 01560-047377.' },
@@ -973,6 +1009,7 @@ async function homePageModel() {
     brands,
     guides: content.productGuides(null),
     popular: content.POPULAR_DISPLAYS,
+    popularHeading: 'Popular display prices in Bangladesh',
     products: list.products,
     totalPages: 1,
     page: 1,

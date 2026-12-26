@@ -11,6 +11,7 @@ import { BUSINESS_HOURS } from '../src/content/businessHours.js';
 import translations from '../src/i18n/translations.js';
 import { POLICY_PAGES, policyPageContent, policyPageJsonLd } from '../src/content/policyPages.js';
 import { categoryUrl, brandUrl, brandCategoryUrl, isDisabledCategory, ACTIVE_CATEGORIES, relatedBrandsForPost } from '../src/utils/taxonomy.js';
+import { popularForBrand } from '../src/content/popularDisplays.js';
 
 const SITE_URL = 'https://noyontelecom.com';
 const DIST = path.resolve('dist');
@@ -136,7 +137,8 @@ function articleBody(post) {
     <header class="page-header"><span class="eyebrow">গাইড ও টিপস</span><h1 class="page-title">${escapeHtml(post.title)}</h1><p>লেখা: <a href="/about/">Noyon Telecom</a> · প্রকাশিত: <time datetime="${escapeHtml(post.publishedDate)}">${escapeHtml(post.publishedDate)}</time>${post.updatedDate && post.updatedDate !== post.publishedDate ? ` · হালনাগাদ: <time datetime="${escapeHtml(post.updatedDate)}">${escapeHtml(post.updatedDate)}</time>` : ''}</p></header>
     <article class="form-panel wide" style="max-width:760px">${post.content.map(blockHtml).join('\n')}
     ${categories.length ? `<nav aria-label="Related categories"><h2>সংশ্লিষ্ট ক্যাটাগরি</h2><ul>${categories.map((name) => `<li><a href="${escapeHtml(categoryUrl(name))}">${escapeHtml(name)}</a></li>`).join('')}</ul></nav>` : ''}
-    ${brands.length ? `<nav aria-label="Related brands"><h2>সংশ্লিষ্ট ব্র্যান্ড ও পার্টস</h2><ul>${brands.map((brand) => `<li><a href="${escapeHtml(brandUrl(brand))}">${escapeHtml(brand === 'Apple' ? 'iPhone / Apple' : brand)} parts</a> · <a href="${escapeHtml(brandCategoryUrl(brand, 'Display'))}">${escapeHtml(brand)} displays</a></li>`).join('')}</ul></nav>` : ''}</article>
+    ${brands.length ? `<nav aria-label="Related brands"><h2>সংশ্লিষ্ট ব্র্যান্ড ও পার্টস</h2><ul>${brands.map((brand) => `<li><a href="${escapeHtml(brandUrl(brand))}">${escapeHtml(brand === 'Apple' ? 'iPhone / Apple' : brand)} parts</a> · <a href="${escapeHtml(brandCategoryUrl(brand, 'Display'))}">${escapeHtml(brand)} displays</a></li>`).join('')}</ul></nav>` : ''}
+    ${brands.length === 1 && popularForBrand(brands[0]).length ? `<nav aria-label="Popular displays"><h2>Popular ${escapeHtml(brands[0])} display prices in Bangladesh</h2><ul>${popularForBrand(brands[0]).map((m) => `<li><a href="${escapeHtml(m.path)}">${escapeHtml(m.name)}</a></li>`).join('')}</ul></nav>` : ''}</article>
     ${related.length ? `<aside class="form-panel wide" style="max-width:760px;margin-top:20px"><h2>আরও পড়ুন</h2><ul>${related.map((item) => `<li><a href="/blog/${escapeHtml(item.slug)}/">${escapeHtml(item.title)}</a></li>`).join('')}</ul></aside>` : ''}
     <p style="max-width:760px;margin-top:20px"><a href="/shop">মোবাইল পার্টস ক্যাটালগ দেখুন</a> · <a href="/blog/">সব গাইড পড়ুন</a></p>
   </main>`;

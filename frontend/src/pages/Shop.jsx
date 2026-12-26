@@ -452,7 +452,7 @@ export default function Shop() {
         </div>
       )}
 
-      {!search && seoForThisPage && (seoForThisPage.categories?.length > 0 || seoForThisPage.models?.length > 0 || seoForThisPage.brands?.length > 0) && (
+      {!search && seoForThisPage && (seoForThisPage.categories?.length > 0 || seoForThisPage.models?.length > 0 || seoForThisPage.brands?.length > 0 || seoForThisPage.popular?.length > 0) && (
         <div className="form-panel wide shop-links-panel" style={{ marginTop: 28 }}>
           {seoForThisPage.categories?.length > 0 && (
             <>
@@ -470,6 +470,16 @@ export default function Shop() {
               <div className="cat-strip" style={{ marginBottom: 16 }}>
                 {seoForThisPage.brands.map((b) => (
                   <Link key={b.path} className="cat-pill" to={b.path}>{b.name}</Link>
+                ))}
+              </div>
+            </>
+          )}
+          {seoForThisPage.popular?.length > 0 && (
+            <>
+              <h2 style={{ fontSize: '1.1rem', marginBottom: 10 }}>{seoForThisPage.popularHeading || 'Popular display prices in Bangladesh'}</h2>
+              <div className="cat-strip" style={{ marginBottom: 16 }}>
+                {seoForThisPage.popular.map((m) => (
+                  <Link key={m.path} className="cat-pill" to={m.path}>{m.name}</Link>
                 ))}
               </div>
             </>

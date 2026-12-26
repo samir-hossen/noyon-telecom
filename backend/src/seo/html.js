@@ -191,7 +191,7 @@ function listingBody(model) {
     links.push(`<section><h2>Buying guides</h2><ul class="ssr-link-list">${model.guides.map((g) => `<li><a href="${escapeHtml(g.path)}">${escapeHtml(g.title)}</a></li>`).join('')}</ul></section>`);
   }
   if (model.popular?.length) {
-    links.push(`<section><h2>Popular display prices in Bangladesh</h2><ul class="ssr-link-list">${model.popular.map((m) => `<li><a href="${escapeHtml(m.path)}">${escapeHtml(m.name)}</a></li>`).join('')}</ul></section>`);
+    links.push(`<section><h2>${escapeHtml(model.popularHeading || 'Popular display prices in Bangladesh')}</h2><ul class="ssr-link-list">${model.popular.map((m) => `<li><a href="${escapeHtml(m.path)}">${escapeHtml(m.name)}</a></li>`).join('')}</ul></section>`);
   }
   if (model.models?.length) {
     links.push(`<section><h2>Parts by phone model</h2><ul class="ssr-link-list">${model.models.map((m) => `<li><a href="${escapeHtml(m.path)}">${escapeHtml(m.name)}</a></li>`).join('')}</ul></section>`);
