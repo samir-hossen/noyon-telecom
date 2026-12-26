@@ -45,7 +45,7 @@ export const CATEGORY_INTRO = {
   microphone: "Microphone problems — the other party can't hear you clearly during calls, or voice recordings sound muffled — usually point to a faulty mic component rather than a software issue. Noyon Telecom stocks wholesale & retail microphone replacement parts for a range of smartphone models, with each listing specifying exact compatible models. All microphone parts are quality-checked before dispatch and backed by our 7-day testing warranty. We serve repair shops, technicians, and service centers across Bangladesh with wholesale pricing and reliable delivery, including fast turnaround inside Dhaka.",
   flex: "Flex cables and ribbon connectors link various components inside a smartphone — buttons, sensors, cameras, and more — and a damaged or worn flex cable can cause a range of intermittent issues. Noyon Telecom stocks wholesale & retail flex cables for a range of smartphone models and functions, with each listing specifying the exact compatible model and function to help you identify the correct part for your repair. All flex cables are quality-checked before dispatch and carry our 7-day testing warranty. We offer wholesale pricing for repair shops and technicians across Bangladesh, with fast delivery inside Dhaka and nationwide courier service.",
   "logic board": "Logic board and small board repairs are more advanced work, often required when a device won't power on, has charging IC failure, or shows other deeper hardware faults. Noyon Telecom stocks wholesale & retail logic board and small board replacement parts for a range of smartphone models, with each listing specifying exact compatible models. These parts are best suited for experienced technicians comfortable with board-level repair. All logic boards are quality-checked before dispatch and carry our 7-day testing warranty. We supply repair shops and service centers across Bangladesh with wholesale pricing and reliable nationwide delivery.",
-  motherboard: "A motherboard (mainboard) replacement is typically needed when a smartphone has suffered severe liquid damage, a major short circuit, or other faults beyond component-level repair. Noyon Telecom stocks wholesale & retail motherboard replacement parts for a range of smartphone models, with each listing specifying exact compatible models. This is advanced repair work best handled by experienced technicians. All motherboards are quality-checked before dispatch and carry our 7-day testing warranty. We supply repair shops and service centers across Bangladesh with wholesale pricing and reliable nationwide delivery.",
+  motherboard: "Noyon Telecom does not sell mobile motherboards (mainboards), batteries or mobile covers. For board-level repair jobs we supply the smaller parts around the board — charging logic, flex cables, SIM trays, speakers, cameras, frames, back glass and displays — wholesale and retail across Bangladesh, pre-tested with a 7-day testing warranty. Browse the logic board and charging logic categories for the exact compatible model.",
   ic: "Power ICs, charging ICs, and other repair chips are used by technicians to fix specific hardware faults at the component level — a charging IC failure, for instance, can cause a device to not charge even with a working charging port and cable. Noyon Telecom stocks wholesale & retail IC chips for smartphone repair, with each listing specifying the exact chip type and compatible models. This is specialized repair work best suited to experienced technicians with micro-soldering equipment. All ICs are quality-checked before dispatch and carry our 7-day testing warranty. We supply repair shops and technicians across Bangladesh with wholesale pricing and reliable delivery.",
   cpu: "CPU (processor) replacement is advanced, specialized repair work typically undertaken when a device has suffered a processor-level fault, and requires micro-soldering expertise. Noyon Telecom stocks wholesale & retail CPU replacement chips for smartphone repair, with each listing specifying the exact chip and compatible models. All CPU chips are quality-checked before dispatch and carry our 7-day testing warranty. We supply experienced technicians and service centers across Bangladesh with wholesale pricing and reliable nationwide delivery.",
   buttons: "Power, volume, and home button failures are common wear-and-tear issues, especially on older or heavily-used devices. Noyon Telecom stocks wholesale & retail button and switch replacement parts for a range of smartphone models, with each listing specifying exact compatible models. All button parts are quality-checked before dispatch and carry our 7-day testing warranty. We supply repair shops and technicians across Bangladesh with wholesale pricing on bulk orders, with fast delivery inside Dhaka and nationwide courier service.",
@@ -72,7 +72,7 @@ export const CATEGORY_SEO = {
   microphone: {"title": "Mobile Microphone Wholesale & Retail in Bangladesh", "h1": "Mobile Microphone Wholesale & Retail in Bangladesh", "desc": "Wholesale & retail microphone replacement parts for smartphones, for repair shops and service centers in Bangladesh."},
   flex: {"title": "Mobile Flex Cable Wholesale & Retail in Bangladesh", "h1": "Mobile Flex Cable Wholesale & Retail in Bangladesh", "desc": "Wholesale & retail flex cables and ribbon connectors for smartphones, wholesale & retail for repair shops in Bangladesh."},
   "logic board": {"title": "Mobile Logic Board Wholesale & Retail in Bangladesh", "h1": "Mobile Logic Board Wholesale & Retail in Bangladesh", "desc": "Wholesale & retail logic board and small board replacement parts for smartphones, for technicians and repair shops in Bangladesh."},
-  motherboard: {"title": "Mobile Motherboard Wholesale & Retail in Bangladesh", "h1": "Mobile Motherboard Wholesale & Retail in Bangladesh", "desc": "Wholesale & retail motherboard and mainboard replacement parts for smartphones, for repair shops and dealers in Bangladesh."},
+  motherboard: {"title": "Mobile Motherboards Not Sold — Logic Boards in Bangladesh", "h1": "Mobile Motherboards Are Not Sold at Noyon Telecom", "desc": "Noyon Telecom does not sell motherboards, batteries or mobile covers. Shop logic boards, charging logic, displays and other spare parts wholesale & retail in Bangladesh."},
   ic: {"title": "Mobile IC Chip Wholesale & Retail in Bangladesh", "h1": "Mobile IC Wholesale & Retail in Bangladesh", "desc": "Wholesale & retail power IC, charging IC, and other smartphone repair chips, for technicians and repair shops in Bangladesh."},
   cpu: {"title": "Mobile CPU Wholesale & Retail in Bangladesh", "h1": "Mobile CPU Wholesale & Retail in Bangladesh", "desc": "Wholesale & retail CPU/processor replacement chips for smartphone repair, for technicians and service centers in Bangladesh."},
   buttons: {"title": "Mobile Buttons & Switches Wholesale & Retail BD", "h1": "Mobile Buttons Wholesale & Retail in Bangladesh", "desc": "Wholesale & retail power, volume, and home button replacement parts for smartphones, wholesale & retail in Bangladesh."},
@@ -564,6 +564,7 @@ const GUIDE_SONY_DISPLAY_PRICE = { path: '/blog/sony-display-dam-guide/', title:
 const GUIDE_ASUS_DISPLAY_PRICE = { path: '/blog/asus-display-dam-guide/', title: 'বাংলাদেশে Asus ডিসপ্লের দাম — ২০২৬ গাইড' };
 const GUIDE_BLACKBERRY_DISPLAY_PRICE = { path: '/blog/blackberry-display-dam-guide/', title: 'বাংলাদেশে BlackBerry ডিসপ্লের দাম — ২০২৬ গাইড' };
 const GUIDE_NOTHING_DISPLAY_PRICE = { path: '/blog/nothing-display-dam-guide/', title: 'বাংলাদেশে Nothing ডিসপ্লের দাম — ২০২৬ গাইড' };
+const GUIDE_SERVICING_STOCK = { path: '/blog/mobile-servicing-business-suru-korte-parts-stock/', title: 'মোবাইল সার্ভিসিং ব্যবসা শুরু করতে কোন পার্টস স্টক রাখবেন' };
 const GUIDE_WHERE_TO_BUY = { path: '/blog/bangladeshe-mobile-display-parts-kothay-kinben/', title: 'বাংলাদেশে মোবাইল ডিসপ্লে ও পার্টস কোথায় কিনবেন — পাইকারি ও খুচরা গাইড' };
 const GUIDE_PRICE_LIST = { path: '/blog/mobile-spare-parts-dam-list-bangladesh/', title: 'বাংলাদেশে মোবাইল স্পেয়ার পার্টসের দাম তালিকা — ২০২৬' };
 const GUIDE_FITTING_COST = { path: '/blog/display-lagate-koto-khoroch-fitting-guide/', title: 'ডিসপ্লে লাগাতে কত খরচ — পার্টসের দাম আর ফিটিং খরচ আলাদা' };
@@ -573,16 +574,16 @@ const GUIDES_BY_CATEGORY = {
   oled: [GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_DISPLAY_TROUBLESHOOT],
   lcd: [GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_DISPLAY_TROUBLESHOOT],
   touch: [GUIDE_DISPLAY_TROUBLESHOOT, GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY],
-  'charging-logic': [GUIDE_CHARGING_PRICE, GUIDE_CHARGING_LOGIC, GUIDE_CHARGING_PORT, GUIDE_DELIVERY_WARRANTY],
-  camera: [GUIDE_CAMERA_PRICE, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY],
-  'back-glass': [GUIDE_BACK_GLASS_PRICE, GUIDE_BACK_GLASS, GUIDE_DELIVERY_WARRANTY],
-  speaker: [GUIDE_SPEAKER_FLEX_PRICE, GUIDE_SPEAKER, GUIDE_DELIVERY_WARRANTY],
-  flex: [GUIDE_SPEAKER_FLEX_PRICE, GUIDE_DELIVERY_WARRANTY],
-  frame: [GUIDE_FRAME_PRICE, GUIDE_BACK_GLASS_PRICE, GUIDE_DELIVERY_WARRANTY],
-  'sim-tray': [GUIDE_SIM_LOGIC_PRICE, GUIDE_DELIVERY_WARRANTY],
-  'logic-board': [GUIDE_SIM_LOGIC_PRICE, GUIDE_CHARGING_PRICE, GUIDE_DELIVERY_WARRANTY],
+  'charging-logic': [GUIDE_CHARGING_PRICE, GUIDE_CHARGING_LOGIC, GUIDE_CHARGING_PORT, GUIDE_PRICE_LIST, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY],
+  camera: [GUIDE_CAMERA_PRICE, GUIDE_PRICE_LIST, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY],
+  'back-glass': [GUIDE_BACK_GLASS_PRICE, GUIDE_BACK_GLASS, GUIDE_PRICE_LIST, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY],
+  speaker: [GUIDE_SPEAKER_FLEX_PRICE, GUIDE_SPEAKER, GUIDE_PRICE_LIST, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY],
+  flex: [GUIDE_SPEAKER_FLEX_PRICE, GUIDE_PRICE_LIST, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY],
+  frame: [GUIDE_FRAME_PRICE, GUIDE_BACK_GLASS_PRICE, GUIDE_PRICE_LIST, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY],
+  'sim-tray': [GUIDE_SIM_LOGIC_PRICE, GUIDE_PRICE_LIST, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY],
+  'logic-board': [GUIDE_SIM_LOGIC_PRICE, GUIDE_CHARGING_PRICE, GUIDE_PRICE_LIST, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY],
 };
-const GUIDES_DEFAULT = [GUIDE_WHERE_TO_BUY, GUIDE_PRICE_LIST, GUIDE_FITTING_COST, GUIDE_GRADE_PRICE, GUIDE_BRAND_DISPLAY_PRICE, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_CHARGING_PRICE, GUIDE_CAMERA_PRICE, GUIDE_BACK_GLASS_PRICE, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY, GUIDE_WHOLESALE_7, GUIDE_GULISTAN_DELIVERY];
+const GUIDES_DEFAULT = [GUIDE_WHERE_TO_BUY, GUIDE_PRICE_LIST, GUIDE_FITTING_COST, GUIDE_GRADE_PRICE, GUIDE_BRAND_DISPLAY_PRICE, GUIDE_IPHONE_SAMSUNG_PRICE, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_CHARGING_PRICE, GUIDE_CAMERA_PRICE, GUIDE_BACK_GLASS_PRICE, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY, GUIDE_WHOLESALE_7, GUIDE_SERVICING_STOCK, GUIDE_GULISTAN_DELIVERY];
 
 // Search Console opportunity displays (3-month Web queries & pages): high
 // impressions at positions 3-11, so home/shop/display-category link them with
@@ -733,7 +734,7 @@ export function brandGuides(brand) {
   const key = brandGuideKey(brand);
   const own = GUIDES_BY_BRAND[key];
   const extras = key === 'iphone' || key === 'samsung' ? [GUIDE_IPHONE_SAMSUNG_PRICE] : [];
-  return [own, ...extras, GUIDE_BRAND_DISPLAY_PRICE, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY, GUIDE_GULISTAN_DELIVERY].filter(Boolean);
+  return [own, ...extras, GUIDE_BRAND_DISPLAY_PRICE, GUIDE_ORIGINAL_VS_COPY_DISPLAY, GUIDE_RETAIL, GUIDE_PRICE_LIST, GUIDE_WHOLESALE_7, GUIDE_SERVICING_STOCK, GUIDE_DELIVERY_WARRANTY, GUIDE_GULISTAN_DELIVERY].filter(Boolean);
 }
 
 // Homepage FAQ, identical to the visible FAQAccordion copy (translations
@@ -741,7 +742,7 @@ export function brandGuides(brand) {
 export const HOME_FAQ = [
   { q: "Do you sell to individual retail customers?", a: "Yes — Noyon Telecom sells both wholesale (পাইকারি) and retail (খুচরা). Individual customers can buy a single piece at the price shown on the product page; dealers, repair shops and service centers get wholesale/bulk rates via dealer account, quote request or WhatsApp." },
   { q: "How do I get dealer pricing?", a: "Register a free dealer account from the \"Become a Dealer\" link. Once approved (usually within 24 hours), dealer pricing and bulk discounts automatically apply to your account." },
-  { q: "What's the minimum order quantity (MOQ)?", a: "MOQ varies by product and is shown on every product page. Many accessories and small parts have an MOQ of 5–10 units; larger components like displays are often MOQ 1." },
+  { q: "What's the minimum order quantity (MOQ)?", a: "Most parts start from 1 piece — retail customers can buy a single display or part at the price shown on the product page, and the MOQ is shown on every product page. Bulk orders get better wholesale rates." },
   { q: "Do parts come with a warranty?", a: "Yes — warranty terms vary by product category (e.g. displays and other parts carry a 7-day testing warranty). Full terms are listed on each product page." },
   { q: "How can I place a bulk order or request a quote?", a: "Use the \"Request Quote\" button on any product page, or message us directly on WhatsApp with your parts list for a fast wholesale quotation." },
 ];
