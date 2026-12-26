@@ -866,6 +866,10 @@ export const IMAGE_RESTORE_SLUGS = [
   'vivo-y200-gt-front-camera',
   'vivo-y300-back-camera',
   'vivo-y58-back-camera',
+  'honor-gt-pro-back-camera',
+  'motorola-moto-e15-front-camera',
+  'motorola-razr-50-ultra-front-camera',
+  'realme-gt-neo-3t-ear-speaker',
 ];
 // 2026-12-25 round2 batchA 12 verified.
 // 2026-12-25 real-pic round: 63 verified exact model+part photos for
@@ -883,3 +887,5 @@ export const IMAGE_RESTORE_SLUGS = [
 // 2026-12-26 round8: 19 verified exact photos appended above.
 
 // 2026-12-26 round9: 19 verified exact photos appended above (13 priced gap -> feed).
+
+// 2026-12-26 round10: 4 verified exact photos appended above.
