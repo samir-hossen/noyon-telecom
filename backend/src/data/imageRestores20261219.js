@@ -847,6 +847,25 @@ export const IMAGE_RESTORE_SLUGS = [
   'x6516-display',
   'x6720-display',
   'xiaomi-pad-7-ultra-sim-tray',
+  'honor-magic-6-ultimate-back-camera',
+  'honor-magic-vs-front-camera',
+  'honor-x50-back-camera',
+  'honor-x50i-back-camera',
+  'honor-x7d-4g-front-camera',
+  'oneplus-nord-ce4-lite-india-front-camera',
+  'oppo-a8-back-camera',
+  'oppo-find-x8s-back-camera',
+  'oppo-k5-back-camera',
+  'realme-10s-motherboard-flex-cable',
+  'realme-14x-front-camera',
+  'realme-v60-pro-back-camera',
+  'tecno-pova-7-ultra-front-camera',
+  'vivo-iqoo-z9-turbo-front-camera',
+  'vivo-s30-front-camera',
+  'vivo-t4-pro-front-camera',
+  'vivo-y200-gt-front-camera',
+  'vivo-y300-back-camera',
+  'vivo-y58-back-camera',
 ];
 // 2026-12-25 round2 batchA 12 verified.
 // 2026-12-25 real-pic round: 63 verified exact model+part photos for
@@ -862,3 +881,5 @@ export const IMAGE_RESTORE_SLUGS = [
 // 2026-12-26 round6: 72 verified exact photos appended above.
 // 2026-12-26 round7: 17 verified exact photos appended above (7 priced gap190 -> feed).
 // 2026-12-26 round8: 19 verified exact photos appended above.
+
+// 2026-12-26 round9: 19 verified exact photos appended above (13 priced gap -> feed).
