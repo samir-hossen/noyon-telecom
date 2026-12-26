@@ -21,7 +21,10 @@ export class BoundedCache {
     return item.value;
   }
   set(key, value, ttlSeconds = 0, staleSeconds = 0) {
-    const size = Buffer.byteLength(JSON.stringify(value) ?? '') + Buffer.byteLength(key);
+    // Strings (feed/sitemap XML, ~25 MB) are measured as-is: JSON-escaping
+    // them inflates the estimate past maxBytes, so the Merchant feed was
+    // never cached and every crawl re-queried the whole catalog.
+    const size = (typeof value === 'string' ? Buffer.byteLength(value) : Buffer.byteLength(JSON.stringify(value) ?? '')) + Buffer.byteLength(key);
     this.del(key);
     if (size > this.maxBytes) return false;
     const freshUntil = ttlSeconds === 0 ? Infinity : this.now() + ttlSeconds * 1000;

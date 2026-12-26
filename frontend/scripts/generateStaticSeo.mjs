@@ -48,7 +48,7 @@ function setMeta(html, attr, name, content) {
 }
 
 function stripHomepageCollectionJsonLd(html) {
-  return html.replace(/<script\s+type="application\/ld\+json"\s+id="ld-json-homepage-collection"[^>]*>[\s\S]*?<\/script>\s*/gi, '');
+  return html.replace(/<script\s+type="application\/ld\+json"\s+id="ld-json-homepage-(?:collection|faq)"[^>]*>[\s\S]*?<\/script>\s*/gi, '');
 }
 
 function buildHead(base, { title, description, canonical, type = 'article', noindex = false, jsonLd = [] }) {

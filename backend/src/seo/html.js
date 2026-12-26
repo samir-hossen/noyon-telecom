@@ -303,7 +303,7 @@ export function renderPage(shell, model, { whatsappNumber = WHATSAPP_NUMBER } = 
   // would ship two canonicals or leak the homepage's CollectionPage block.
   html = html.replace(/<link\s+rel="canonical"[^>]*>\s*/gi, '');
   html = html.replace(/<meta\s+property="og:url"[^>]*>\s*/gi, '');
-  html = html.replace(/<script\s+type="application\/ld\+json"\s+id="ld-json-homepage-collection"[^>]*>[\s\S]*?<\/script>\s*/gi, '');
+  html = html.replace(/<script\s+type="application\/ld\+json"\s+id="ld-json-homepage-(?:collection|faq)"[^>]*>[\s\S]*?<\/script>\s*/gi, '');
   const extra = [];
   if (head.canonical) {
     extra.push(`<link rel="canonical" href="${escapeHtml(absoluteUrl(head.canonical))}" />`);

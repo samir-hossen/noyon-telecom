@@ -55,7 +55,7 @@ test('server-rendered product page', async (t) => {
 
   await t.test('real title, meta, canonical and og tags in <head>', () => {
     assert.match(html, /<title>Vivo Y21 Display Price in Bangladesh — Wholesale &amp; Retail<\/title>/);
-    assert.match(html, /<meta name="description" content="Buy the Vivo Y21 display in Bangladesh — wholesale &amp; retail/);
+    assert.match(html, /<meta name="description" content="Buy the Vivo Y21 display in Bangladesh/);
     assert.match(html, /<link rel="canonical" href="https?:\/\/[^"]+\/product\/vivo-y21-display" \/>/);
     assert.match(html, /<meta property="og:type" content="product" \/>/);
     assert.equal((html.match(/<title>/g) || []).length, 1);
@@ -140,7 +140,7 @@ test('several grades: the price range and each grade with its price', () => {
   assert.match(html, /<span class="now">৳999 – ৳1,699<\/span>/);
   assert.match(html, /<li><span>High Quality<\/span> <strong>৳999<\/strong><\/li><li><span>Original<\/span> <strong>৳1,699<\/strong><\/li>/);
   assert.match(html, /<meta name="twitter:data1" content="From ৳999" \/>/);
-  assert.equal(buildProductMetaDescription('Vivo Y21 Display', 999, { from: true }).includes('in Bangladesh — wholesale & retail, from ৳999.'), true);
+  assert.equal(buildProductMetaDescription('Vivo Y21 Display', 999, { from: true }).includes('price in Bangladesh from ৳999'), true);
 });
 
 test('serve-time price sentence renders as the first description paragraph', async () => {

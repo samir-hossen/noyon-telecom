@@ -73,8 +73,10 @@ export function buildProductTitle(name, panel = 'unknown') {
   const candidates = [
     `${displayName} Price in Bangladesh — Wholesale & Retail | ${SITE_NAME}`,
     `${displayName} Price in Bangladesh — Wholesale & Retail`,
-    `${displayName} Wholesale & Retail Price in BD`,
+    // Exact query phrase beats the wholesale wording when both cannot fit:
+    // buyers search "<model> display price in bangladesh", not "in BD".
     `${displayName} Price in Bangladesh`,
+    `${displayName} Wholesale & Retail Price in BD`,
     `${displayName} Price in BD`,
   ];
   return candidates.find((c) => c.length <= TITLE_MAX) || name;
@@ -103,7 +105,7 @@ export function buildProductMetaDescription(name, publicPrice, { from = false, p
   const display = isDisplay ?? / display(\s+assembly)?$/i.test(name);
   if (!display) {
     if (publicPrice > 0) {
-      return `Wholesale & retail ${name} in Bangladesh ${from ? 'from' : 'at'} ${formatTaka(publicPrice)} — single piece available. Pre-tested, 7-day testing warranty, fast delivery. Order online or on WhatsApp.`;
+      return `${name} price in Bangladesh ${from ? 'from' : 'at'} ${formatTaka(publicPrice)} — wholesale & retail, single piece available. Pre-tested, 7-day testing warranty, fast delivery.`;
     }
     return `Wholesale & retail ${name} in Bangladesh — single piece available. Pre-tested, 7-day testing warranty, fast delivery. Ask price on WhatsApp.`;
   }
@@ -114,7 +116,7 @@ export function buildProductMetaDescription(name, publicPrice, { from = false, p
     : (panel === 'lcd' ? `${name} (LCD)` : name);
   if (publicPrice > 0) {
     const original = originalPrice > 0 ? `, Original ${formatTaka(originalPrice)}` : '';
-    return `Buy the ${displayName} in Bangladesh — wholesale & retail, ${from ? 'from ' : ''}${formatTaka(publicPrice)}${original}. Single piece available. Pre-tested, 7-day testing warranty, delivery in 24–48h in Dhaka.`;
+    return `${displayName} price in Bangladesh ${from ? 'from ' : ''}${formatTaka(publicPrice)}${original} — wholesale & retail, single piece available. Pre-tested, 7-day testing warranty, delivery in 24–48h in Dhaka.`;
   }
   return `Buy the ${displayName} in Bangladesh — wholesale & retail, single piece available. Ask for today's price on WhatsApp. Pre-tested, 7-day testing warranty.`;
 }
