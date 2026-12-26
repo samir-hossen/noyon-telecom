@@ -310,6 +310,12 @@ export function renderPage(shell, model, { whatsappNumber = WHATSAPP_NUMBER } = 
     extra.push(`<meta property="og:url" content="${escapeHtml(absoluteUrl(head.canonical))}" />`);
   }
   if (head.robots) extra.push(`<meta name="robots" content="${escapeHtml(head.robots)}" />`);
+  // Product photo is the LCP element but sits deep in <body>; preload it
+  // from <head> (same URL the SSR <img fetchpriority=high> uses) so the
+  // browser starts it before parsing the page body.
+  if (model.kind === 'product' && head.image) {
+    extra.push(`<link rel="preload" as="image" fetchpriority="high" href="${escapeHtml(head.image)}" />`);
+  }
   for (const block of model.jsonLd || []) extra.push(jsonLdTag(block));
   html = html.replace(/<meta name="robots" content="[^"]*" \/>\n?/i, ''); // the page's own robots tag (if any) replaces the default
   html = html.replace('</head>', () => `    ${extra.join('\n    ')}\n  </head>`);

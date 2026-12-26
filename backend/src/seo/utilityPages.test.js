@@ -56,3 +56,12 @@ test('no-slash blog/policy URLs 301 to the slash form; unknown blog slug is a re
   assert.deepEqual(spaRouteResolution('/wishlist'), { status: 200 });
   assert.deepEqual(spaRouteResolution('/this-page-does-not-exist-xyz'), { status: 404 });
 });
+
+test('index duplicates and uppercase known routes 301 to canonical; unknown stays 404', () => {
+  assert.deepEqual(spaRouteResolution('/index.html'), { status: 301, location: '/' });
+  assert.deepEqual(spaRouteResolution('/index'), { status: 301, location: '/' });
+  assert.deepEqual(spaRouteResolution('/SHOP'), { status: 301, location: '/shop' });
+  assert.deepEqual(spaRouteResolution('/About'), { status: 301, location: '/about/' });
+  assert.deepEqual(spaRouteResolution('/BLOG/samsung-display-dam-guide/'), { status: 301, location: '/blog/samsung-display-dam-guide/' });
+  assert.deepEqual(spaRouteResolution('/NOPE-XYZ'), { status: 404 });
+});

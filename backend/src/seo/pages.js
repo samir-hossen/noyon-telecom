@@ -4,7 +4,7 @@
 // Used by the server-rendered HTML (routes/seo.routes.js → seo/html.js) and,
 // as JSON, by the storefront (GET /api/seo/page), so both show the same text.
 import prisma from '../prismaClient.js';
-import { ALL_CATEGORIES, ALL_BRANDS, isDisabledCategory, findDisabledCategory, DISABLED_CATEGORIES_LOWER, brandDbValues, inferBrand } from '../config/catalog.js';
+import { ALL_CATEGORIES, ALL_BRANDS, isDisabledCategory, findDisabledCategory, DISABLED_CATEGORIES_LOWER, brandDbValues, inferBrand, canonicalBrandName } from '../config/catalog.js';
 import { slugify, productPath } from '../utils/slug.js';
 import { buildProductWhere, buildProductOrderBy, storefrontWhere } from '../utils/productQuery.js';
 import { isPricePublished } from '../utils/serialize.js';
@@ -31,7 +31,11 @@ export function categoryFromSlug(slug) {
 
 export function brandFromSlug(slug) {
   // 'google' is the DB spelling's slug; canonical brand is Google Pixel.
-  if (slug === 'google') return 'Google Pixel';
+  // The other aliases are the names buyers actually type/share; each 301s
+  // to the canonical brand slug instead of 404ing (audit 2026-12-26).
+  if (slug === 'google' || slug === 'pixel') return 'Google Pixel';
+  if (slug === 'iphone') return 'Apple';
+  if (slug === 'redmi') return 'Xiaomi';
   return ALL_BRANDS.find((b) => slugify(b) === slug) || null;
 }
 
@@ -186,6 +190,17 @@ const LEGACY_BLOG_REDIRECTS = {
 };
 export function spaRouteResolution(path) {
   const clean = path.length > 1 ? path.replace(/\/+$/, '') : path;
+  // The shell file itself is not a page: /index.html (and /index) served a
+  // duplicate homepage with 200. 301 to the canonical root.
+  if (clean === '/index.html' || clean === '/index') return { status: 301, location: '/' };
+  // Uppercase variants of known routes 404ed (/SHOP, /Blog/...) while the
+  // catalog routes already 301 to lowercase; do the same here, but only
+  // when the lowercase form is a real route (unknown stays a real 404).
+  const lower = path.toLowerCase();
+  if (lower !== path) {
+    const resolved = spaRouteResolution(lower);
+    if (resolved.status !== 404) return { status: 301, location: resolved.location || lower };
+  }
   if (clean.startsWith('/blog/') && LEGACY_BLOG_REDIRECTS[clean.slice('/blog/'.length)]) {
     return { status: 301, location: LEGACY_BLOG_REDIRECTS[clean.slice('/blog/'.length)] };
   }
@@ -630,7 +645,7 @@ async function categoryPage(slug, page) {
     intro: content.categoryIntro(category, display, stats),
     faq,
     breadcrumb: crumbs,
-    brands: brands.map((b) => ({ name: b, path: `/brand/${slugify(b)}/${slug}` })),
+    brands: [...new Set(brands.map(canonicalBrandName))].map((b) => ({ name: b, path: `/brand/${slugify(b)}/${slug}` })),
     models: pagedModels(models, page),
     guides: content.productGuides(slug),
     ...(page === 1
@@ -878,7 +893,7 @@ async function shopPageModel(page) {
     intro: 'Wholesale & retail mobile phone spare parts for retail customers, repair shops and dealers across Bangladesh — displays for all models, back glass, cameras, charging logic, SIM trays, speakers and frames, pre-tested before dispatch with a 7-day testing warranty.',
     breadcrumb: crumbs,
     categories,
-    brands: brands.map((b) => ({ name: b, path: `/brand/${slugify(b)}` })),
+    brands: [...new Set(brands.map(canonicalBrandName))].map((b) => ({ name: b, path: `/brand/${slugify(b)}` })),
     models: pagedModels(models, page),
     guides: content.productGuides(null),
     ...(page === 1 ? { popular: content.POPULAR_DISPLAYS, popularHeading: 'Popular display prices in Bangladesh' } : {}),
@@ -1060,6 +1075,16 @@ export async function resolvePage(pathname, { page } = {}) {
     if (kind === 'brand' && a && b === 'charging-port') {
       return { status: 301, location: `/brand/${a}/charging-logic` };
     }
+    // render.yaml documents /category/back-cover -> back-glass, but that
+    // route rule is not live (404 on 2026-12-26); enforce it here instead,
+    // including the brand-scoped form.
+    if (kind === 'category' && a === 'back-cover' && !b) {
+      return { status: 301, location: '/category/back-glass' };
+    }
+    if (kind === 'brand' && a && b === 'back-cover') {
+      const brand = brandFromSlug(a);
+      return { status: 301, location: `/brand/${brand ? slugify(brand) : a}/back-glass` };
+    }
     // Search Console 404s for phone (not spare-part) listings from an old
     // catalog: send each to the closest live brand/model/shop page instead
     // of a dead end. Targets verified live 2026-12-19.
@@ -1074,13 +1099,13 @@ export async function resolvePage(pathname, { page } = {}) {
     if (kind === 'product' && a && !b) return productPage(a);
     if (kind === 'category' && a && !b) {
       // /category/<brand> was never a category — send it to the brand page.
-      if (brandFromSlug(a)) return { status: 301, location: `/brand/${a}` };
+      if (brandFromSlug(a)) return { status: 301, location: `/brand/${slugify(brandFromSlug(a))}` };
       return categoryPage(a, p);
     }
     if (kind === 'category' && a && b) {
       // /category/<part>/<brand> (e.g. /category/display/apple) was a 404 —
       // the real URL is /brand/<brand>/<part>.
-      if (categoryFromSlug(a) && brandFromSlug(b)) return { status: 301, location: `/brand/${b}/${a}` };
+      if (categoryFromSlug(a) && brandFromSlug(b)) return { status: 301, location: `/brand/${slugify(brandFromSlug(b))}/${a}` };
       return notFoundPage();
     }
     if (kind === 'brand' && a && !b) return brandPage(a, p);

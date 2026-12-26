@@ -79,3 +79,18 @@ test('pagedModels rotates distinct slices across pages without leaving >120 mode
   assert.equal(contactPage().head.title.length <= 65, true);
   assert.equal(contactPage().head.description.length <= 160, true);
 });
+
+test('back-cover and brand-alias URLs 301 to canonical pages without chains', async () => {
+  for (const [path, location] of [
+    ['/category/back-cover', '/category/back-glass'],
+    ['/brand/samsung/back-cover', '/brand/samsung/back-glass'],
+    ['/brand/google/back-cover', '/brand/google-pixel/back-glass'],
+    ['/brand/iphone', '/brand/apple'],
+    ['/brand/pixel', '/brand/google-pixel'],
+    ['/brand/redmi', '/brand/xiaomi'],
+    ['/category/google', '/brand/google-pixel'],
+    ['/category/display/google', '/brand/google-pixel/display'],
+  ]) {
+    assert.deepEqual(await resolvePage(path), { status: 301, location }, path);
+  }
+});
