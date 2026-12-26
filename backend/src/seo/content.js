@@ -380,7 +380,7 @@ export function modelHead(model, parts = [], stats = []) {
       // price first: model hubs rank for "<model> display price in
       // Bangladesh" (e.g. Infinix Hot 50 Pro Plus, Tecno Camon 40 Pro) but
       // the meta never stated a price (2026-12-26 audit).
-      displayStat ? `${model} display price in Bangladesh starts at ${formatTaka(displayStat.minPrice)} — all ${model} parts wholesale & retail. Pre-tested, 7-day testing warranty.` : null,
+      displayStat ? `All ${model} parts in Bangladesh — display from ${formatTaka(displayStat.minPrice)}, ${listText(parts.filter((x)=>x!=='Display').slice(0,3).map(inSentence))}, wholesale & retail. Pre-tested, 7-day testing warranty.` : null,
       parts.length ? `All ${model} spare parts, wholesale & retail — ${listText(parts.slice(0, 5).map(inSentence))}. Pre-tested, 7-day testing warranty, Bangladesh.` : null,
       parts.length > 3 ? `All ${model} spare parts, wholesale & retail — ${listText(parts.slice(0, 3).map(inSentence))} and more. Pre-tested, 7-day warranty.` : null,
       `All ${model} spare parts, wholesale & retail in Bangladesh. Pre-tested, 7-day testing warranty, fast delivery.`,

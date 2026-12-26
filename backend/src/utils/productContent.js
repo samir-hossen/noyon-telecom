@@ -74,9 +74,13 @@ function displayModelLabel(name) {
 // "(LCD)" is added only where the data proves an LCD variant is sold —
 // never for OLED panels, and never as a blanket label for panels whose
 // type the data does not distinguish.
-export function buildProductTitle(name, panel = 'unknown') {
-  const displayName = panel === 'lcd' ? `${name} (LCD)` : name;
+export function buildProductTitle(name, panel = 'unknown', { price = null, from = false, hasOriginal = false } = {}) {
+  // When an Original grade is also sold, "(LCD)" alone misleads AMOLED-model
+  // buyers (OnePlus 10 Pro, Pixel 6 Pro, Galaxy A15) — the meta explains grades.
+  const displayName = panel === 'lcd' && !hasOriginal ? `${name} (LCD)` : name;
+  const priceSuffix = price > 0 ? ` — ${from ? 'from ' : ''}${formatTaka(price)}` : '';
   const candidates = [
+    ...(priceSuffix ? [`${displayName} Price in Bangladesh${priceSuffix}`] : []),
     `${displayName} Price in Bangladesh — Wholesale & Retail | ${SITE_NAME}`,
     `${displayName} Price in Bangladesh — Wholesale & Retail`,
     // Exact query phrase beats the wholesale wording when both cannot fit:
@@ -107,7 +111,7 @@ export function buildProductH1(name) {
 // it behind "today's price". "(LCD)" follows the same panel rule as the
 // title: only where an LCD variant is proven, never for OLED panels and
 // never for panels whose type the data does not distinguish.
-export function buildProductMetaDescription(name, publicPrice, { from = false, panel = 'unknown', originalPrice = null, isDisplay = null } = {}) {
+export function buildProductMetaDescription(name, publicPrice, { from = false, panel = 'unknown', originalPrice = null, isDisplay = null, hasOriginal = false } = {}) {
   const display = isDisplay ?? / display(\s+assembly)?$/i.test(name);
   if (!display) {
     if (publicPrice > 0) {
@@ -118,11 +122,12 @@ export function buildProductMetaDescription(name, publicPrice, { from = false, p
   const model = displayModelLabel(name);
   const hasDisplaySuffix = model !== name;
   const displayName = hasDisplaySuffix
-    ? (panel === 'lcd' ? `${model} display (LCD)` : `${model} display`)
-    : (panel === 'lcd' ? `${name} (LCD)` : name);
+    ? (panel === 'lcd' && !hasOriginal ? `${model} display (LCD)` : `${model} display`)
+    : (panel === 'lcd' && !hasOriginal ? `${name} (LCD)` : name);
   if (publicPrice > 0) {
-    const original = originalPrice > 0 ? `, Original ${formatTaka(originalPrice)}` : '';
-    return `${displayName} price in Bangladesh ${from ? 'from ' : ''}${formatTaka(publicPrice)}${original} — wholesale & retail, single piece available. Pre-tested, 7-day testing warranty, delivery in 24–48h in Dhaka.`;
+    const original = originalPrice > 0 ? `, Original grade ${formatTaka(originalPrice)}` : '';
+    const gradeWord = originalPrice > 0 && from ? 'grades ' : '';
+    return `${displayName} price in Bangladesh ${gradeWord}${from ? 'from ' : ''}${formatTaka(publicPrice)}${original} — wholesale & retail, single piece available. Pre-tested, 7-day testing warranty, delivery in 24–48h in Dhaka.`;
   }
   return `Buy the ${displayName} in Bangladesh — wholesale & retail, single piece available. Ask for today's price on WhatsApp. Pre-tested, 7-day testing warranty.`;
 }

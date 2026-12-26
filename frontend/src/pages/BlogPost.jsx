@@ -60,7 +60,7 @@ export default function BlogPost() {
               author: { '@id': `${origin}/#store` },
               publisher: { '@id': `${origin}/#store` },
               isPartOf: { '@id': `${origin}/#website` },
-              mainEntityOfPage: { '@type': 'WebPage', '@id': `${origin}/blog/${post.slug}/`, speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.page-title'] } },
+              mainEntityOfPage: { '@type': 'WebPage', '@id': `${origin}/blog/${post.slug}/`, speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.page-title', 'article p:first-of-type'] } },
               ...(post.relatedCategories?.length ? { about: post.relatedCategories.map((name) => ({ '@type': 'Thing', name })) } : {}),
             },
           },
