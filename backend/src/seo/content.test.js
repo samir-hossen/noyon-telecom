@@ -140,7 +140,7 @@ test('model hub guides and meta lead with the model own brand and price', () => 
   assert.equal(mixed[0], '/blog/oneplus-display-dam-guide/');
   assert.ok(mixed.includes('/blog/mobile-back-glass-dam-guide/'));
   const head = modelHead('Infinix Hot 50 Pro Plus', ['Display'], [{ category: 'Display', part: 'display', count: 1, minPrice: 3499 }]);
-  assert.match(head.description, /^Infinix Hot 50 Pro Plus display price in Bangladesh starts at ৳3,499/);
+  assert.match(head.description, /^All Infinix Hot 50 Pro Plus parts in Bangladesh — display from ৳3,499/);
   const noPrice = modelHead('Infinix Hot 50 Pro Plus', ['Display'], []);
   assert.doesNotMatch(noPrice.description, /starts at ৳/);
 });

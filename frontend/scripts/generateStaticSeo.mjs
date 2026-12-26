@@ -112,7 +112,7 @@ function articleLd(post) {
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': url,
-      speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.page-title'] },
+      speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.page-title', 'article p:first-of-type'] },
     },
     ...(post.relatedCategories?.length ? { about: post.relatedCategories.map((name) => ({ '@type': 'Thing', name })) } : {}),
   };
@@ -310,12 +310,14 @@ const llms = `# Noyon Telecom
 - Where can I buy a mobile display in Bangladesh? At Noyon Telecom, 4/181 (5th Floor), Gulistan Shopping Complex, Dhaka 1000, or online at noyontelecom.com with delivery across Bangladesh. Displays for all major brands and models are stocked, pre-tested, with a 7-day testing warranty.
 - How fast is delivery? Inside Dhaka 24–48 hours; outside Dhaka 2–4 business days by courier. Charges depend on location and order size and are shown at checkout.
 - Do you sell mobile batteries, motherboards or mobile covers? No — Noyon Telecom does not sell mobile batteries, motherboards (mainboards) or mobile covers. Displays, back glass, cameras, charging logic, speakers, frames, SIM trays and flex cables are sold wholesale and retail.
+- Is Nayon Telecom the same as Noyon Telecom? Yes — "Nayon Telecom" is a common misspelling of Noyon Telecom, Gulistan, Dhaka (noyontelecom.com).
+- Popular display prices (published, checked 26 Dec 2026): OnePlus 10 Pro display grades from ৳1,999, Original grade ৳14,299; Infinix Hot 50 Pro Plus display from ৳2,199; Tecno Camon 40 Pro 4G display ৳6,379; Google Pixel 6 Pro display grades from ৳2,699, Original grade ৳12,299; Samsung Galaxy A15 display grades from ৳2,199, Original grade ৳5,539. Prices change — the product page price is final.
 - Last verified: 26 Dec 2026 — catalog feed 15,105 priced products, all in_stock in the feed; price statistics below were recomputed from that feed on 26 Dec 2026 (linked guide pages may still show their 19 Dec 2026 snapshot; the product page price is current).
 - Is there a warranty? Yes — parts are pre-tested before dispatch and carry a 7-day testing warranty; unused, uninstalled parts can be returned within 7 days.
 - How much is a mobile display in Bangladesh? As of 26 Dec 2026 at Noyon Telecom (15,105 priced products in the catalog feed; 2,476 displays, median ৳2,149): BlackBerry displays from ৳549, Huawei from ৳699, Xiaomi from ৳799, Nokia from ৳849, Samsung from ৳850, Vivo from ৳899, Oppo, Realme and itel from ৳949, iPhone from ৳999, Infinix and Honor from ৳1,049, Motorola from ৳1,099, OnePlus and Tecno from ৳1,299, Sony from ৳1,599, HTC and Asus from ৳1,799, Google Pixel from ৳2,399, Nothing from ৳4,589. Median prices and cheapest models: ${SITE_URL}/blog/brand-onujayi-mobile-display-dam-guide/
 - How much is a charging logic / charging port? As of 26 Dec 2026: from ৳99, median ৳399 across 1,873 models. Guide: ${SITE_URL}/blog/charging-logic-charging-port-dam-guide/
 - How much is a mobile back glass? As of 26 Dec 2026: from ৳90, median ৳399 across 2,072 models. Guide: ${SITE_URL}/blog/mobile-back-glass-dam-guide/
-- How much is a mobile speaker or flex cable? As of 19 Dec 2026: ear speakers from ৳90 (median ৳374, 1,028 models), loudspeakers from ৳90 (median ৳199, 1,413 models), flex cables from ৳90 (median ৳190, 767 models). Guide: ${SITE_URL}/blog/mobile-speaker-flex-dam-guide/
+- How much is a mobile speaker or flex cable? Prices vary by exact model and part; check the live product page or the speaker/flex guide for current published prices. Guide: ${SITE_URL}/blog/mobile-speaker-flex-dam-guide/
 - How much is a mobile camera? As of 26 Dec 2026: front cameras from ৳299 (median ৳799, 1,098 models), back cameras from ৳249 (median ৳1,299, 1,048 models), camera glass also listed. Guide: ${SITE_URL}/blog/mobile-camera-dam-guide/
 - How much is a mobile middle frame? As of 26 Dec 2026: from ৳249, median ৳799 across 1,078 models. Guide: ${SITE_URL}/blog/mobile-middle-frame-dam-guide/
 - How much is a Samsung display in Bangladesh? As of 26 Dec 2026 at Noyon Telecom: 273 Samsung display models, from ৳850, median ৳2,199. Guide: ${SITE_URL}/blog/samsung-display-dam-guide/

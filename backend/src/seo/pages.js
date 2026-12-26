@@ -57,8 +57,8 @@ export function productSeo(p) {
   const panel = isDisplay ? detectPanelType({ name: p.name, categories: p.categories, qualityOptions: p.qualityOptions }) : 'unknown';
   const original = grades.find((g) => g.label === 'Original') || null;
   return {
-    title: buildProductTitle(p.name, panel),
-    description: buildProductMetaDescription(p.name, grades[0]?.price ?? publicPrice, { from: grades.length > 1, panel, originalPrice: grades.length > 1 ? (original?.price ?? null) : null, isDisplay }),
+    title: buildProductTitle(p.name, panel, { price: grades[0]?.price ?? publicPrice, from: grades.length > 1, hasOriginal: !!original }),
+    description: buildProductMetaDescription(p.name, grades[0]?.price ?? publicPrice, { from: grades.length > 1, panel, originalPrice: grades.length > 1 ? (original?.price ?? null) : null, isDisplay, hasOriginal: !!original }),
     h1: buildProductH1(p.name),
   };
 }
@@ -471,7 +471,7 @@ async function productPage(slug) {
     // Product markup only with a published price: Google treats a Product
     // without offers/reviews as an invalid item (thousands of Search Console
     // errors); the price-on-WhatsApp pages keep their breadcrumb.
-    jsonLd: [published ? { id: 'product', data: productLd } : null, breadcrumbLd(crumbs), faqLd(faq)].filter(Boolean),
+    jsonLd: [published ? { id: 'product', data: productLd } : null, { id: 'webpage', data: { '@context': 'https://schema.org', '@type': 'WebPage', '@id': absoluteUrl(path), isPartOf: { '@id': `${SITE_URL}/#website` }, about: { '@id': `${SITE_URL}/#store` }, speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.page-title', '.page-header p'] } } }, breadcrumbLd(crumbs), faqLd(faq)].filter(Boolean),
   };
 }
 

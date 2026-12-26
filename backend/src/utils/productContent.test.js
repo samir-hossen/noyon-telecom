@@ -53,6 +53,7 @@ test('title adds (LCD) only where an LCD variant is proven', () => {
   // The 65-character ladder still applies (suffix dropped when it no longer fits).
   assert.equal(buildProductTitle('Vivo Y21 Display'), 'Vivo Y21 Display Price in Bangladesh — Wholesale & Retail');
   assert.equal(buildProductTitle('Xiaomi Redmi 8 / 8A / 8A Dual Charging Logic'), 'Xiaomi Redmi 8 / 8A / 8A Dual Charging Logic Price in Bangladesh');
+  assert.equal(buildProductTitle('OnePlus 10 Pro Display', 'lcd', { price: 1999, from: true, hasOriginal: true }), 'OnePlus 10 Pro Display Price in Bangladesh — from ৳1,999');
 });
 
 test('meta states the price and the exact query phrases, (LCD) only for LCD panels', () => {
@@ -62,11 +63,11 @@ test('meta states the price and the exact query phrases, (LCD) only for LCD pane
   );
   assert.equal(
     buildProductMetaDescription('Google Pixel 7 Pro Display', 2399, { from: true, panel: 'lcd', originalPrice: 17099, isDisplay: true }),
-    'Google Pixel 7 Pro display (LCD) price in Bangladesh from ৳2,399, Original ৳17,099 — wholesale & retail, single piece available. Pre-tested, 7-day testing warranty, delivery in 24–48h in Dhaka.',
+    'Google Pixel 7 Pro display (LCD) price in Bangladesh grades from ৳2,399, Original grade ৳17,099 — wholesale & retail, single piece available. Pre-tested, 7-day testing warranty, delivery in 24–48h in Dhaka.',
   );
   const iphoneMeta = buildProductMetaDescription('iPhone 17 Pro Max Display', 16299, { from: true, panel: 'oled', originalPrice: 39299, isDisplay: true });
   assert.doesNotMatch(iphoneMeta, /LCD/);
-  assert.match(iphoneMeta, /from ৳16,299, Original ৳39,299/);
+  assert.match(iphoneMeta, /grades from ৳16,299, Original grade ৳39,299/);
   // No published price: no price stated, no ৳0.
   assert.match(buildProductMetaDescription('Vivo Y21 Display', null), /Ask for today's price on WhatsApp/);
   assert.doesNotMatch(buildProductMetaDescription('Vivo Y21 Display', null), /৳0/);
