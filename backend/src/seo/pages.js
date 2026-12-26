@@ -8,7 +8,7 @@ import { ALL_CATEGORIES, ALL_BRANDS, isDisabledCategory, findDisabledCategory, D
 import { slugify, productPath } from '../utils/slug.js';
 import { buildProductWhere, buildProductOrderBy, storefrontWhere } from '../utils/productQuery.js';
 import { isPricePublished } from '../utils/serialize.js';
-import { buildProductTitle, buildProductMetaDescription, buildProductH1, PART_TYPES, detectPanelType, augmentProductDescription, partOfProduct } from '../utils/productContent.js';
+import { buildProductTitle, buildProductMetaDescription, buildProductH1, PART_TYPES, detectPanelType, augmentProductDescription, buildSchemaDescription, partOfProduct } from '../utils/productContent.js';
 import { normalizeQualityOptions } from '../utils/qualityOptions.js';
 import { modelSlugsFor, cleanModelName, normalizeModelHubSlug } from '../utils/modelSlugs.js';
 import { getOrSet } from '../utils/cache.js';
@@ -44,10 +44,6 @@ function realImages(p) {
   return list.filter((src) => src && !src.startsWith('/images/placeholders/') && !src.startsWith('/images/parts/')).map((src) => (src.startsWith('http') ? src : absoluteUrl(src)));
 }
 
-function firstParagraph(text) {
-  return String(text || '').split(/\n\s*\n/)[0].trim();
-}
-
 // Title + meta for one product — also sent to the storefront with the
 // product (GET /api/products/:id), so the page head matches either way.
 // The panel rule lives in productContent.js: "(LCD)" only where the data
@@ -55,11 +51,14 @@ function firstParagraph(text) {
 export function productSeo(p) {
   const publicPrice = isPricePublished(p) ? p.price : null;
   const grades = publicPrice ? normalizeQualityOptions(p.qualityOptions) : [];
-  const panel = detectPanelType({ name: p.name, categories: p.categories, qualityOptions: p.qualityOptions });
+  const isDisplay = slugify(p.category) === 'display';
+  // "(LCD)" is a display-panel claim: never on a SIM tray / camera / etc.
+  // of an old iPhone (audit 2026-12-26).
+  const panel = isDisplay ? detectPanelType({ name: p.name, categories: p.categories, qualityOptions: p.qualityOptions }) : 'unknown';
   const original = grades.find((g) => g.label === 'Original') || null;
   return {
     title: buildProductTitle(p.name, panel),
-    description: buildProductMetaDescription(p.name, grades[0]?.price ?? publicPrice, { from: grades.length > 1, panel, originalPrice: grades.length > 1 ? (original?.price ?? null) : null, isDisplay: slugify(p.category) === 'display' }),
+    description: buildProductMetaDescription(p.name, grades[0]?.price ?? publicPrice, { from: grades.length > 1, panel, originalPrice: grades.length > 1 ? (original?.price ?? null) : null, isDisplay }),
     h1: buildProductH1(p.name),
   };
 }
@@ -345,7 +344,7 @@ async function productPage(slug) {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: row.name,
-    description: firstParagraph(desc) || row.name,
+    description: buildSchemaDescription(desc, { name: row.name, price: published ? (grades[0]?.price ?? row.price) : null, from: grades.length > 1 }),
     sku: row.sku || undefined,
     // The phone brand this part fits (same value as the Merchant feed's
     // g:brand) — Product rich results expect a brand; the

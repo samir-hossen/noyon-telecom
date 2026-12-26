@@ -6,6 +6,7 @@ import {
   buildProductMetaDescription,
   buildProductDescription,
   augmentProductDescription,
+  buildSchemaDescription,
 } from './productContent.js';
 
 // Fixtures are the live products (api.noyontelecom.com, 2026-12-05): real
@@ -113,4 +114,26 @@ test('augmentation never invents a price and never doubles up', () => {
   const once = augmentProductDescription(M12.desc, { name: M12.name, panel: 'unknown', lowestPrice: 999 });
   assert.equal(augmentProductDescription(once, { name: M12.name, panel: 'unknown', lowestPrice: 999 }), once);
   assert.equal((once.match(/display price in Bangladesh/g) || []).length, 1);
+});
+
+test('panel type is display-only: old-iPhone non-display parts never get (LCD)', () => {
+  assert.equal(detectPanelType({ name: 'iPhone 7 SIM Tray', categories: ['SIM Tray'], qualityOptions: [] }), 'unknown');
+  assert.equal(detectPanelType({ name: 'iPhone 6 Back Camera', categories: ['Camera'], qualityOptions: [] }), 'unknown');
+  assert.equal(detectPanelType({ name: 'iPhone 7 Display', categories: ['Display'], qualityOptions: [] }), 'lcd');
+  assert.equal(buildProductTitle('iPhone 7 SIM Tray', detectPanelType({ name: 'iPhone 7 SIM Tray', categories: ['SIM Tray'] })), 'iPhone 7 SIM Tray Price in Bangladesh — Wholesale & Retail');
+});
+
+test('schema description is price-aware when a price is published', () => {
+  const stored = 'Vivo Y21 Ear Speaker — wholesale & retail in Bangladesh, single piece available. Pre-tested, 7-day testing warranty. Ask on WhatsApp for today\'s price and stock.';
+  const priced = buildSchemaDescription(stored, { name: 'Vivo Y21 Ear Speaker', price: 289 });
+  assert.doesNotMatch(priced, /today's price/);
+  assert.match(priced, /Confirm stock and order on WhatsApp/);
+  assert.match(priced, /Vivo Y21 Ear Speaker price in Bangladesh ৳289/);
+  // No published price: untouched, no invented price.
+  assert.equal(buildSchemaDescription(stored, { name: 'Vivo Y21 Ear Speaker', price: null }), stored);
+  // Already price-stated first paragraph (display augmentation): no doubling.
+  const display = 'The Samsung Galaxy M12 Display is a complete replacement display (screen). The Samsung Galaxy M12 display price in Bangladesh is ৳999 (wholesale & retail) at Noyon Telecom.';
+  assert.equal(buildSchemaDescription(display, { name: 'Samsung Galaxy M12 Display', price: 999 }), display);
+  // Empty description falls back to the name plus the price sentence.
+  assert.match(buildSchemaDescription('', { name: 'Vivo Y21 Ear Speaker', price: 289 }), /price in Bangladesh ৳289/);
 });

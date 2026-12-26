@@ -4,7 +4,7 @@ import { getOrSet } from '../utils/cache.js';
 import { getActiveCategories, getActiveBrands, getActiveBrandCategoryPairs, storefrontWhere } from '../utils/productQuery.js';
 import { ALL_CATEGORIES, ALL_BRANDS } from './products.routes.js';
 import { productPath, slugify } from '../utils/slug.js';
-import { isDisabledCategory, DISABLED_CATEGORIES_LOWER } from '../config/catalog.js';
+import { isDisabledCategory, DISABLED_CATEGORIES_LOWER, canonicalBrandName } from '../config/catalog.js';
 import { BLOG_SLUGS } from '../config/blogSlugs.js';
 
 const router = Router();
@@ -81,6 +81,7 @@ export function buildPagesSitemapXml({ siteUrl, categories: allCategories, brand
   const brandCategoryPairs = allPairs.filter((p) => !isDisabledCategory(p.category));
   // lastmod = newest product change on that page (when known).
   const at = (d) => (d ? new Date(d).toISOString() : undefined);
+  const staticAt = at(lastmod.static || STATIC_CONTENT_LASTMOD);
   const entries = [
     { loc: `${siteUrl}/`, priority: '1.0', changefreq: 'daily', lastmod: at(lastmod.all) },
     { loc: `${siteUrl}/shop`, priority: '0.9', changefreq: 'daily', lastmod: at(lastmod.all) },
@@ -95,16 +96,16 @@ export function buildPagesSitemapXml({ siteUrl, categories: allCategories, brand
     // already existed and resolves fine, it just wasn't submitted anywhere,
     // so Google had no way to discover it on its own.
     ...brandCategoryPairs.map((p) => ({ loc: `${siteUrl}/brand/${slugify(p.brand)}/${slugify(p.category)}`, priority: '0.6', lastmod: at(p.lastmod) })),
-    { loc: `${siteUrl}/about/`, priority: '0.6', lastmod: at(lastmod.static) },
-    { loc: `${siteUrl}/blog/`, priority: '0.7', changefreq: 'weekly', lastmod: at(lastmod.static) },
-    ...BLOG_SLUGS.map((slug) => ({ loc: `${siteUrl}/blog/${slug}/`, priority: '0.8', lastmod: at(lastmod.static) })),
-    { loc: `${siteUrl}/request-quote`, priority: '0.6', lastmod: at(lastmod.static) },
+    { loc: `${siteUrl}/about/`, priority: '0.6', lastmod: staticAt },
+    { loc: `${siteUrl}/blog/`, priority: '0.7', changefreq: 'weekly', lastmod: staticAt },
+    ...BLOG_SLUGS.map((slug) => ({ loc: `${siteUrl}/blog/${slug}/`, priority: '0.8', lastmod: staticAt })),
+    { loc: `${siteUrl}/request-quote`, priority: '0.6', lastmod: staticAt },
     // NOT /register: it is an auth/signup utility page, not a search landing
     // page. The frontend gives it a noindex directive and the sitemap must
     // not contradict that by explicitly submitting it for indexing.
-    { loc: `${siteUrl}/contact/`, priority: '0.5', lastmod: at(lastmod.static) },
+    { loc: `${siteUrl}/contact/`, priority: '0.5', lastmod: staticAt },
     ...['delivery-policy', 'warranty-policy', 'refund-policy', 'privacy-policy', 'terms']
-      .map((slug) => ({ loc: `${siteUrl}/${slug}/`, priority: '0.3' })),
+      .map((slug) => ({ loc: `${siteUrl}/${slug}/`, priority: '0.3', lastmod: staticAt })),
   ];
   const urls = entries
     .map(
@@ -147,8 +148,12 @@ async function pageLastmods() {
     const t = new Date(r.at);
     category.set(r.cat, newer(category.get(r.cat), t));
     if (r.brand) {
-      brand.set(r.brand, newer(brand.get(r.brand), t));
-      pair.set(`${r.brand}|${r.cat}`, t);
+      // DB spellings ('Google', 'itel') must key under the canonical brand
+      // ('Google Pixel', 'Itel') the sitemap entries use, or those 14
+      // brand/brand-category URLs ship with no lastmod (audit 2026-12-26).
+      const canonical = canonicalBrandName(r.brand);
+      brand.set(canonical, newer(brand.get(canonical), t));
+      pair.set(`${canonical}|${r.cat}`, newer(pair.get(`${canonical}|${r.cat}`), t));
     }
     all = newer(all, t);
   }
