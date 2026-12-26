@@ -23,6 +23,9 @@
 // Round 8 (bulkPricesRound8.json.gz, 46 rows, 2026-12-26): vivo BD official
 // spare prices (5, user-approved; logic-board/MainBoard rows excluded, not sold)
 // + Smart Tech Zone BD exact listings (41). Same minus-100 rule.
+// Round 9 (bulkPricesRound9.json.gz, 798 rows, 2026-12-26): Gazi Tel BD
+// exact model+part listings, template tiers owner-approved 2026-12-26;
+// each row's own product page fetched and h1-verified. Same minus-100/200.
 // Products with no verified BD price stay draft (never ৳0).
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
@@ -34,7 +37,7 @@ import { invalidateProductCache } from './utils/cache.js';
 
 export async function importBulkPrices() {
   const here = dirname(fileURLToPath(import.meta.url));
-  const rows = ['data/bulkPrices20261219.json.gz', 'data/bulkPricesRound2.json.gz', 'data/bulkPricesRound3.json.gz', 'data/bulkPricesRound4.json.gz', 'data/bulkPricesRound5.json.gz', 'data/bulkPricesRound6.json.gz', 'data/bulkPricesRound8.json.gz']
+  const rows = ['data/bulkPrices20261219.json.gz', 'data/bulkPricesRound2.json.gz', 'data/bulkPricesRound3.json.gz', 'data/bulkPricesRound4.json.gz', 'data/bulkPricesRound5.json.gz', 'data/bulkPricesRound6.json.gz', 'data/bulkPricesRound8.json.gz', 'data/bulkPricesRound9.json.gz']
     .flatMap((file) => JSON.parse(gunzipSync(readFileSync(join(here, file))).toString('utf8')));
   let updated = 0;
   for (const row of rows) {
