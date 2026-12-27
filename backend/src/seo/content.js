@@ -741,7 +741,7 @@ export function brandGuides(brand) {
 // faq1-faq5) so FAQPage schema matches the page. Keep in sync.
 export const HOME_FAQ = [
   { q: "Do you sell to individual retail customers?", a: "Yes — Noyon Telecom sells both wholesale (পাইকারি) and retail (খুচরা). Individual customers can buy a single piece at the price shown on the product page; dealers, repair shops and service centers get wholesale/bulk rates via dealer account, quote request or WhatsApp." },
-  { q: "How do I get dealer pricing?", a: "Register a free dealer account from the \"Become a Dealer\" link. Once approved (usually within 24 hours), dealer pricing and bulk discounts automatically apply to your account." },
+  { q: "How do I get dealer pricing?", a: "Repair shops, dealers and service centres get wholesale and bulk rates via a free dealer account, the quote-request page, or WhatsApp at 01560-047377." },
   { q: "What's the minimum order quantity (MOQ)?", a: "Most parts start from 1 piece — retail customers can buy a single display or part at the price shown on the product page, and the MOQ is shown on every product page. Bulk orders get better wholesale rates." },
   { q: "Do parts come with a warranty?", a: "Yes — warranty terms vary by product category (e.g. displays and other parts carry a 7-day testing warranty). Full terms are listed on each product page." },
   { q: "How can I place a bulk order or request a quote?", a: "Use the \"Request Quote\" button on any product page, or message us directly on WhatsApp with your parts list for a fast wholesale quotation." },
