@@ -475,7 +475,7 @@ export function productFaq(row) {
     }
     : {
       q: `What is the price of this ${row.name}?`,
-      a: 'The price shown on this page is today\'s retail price for a single piece; wholesale and bulk rates are available for repair shops and dealers. Prices change with stock and quality grade; where no price is shown, message us on WhatsApp with the model and quantity and we will reply with today\'s price.',
+      a: published ? 'The price shown on this page is today\'s retail price for a single piece; wholesale and bulk rates are available for repair shops and dealers. Prices change with stock and quality grade.' : 'No price is published for this part yet — message us on WhatsApp with the model and quantity and we will reply with today\'s wholesale and retail price and confirm stock.',
     };
   return [
     {
@@ -520,7 +520,7 @@ export function productFaq(row) {
       q: 'Can I buy just one piece at retail?',
       a: row.moq > 1
         ? `This part has a minimum order of ${row.moq} units. Most other parts start from 1 piece at retail — message us on WhatsApp and we will confirm.`
-        : 'Yes — Noyon Telecom sells both wholesale (পাইকারি) and retail (খুচরা). You can order a single piece at the price shown on this page; repair shops and dealers get wholesale and bulk rates.',
+        : published ? 'Yes — Noyon Telecom sells both wholesale (পাইকারি) and retail (খুচরা). You can order a single piece at the price shown on this page; repair shops and dealers get wholesale and bulk rates.' : 'Yes — Noyon Telecom sells both wholesale (পাইকারি) and retail (খুচরা), and a single piece can be ordered. Message us on WhatsApp for this part\'s price and stock confirmation.',
     },
     ...(/motherboard flex/i.test(row.name) ? [{
       q: 'Is this the motherboard itself?',

@@ -4,8 +4,8 @@ import { MemoryRouter } from 'react-router-dom';
 import { LanguageProvider } from '../context/LanguageContext.jsx';
 import NotFound from './NotFound.jsx';
 
-describe('NotFound page', () => {
-  it('shows a 404 heading and a link back home', () => {
+describe('NotFound page', async () => {
+  it('shows a 404 heading and a link back home', async () => {
     render(
       <MemoryRouter>
         <LanguageProvider>
@@ -18,7 +18,7 @@ describe('NotFound page', () => {
     expect(screen.getByRole('link', { name: /back home/i })).toHaveAttribute('href', '/');
   });
 
-  it('renders Bengali text when the stored language preference is bn', () => {
+  it('renders Bengali text when the stored language preference is bn', async () => {
     localStorage.setItem('nt-language', 'bn');
     render(
       <MemoryRouter>
@@ -28,7 +28,7 @@ describe('NotFound page', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText('এই পেজটি খুঁজে পাওয়া যায়নি।')).toBeInTheDocument();
+    expect(await screen.findByText('এই পেজটি খুঁজে পাওয়া যায়নি।')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'হোমে ফিরে যান' })).toHaveAttribute('href', '/');
     localStorage.removeItem('nt-language');
   });
