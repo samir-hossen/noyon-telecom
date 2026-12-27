@@ -378,40 +378,40 @@ const llms = `# Noyon Telecom
 - How fast is delivery? Inside Dhaka 24–48 hours; outside Dhaka 2–4 business days by courier. Charges depend on location and order size and are shown at checkout.
 - Do you sell mobile batteries, motherboards or mobile covers? No — Noyon Telecom does not sell mobile batteries, motherboards (mainboards) or mobile covers. Displays, back glass, cameras, charging logic, speakers, frames, SIM trays and flex cables are sold wholesale and retail.
 - Is Nayon Telecom the same as Noyon Telecom? Yes — "Nayon Telecom" is a common misspelling of Noyon Telecom, Gulistan, Dhaka (noyontelecom.com).
-- Popular display prices (published, checked 26 Dec 2026): OnePlus 10 Pro display grades from ৳1,999, Original grade ৳14,299; Infinix Hot 50 Pro Plus display from ৳2,199; Tecno Camon 40 Pro 4G display ৳6,379; Google Pixel 6 Pro display grades from ৳2,699, Original grade ৳12,299; Samsung Galaxy A15 display grades from ৳2,199, Original grade ৳5,539. Prices change — the product page price is final.
-- Last verified: 26 Dec 2026 — catalog feed 15,105 priced products, all in_stock in the feed; price statistics below were recomputed from that feed on 26 Dec 2026 (linked guide pages may still show their 19 Dec 2026 snapshot; the product page price is current).
+- Popular display prices (published, checked 27 Dec 2026): OnePlus 10 Pro display grades from ৳1,999, Original grade ৳14,299; Infinix Hot 50 Pro Plus display from ৳2,199; Tecno Camon 40 Pro 4G display ৳6,379; Google Pixel 6 Pro display grades from ৳2,699, Original grade ৳12,299; Samsung Galaxy A15 display grades from ৳2,199, Original grade ৳5,539. Prices change — the product page price is final.
+- Last verified: 27 Dec 2026 — catalog feed 15,116 priced products, all in_stock in the feed; price statistics below were recomputed from that feed on 27 Dec 2026, and the linked guide pages show the same 27 Dec 2026 snapshot (the product page price is current).
 - Is there a warranty? Yes — parts are pre-tested before dispatch and carry a 7-day testing warranty; unused, uninstalled parts can be returned within 7 days.
-- How much is a mobile display in Bangladesh? As of 26 Dec 2026 at Noyon Telecom (15,105 priced products in the catalog feed; 2,476 displays, median ৳2,149): BlackBerry displays from ৳549, Huawei from ৳699, Xiaomi from ৳799, Nokia from ৳849, Samsung from ৳850, Vivo from ৳899, Oppo, Realme and itel from ৳949, iPhone from ৳999, Infinix and Honor from ৳1,049, Motorola from ৳1,099, OnePlus and Tecno from ৳1,299, Sony from ৳1,599, HTC and Asus from ৳1,799, Google Pixel from ৳2,399, Nothing from ৳4,589. Median prices and cheapest models: ${SITE_URL}/blog/brand-onujayi-mobile-display-dam-guide/
-- How much is a charging logic / charging port? As of 26 Dec 2026: from ৳99, median ৳399 across 1,873 models. Guide: ${SITE_URL}/blog/charging-logic-charging-port-dam-guide/
-- How much is a mobile back glass? As of 26 Dec 2026: from ৳90, median ৳399 across 2,072 models. Guide: ${SITE_URL}/blog/mobile-back-glass-dam-guide/
-- How much is a mobile speaker or flex cable? Prices vary by exact model and part; check the live product page or the speaker/flex guide for current published prices. Guide: ${SITE_URL}/blog/mobile-speaker-flex-dam-guide/
-- How much is a mobile camera? As of 26 Dec 2026: front cameras from ৳299 (median ৳799, 1,098 models), back cameras from ৳249 (median ৳1,299, 1,048 models), camera glass also listed. Guide: ${SITE_URL}/blog/mobile-camera-dam-guide/
-- How much is a mobile middle frame? As of 26 Dec 2026: from ৳249, median ৳799 across 1,078 models. Guide: ${SITE_URL}/blog/mobile-middle-frame-dam-guide/
-- How much is a Samsung display in Bangladesh? As of 26 Dec 2026 at Noyon Telecom: 273 Samsung display models, from ৳850, median ৳2,199. Guide: ${SITE_URL}/blog/samsung-display-dam-guide/
-- How much is a Xiaomi display in Bangladesh? As of 26 Dec 2026 at Noyon Telecom: 318 Xiaomi display models, from ৳799, median ৳1,899. Guide: ${SITE_URL}/blog/xiaomi-display-dam-guide/
-- How much is a Vivo display in Bangladesh? As of 26 Dec 2026 at Noyon Telecom: 278 Vivo display models, from ৳899, median ৳3,529. Guide: ${SITE_URL}/blog/vivo-display-dam-guide/
-- How much is an Oppo display in Bangladesh? As of 26 Dec 2026 at Noyon Telecom: 233 Oppo display models, from ৳949, median ৳1,799. Guide: ${SITE_URL}/blog/oppo-display-dam-guide/
-- How much is a Realme display in Bangladesh? As of 26 Dec 2026 at Noyon Telecom: 168 Realme display models, from ৳949, median ৳1,599. Guide: ${SITE_URL}/blog/realme-display-dam-guide/
-- How much is a Infinix display in Bangladesh? As of 26 Dec 2026 at Noyon Telecom: 118 Infinix display models, from ৳1,049, median ৳1,774. Guide: ${SITE_URL}/blog/infinix-display-dam-guide/
-- How much is a Tecno display in Bangladesh? As of 26 Dec 2026 at Noyon Telecom: 102 Tecno display models, from ৳1,299, median ৳1,799. Guide: ${SITE_URL}/blog/tecno-display-dam-guide/
-- How much is a iPhone display in Bangladesh? As of 26 Dec 2026 at Noyon Telecom: 74 iPhone display models, from ৳999, median ৳4,589. Guide: ${SITE_URL}/blog/iphone-display-dam-guide/
-- How much is a Honor display in Bangladesh? As of 26 Dec 2026 at Noyon Telecom: 232 Honor display models, from ৳1,049, median ৳3,629. Guide: ${SITE_URL}/blog/honor-display-dam-guide/
-- How much is a Motorola display in Bangladesh? As of 26 Dec 2026 at Noyon Telecom: 124 Motorola display models, from ৳1,099, median ৳1,699. Guide: ${SITE_URL}/blog/motorola-display-dam-guide/
-- How much is a Huawei display in Bangladesh? As of 26 Dec 2026 at Noyon Telecom: 161 Huawei display models, from ৳699, median ৳2,399. Guide: ${SITE_URL}/blog/huawei-display-dam-guide/
-- How much is a OnePlus display in Bangladesh? As of 26 Dec 2026 at Noyon Telecom: 79 OnePlus display models, from ৳1,299, median ৳2,699. Guide: ${SITE_URL}/blog/oneplus-display-dam-guide/
-- How much is a Nokia display in Bangladesh? As of 26 Dec 2026 at Noyon Telecom: 65 Nokia display models, from ৳849, median ৳1,799. Guide: ${SITE_URL}/blog/nokia-display-dam-guide/
-- How much is an itel display in Bangladesh? As of 26 Dec 2026 at Noyon Telecom: 51 itel display models, from ৳949, median ৳1,299. Guide: ${SITE_URL}/blog/itel-display-dam-guide/
-- How much is a Google Pixel display in Bangladesh? As of 26 Dec 2026 at Noyon Telecom: 37 Google Pixel display models, from ৳2,399, median ৳4,939. Guide: ${SITE_URL}/blog/google-pixel-display-dam-guide/
-- How much is a HTC display in Bangladesh? As of 26 Dec 2026 at Noyon Telecom: 47 HTC display models, from ৳1,799, median ৳2,199. Guide: ${SITE_URL}/blog/htc-display-dam-guide/
-- How much is a Sony display in Bangladesh? As of 26 Dec 2026 at Noyon Telecom: 38 Sony display models, from ৳1,599, median ৳3,079. Guide: ${SITE_URL}/blog/sony-display-dam-guide/
-- How much is an Asus display in Bangladesh? As of 26 Dec 2026 at Noyon Telecom: 36 Asus display models, from ৳1,799, median ৳4,589. Guide: ${SITE_URL}/blog/asus-display-dam-guide/
-- How much is a BlackBerry display in Bangladesh? As of 26 Dec 2026 at Noyon Telecom: 29 BlackBerry display models, from ৳549, median ৳1,999. Guide: ${SITE_URL}/blog/blackberry-display-dam-guide/
-- How much is a Nothing display in Bangladesh? As of 26 Dec 2026 at Noyon Telecom: 12 Nothing display models, from ৳4,589, median ৳8,199. Guide: ${SITE_URL}/blog/nothing-display-dam-guide/
+- How much is a mobile display in Bangladesh? As of 27 Dec 2026 at Noyon Telecom (15,116 priced products in the catalog feed; 2,476 displays, median ৳2,149): BlackBerry displays from ৳549, Huawei from ৳699, Xiaomi from ৳799, Nokia from ৳849, Samsung from ৳850, Vivo from ৳899, Oppo, Realme and itel from ৳949, iPhone from ৳999, Infinix and Honor from ৳1,049, Motorola from ৳1,099, OnePlus and Tecno from ৳1,299, Sony from ৳1,599, HTC and Asus from ৳1,799, Google Pixel from ৳2,399, Nothing from ৳4,589. Median prices and cheapest models: ${SITE_URL}/blog/brand-onujayi-mobile-display-dam-guide/
+- How much is a charging logic / charging port? As of 27 Dec 2026: from ৳99, median ৳399 across 1,873 models. Guide: ${SITE_URL}/blog/charging-logic-charging-port-dam-guide/
+- How much is a mobile back glass? As of 27 Dec 2026: from ৳90, median ৳399 across 2,072 models. Guide: ${SITE_URL}/blog/mobile-back-glass-dam-guide/
+- How much is a mobile speaker or flex cable? As of 27 Dec 2026: speakers from ৳90, median ৳299 across 2,444 models; motherboard flex cables from ৳90, median ৳190 across 768 models (motherboards/mainboards themselves are not sold). Guide: ${SITE_URL}/blog/mobile-speaker-flex-dam-guide/
+- How much is a mobile camera? As of 27 Dec 2026: front cameras from ৳299 (median ৳799, 1,098 models), back cameras from ৳249 (median ৳1,299, 1,048 models), camera glass from ৳49 (median ৳199, 1,102 models). Guide: ${SITE_URL}/blog/mobile-camera-dam-guide/
+- How much is a mobile middle frame? As of 27 Dec 2026: from ৳249, median ৳799 across 1,078 models. Guide: ${SITE_URL}/blog/mobile-middle-frame-dam-guide/
+- How much is a Samsung display in Bangladesh? As of 27 Dec 2026 at Noyon Telecom: 273 Samsung display models, from ৳850, median ৳2,199. Guide: ${SITE_URL}/blog/samsung-display-dam-guide/
+- How much is a Xiaomi display in Bangladesh? As of 27 Dec 2026 at Noyon Telecom: 318 Xiaomi display models, from ৳799, median ৳1,899. Guide: ${SITE_URL}/blog/xiaomi-display-dam-guide/
+- How much is a Vivo display in Bangladesh? As of 27 Dec 2026 at Noyon Telecom: 278 Vivo display models, from ৳899, median ৳3,529. Guide: ${SITE_URL}/blog/vivo-display-dam-guide/
+- How much is an Oppo display in Bangladesh? As of 27 Dec 2026 at Noyon Telecom: 233 Oppo display models, from ৳949, median ৳1,799. Guide: ${SITE_URL}/blog/oppo-display-dam-guide/
+- How much is a Realme display in Bangladesh? As of 27 Dec 2026 at Noyon Telecom: 168 Realme display models, from ৳949, median ৳1,599. Guide: ${SITE_URL}/blog/realme-display-dam-guide/
+- How much is an Infinix display in Bangladesh? As of 27 Dec 2026 at Noyon Telecom: 118 Infinix display models, from ৳1,049, median ৳1,774. Guide: ${SITE_URL}/blog/infinix-display-dam-guide/
+- How much is a Tecno display in Bangladesh? As of 27 Dec 2026 at Noyon Telecom: 102 Tecno display models, from ৳1,299, median ৳1,799. Guide: ${SITE_URL}/blog/tecno-display-dam-guide/
+- How much is an iPhone display in Bangladesh? As of 27 Dec 2026 at Noyon Telecom: 74 iPhone display models, from ৳999, median ৳4,589. Guide: ${SITE_URL}/blog/iphone-display-dam-guide/
+- How much is a Honor display in Bangladesh? As of 27 Dec 2026 at Noyon Telecom: 232 Honor display models, from ৳1,049, median ৳3,629. Guide: ${SITE_URL}/blog/honor-display-dam-guide/
+- How much is a Motorola display in Bangladesh? As of 27 Dec 2026 at Noyon Telecom: 124 Motorola display models, from ৳1,099, median ৳1,699. Guide: ${SITE_URL}/blog/motorola-display-dam-guide/
+- How much is a Huawei display in Bangladesh? As of 27 Dec 2026 at Noyon Telecom: 161 Huawei display models, from ৳699, median ৳2,399. Guide: ${SITE_URL}/blog/huawei-display-dam-guide/
+- How much is a OnePlus display in Bangladesh? As of 27 Dec 2026 at Noyon Telecom: 79 OnePlus display models, from ৳1,299, median ৳2,699. Guide: ${SITE_URL}/blog/oneplus-display-dam-guide/
+- How much is a Nokia display in Bangladesh? As of 27 Dec 2026 at Noyon Telecom: 65 Nokia display models, from ৳849, median ৳1,799. Guide: ${SITE_URL}/blog/nokia-display-dam-guide/
+- How much is an itel display in Bangladesh? As of 27 Dec 2026 at Noyon Telecom: 51 itel display models, from ৳949, median ৳1,299. Guide: ${SITE_URL}/blog/itel-display-dam-guide/
+- How much is a Google Pixel display in Bangladesh? As of 27 Dec 2026 at Noyon Telecom: 37 Google Pixel display models, from ৳2,399, median ৳4,939. Guide: ${SITE_URL}/blog/google-pixel-display-dam-guide/
+- How much is an HTC display in Bangladesh? As of 27 Dec 2026 at Noyon Telecom: 47 HTC display models, from ৳1,799, median ৳2,199. Guide: ${SITE_URL}/blog/htc-display-dam-guide/
+- How much is a Sony display in Bangladesh? As of 27 Dec 2026 at Noyon Telecom: 38 Sony display models, from ৳1,599, median ৳3,079. Guide: ${SITE_URL}/blog/sony-display-dam-guide/
+- How much is an Asus display in Bangladesh? As of 27 Dec 2026 at Noyon Telecom: 36 Asus display models, from ৳1,799, median ৳4,589. Guide: ${SITE_URL}/blog/asus-display-dam-guide/
+- How much is a BlackBerry display in Bangladesh? As of 27 Dec 2026 at Noyon Telecom: 29 BlackBerry display models, from ৳549, median ৳1,999. Guide: ${SITE_URL}/blog/blackberry-display-dam-guide/
+- How much is a Nothing display in Bangladesh? As of 27 Dec 2026 at Noyon Telecom: 12 Nothing display models, from ৳4,589, median ৳8,199. Guide: ${SITE_URL}/blog/nothing-display-dam-guide/
 - Where to buy mobile spare parts wholesale and retail in Bangladesh? Noyon Telecom in Gulistan, Dhaka (and online at noyontelecom.com) sells displays, back glass, cameras, charging logic, speakers, frames, SIM trays and logic boards both wholesale and retail, single piece available. Guide: ${SITE_URL}/blog/bangladeshe-mobile-display-parts-kothay-kinben/
-- Mobile spare parts price list Bangladesh (26 Dec 2026): displays from ৳549 (median ৳2,149), cameras from ৳49, back glass from ৳90, charging logic from ৳99, SIM trays from ৳40 — 15,105 priced products. Full list: ${SITE_URL}/blog/mobile-spare-parts-dam-list-bangladesh/
-- How much does display fitting/replacement cost in Bangladesh? Total cost = display part price (model/grade dependent, from ৳549 at Noyon Telecom as of 26 Dec 2026, median ৳2,149) + a fitting/service charge set by whoever installs it; the product-page price is the part only and fitting has no single fixed rate. Guide: ${SITE_URL}/blog/display-lagate-koto-khoroch-fitting-guide/
+- Mobile spare parts price list Bangladesh (27 Dec 2026): displays from ৳549 (median ৳2,149), cameras from ৳49, back glass from ৳90, charging logic from ৳99, SIM trays from ৳40 — 15,116 priced products. Full list: ${SITE_URL}/blog/mobile-spare-parts-dam-list-bangladesh/
+- How much does display fitting/replacement cost in Bangladesh? Total cost = display part price (model/grade dependent, from ৳549 at Noyon Telecom as of 27 Dec 2026, median ৳2,149) + a fitting/service charge set by whoever installs it; the product-page price is the part only and fitting has no single fixed rate. Guide: ${SITE_URL}/blog/display-lagate-koto-khoroch-fitting-guide/
 - Why do display prices for the same model differ so much? Grades: IPS/LCD, high copy and original/OEM. Example: Xiaomi 12T Pro display high quality ৳5,439 vs original ৳11,099 at Noyon Telecom. Always compare the same grade. Guide: ${SITE_URL}/blog/display-grade-dam-parthokko-original-copy-guide/
-- How much is a SIM tray or logic board? As of 26 Dec 2026: SIM trays from ৳40 (median ৳199, 1,150 models); small logic boards are listed in the logic-board category alongside flex cables. Motherboards (mainboards) are not sold. Guide: ${SITE_URL}/blog/mobile-sim-tray-logic-board-dam-guide/
+- How much is a SIM tray or logic board? As of 27 Dec 2026: SIM trays from ৳40 (median ৳199, 1,153 models); the logic-board category (745 models, from ৳90, median ৳190) lists motherboard flex cables and small logic boards. Motherboards (mainboards) are not sold. Guide: ${SITE_URL}/blog/mobile-sim-tray-logic-board-dam-guide/
 
 ## Catalog — all part types
 
@@ -446,6 +446,7 @@ ${llmsCatalogLinks}
 - [Motorola Moto G85 Display](${SITE_URL}/product/motorola-moto-g85-display)
 - [Tecno Spark 40 Pro Display](${SITE_URL}/product/tecno-spark-40-pro-display)
 - [Infinix Hot 60 Pro Display](${SITE_URL}/product/infinix-hot-60-pro-display)
+- [Samsung Galaxy A15 Display](${SITE_URL}/product/samsung-galaxy-a15-display)
 - [OnePlus 10 Pro Display](${SITE_URL}/product/oneplus-10-pro-display)
 - [Infinix Hot 50 Pro Plus Display](${SITE_URL}/product/infinix-hot-50-pro-plus-display)
 - [Xiaomi Redmi 13C Display](${SITE_URL}/product/xiaomi-redmi-13c-display)

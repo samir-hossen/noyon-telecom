@@ -41,6 +41,14 @@
 // charging-port drafts from mobile.com.bd seller (-nt) charging-logic
 // listings, each page fetched, exact model verified, owner-approved
 // 2026-12-26 after median-price disclosure. Same minus-100 rule.
+// Round 14 (bulkPricesRound14.json.gz, 7 rows, 2026-12-27): exact
+// model+part BD listings (mobile.com.bd seller 6 + BornilShop 1), each
+// page fetched and price re-confirmed; 2 flagged rows dropped (source
+// under ৳200, ambiguous backshell/back-glass). Same minus-100 rule.
+// Round 14 (bulkPricesRound14.json.gz, 7 rows, 2026-12-27): exact
+// model+part BD listings (mobile.com.bd seller 6 + BornilShop 1), each
+// page fetched and price re-confirmed; 2 flagged rows dropped (source
+// under ৳200, ambiguous backshell/back-glass). Same minus-100 rule.
 // Products with no verified BD price stay draft (never ৳0).
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
@@ -52,7 +60,7 @@ import { invalidateProductCache } from './utils/cache.js';
 
 export async function importBulkPrices() {
   const here = dirname(fileURLToPath(import.meta.url));
-  const rows = ['data/bulkPrices20261219.json.gz', 'data/bulkPricesRound2.json.gz', 'data/bulkPricesRound3.json.gz', 'data/bulkPricesRound4.json.gz', 'data/bulkPricesRound5.json.gz', 'data/bulkPricesRound6.json.gz', 'data/bulkPricesRound8.json.gz', 'data/bulkPricesRound9.json.gz', 'data/bulkPricesRound10.json.gz', 'data/bulkPricesRound11.json.gz', 'data/bulkPricesRound12.json.gz', 'data/bulkPricesRound13.json.gz']
+  const rows = ['data/bulkPrices20261219.json.gz', 'data/bulkPricesRound2.json.gz', 'data/bulkPricesRound3.json.gz', 'data/bulkPricesRound4.json.gz', 'data/bulkPricesRound5.json.gz', 'data/bulkPricesRound6.json.gz', 'data/bulkPricesRound8.json.gz', 'data/bulkPricesRound9.json.gz', 'data/bulkPricesRound10.json.gz', 'data/bulkPricesRound11.json.gz', 'data/bulkPricesRound12.json.gz', 'data/bulkPricesRound13.json.gz', 'data/bulkPricesRound14.json.gz']
     .flatMap((file) => JSON.parse(gunzipSync(readFileSync(join(here, file))).toString('utf8')));
   let updated = 0;
   for (const row of rows) {
