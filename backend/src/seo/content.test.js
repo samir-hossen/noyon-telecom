@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { productFaq, brandIntro, modelIntro, modelHead, productGuides, brandGuides, modelGuides, popularForBrand } from './content.js';
+import { productFaq, brandIntro, modelIntro, modelHead, modelFaq, categoryHead, categoryIntro, productGuides, brandGuides, modelGuides, popularForBrand } from './content.js';
 
 // Rows shaped like the live products (api.noyontelecom.com, 2026-12-05):
 // real names, grades and prices — no price invented here.
@@ -140,7 +140,7 @@ test('model hub guides and meta lead with the model own brand and price', () => 
   assert.equal(mixed[0], '/blog/oneplus-display-dam-guide/');
   assert.ok(mixed.includes('/blog/mobile-back-glass-dam-guide/'));
   const head = modelHead('Infinix Hot 50 Pro Plus', ['Display'], [{ category: 'Display', part: 'display', count: 1, minPrice: 3499 }]);
-  assert.match(head.description, /^All Infinix Hot 50 Pro Plus parts in Bangladesh — display from ৳3,499/);
+  assert.match(head.description, /^Listed Infinix Hot 50 Pro Plus parts in Bangladesh — display from ৳3,499/);
   const noPrice = modelHead('Infinix Hot 50 Pro Plus', ['Display'], []);
   assert.doesNotMatch(noPrice.description, /starts at ৳/);
 });
@@ -152,4 +152,19 @@ test('popularForBrand returns only that brand opportunity displays', () => {
   assert.ok(infinix.some((m) => m.path === '/product/infinix-hot-50-pro-plus-display'));
   assert.deepEqual(popularForBrand('Walton'), []);
   assert.ok(popularForBrand('Google Pixel').some((m) => m.path === '/product/google-pixel-6-pro-display'));
+});
+
+test('motherboard flex is cable-only; motherboard category never claims prices', () => {
+  const intro = modelIntro('Samsung Galaxy S21', ['Motherboard Flex Cable'], [{ category: 'Flex', part: 'motherboard flex cable', count: 1, minPrice: 299 }]);
+  assert.match(intro, /flex cable only — the motherboard \(mainboard\) itself is not sold/);
+  assert.match(intro, /neither are mobile batteries or mobile covers/);
+  const faq = modelFaq('Samsung Galaxy S21', ['Motherboard Flex Cable'], []);
+  assert.ok(faq.some((f) => /Is the Samsung Galaxy S21 motherboard flex cable the motherboard itself\?/.test(f.q)));
+  const head = categoryHead('Motherboard', 1, null, { cheapestPrice: 299, pricedCount: 10 });
+  assert.match(head.title, /Not Sold/);
+  assert.doesNotMatch(head.title, /Price in Bangladesh/);
+  assert.match(categoryIntro('Motherboard', null, { cheapestPrice: 299 }), /does not sell mobile motherboards/);
+  // Guide titles carry wholesale AND retail, slugs unchanged.
+  const titles = productGuides(null).map((g) => g.title).join(' | ');
+  assert.doesNotMatch(titles, /পাইকারি দামে|পাইকারি মোবাইল|পাইকারি দাম —/);
 });

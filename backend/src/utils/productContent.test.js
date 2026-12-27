@@ -7,6 +7,7 @@ import {
   buildProductDescription,
   augmentProductDescription,
   buildSchemaDescription,
+  fixWholesaleOnlyBangla,
 } from './productContent.js';
 
 // Fixtures are the live products (api.noyontelecom.com, 2026-12-05): real
@@ -137,4 +138,11 @@ test('schema description is price-aware when a price is published', () => {
   assert.equal(buildSchemaDescription(display, { name: 'Samsung Galaxy M12 Display', price: 999 }), display);
   // Empty description falls back to the name plus the price sentence.
   assert.match(buildSchemaDescription('', { name: 'Vivo Y21 Ear Speaker', price: 289 }), /price in Bangladesh ৳289/);
+});
+
+test('stored wholesale-only Bangla template is fixed at serve time', () => {
+  assert.equal(fixWholesaleOnlyBangla('ডিসপ্লে পাইকারি দামে পাওয়া যায়'), 'ডিসপ্লে পাইকারি ও খুচরা দামে পাওয়া যায়');
+  assert.equal(fixWholesaleOnlyBangla('পাইকারি ও খুচরা দামে'), 'পাইকারি ও খুচরা দামে');
+  // Even with no published price, augment returns the fixed text.
+  assert.match(augmentProductDescription('X পাইকারি দামে।', { name: 'X Display' }), /পাইকারি ও খুচরা দামে/);
 });

@@ -8,7 +8,7 @@ import { ALL_CATEGORIES, ALL_BRANDS, isDisabledCategory, findDisabledCategory, D
 import { slugify, productPath } from '../utils/slug.js';
 import { buildProductWhere, buildProductOrderBy, storefrontWhere } from '../utils/productQuery.js';
 import { isPricePublished } from '../utils/serialize.js';
-import { buildProductTitle, buildProductMetaDescription, buildProductH1, PART_TYPES, detectPanelType, augmentProductDescription, buildSchemaDescription, partOfProduct } from '../utils/productContent.js';
+import { buildProductTitle, buildProductMetaDescription, buildProductH1, PART_TYPES, detectPanelType, augmentProductDescription, buildSchemaDescription, partOfProduct, fixWholesaleOnlyBangla } from '../utils/productContent.js';
 import { normalizeQualityOptions } from '../utils/qualityOptions.js';
 import { modelSlugsFor, cleanModelName, normalizeModelHubSlug } from '../utils/modelSlugs.js';
 import { getOrSet } from '../utils/cache.js';
@@ -280,7 +280,7 @@ async function productPage(slug) {
   const originalGrade = grades.find((g) => g.label === 'Original') || null;
   const desc = slugify(row.category) === 'display'
     ? augmentProductDescription(row.desc, { name: row.name, panel, lowestPrice: published ? (grades[0]?.price ?? row.price) : null, originalPrice: originalGrade?.price ?? null, multiGrade: grades.length > 1, cheapestLabel: grades[0]?.label ?? null })
-    : row.desc;
+    : fixWholesaleOnlyBangla(row.desc);
   const rawModelSlug = (row.modelSlugs || [])[0] || null;
   const modelSlug = rawModelSlug ? normalizeModelHubSlug(rawModelSlug) : null;
   const modelLookupSlugs = [...new Set([...(row.modelSlugs || []), ...(modelSlug ? [modelSlug, `${modelSlug}-front`, `${modelSlug}-back`] : [])])];
@@ -346,7 +346,7 @@ async function productPage(slug) {
     '@id': `${absoluteUrl(path)}#product`,
     url: absoluteUrl(path),
     name: row.name,
-    ...(modelName ? { isAccessoryOrSparePartFor: { '@type': 'Product', name: modelName } } : {}),
+    ...(modelName ? { isAccessoryOrSparePartFor: { '@type': 'Thing', ...(modelSlug ? { '@id': absoluteUrl(`/model/${modelSlug}`), url: absoluteUrl(`/model/${modelSlug}`) } : {}), name: modelName } } : {}),
     description: buildSchemaDescription(desc, { name: row.name, price: published ? (grades[0]?.price ?? row.price) : null, from: grades.length > 1 }),
     sku: row.sku || undefined,
     // The phone brand this part fits (same value as the Merchant feed's
@@ -894,7 +894,7 @@ async function shopPageModel(page) {
     kind: 'shop',
     head: { title: page > 1 ? `Mobile Spare Parts Price in Bangladesh — Page ${page} — Noyon Telecom` : 'Mobile Spare Parts Price in Bangladesh — Noyon Telecom', description: 'Mobile spare parts price in Bangladesh — displays, back glass, cameras & charging logic at Noyon Telecom, Gulistan, Dhaka. Wholesale & retail.', canonical: withPage(path, page) },
     h1: 'Mobile Phone Spare Parts Price — Wholesale & Retail in Bangladesh',
-    intro: 'Wholesale & retail mobile phone spare parts for retail customers, repair shops and dealers across Bangladesh — displays for all models, back glass, cameras, charging logic, SIM trays, speakers and frames, pre-tested before dispatch with a 7-day testing warranty.',
+    intro: 'Wholesale & retail mobile phone spare parts for retail customers, repair shops and dealers across Bangladesh — displays for many listed models (confirm stock before ordering), back glass, cameras, charging logic, SIM trays, speakers and frames, pre-tested before dispatch with a 7-day testing warranty.',
     breadcrumb: crumbs,
     categories,
     brands: [...new Set(brands.map(canonicalBrandName))].map((b) => ({ name: b, path: `/brand/${slugify(b)}` })),
@@ -1005,33 +1005,33 @@ async function homePageModel() {
   const list = await listProducts(where, 1);
   const categories = ALL_CATEGORIES.filter((c) => !isDisabledCategory(c)).map((c) => ({ name: c, path: `/category/${slugify(c)}` }));
   const brands = [
-    { name: 'iPhone parts', path: '/brand/apple' },
-    { name: 'Samsung parts', path: '/brand/samsung' },
-    { name: 'Xiaomi parts', path: '/brand/xiaomi' },
-    { name: 'Oppo parts', path: '/brand/oppo' },
-    { name: 'Vivo parts', path: '/brand/vivo' },
-    { name: 'Realme parts', path: '/brand/realme' },
-    { name: 'Infinix parts', path: '/brand/infinix' },
-    { name: 'Honor parts', path: '/brand/honor' },
-    { name: 'Tecno parts', path: '/brand/tecno' },
-    { name: 'Motorola parts', path: '/brand/motorola' },
-    { name: 'OnePlus parts', path: '/brand/oneplus' },
-    { name: 'Huawei parts', path: '/brand/huawei' },
-    { name: 'Nokia parts', path: '/brand/nokia' },
-    { name: 'itel parts', path: '/brand/itel' },
-    { name: 'Google Pixel parts', path: '/brand/google-pixel' },
-    { name: 'Nothing parts', path: '/brand/nothing' },
-    { name: 'HTC parts', path: '/brand/htc' },
-    { name: 'Sony parts', path: '/brand/sony' },
-    { name: 'Asus parts', path: '/brand/asus' },
-    { name: 'BlackBerry parts', path: '/brand/blackberry' },
+    { name: 'iPhone mobile parts price in Bangladesh', path: '/brand/apple' },
+    { name: 'Samsung mobile parts price in Bangladesh', path: '/brand/samsung' },
+    { name: 'Xiaomi mobile parts price in Bangladesh', path: '/brand/xiaomi' },
+    { name: 'Oppo mobile parts price in Bangladesh', path: '/brand/oppo' },
+    { name: 'Vivo mobile parts price in Bangladesh', path: '/brand/vivo' },
+    { name: 'Realme mobile parts price in Bangladesh', path: '/brand/realme' },
+    { name: 'Infinix mobile parts price in Bangladesh', path: '/brand/infinix' },
+    { name: 'Honor mobile parts price in Bangladesh', path: '/brand/honor' },
+    { name: 'Tecno mobile parts price in Bangladesh', path: '/brand/tecno' },
+    { name: 'Motorola mobile parts price in Bangladesh', path: '/brand/motorola' },
+    { name: 'OnePlus mobile parts price in Bangladesh', path: '/brand/oneplus' },
+    { name: 'Huawei mobile parts price in Bangladesh', path: '/brand/huawei' },
+    { name: 'Nokia mobile parts price in Bangladesh', path: '/brand/nokia' },
+    { name: 'itel mobile parts price in Bangladesh', path: '/brand/itel' },
+    { name: 'Google Pixel mobile parts price in Bangladesh', path: '/brand/google-pixel' },
+    { name: 'Nothing mobile parts price in Bangladesh', path: '/brand/nothing' },
+    { name: 'HTC mobile parts price in Bangladesh', path: '/brand/htc' },
+    { name: 'Sony mobile parts price in Bangladesh', path: '/brand/sony' },
+    { name: 'Asus mobile parts price in Bangladesh', path: '/brand/asus' },
+    { name: 'BlackBerry mobile parts price in Bangladesh', path: '/brand/blackberry' },
   ];
   return {
     status: 200,
     kind: 'home',
     head: { title: 'Wholesale & Retail Mobile Spare Parts Bangladesh — Noyon Telecom', description: 'Noyon Telecom — wholesale & retail (পাইকারি ও খুচরা) mobile phone spare parts in Bangladesh. 1pc retail & bulk dealer rates, 7-day warranty, Gulistan Dhaka.', canonical: '/' },
     h1: 'Noyon Telecom — Wholesale & Retail Mobile Phone Spare Parts in Bangladesh',
-    intro: 'Noyon Telecom (নয়ন টেলিকম / Nayon Telecom) supplies wholesale & retail (পাইকারি ও খুচরা) mobile phone spare parts across Bangladesh — single pieces for retail customers, wholesale rates for repair shops, service centres and dealers — displays for all models, back glass, cameras, charging logic, SIM trays, speakers and frames from our shop at Gulistan Shopping Complex, Dhaka, pre-tested before dispatch with a 7-day testing warranty.',
+    intro: 'Noyon Telecom (নয়ন টেলিকম / Nayon Telecom) supplies wholesale & retail (পাইকারি ও খুচরা) mobile phone spare parts across Bangladesh — single pieces for retail customers, wholesale rates for repair shops, service centres and dealers — displays for many listed models (confirm stock before ordering), back glass, cameras, charging logic, SIM trays, speakers and frames from our shop at Gulistan Shopping Complex, Dhaka, pre-tested before dispatch with a 7-day testing warranty.',
     categories,
     brands,
     guides: content.productGuides(null),

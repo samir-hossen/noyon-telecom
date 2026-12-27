@@ -30,6 +30,19 @@ function dbDownFallback(req, res, err) {
 // calls it cross-origin).
 seoHtmlRouter.use((req, res, next) => { res.set('Vary', 'Accept-Encoding'); next(); });
 
+// Filter/search/sort query views (?search=, ?sort=, legacy ?category=/?brand=)
+// canonicalize to the clean listing URL in the rendered head, but raw HTML
+// carried no noindex, so crawlers could still index the query variant as a
+// near-duplicate. Header signal + no-store; pagination (?page=) and tracking
+// params stay indexable/canonicalized as before.
+const FILTER_PARAMS = ['search', 'sort', 'category', 'brand', 'filter', 'price', 'minPrice', 'maxPrice'];
+function applyFilterNoindex(req, res) {
+  if (!FILTER_PARAMS.some((k) => req.query[k] !== undefined)) return false;
+  res.set('X-Robots-Tag', 'noindex, follow');
+  return true;
+}
+
+
 // Trailing-slash duplicates: /shop/, /product/<slug>/, /category/<slug>/
 // served the same 200 page as the canonical no-slash URL (canonical tag
 // pointed at no-slash, but crawlers still spent budget on both). 301 to
@@ -54,6 +67,7 @@ seoHtmlRouter.get(['/product/:a', '/category/:a', '/category/:a/:b', '/brand/:a'
       res.set('Cache-Control', 'public, max-age=3600');
       return res.redirect(301, model.location);
     }
+    const filtered = applyFilterNoindex(req, res);
     const html = renderPage(await getShell(), model, { whatsappNumber: await getWhatsappNumber() });
     // s-maxage: Cloudflare's default (Standard) cache level does not cache
     // HTML, so without an explicit edge TTL every product/category page was
@@ -61,7 +75,7 @@ seoHtmlRouter.get(['/product/:a', '/category/:a', '/category/:a/:b', '/brand/:a'
     // matches the 15-minute in-process page-model cache; stale-while-revalidate
     // and stale-if-error keep pages serving from the edge while the API
     // re-renders or is briefly down (cold start / deploy).
-    res.set('Cache-Control', model.status === 200 ? 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400' : 'no-store');
+    res.set('Cache-Control', model.status === 200 && !filtered ? 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400' : 'no-store');
     res.status(model.status).type('html').send(html);
   } catch (err) {
     return dbDownFallback(req, res, err);
@@ -76,12 +90,13 @@ seoHtmlRouter.get(['/shop', '/contact', '/home', '/request-quote', '/cart', '/ch
   try {
     const page = Number(req.query.page) || 1;
     const quoteHasQuery = req.path === '/request-quote' && Object.keys(req.query).length > 0;
+    const filtered = applyFilterNoindex(req, res);
     const model = req.path === '/shop' ? await shopPage(page) : req.path === '/contact' ? contactPage() : req.path === '/request-quote' ? requestQuotePage({ noindex: quoteHasQuery }) : utilityPage(req.path) || await homePage();
     res.removeHeader('Content-Security-Policy');
     res.removeHeader('Cross-Origin-Embedder-Policy');
     res.set(STOREFRONT_HEADERS);
     const html = renderPage(await getShell(), model, { whatsappNumber: await getWhatsappNumber() });
-    res.set('Cache-Control', model.status === 200 && !quoteHasQuery ? 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400' : 'no-store');
+    res.set('Cache-Control', model.status === 200 && !quoteHasQuery && !filtered ? 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400' : 'no-store');
     res.status(model.status).type('html').send(html);
   } catch (err) {
     return dbDownFallback(req, res, err);

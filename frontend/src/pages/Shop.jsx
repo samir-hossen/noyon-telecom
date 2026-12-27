@@ -82,6 +82,10 @@ export default function Shop() {
   // Google index the ?search= URL itself as a separate near-duplicate page;
   // noindex is the explicit signal the brief asks for on top of that.
   const isSearchView = Boolean(search);
+  // Legacy/sort query views canonicalize to the clean listing URL; noindex
+  // keeps the query variant itself out of the index (raw-HTML header does
+  // the same server-side — backend/src/routes/seo.routes.js).
+  const isFilteredQueryView = isSearchView || Boolean(sort) || Boolean(params.get('category')) || Boolean(params.get('brand'));
 
   // Only added once this page's product grid has actually loaded — an empty
   // ItemList/CollectionPage would be invalid structured data. Re-fires
@@ -154,7 +158,7 @@ export default function Shop() {
     undefined,
     seoForThisPage?.head.canonical || paginatedCanonicalPath,
     [breadcrumbJsonLd, collectionJsonLd, faqJsonLd].filter(Boolean),
-    isSearchView || invalidSlug,
+    isFilteredQueryView || invalidSlug,
     { exactTitle: Boolean(seoForThisPage && !search) }
   );
 

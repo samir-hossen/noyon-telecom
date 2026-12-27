@@ -14,8 +14,8 @@
   --gold-light: #eef0f3;
   --berry-text: #c4001f;     /* WCAG-AA safe on white for links/small text */
   --line: rgba(20, 20, 22, 0.09);
-  --success: #17a34a;        /* savings/discount green */
-  --muted: #6b7078;
+  --success: #0f7a37;        /* savings/discount green */
+  --muted: #5c6169;
 
   /* Secondary tokens carried through from the marketplace theme, retuned
      for the graphite palette. */
@@ -1290,6 +1290,7 @@ button { font-family: inherit; cursor: pointer; border: 0; background-color: tra
 .qty-control input::-webkit-outer-spin-button,
 .qty-control input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .qty-control input:focus { outline: none; }
+.qty-control:focus-within { border-color: var(--berry); box-shadow: 0 0 0 4px var(--berry-tint); }
 .pd-stock { font-size: 0.85rem; color: var(--success); margin-bottom: 24px; }
 .pd-stock-low { color: #b24a00; font-weight: 700; }
 .pd-action-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
@@ -3025,6 +3026,9 @@ a.card-cta { display: block; text-align: center; text-decoration: none; }
 .home-seo-popular nav { display: flex; flex-wrap: wrap; gap: 8px 16px; }
 .home-seo-popular a { color: var(--berry-text); font-size: 0.84rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 800px) { .home-seo-grid { grid-template-columns: 1fr; gap: 14px; } }
+.home-seo-table { width: 100%; border-collapse: collapse; line-height: 1.6; font-size: 0.9rem; }
+.home-seo-table th, .home-seo-table td { text-align: left; border-bottom: 1px solid var(--line); padding: 6px 8px; vertical-align: top; }
+.home-seo-table tbody th { white-space: nowrap; }
 
 /* ---------- Product tile until a real photo is added ---------- */
 /* A real photo of the part type (see PartTile.jsx). On a card: the photo

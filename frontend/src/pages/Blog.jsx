@@ -1,11 +1,16 @@
 import { Link } from 'react-router-dom';
 import { usePageMeta } from '../hooks/usePageTitle';
-import { getAllPosts, isPostDisabled, BLOG_PAGE, blogIndexJsonLd } from '../content/blogPosts';
+import { getAllPosts, isPostDisabled, BLOG_PAGE, blogIndexJsonLd, FEATURED_GUIDE_SLUGS } from '../content/blogPosts';
 
 export default function Blog() {
   const posts = [...getAllPosts()]
     .filter((p) => !isPostDisabled(p))
-    .sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
+    .sort((a, b) => {
+      const fa = FEATURED_GUIDE_SLUGS.indexOf(a.slug);
+      const fb = FEATURED_GUIDE_SLUGS.indexOf(b.slug);
+      if (fa !== -1 || fb !== -1) return (fa === -1 ? 99 : fa) - (fb === -1 ? 99 : fb);
+      return new Date(b.publishedDate) - new Date(a.publishedDate);
+    });
 
   usePageMeta(
     BLOG_PAGE.title,
@@ -23,7 +28,7 @@ export default function Blog() {
           পার্টস কেনাকাটা ও <em>সার্ভিসিং গাইড</em>
         </h1>
         <p style={{ color: '#6b5f59', maxWidth: 620 }}>
-          মোবাইল স্পেয়ার পার্টস চেনা, পাইকারি কেনা, আর সার্ভিসিং ব্যবসা চালানো নিয়ে ব্যবহারিক লেখা — ডিলার, দোকান মালিক ও সার্ভিস সেন্টারের জন্য।
+          মোবাইল স্পেয়ার পার্টস চেনা, পাইকারি ও খুচরা কেনা, আর সার্ভিসিং ব্যবসা চালানো নিয়ে ব্যবহারিক লেখা — খুচরা গ্রাহক, ডিলার, দোকান মালিক ও সার্ভিস সেন্টারের জন্য।
         </p>
       </div>
 

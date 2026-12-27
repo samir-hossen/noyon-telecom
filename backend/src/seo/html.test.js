@@ -84,7 +84,7 @@ test('server-rendered product page', async (t) => {
     assert.match(html, /<div id="root"><div class="container">/);
     assert.match(html, /<h1 class="pd-title">Vivo Y21 Display Price in Bangladesh<\/h1>/);
     assert.match(html, /<p>Second paragraph\.<\/p>/);
-    assert.match(html, /<a href="\/product\/vivo-y21-back-glass"><img [^>]*alt="Vivo Y21 Back Glass"[^>]*loading="eager"[^>]*\/>Vivo Y21 Back Glass<\/a>/);
+    assert.match(html, /<a href="\/product\/vivo-y21-back-glass"><img [^>]*alt="Vivo Y21 Back Glass"[^>]*loading="lazy"[^>]*\/>Vivo Y21 Back Glass<\/a>/);
     assert.match(html, /<a href="\/model\/vivo-y21">All Vivo Y21 parts →<\/a>/);
     assert.match(html, /<img src="\/images\/parts\/photos\/display\.webp" alt="Vivo Y21 Display"/);
     assert.match(html, /<p class="pd-photo-note">Representative photo — you get the part for your exact model · <a href="\/photo-credits">Photo credits<\/a><\/p>/);
@@ -227,7 +227,7 @@ test('listing thumbnails keep the R2 URL and homepage hreflang does not leak', (
     ],
     jsonLd: [],
   });
-  assert.match(html, /<img src="https:\/\/img\.noyontelecom\.com\/noyontelecom-products\/abc\.jpg" alt="Vivo Y21 Display" width="96" height="96" loading="eager" decoding="async"/);
+  assert.match(html, /<img src="https:\/\/img\.noyontelecom\.com\/noyontelecom-products\/abc\.jpg" alt="Vivo Y21 Display" width="96" height="96" loading="eager" fetchpriority="high" decoding="async"/);
   assert.match(html, /<img src="\/images\/parts\/photos\/speaker\.webp" alt="Vivo Y21 Speaker"[^>]*loading="lazy"/);
   assert.doesNotMatch(html, /hreflang/);
 });
