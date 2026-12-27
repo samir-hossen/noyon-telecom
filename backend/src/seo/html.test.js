@@ -84,7 +84,7 @@ test('server-rendered product page', async (t) => {
     assert.match(html, /<div id="root"><div class="container">/);
     assert.match(html, /<h1 class="pd-title">Vivo Y21 Display Price in Bangladesh<\/h1>/);
     assert.match(html, /<p>Second paragraph\.<\/p>/);
-    assert.match(html, /<a href="\/product\/vivo-y21-back-glass">Vivo Y21 Back Glass<\/a>/);
+    assert.match(html, /<a href="\/product\/vivo-y21-back-glass"><img [^>]*alt="Vivo Y21 Back Glass"[^>]*loading="eager"[^>]*\/>Vivo Y21 Back Glass<\/a>/);
     assert.match(html, /<a href="\/model\/vivo-y21">All Vivo Y21 parts →<\/a>/);
     assert.match(html, /<img src="\/images\/parts\/photos\/display\.webp" alt="Vivo Y21 Display"/);
     assert.match(html, /<p class="pd-photo-note">Representative photo — you get the part for your exact model · <a href="\/photo-credits">Photo credits<\/a><\/p>/);
@@ -213,4 +213,21 @@ test('product page preloads its photo; listing pages do not', () => {
   withImage.head = { ...withImage.head, image: 'https://img.noyontelecom.com/x.jpg' };
   assert.match(renderPage(SHELL, withImage), /<link rel="preload" as="image" fetchpriority="high" href="https:\/\/img\.noyontelecom\.com\/x\.jpg" \/>/);
   assert.doesNotMatch(renderPage(SHELL, productModel()), /rel="preload" as="image" fetchpriority/);
+});
+
+test('listing thumbnails keep the R2 URL and homepage hreflang does not leak', () => {
+  const shell = SHELL.replace('</head>', '<link rel="alternate" hreflang="bn-BD" href="https://noyontelecom.com/bn/" /></head>');
+  const html = renderPage(shell, {
+    kind: 'listing',
+    head: { title: 'Shop', description: 'd', canonical: '/shop' },
+    h1: 'Shop', breadcrumb: [{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }],
+    products: [
+      { name: 'Vivo Y21 Display', path: '/product/vivo-y21-display', category: 'Display', img: 'https://img.noyontelecom.com/noyontelecom-products/abc.jpg', price: 1500 },
+      { name: 'Vivo Y21 Speaker', path: '/product/vivo-y21-speaker', category: 'Speaker', img: '', price: null },
+    ],
+    jsonLd: [],
+  });
+  assert.match(html, /<img src="https:\/\/img\.noyontelecom\.com\/noyontelecom-products\/abc\.jpg" alt="Vivo Y21 Display" width="96" height="96" loading="eager" decoding="async"/);
+  assert.match(html, /<img src="\/images\/parts\/photos\/speaker\.webp" alt="Vivo Y21 Speaker"[^>]*loading="lazy"/);
+  assert.doesNotMatch(html, /hreflang/);
 });

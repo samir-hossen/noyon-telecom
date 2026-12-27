@@ -96,6 +96,7 @@ export function buildPagesSitemapXml({ siteUrl, categories: allCategories, brand
     // already existed and resolves fine, it just wasn't submitted anywhere,
     // so Google had no way to discover it on its own.
     ...brandCategoryPairs.map((p) => ({ loc: `${siteUrl}/brand/${slugify(p.brand)}/${slugify(p.category)}`, priority: '0.6', lastmod: at(p.lastmod) })),
+    { loc: `${siteUrl}/bn/`, priority: '0.8', changefreq: 'weekly', lastmod: staticAt },
     { loc: `${siteUrl}/about/`, priority: '0.6', lastmod: staticAt },
     { loc: `${siteUrl}/blog/`, priority: '0.7', changefreq: 'weekly', lastmod: staticAt },
     ...BLOG_SLUGS.map((slug) => ({ loc: `${siteUrl}/blog/${slug}/`, priority: '0.8', lastmod: staticAt })),
