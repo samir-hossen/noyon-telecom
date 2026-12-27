@@ -18,13 +18,13 @@ function ContentBlock({ block, i }) {
   // the product page itself is the current price).
   if (block.type === 'products') {
     return (
-      <ul key={i} style={{ lineHeight: 1.8, color: '#4a413c', paddingLeft: 22, marginBottom: 14 }}>
-        {block.items.map((item, j) => (
-          <li key={j}>
-            <Link to={`/product/${item.slug}`}>{item.name}</Link> — {item.price}
-          </li>
-        ))}
-      </ul>
+      <table key={i} style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, lineHeight: 1.6 }}>
+        <caption style={{ textAlign: 'left', fontSize: '0.85rem', color: '#6b5f59', paddingBottom: 6 }}>মডেল অনুযায়ী দাম (প্রোডাক্ট পেজের দামই চূড়ান্ত)</caption>
+        <thead><tr><th scope="col" style={{ textAlign: 'left', borderBottom: '1px solid var(--line)', padding: '6px 8px' }}>মডেল</th><th scope="col" style={{ textAlign: 'right', borderBottom: '1px solid var(--line)', padding: '6px 8px' }}>দাম</th></tr></thead>
+        <tbody>{block.items.map((item, j) => (
+          <tr key={j}><td style={{ borderBottom: '1px solid var(--line)', padding: '6px 8px' }}><Link to={`/product/${item.slug}`}>{item.name}</Link></td><td style={{ borderBottom: '1px solid var(--line)', padding: '6px 8px', textAlign: 'right', whiteSpace: 'nowrap' }}>{item.price}</td></tr>
+        ))}</tbody>
+      </table>
     );
   }
   return <p key={i} style={{ lineHeight: 1.8, color: '#4a413c', marginBottom: 14 }}>{block.text}</p>;
@@ -53,6 +53,9 @@ export default function BlogPost() {
               '@id': `${origin}/blog/${post.slug}/#article`,
               headline: post.title,
               description: post.metaDescription,
+              abstract: post.excerpt,
+              articleSection: post.relatedCategories?.[0],
+              wordCount: post.content.map((b) => b.text || (b.items || []).map((x) => x.name || x).join(' ')).join(' ').split(/\s+/).filter(Boolean).length,
               image: post.image || `${origin}/logo-full.png`,
               inLanguage: 'bn-BD',
               datePublished: post.publishedDate,
@@ -61,7 +64,8 @@ export default function BlogPost() {
               publisher: { '@id': `${origin}/#store` },
               isPartOf: { '@id': `${origin}/#website` },
               mainEntityOfPage: { '@type': 'WebPage', '@id': `${origin}/blog/${post.slug}/`, speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.page-title', 'article p:first-of-type'] } },
-              ...(post.relatedCategories?.length ? { about: post.relatedCategories.map((name) => ({ '@type': 'Thing', name })) } : {}),
+              ...(post.relatedCategories?.length ? { about: post.relatedCategories.filter((n)=>!isDisabledCategory(n)).map((name) => ({ '@type': 'Thing', name, url: `${origin}${categoryUrl(name)}` })) } : {}),
+              citation: [`${origin}/delivery-policy/`, `${origin}/warranty-policy/`],
             },
           },
           ...(postFaq(post).length ? [{
@@ -115,7 +119,15 @@ export default function BlogPost() {
       </div>
 
       <div className="form-panel wide" style={{ maxWidth: 760 }}>
+        {post.excerpt && !post.content[0]?.text?.startsWith('সংক্ষিপ্ত উত্তর') && (
+          <aside aria-label="সংক্ষেপে" style={{ background: 'var(--surface, #faf7f5)', borderLeft: '4px solid #c4001f', padding: '12px 16px', marginBottom: 18, lineHeight: 1.8 }}>
+            <strong>সংক্ষেপে:</strong> {post.excerpt}
+          </aside>
+        )}
         {post.content.map((block, i) => <ContentBlock key={i} block={block} i={i} />)}
+        <aside aria-label="তথ্যের উৎস" style={{ marginTop: 24, paddingTop: 16, borderTop: '1px solid var(--line)', lineHeight: 1.8, fontSize: '0.9rem' }}>
+          <strong>তথ্যের উৎস:</strong> Noyon Telecom, গুলিস্তান, ঢাকা — ২০১৬ সাল থেকে পাইকারি ও খুচরা মোবাইল পার্টস। গাইডের দাম লাইভ প্রোডাক্ট পেজ থেকে নেওয়া; প্রোডাক্ট পেজের দামই চূড়ান্ত। পার্টস pre-tested, ৭ দিনের testing warranty প্রযোজ্য।
+        </aside>
 
         {post.relatedCategories?.some((cat) => !isDisabledCategory(cat)) && (
           <div style={{ marginTop: 24, paddingTop: 20, borderTop: '1px solid var(--line)' }}>

@@ -4,6 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#e60023" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title="Noyon Telecom Mobile Parts Guides" href="/feed.xml" />
+    <link rel="search" type="application/opensearchdescription+xml" title="Noyon Telecom" href="/opensearch.xml" />
 
     <!-- English (owner's language rule, Oct 2026) and kept identical to
          Home.jsx's usePageMeta call — this static tag is what a crawler that
@@ -125,12 +128,32 @@
         "currenciesAccepted": "BDT",
         "paymentAccepted": "Cash on Delivery, Online Payment",
         "knowsAbout": [
-          "Mobile phone displays",
+          "Mobile phone displays including OLED, LCD and original display grades",
           "Smartphone replacement back glass",
           "Mobile charging logic and sub boards",
-          "Mobile camera modules and middle frames",
+          "Mobile camera modules",
+          "Mobile middle frames",
+          "Mobile speakers",
+          "Mobile flex cables",
+          "Mobile logic boards",
+          "Mobile SIM trays",
           "Wholesale and retail mobile spare parts in Bangladesh"
         ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Mobile phone spare parts, wholesale and retail",
+          "itemListElement": [
+            { "@type": "OfferCatalog", "name": "Display", "url": "https://noyontelecom.com/category/display" },
+            { "@type": "OfferCatalog", "name": "Back Glass", "url": "https://noyontelecom.com/category/back-glass" },
+            { "@type": "OfferCatalog", "name": "Frame", "url": "https://noyontelecom.com/category/frame" },
+            { "@type": "OfferCatalog", "name": "Camera", "url": "https://noyontelecom.com/category/camera" },
+            { "@type": "OfferCatalog", "name": "Charging Logic", "url": "https://noyontelecom.com/category/charging-logic" },
+            { "@type": "OfferCatalog", "name": "Speaker", "url": "https://noyontelecom.com/category/speaker" },
+            { "@type": "OfferCatalog", "name": "Flex", "url": "https://noyontelecom.com/category/flex" },
+            { "@type": "OfferCatalog", "name": "Logic Board", "url": "https://noyontelecom.com/category/logic-board" },
+            { "@type": "OfferCatalog", "name": "SIM Tray", "url": "https://noyontelecom.com/category/sim-tray" }
+          ]
+        },
         "areaServed": {
           "@type": "Country",
           "name": "Bangladesh"
