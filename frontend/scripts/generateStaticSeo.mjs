@@ -78,7 +78,7 @@ function blockHtml(block) {
   // Linked product list — same prices as the SPA renders (copied from the
   // live product page when the guide was written; the product page is the
   // current price).
-  if (block.type === 'products') return `<ul>${block.items.map((item) => `<li><a href="${SITE_URL}/product/${escapeHtml(item.slug)}">${escapeHtml(item.name)}</a> — ${escapeHtml(item.price)}</li>`).join('')}</ul>`;
+  if (block.type === 'products') return `<table style="width:100%;border-collapse:collapse;margin-bottom:14px;line-height:1.6"><caption style="text-align:left;font-size:0.85rem;color:#6b5f59;padding-bottom:6px">মডেল অনুযায়ী দাম (প্রোডাক্ট পেজের দামই চূড়ান্ত)</caption><thead><tr><th scope="col" style="text-align:left;border-bottom:1px solid #e5ddd8;padding:6px 8px">মডেল</th><th scope="col" style="text-align:right;border-bottom:1px solid #e5ddd8;padding:6px 8px">দাম</th></tr></thead><tbody>${block.items.map((item) => `<tr><td style="border-bottom:1px solid #e5ddd8;padding:6px 8px"><a href="${SITE_URL}/product/${escapeHtml(item.slug)}">${escapeHtml(item.name)}</a></td><td style="border-bottom:1px solid #e5ddd8;padding:6px 8px;text-align:right;white-space:nowrap">${escapeHtml(item.price)}</td></tr>`).join('')}</tbody></table>`;
   return `<p>${escapeHtml(block.text)}</p>`;
 }
 
@@ -102,6 +102,9 @@ function articleLd(post) {
     '@id': `${url}#article`,
     headline: post.title,
     description: post.metaDescription,
+    abstract: post.excerpt,
+    articleSection: post.relatedCategories?.[0],
+    wordCount: post.content.map((b) => b.text || (b.items || []).map((x) => x.name || x).join(' ')).join(' ').split(/\s+/).filter(Boolean).length,
     image: post.image || `${SITE_URL}/logo-full.png`,
     inLanguage: 'bn-BD',
     datePublished: post.publishedDate,
@@ -114,7 +117,8 @@ function articleLd(post) {
       '@id': url,
       speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.page-title', 'article p:first-of-type'] },
     },
-    ...(post.relatedCategories?.length ? { about: post.relatedCategories.map((name) => ({ '@type': 'Thing', name })) } : {}),
+    ...(post.relatedCategories?.length ? { about: post.relatedCategories.filter((n) => !isDisabledCategory(n)).map((name) => ({ '@type': 'Thing', name, url: `${SITE_URL}${categoryUrl(name)}` })) } : {}),
+    citation: [`${SITE_URL}/delivery-policy/`, `${SITE_URL}/warranty-policy/`],
   };
 }
 
@@ -135,7 +139,7 @@ function articleBody(post) {
   return `<main class="container" style="padding-bottom:60px">
     <nav class="breadcrumb-trail" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/blog/">গাইড ও টিপস</a> <span>/</span> <span aria-current="page">${escapeHtml(post.title)}</span></nav>
     <header class="page-header"><span class="eyebrow">গাইড ও টিপস</span><h1 class="page-title">${escapeHtml(post.title)}</h1><p>লেখা: <a href="/about/">Noyon Telecom</a> · প্রকাশিত: <time datetime="${escapeHtml(post.publishedDate)}">${escapeHtml(post.publishedDate)}</time>${post.updatedDate && post.updatedDate !== post.publishedDate ? ` · হালনাগাদ: <time datetime="${escapeHtml(post.updatedDate)}">${escapeHtml(post.updatedDate)}</time>` : ''}</p></header>
-    <article class="form-panel wide" style="max-width:760px">${post.content.map(blockHtml).join('\n')}
+    <article class="form-panel wide" style="max-width:760px">${post.excerpt && !post.content[0]?.text?.startsWith('সংক্ষিপ্ত উত্তর') ? `<aside aria-label="সংক্ষেপে" style="background:#faf7f5;border-left:4px solid #c4001f;padding:12px 16px;margin-bottom:18px;line-height:1.8"><strong>সংক্ষেপে:</strong> ${escapeHtml(post.excerpt)}</aside>` : ''}${post.content.map(blockHtml).join('\n')}<aside aria-label="তথ্যের উৎস" style="margin-top:24px;padding-top:16px;border-top:1px solid #e5ddd8;line-height:1.8;font-size:0.9rem"><strong>তথ্যের উৎস:</strong> Noyon Telecom, গুলিস্তান, ঢাকা — ২০১৬ সাল থেকে পাইকারি ও খুচরা মোবাইল পার্টস। গাইডের দাম লাইভ প্রোডাক্ট পেজ থেকে নেওয়া; প্রোডাক্ট পেজের দামই চূড়ান্ত। পার্টস pre-tested, ৭ দিনের testing warranty প্রযোজ্য।</aside>
     ${categories.length ? `<nav aria-label="Related categories"><h2>সংশ্লিষ্ট ক্যাটাগরি</h2><ul>${categories.map((name) => `<li><a href="${escapeHtml(categoryUrl(name))}">${escapeHtml(name)}</a></li>`).join('')}</ul></nav>` : ''}
     ${brands.length ? `<nav aria-label="Related brands"><h2>সংশ্লিষ্ট ব্র্যান্ড ও পার্টস</h2><ul>${brands.map((brand) => `<li><a href="${escapeHtml(brandUrl(brand))}">${escapeHtml(brand === 'Apple' ? 'iPhone / Apple' : brand)} parts</a> · <a href="${escapeHtml(brandCategoryUrl(brand, 'Display'))}">${escapeHtml(brand)} displays</a></li>`).join('')}</ul></nav>` : ''}
     ${brands.length === 1 && popularForBrand(brands[0]).length ? `<nav aria-label="Popular displays"><h2>Popular ${escapeHtml(brands[0])} display prices in Bangladesh</h2><ul>${popularForBrand(brands[0]).map((m) => `<li><a href="${escapeHtml(m.path)}">${escapeHtml(m.name)}</a></li>`).join('')}</ul></nav>` : ''}</article>
@@ -256,6 +260,9 @@ ${rssItems}
 </rss>`;
 fs.mkdirSync(path.join(DIST, 'blog'), { recursive: true });
 fs.writeFileSync(path.join(DIST, 'blog', 'feed.xml'), rss);
+fs.writeFileSync(path.join(DIST, 'feed.xml'), rss);
+fs.writeFileSync(path.join(DIST, 'opensearch.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">\n  <ShortName>Noyon Telecom</ShortName>\n  <Description>Search wholesale and retail mobile phone spare parts in Bangladesh</Description>\n  <InputEncoding>UTF-8</InputEncoding>\n  <Image width="32" height="32" type="image/png">${SITE_URL}/favicon-32x32.png</Image>\n  <Url type="text/html" template="${SITE_URL}/shop?search={searchTerms}"/>\n</OpenSearchDescription>\n`);
+fs.writeFileSync(path.join(DIST, 'manifest.webmanifest'), JSON.stringify({ name: 'Noyon Telecom', short_name: 'Noyon Telecom', description: 'Wholesale and retail mobile phone spare parts in Bangladesh', lang: 'bn-BD', start_url: '/', scope: '/', display: 'standalone', background_color: '#ffffff', theme_color: '#e60023', icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }, null, 2));
 
 const LLMS_CATEGORY_LABELS = {
   Display: 'Displays', 'Back Glass': 'Back glass', Frame: 'Frames', Camera: 'Cameras',
