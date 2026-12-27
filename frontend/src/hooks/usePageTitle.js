@@ -4,7 +4,7 @@ import { trackPageview } from '../analytics.js';
 const SITE_NAME = 'Noyon Telecom';
 const DEFAULT_TITLE = SITE_NAME + ' — Wholesale & Retail Mobile Phone Spare Parts';
 const DEFAULT_DESCRIPTION =
-  "Bangladesh's trusted wholesale importer & distributor of mobile phone spare parts — displays, back glass, charging logic and more, for dealers, shops and service centers.";
+  "Noyon Telecom — wholesale & retail (পাইকারি ও খুচরা) mobile phone spare parts in Bangladesh: displays, back glass, charging logic and more. 1 piece retail, wholesale rates for repair shops and dealers, Gulistan, Dhaka.";
 
 // Pins canonical/og:url to one real production domain, same idea as the
 // backend's required SITE_URL (see sitemap.routes.js) — set VITE_SITE_URL

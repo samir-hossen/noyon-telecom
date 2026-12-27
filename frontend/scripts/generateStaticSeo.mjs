@@ -52,7 +52,7 @@ function stripHomepageCollectionJsonLd(html) {
   return html.replace(/<script\s+type="application\/ld\+json"\s+id="ld-json-homepage-(?:collection|faq)"[^>]*>[\s\S]*?<\/script>\s*/gi, '');
 }
 
-function buildHead(base, { title, description, canonical, type = 'article', noindex = false, jsonLd = [], lang = 'en', article = null }) {
+function buildHead(base, { title, description, canonical, type = 'article', noindex = false, jsonLd = [], lang = 'en', article = null, alternates = [] }) {
   let html = stripHomepageCollectionJsonLd(base).replace(/<html lang="[^"]*">/i, `<html lang="${lang}">`).replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
   // These routes never render the home hero; don't download its image here.
   html = html.replace(/<link\b(?=[^>]*rel="preload")(?=[^>]*as="image")[^>]*>\s*/gi, '');
@@ -72,8 +72,10 @@ function buildHead(base, { title, description, canonical, type = 'article', noin
     if (article.relatedCategories?.[0]) html = setMeta(html, 'property', 'article:section', article.relatedCategories[0]);
   }
   html = html.replace(/<link\s+rel="canonical"[^>]*>\s*/i, '');
+  html = html.replace(/<link\s+rel="alternate"\s+hreflang="[^"]*"[^>]*>\s*/gi, '');
   const extra = [
     `<link rel="canonical" href="${escapeHtml(canonical)}" />`,
+    ...alternates.map((a) => `<link rel="alternate" hreflang="${a.hreflang}" href="${escapeHtml(a.href)}" />`),
     ...jsonLd.map((data, index) => `<script type="application/ld+json" data-static-seo id="static-page-jsonld-${index}">${escapeJsonForHtml(data)}</script>`),
   ].join('\n    ');
   return html.replace('</head>', `    ${extra}\n  </head>`);
@@ -235,9 +237,55 @@ const activePosts = blogPosts.filter((post) => !isPostDisabled(post));
 const blogDescription = BLOG_PAGE.description;
 const blogUrl = `${SITE_URL}/blog/`;
 const sortedPosts = [...activePosts].sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
-let blogHtml = buildHead(shell, { title: `${BLOG_PAGE.title} — Noyon Telecom`, description: blogDescription, canonical: blogUrl, type: 'website', jsonLd: [blogIndexJsonLd(sortedPosts)] });
+let blogHtml = buildHead(shell, { title: `${BLOG_PAGE.title} — Noyon Telecom`, description: blogDescription, canonical: blogUrl, type: 'website', lang: 'bn', jsonLd: [blogIndexJsonLd(sortedPosts)] });
 blogHtml = setRoot(blogHtml, `<main class="container" style="padding-bottom:60px"><header class="page-header"><h1 class="page-title">${escapeHtml(BLOG_PAGE.title)}</h1><p>${escapeHtml(blogDescription)}</p></header><ul class="ssr-product-list">${sortedPosts.map((post) => `<li><h2><a href="/blog/${escapeHtml(post.slug)}/">${escapeHtml(post.title)}</a></h2><p>${escapeHtml(post.excerpt)}</p></li>`).join('')}</ul><p><a href="/shop">সব মোবাইল পার্টস ক্যাটালগ</a> · <a href="/category/display">সব মোবাইল ডিসপ্লে</a> · <a href="/blog/feed.xml">RSS ফিড</a></p></main>`);
 writeRoute('/blog', blogHtml);
+
+// Bangla landing page (/bn/). Deliberately ONE page, not a /bn/ copy of
+// the 17k-product catalog: duplicated product pages in a second language
+// with the same prices/photos would be thin duplicates and burn the
+// crawl budget the catalog needs. This page is unique Bangla content
+// (what is sold, how to order, delivery/warranty, shop facts) linking
+// into the real catalog and the Bangla guides, paired with the English
+// homepage through reciprocal hreflang.
+const BN_ALTERNATES = [
+  { hreflang: 'en', href: `${SITE_URL}/` },
+  { hreflang: 'bn-BD', href: `${SITE_URL}/bn/` },
+  { hreflang: 'x-default', href: `${SITE_URL}/` },
+];
+const bnTitle = 'মোবাইল স্পেয়ার পার্টস পাইকারি ও খুচরা — নয়ন টেলিকম, গুলিস্তান ঢাকা';
+const bnDescription = 'নয়ন টেলিকম, গুলিস্তান ঢাকা — মোবাইল ডিসপ্লে ও স্পেয়ার পার্টস পাইকারি ও খুচরা। খুচরা গ্রাহক ১ পিসও কিনতে পারবেন, রিপেয়ার শপ ও ডিলারদের জন্য পাইকারি দাম। সারাদেশে ডেলিভারি, ৭ দিনের টেস্টিং ওয়ারেন্টি।';
+const bnFaq = [
+  ['খুচরা ১ পিস কেনা যাবে কি?', 'হ্যাঁ। নয়ন টেলিকম পাইকারি ও খুচরা — দুইভাবেই বিক্রি করে। খুচরা গ্রাহক প্রোডাক্ট পেজে দেখানো দামে ১ পিসও অর্ডার করতে পারবেন, ক্যাশ অন ডেলিভারি আছে।'],
+  ['পাইকারি দাম কীভাবে পাবো?', 'রিপেয়ার শপ, সার্ভিস সেন্টার ও ডিলাররা ফ্রি ডিলার অ্যাকাউন্ট, কোটেশন রিকোয়েস্ট অথবা WhatsApp-এ (01560-047377) মডেলের লিস্ট পাঠিয়ে পাইকারি দাম জানতে পারবেন।'],
+  ['ডেলিভারি কতদিনে পাবো?', 'ঢাকার ভিতরে ২৪–৪৮ ঘণ্টা, ঢাকার বাইরে কুরিয়ারে ২–৪ কর্মদিবস। ডেলিভারি চার্জ এলাকা ও অর্ডারের পরিমাণ অনুযায়ী চেকআউটে দেখানো হয়।'],
+  ['ওয়ারেন্টি আছে কি?', 'প্রতিটি পার্টস পাঠানোর আগে টেস্ট করা হয় এবং ৭ দিনের টেস্টিং ওয়ারেন্টি থাকে। অব্যবহৃত, লাগানো হয়নি এমন পার্টস ৭ দিনের মধ্যে ফেরত দেওয়া যায়।'],
+  ['কী কী পাওয়া যায়, কী পাওয়া যায় না?', 'ডিসপ্লে, ব্যাক গ্লাস, ক্যামেরা, চার্জিং লজিক/পোর্ট, স্পিকার, ফ্রেম, সিম ট্রে ও ফ্লেক্স কেবল পাওয়া যায়। মোবাইল ব্যাটারি, মাদারবোর্ড ও মোবাইল কভার বিক্রি হয় না।'],
+];
+let bnHtml = buildHead(shell, {
+  title: bnTitle, description: bnDescription, canonical: `${SITE_URL}/bn/`, type: 'website', lang: 'bn',
+  alternates: BN_ALTERNATES,
+  jsonLd: [
+    { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${SITE_URL}/bn/`, url: `${SITE_URL}/bn/`, name: bnTitle, description: bnDescription, inLanguage: 'bn-BD', isPartOf: { '@id': `${SITE_URL}/#website` }, about: { '@id': `${SITE_URL}/#store` } },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'bn-BD', mainEntity: bnFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL }, { '@type': 'ListItem', position: 2, name: 'বাংলা', item: `${SITE_URL}/bn/` }] },
+  ],
+});
+bnHtml = setRoot(bnHtml, `<main class="container" style="padding-bottom:60px">
+<nav class="breadcrumb-trail" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span aria-current="page">বাংলা</span></nav>
+<header class="page-header"><h1 class="page-title">মোবাইল স্পেয়ার পার্টস পাইকারি ও খুচরা — নয়ন টেলিকম</h1>
+<p>নয়ন টেলিকম বাংলাদেশে মোবাইল ফোনের স্পেয়ার পার্টস <strong>পাইকারি ও খুচরা</strong> বিক্রি করে। খুচরা গ্রাহক ১ পিসও কিনতে পারবেন প্রোডাক্ট পেজে দেখানো দামে, আর রিপেয়ার শপ, সার্ভিস সেন্টার ও ডিলাররা পাবেন পাইকারি দাম। দোকান: ৪/১৮১ (৫ম তলা), গুলিস্তান শপিং কমপ্লেক্স, ২ বি.বি. এভিনিউ, গুলিস্তান, ঢাকা ১০০০। শনিবার–বৃহস্পতিবার সকাল ৯টা–রাত ৮টা (শুক্রবার বন্ধ)। WhatsApp: <a href="https://wa.me/8801560047377">01560-047377</a>।</p></header>
+<section><h2>কী কী পার্টস পাওয়া যায়</h2><ul class="ssr-link-list">${ACTIVE_CATEGORIES.filter((c) => !isDisabledCategory(c)).map((c) => `<li><a href="${categoryUrl(c)}">${escapeHtml(c)}</a></li>`).join('')}</ul>
+<p><a href="/shop">সব মোবাইল পার্টস ক্যাটালগ দেখুন →</a> · <a href="/category/display">সব মোবাইল ডিসপ্লে</a> · <a href="/request-quote">পাইকারি কোটেশন চান</a></p>
+<p>মোবাইল ব্যাটারি, মাদারবোর্ড ও মোবাইল কভার আমাদের দোকানে বিক্রি হয় না।</p></section>
+<section><h2>কীভাবে অর্ডার করবেন</h2><p>ক্যাটালগে আপনার ফোনের মডেল খুঁজে প্রোডাক্ট পেজ থেকে সরাসরি অর্ডার করুন — ক্যাশ অন ডেলিভারি আছে। ঢাকার ভিতরে ডেলিভারি ২৪–৪৮ ঘণ্টা, ঢাকার বাইরে কুরিয়ারে ২–৪ কর্মদিবস; ডেলিভারি চার্জ চেকআউটে দেখানো হয়। প্রতিটি পার্টস পাঠানোর আগে টেস্ট করা হয় এবং ৭ দিনের টেস্টিং ওয়ারেন্টি থাকে। পাইকারি অর্ডারের জন্য মডেলের লিস্ট WhatsApp-এ পাঠান অথবা কোটেশন রিকোয়েস্ট করুন।</p></section>
+<section><h2>বাংলা কেনার গাইড</h2><ul class="ssr-link-list">${sortedPosts.slice(0, 12).map((post) => `<li><a href="/blog/${escapeHtml(post.slug)}/">${escapeHtml(post.title)}</a></li>`).join('')}</ul>
+<p><a href="/blog/">সব গাইড পড়ুন →</a></p></section>
+<section><h2>সাধারণ জিজ্ঞাসা</h2>${bnFaq.map(([q, a]) => `<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join('')}</section>
+<p><a href="/">English homepage</a> · <a href="/contact/">যোগাযোগ ও ঠিকানা</a> · <a href="/delivery-policy/">ডেলিভারি তথ্য</a> · <a href="/warranty-policy/">ওয়ারেন্টি নীতি</a></p>
+</main>`);
+writeRoute('/bn', bnHtml);
+
 
 // RSS gives search/answer engines and legitimate aggregators a lightweight,
 // chronological discovery source. It can also be submitted to publisher and
@@ -297,6 +345,7 @@ const llms = `# Noyon Telecom
 
 - [Home](${SITE_URL}/)
 - [Product catalog — all parts, wholesale & retail](${SITE_URL}/shop)
+- [Bangla landing page (বাংলা)](${SITE_URL}/bn/)
 - [About the business](${SITE_URL}/about/)
 - [Contact and physical address](${SITE_URL}/contact/)
 - [Google Business Profile and Maps](${GOOGLE_BUSINESS_URL})
@@ -462,7 +511,7 @@ fs.writeFileSync(path.join(DIST, 'llms-full.txt'), llmsFull);
 // for the static pages.
 const homepageHtml = shell.replace(
   '</head>',
-  `    <link rel="canonical" href="${SITE_URL}/" />\n    <meta property="og:url" content="${SITE_URL}/" />\n  </head>`,
+  `    <link rel="canonical" href="${SITE_URL}/" />\n    <meta property="og:url" content="${SITE_URL}/" />\n    <link rel="alternate" hreflang="en" href="${SITE_URL}/" />\n    <link rel="alternate" hreflang="bn-BD" href="${SITE_URL}/bn/" />\n    <link rel="alternate" hreflang="x-default" href="${SITE_URL}/" />\n  </head>`,
 );
 // app.html must NOT carry the homepage SSR body: utility/SPA routes
 // (cart, login, checkout…) flashed the homepage SEO text block before

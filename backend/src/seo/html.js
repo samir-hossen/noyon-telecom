@@ -93,8 +93,19 @@ function faqHtml(faq) {
 }
 
 function productListHtml(products) {
+  // Thumbnail beside each listing link: Google Images and no-JS visitors
+  // get the product photo, not just text. The src is the product's own
+  // R2 URL unchanged (immutable-cached, ~13-100 KB JPEGs; Cloudflare
+  // image resizing is not enabled on the img zone, so a /cdn-cgi/image/
+  // rewrite would 404 every photo). Lazy + async + fixed box so the
+  // list never blocks first paint or shifts layout; imageless products
+  // use the representative part WebP, same as the product page.
   return `<ul class="ssr-product-list">${products
-    .map((p) => `<li><a href="${escapeHtml(p.path)}">${escapeHtml(p.name)}</a>${p.price ? ` — ${formatTaka(p.price)}` : ''}</li>`)
+    .map((p, i) => {
+      const img = p.img && !p.img.startsWith('/images/placeholders/') ? p.img : partPhotoPath(p.category, p.name);
+      const loading = i === 0 ? 'eager' : 'lazy';
+      return `<li><a href="${escapeHtml(p.path)}"><img src="${escapeHtml(img)}" alt="${escapeHtml(p.name)}" width="96" height="96" loading="${loading}" decoding="async" style="width:48px;height:48px;object-fit:cover;vertical-align:middle;border-radius:8px;margin-right:10px" />${escapeHtml(p.name)}</a>${p.price ? ` — ${formatTaka(p.price)}` : ''}</li>`;
+    })
     .join('')}</ul>`;
 }
 
@@ -304,6 +315,9 @@ export function renderPage(shell, model, { whatsappNumber = WHATSAPP_NUMBER } = 
   // domain root. Strip those before injecting this page's own, or SSR pages
   // would ship two canonicals or leak the homepage's CollectionPage block.
   html = html.replace(/<link\s+rel="canonical"[^>]*>\s*/gi, '');
+  // Homepage hreflang alternates (en / bn-BD / x-default) describe only
+  // "/" and "/bn/" — never leak them onto catalog pages.
+  html = html.replace(/<link\s+rel="alternate"\s+hreflang="[^"]*"[^>]*>\s*/gi, '');
   html = html.replace(/<meta\s+property="og:url"[^>]*>\s*/gi, '');
   html = html.replace(/<script\s+type="application\/ld\+json"\s+id="ld-json-homepage-(?:collection|faq)"[^>]*>[\s\S]*?<\/script>\s*/gi, '');
   const extra = [];
