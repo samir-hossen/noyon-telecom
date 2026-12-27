@@ -343,7 +343,10 @@ async function productPage(slug) {
   const productLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
+    '@id': `${absoluteUrl(path)}#product`,
+    url: absoluteUrl(path),
     name: row.name,
+    ...(modelName ? { isAccessoryOrSparePartFor: { '@type': 'Product', name: modelName } } : {}),
     description: buildSchemaDescription(desc, { name: row.name, price: published ? (grades[0]?.price ?? row.price) : null, from: grades.length > 1 }),
     sku: row.sku || undefined,
     // The phone brand this part fits (same value as the Merchant feed's
@@ -403,9 +406,10 @@ async function productPage(slug) {
               '@type': 'OfferShippingDetails',
               name: 'Inside Dhaka',
               shippingRate: { '@type': 'MonetaryAmount', value: 100, currency: 'BDT' },
-              shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'BD' },
+              shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'BD', addressRegion: 'Dhaka' },
               deliveryTime: {
                 '@type': 'ShippingDeliveryTime',
+                cutOffTime: '14:00+06:00',
                 handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 1, unitCode: 'DAY' },
                 transitTime: { '@type': 'QuantitativeValue', minValue: 2, maxValue: 3, unitCode: 'DAY' },
                 businessDays: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Saturday', 'Sunday'] },
@@ -471,7 +475,7 @@ async function productPage(slug) {
     // Product markup only with a published price: Google treats a Product
     // without offers/reviews as an invalid item (thousands of Search Console
     // errors); the price-on-WhatsApp pages keep their breadcrumb.
-    jsonLd: [published ? { id: 'product', data: productLd } : null, { id: 'webpage', data: { '@context': 'https://schema.org', '@type': 'WebPage', '@id': absoluteUrl(path), isPartOf: { '@id': `${SITE_URL}/#website` }, about: { '@id': `${SITE_URL}/#store` }, speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.page-title', '.page-header p'] } } }, breadcrumbLd(crumbs), faqLd(faq)].filter(Boolean),
+    jsonLd: [published ? { id: 'product', data: productLd } : null, { id: 'webpage', data: { '@context': 'https://schema.org', '@type': 'WebPage', '@id': absoluteUrl(path), isPartOf: { '@id': `${SITE_URL}/#website` }, about: { '@id': `${SITE_URL}/#store` }, name: row.name, description: desc, inLanguage: 'en', speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.pd-title', '.pd-desc p:first-of-type'] } } }, breadcrumbLd(crumbs), faqLd(faq)].filter(Boolean),
   };
 }
 
