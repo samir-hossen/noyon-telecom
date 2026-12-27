@@ -117,6 +117,8 @@ export default function Footer() {
               <input
                 type="email"
                 required
+                autoComplete="email"
+                aria-label={t('footer.newsletterEmail')}
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}

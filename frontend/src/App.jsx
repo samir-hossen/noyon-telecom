@@ -1,9 +1,15 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Routes, Route, Navigate, useSearchParams } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
-import Footer from './components/Footer.jsx';
-import SupportWidget from './components/SupportWidget.jsx';
 import MobileBottomNav from './components/MobileBottomNav.jsx';
+// Footer (with its decorative CityscapeStrip SVG) and the floating support
+// widget are never needed for first paint on any route, so they ship as
+// separate chunks instead of inflating the initial bundle every visitor
+// must download and parse before the page becomes interactive. The footer
+// fallback reserves roughly its rendered height so the page does not jump
+// when the chunk lands; final markup/styles are unchanged.
+const Footer = lazy(() => import('./components/Footer.jsx'));
+const SupportWidget = lazy(() => import('./components/SupportWidget.jsx'));
 import ScrollToTop from './components/ScrollToTop.jsx';
 import { RequireAuth, RequireAdmin } from './components/ProtectedRoute.jsx';
 import { useAuth } from './context/AuthContext.jsx';
@@ -209,8 +215,12 @@ export default function App() {
         </Routes>
         </Suspense>
       </main>
-      <Footer />
-      <SupportWidget />
+      <Suspense fallback={<div aria-hidden="true" style={{ minHeight: 520, marginTop: 80 }} />}>
+        <Footer />
+      </Suspense>
+      <Suspense fallback={null}>
+        <SupportWidget />
+      </Suspense>
       <MobileBottomNav />
     </>
   );

@@ -3,6 +3,7 @@ import { resolvePage, shopPage, contactPage, homePage, requestQuotePage, utility
 import { getShell, renderPage } from '../seo/html.js';
 import { STOREFRONT_HEADERS } from '../config/storefront.js';
 import { getWhatsappNumber } from '../utils/settings.js';
+import { setPublicJsonCacheControl } from '../utils/cacheControl.js';
 
 // Server-rendered catalog pages. On the live site, Render rewrite rules send
 // noyontelecom.com/product/*, /category/*, /brand/* and /model/* here (see
@@ -28,7 +29,14 @@ function dbDownFallback(req, res, err) {
 // cross-origin by the SPA, so drop the Origin variation here and keep only
 // Accept-Encoding. The /api/seo/page JSON router below keeps CORS (the SPA
 // calls it cross-origin).
-seoHtmlRouter.use((req, res, next) => { res.set('Vary', 'Accept-Encoding'); next(); });
+seoHtmlRouter.use((req, res, next) => {
+  res.set('Vary', 'Accept-Encoding');
+  // Public, edge-cached HTML is never fetched credentialed cross-origin;
+  // the global cors() credentials:true header is meaningless here and
+  // must not ride along on a response Cloudflare may serve to anyone.
+  res.removeHeader('Access-Control-Allow-Credentials');
+  next();
+});
 
 // Filter/search/sort query views (?search=, ?sort=, legacy ?category=/?brand=)
 // canonicalize to the clean listing URL in the rendered head, but raw HTML
@@ -137,7 +145,7 @@ export const seoApiRouter = Router();
 seoApiRouter.get('/page', async (req, res, next) => {
   try {
     const model = await resolvePage(String(req.query.path || ''), { page: req.query.page });
-    res.set('Cache-Control', 'public, max-age=60');
+    setPublicJsonCacheControl(req, res, 'public, max-age=60, s-maxage=300, stale-while-revalidate=600, stale-if-error=86400');
     // Product lists come from the regular /api/products calls; this is just
     // the page's text and links.
     const page = { ...model };

@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { getDeliveryFee, getOnlinePaymentEnabled, getAnnouncement, getWhatsappNumber } from '../utils/settings.js';
+import { setPublicJsonCacheControl } from '../utils/cacheControl.js';
 
 const router = Router();
 
@@ -9,7 +10,7 @@ const router = Router();
 // sensitive, so a short public cache is safe.
 router.get('/public', async (req, res, next) => {
   try {
-    res.set('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
+    setPublicJsonCacheControl(req, res, 'public, max-age=60, s-maxage=300, stale-while-revalidate=600, stale-if-error=86400');
     const [deliveryFee, onlinePaymentEnabled, announcement, whatsappNumber] = await Promise.all([
       getDeliveryFee(),
       getOnlinePaymentEnabled(),

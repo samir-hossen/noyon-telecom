@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import prisma from '../prismaClient.js';
 import { getOrSet } from '../utils/cache.js';
+import { setPublicJsonCacheControl } from '../utils/cacheControl.js';
 
 const router = Router();
 
@@ -10,7 +11,7 @@ const router = Router();
 // immediately (see admin.routes.js's banner routes).
 router.get('/', async (req, res, next) => {
   try {
-    res.set('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
+    setPublicJsonCacheControl(req, res, 'public, max-age=60, s-maxage=300, stale-while-revalidate=600, stale-if-error=86400');
     const banners = await getOrSet('banners:active', 60, () =>
       prisma.banner.findMany({ where: { active: true }, orderBy: { sortOrder: 'asc' } })
     );

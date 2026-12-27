@@ -57,7 +57,12 @@ app.use(
     origin(origin, cb) {
       // Allow non-browser tools (curl, health checks) that send no Origin header.
       if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
-      cb(new Error('Not allowed by CORS'));
+      // Disallowed origin: cb(null, false) omits the CORS headers so the
+      // browser blocks the cross-origin read itself. Passing an Error here
+      // turned every foreign-Origin request (bots, link checkers, other
+      // sites' fetches) into a 500 via errorHandler, even for public
+      // read-only pages that need no CORS grant at all.
+      cb(null, false);
     },
     credentials: true,
   })
