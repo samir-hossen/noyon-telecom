@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import translations from '../i18n/translations.js';
+import bn from '../i18n/translations.bn.js';
+const dictionaries = { en: translations.en, bn };
 import { POLICY_PAGES, policyPageContent } from './policyPages.js';
 
 describe('published policy content', () => {
@@ -7,8 +9,8 @@ describe('published policy content', () => {
     for (const lang of ['en', 'bn']) {
       for (const key of Object.keys(POLICY_PAGES)) {
         const page = policyPageContent(key, (name) => {
-          expect(translations[lang][name], `${lang}: ${name}`).toBeTypeOf('string');
-          return translations[lang][name];
+          expect(dictionaries[lang][name], `${lang}: ${name}`).toBeTypeOf('string');
+          return dictionaries[lang][name];
         });
         expect(JSON.stringify(page)).not.toMatch(/\{\{|\[\[ EDIT/);
         expect(page.sections.length).toBeGreaterThanOrEqual(6);

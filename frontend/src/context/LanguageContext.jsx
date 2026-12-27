@@ -5,6 +5,7 @@ const LanguageContext = createContext(null);
 const STORAGE_KEY = 'nt-language';
 
 export function LanguageProvider({ children }) {
+  const [bnTranslations, setBnTranslations] = useState(null);
   const [lang, setLang] = useState(() => {
     try {
       return localStorage.getItem(STORAGE_KEY) || 'en';
@@ -21,7 +22,14 @@ export function LanguageProvider({ children }) {
       // won't persist across reloads, which is a harmless degradation.
     }
     document.documentElement.lang = lang === 'bn' ? 'bn' : 'en';
-  }, [lang]);
+    if (lang === 'bn' && !bnTranslations) {
+      let current = true;
+      import('../i18n/translations.bn.js')
+        .then((m) => { if (current) setBnTranslations(m.default); })
+        .catch(() => {});
+      return () => { current = false; };
+    }
+  }, [lang, bnTranslations]);
 
   // params supports simple {{token}} interpolation for strings that need a
   // dynamic value (prices, counts, order numbers) — e.g.
@@ -29,7 +37,8 @@ export function LanguageProvider({ children }) {
   // dictionary entry like 'Last updated: {{date}}'
   const t = useCallback(
     (key, fallback, params) => {
-      let str = translations[lang]?.[key] ?? translations.en[key] ?? fallback ?? key;
+      const dictionary = lang === 'bn' ? bnTranslations : translations.en;
+      let str = dictionary?.[key] ?? translations.en[key] ?? fallback ?? key;
       if (params) {
         for (const [k, v] of Object.entries(params)) {
           // A function replacer, not the raw string — String.prototype.replace
@@ -42,7 +51,7 @@ export function LanguageProvider({ children }) {
       }
       return str;
     },
-    [lang]
+    [lang, bnTranslations]
   );
 
   const toggleLang = useCallback(() => {
