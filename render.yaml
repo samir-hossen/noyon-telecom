@@ -238,6 +238,15 @@ services:
       - type: rewrite
         source: /search
         destination: https://noyon-telecom-api.onrender.com/seo/search
+      - type: redirect
+        source: /bn
+        destination: https://noyontelecom.com/bn/
+      - type: redirect
+        source: /feed.xml
+        destination: https://noyontelecom.com/blog/feed.xml
+      - type: redirect
+        source: /manifest.webmanifest
+        destination: https://noyontelecom.com/site.webmanifest
       # Catch-all goes to the backend so unknown URLs return a real
       # 404 + noindex; known SPA routes still get the shell (seo.routes.js).
       - type: rewrite
@@ -358,6 +367,18 @@ services:
           https://*.ingest.us.sentry.io https://challenges.cloudflare.com; frame-src https://www.google.com
           https://recaptcha.google.com https://challenges.cloudflare.com; object-src 'none'; base-uri 'self';
           form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+      - path: /*
+        name: Permissions-Policy
+        value: 'camera=(), microphone=(), geolocation=(), payment=(self)'
+      - path: /blog/feed.xml
+        name: Content-Type
+        value: 'application/rss+xml; charset=utf-8'
+      - path: /site.webmanifest
+        name: Content-Type
+        value: 'application/manifest+json'
+      - path: /opensearch.xml
+        name: Content-Type
+        value: 'application/opensearchdescription+xml; charset=utf-8'
     envVars:
       # https://noyon-telecom-api.onrender.com/api
       - key: VITE_API_URL
@@ -384,21 +405,3 @@ services:
       - key: VITE_SENTRY_DSN
         sync: false
 
-      - path: /*
-        name: Permissions-Policy
-        value: 'camera=(), microphone=(), geolocation=(), payment=(self)'
-      - path: /feed.xml
-        name: Content-Type
-        value: 'application/rss+xml; charset=utf-8'
-      - path: /blog/feed.xml
-        name: Content-Type
-        value: 'application/rss+xml; charset=utf-8'
-      - path: /site.webmanifest
-        name: Content-Type
-        value: 'application/manifest+json'
-      - path: /manifest.webmanifest
-        name: Content-Type
-        value: 'application/manifest+json'
-      - path: /opensearch.xml
-        name: Content-Type
-        value: 'application/opensearchdescription+xml; charset=utf-8'

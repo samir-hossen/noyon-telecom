@@ -38,7 +38,7 @@ it('builds readable canonical policy pages and guide links without a catalog ser
     writeFileSync(join(directory, 'dist/index.html'), '<!doctype html><html><head><title>Home</title></head><body><div id="root"><!--ssr-root--><div class="container"><h1>Homepage SSR</h1></div><!--/ssr-root--></div></body></html>');
     execFileSync(process.execPath, [resolve('scripts/generateStaticSeo.mjs')], { cwd: directory });
     const priceGuide = new JSDOM(readFileSync(join(directory, 'dist/blog/iphone-samsung-display-dam-guide/index.html'), 'utf8')).window.document;
-    expect(priceGuide.querySelector('h1').textContent).toContain('iPhone ও Samsung ডিসপ্লের পাইকারি দাম');
+    expect(priceGuide.querySelector('h1').textContent).toContain('iPhone ও Samsung ডিসপ্লের পাইকারি ও খুচরা দাম');
     expect(priceGuide.querySelector('article a[href="https://noyontelecom.com/product/iphone-16-pro-display"]')).not.toBeNull();
     expect(priceGuide.querySelector('article a[href="/brand/apple"]')).not.toBeNull();
     expect(priceGuide.querySelector('article a[href="/brand/samsung/display"]')).not.toBeNull();

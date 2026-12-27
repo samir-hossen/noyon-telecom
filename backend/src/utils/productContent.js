@@ -273,7 +273,7 @@ export const PART_TYPES = {
     label: 'Motherboard Flex Cable',
     category: 'Flex',
     bn: 'মাদারবোর্ড ফ্লেক্স ক্যাবল',
-    intro: (n) => `The ${n} is the main flex cable that connects the motherboard to the sub board.`,
+    intro: (n) => `The ${n} is the main flex cable that connects the motherboard to the sub board. It is the flex cable only — the motherboard (mainboard) itself is not sold at Noyon Telecom, and neither are mobile batteries or mobile covers.`,
     detail: () => [
       'A torn or worn main flex can stop charging, touch, display or network from working even when both boards are fine.',
       'Handle it gently and seat the connectors fully before closing the phone.',
@@ -353,9 +353,18 @@ export function buildProductDescription({ name, partKey, modelLabel, models = []
 // carries the phrase is left alone, so the sentence can never double up.
 // `cheapestLabel` is the cheapest grade's label ("IPS" adds the "(IPS LCD)"
 // qualifier, so the LCD claim stays scoped to the grade that really is one).
+// Stored descriptions written by the older template say "পাইকারি দামে"
+// (wholesale price) with no retail mention, which taught AIs the shop is
+// wholesale-only. Fix at serve time (never stored): the adjacent-words
+// form only, so "পাইকারি ও খুচরা দামে" is untouched. Same swap the
+// Merchant feed already makes.
+export function fixWholesaleOnlyBangla(text) {
+  return String(text || '').replace(/পাইকারি দামে/g, 'পাইকারি ও খুচরা দামে');
+}
+
 export function augmentProductDescription(desc, { name = '', panel = 'unknown', lowestPrice = null, originalPrice = null, multiGrade = false, cheapestLabel = null } = {}) {
-  if (!lowestPrice || lowestPrice <= 0) return desc;
-  const text = String(desc || '');
+  const text = fixWholesaleOnlyBangla(desc);
+  if (!lowestPrice || lowestPrice <= 0) return text;
   if (!text.trim()) return text;
   if (text.includes('display price in Bangladesh')) return text;
   const model = displayModelLabel(name) || name;
@@ -391,7 +400,7 @@ export function augmentProductDescription(desc, { name = '', panel = 'unknown', 
 // Merchant feed makes) and state the price unless the paragraph already
 // does. No published price: text passes through untouched.
 export function buildSchemaDescription(desc, { name = '', price = null, from = false } = {}) {
-  const first = String(desc || '').split(/\n\s*\n/)[0].trim();
+  const first = fixWholesaleOnlyBangla(desc).split(/\n\s*\n/)[0].trim();
   if (!(price > 0)) return first || name;
   const clean = (first || name)
     .replace(/Ask on WhatsApp for today's price and stock/g, 'Confirm stock and order on WhatsApp')

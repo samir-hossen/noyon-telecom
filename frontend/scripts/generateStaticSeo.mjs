@@ -5,7 +5,7 @@
 // article text and BlogPosting schema with zero runtime/server cost.
 import fs from 'node:fs';
 import path from 'node:path';
-import blogPosts, { BLOG_PAGE, blogIndexJsonLd, isPostDisabled, postFaq } from '../src/content/blogPosts.js';
+import blogPosts, { BLOG_PAGE, blogIndexJsonLd, isPostDisabled, postFaq, FEATURED_GUIDE_SLUGS } from '../src/content/blogPosts.js';
 import { GOOGLE_BUSINESS_URL, BUSINESS_ADDRESS_EN, businessPageJsonLd } from '../src/content/businessInfo.js';
 import { BUSINESS_HOURS } from '../src/content/businessHours.js';
 import translations from '../src/i18n/translations.js';
@@ -236,7 +236,14 @@ for (const post of blogPosts) {
 const activePosts = blogPosts.filter((post) => !isPostDisabled(post));
 const blogDescription = BLOG_PAGE.description;
 const blogUrl = `${SITE_URL}/blog/`;
-const sortedPosts = [...activePosts].sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
+const chronologicalPosts = [...activePosts].sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
+// Blog index + /bn/ feature the money guides first; RSS stays chronological.
+const sortedPosts = [...chronologicalPosts].sort((a, b) => {
+  const fa = FEATURED_GUIDE_SLUGS.indexOf(a.slug);
+  const fb = FEATURED_GUIDE_SLUGS.indexOf(b.slug);
+  if (fa !== -1 || fb !== -1) return (fa === -1 ? 99 : fa) - (fb === -1 ? 99 : fb);
+  return 0;
+});
 let blogHtml = buildHead(shell, { title: `${BLOG_PAGE.title} — Noyon Telecom`, description: blogDescription, canonical: blogUrl, type: 'website', lang: 'bn', jsonLd: [blogIndexJsonLd(sortedPosts)] });
 blogHtml = setRoot(blogHtml, `<main class="container" style="padding-bottom:60px"><header class="page-header"><h1 class="page-title">${escapeHtml(BLOG_PAGE.title)}</h1><p>${escapeHtml(blogDescription)}</p></header><ul class="ssr-product-list">${sortedPosts.map((post) => `<li><h2><a href="/blog/${escapeHtml(post.slug)}/">${escapeHtml(post.title)}</a></h2><p>${escapeHtml(post.excerpt)}</p></li>`).join('')}</ul><p><a href="/shop">সব মোবাইল পার্টস ক্যাটালগ</a> · <a href="/category/display">সব মোবাইল ডিসপ্লে</a> · <a href="/blog/feed.xml">RSS ফিড</a></p></main>`);
 writeRoute('/blog', blogHtml);
@@ -290,7 +297,7 @@ writeRoute('/bn', bnHtml);
 // RSS gives search/answer engines and legitimate aggregators a lightweight,
 // chronological discovery source. It can also be submitted to publisher and
 // feed directories without exposing private catalog or account data.
-const rssItems = sortedPosts.map((post) => {
+const rssItems = chronologicalPosts.map((post) => {
   const url = `${SITE_URL}/blog/${post.slug}/`;
   const plainText = post.content.map((block) => block.text || block.items?.map((item) => (typeof item === 'string' ? item : `${item.name} ${item.price}`)).join(' ') || '').join(' ');
   return `    <item>
@@ -310,18 +317,18 @@ const rss = `<?xml version="1.0" encoding="UTF-8"?>
     <link>${SITE_URL}/blog/</link>
     <description>${escapeXml(blogDescription)}</description>
     <language>bn-BD</language>
-    <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="${SITE_URL}/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>${new Date(Math.max(...blogPosts.map((post) => Date.parse(post.updatedDate || post.publishedDate)))).toUTCString()}</lastBuildDate>
 ${rssItems}
   </channel>
 </rss>`;
 fs.mkdirSync(path.join(DIST, 'blog'), { recursive: true });
 fs.writeFileSync(path.join(DIST, 'blog', 'feed.xml'), rss);
-fs.writeFileSync(path.join(DIST, 'feed.xml'), rss);
+// One RSS URL only: /blog/feed.xml (/feed.xml 301s to it via Render routes).
 fs.mkdirSync(path.join(DIST, '.well-known'), { recursive: true });
 fs.writeFileSync(path.join(DIST, '.well-known', 'security.txt'), `Contact: ${SITE_URL}/contact/\nExpires: 2027-12-27T00:00:00.000Z\nPreferred-Languages: bn, en\nCanonical: ${SITE_URL}/.well-known/security.txt\n`);
 fs.writeFileSync(path.join(DIST, 'opensearch.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">\n  <ShortName>Noyon Telecom</ShortName>\n  <Description>Search wholesale and retail mobile phone spare parts in Bangladesh</Description>\n  <InputEncoding>UTF-8</InputEncoding>\n  <Image width="32" height="32" type="image/png">${SITE_URL}/favicon-32x32.png</Image>\n  <Url type="text/html" template="${SITE_URL}/shop?search={searchTerms}"/>\n</OpenSearchDescription>\n`);
-fs.writeFileSync(path.join(DIST, 'manifest.webmanifest'), JSON.stringify({ name: 'Noyon Telecom', short_name: 'Noyon Telecom', description: 'Wholesale and retail mobile phone spare parts in Bangladesh', lang: 'bn-BD', start_url: '/', scope: '/', display: 'standalone', background_color: '#ffffff', theme_color: '#e60023', icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }, null, 2));
+// One manifest only: /site.webmanifest from vite-plugin-pwa (/manifest.webmanifest 301s to it).
 
 const LLMS_CATEGORY_LABELS = {
   Display: 'Displays', 'Back Glass': 'Back glass', Frame: 'Frames', Camera: 'Cameras',
@@ -374,7 +381,7 @@ const llms = `# Noyon Telecom
 
 - Can I buy a single display or part? Yes. Noyon Telecom sells retail (খুচরা) — individual customers can order 1 piece online at the price shown on the product page, with cash on delivery available.
 - Does Noyon Telecom sell wholesale? Yes. Repair shops, dealers and service centres get wholesale (পাইকারি) and bulk rates via a free dealer account, the quote-request page, or WhatsApp.
-- Where can I buy a mobile display in Bangladesh? At Noyon Telecom, 4/181 (5th Floor), Gulistan Shopping Complex, Dhaka 1000, or online at noyontelecom.com with delivery across Bangladesh. Displays for all major brands and models are stocked, pre-tested, with a 7-day testing warranty.
+- Where can I buy a mobile display in Bangladesh? At Noyon Telecom, 4/181 (5th Floor), Gulistan Shopping Complex, Dhaka 1000, or online at noyontelecom.com with delivery across Bangladesh. Displays for many listed brands and models, pre-tested, with a 7-day testing warranty — confirm stock before ordering.
 - How fast is delivery? Inside Dhaka 24–48 hours; outside Dhaka 2–4 business days by courier. Charges depend on location and order size and are shown at checkout.
 - Do you sell mobile batteries, motherboards or mobile covers? No — Noyon Telecom does not sell mobile batteries, motherboards (mainboards) or mobile covers. Displays, back glass, cameras, charging logic, speakers, frames, SIM trays and flex cables are sold wholesale and retail.
 - Is Nayon Telecom the same as Noyon Telecom? Yes — "Nayon Telecom" is a common misspelling of Noyon Telecom, Gulistan, Dhaka (noyontelecom.com).
@@ -417,7 +424,7 @@ const llms = `# Noyon Telecom
 
 ${llmsCatalogLinks}
 
-## Catalog — brands stocked
+## Catalog — brands listed
 
 - [iPhone parts (Apple)](${SITE_URL}/brand/apple)
 - [Samsung parts](${SITE_URL}/brand/samsung)

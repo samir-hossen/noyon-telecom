@@ -7,7 +7,7 @@ import { requireCsrf } from '../middleware/csrf.js';
 import { serializeProduct, serializeProductCard, serializeReview, withViewerPricing, isPricePublished, PRODUCT_CARD_SELECT, PRODUCT_LIST_SELECT } from '../utils/serialize.js';
 import { normalizeQualityOptions } from '../utils/qualityOptions.js';
 import { slugify } from '../utils/slug.js';
-import { detectPanelType, augmentProductDescription } from '../utils/productContent.js';
+import { detectPanelType, augmentProductDescription, fixWholesaleOnlyBangla } from '../utils/productContent.js';
 import { upload, storeUploadedFile } from '../utils/upload.js';
 import { buildProductWhere, buildProductOrderBy, parsePagination, getActiveCategories, getActiveBrands, storefrontWhere } from '../utils/productQuery.js';
 import { ALL_CATEGORIES, ALL_BRANDS, DISABLED_CATEGORIES_LOWER, findDisabledCategory } from '../config/catalog.js';
@@ -319,6 +319,7 @@ router.get('/:id', optionalAuth, async (req, res, next) => {
     // template, two readers. Admin edits never read this endpoint (they use
     // /api/admin/products/*), so the sentence can never be saved back into
     // the stored description.
+    serialized.desc = fixWholesaleOnlyBangla(serialized.desc);
     if (isPricePublished(product) && slugify(product.category) === 'display') {
       const grades = normalizeQualityOptions(product.qualityOptions);
       const original = grades.find((g) => g.label === 'Original') || null;

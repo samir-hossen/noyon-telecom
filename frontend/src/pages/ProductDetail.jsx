@@ -699,8 +699,9 @@ export default function ProductDetail() {
               <div className="pd-qty">
                 <span style={{ fontSize: '0.85rem', fontWeight: 600 }}>{t('pd.quantityLabel', null, { moq: product.moq || 1 })}</span>
                 <div className="qty-control">
-                  <button onClick={() => setQty((q) => Math.max(product.moq || 1, q - 1))}>−</button>
+                  <button type="button" aria-label="Decrease quantity" onClick={() => setQty((q) => Math.max(product.moq || 1, q - 1))}>−</button>
                   <input
+                    aria-label="Quantity"
                     type="number"
                     min={product.moq || 1}
                     max={product.stock}
@@ -718,7 +719,7 @@ export default function ProductDetail() {
                       if (e.key === 'Enter') e.target.blur();
                     }}
                   />
-                  <button onClick={() => setQty((q) => Math.min(product.stock, q + 1))}>+</button>
+                  <button type="button" aria-label="Increase quantity" onClick={() => setQty((q) => Math.min(product.stock, q + 1))}>+</button>
                 </div>
               </div>
 

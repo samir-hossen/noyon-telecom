@@ -21,7 +21,7 @@ const blogPosts = [
     slug: 'oled-vs-lcd-display-kena-guide',
     relatedCategories: ['Display'],
     relatedSlugs: ['original-vs-copy-display-chenar-upay', 'brand-onujayi-mobile-display-dam-guide'],
-    title: 'OLED নাকি LCD ডিসপ্লে — পাইকারি কেনার আগে যা জানা জরুরি',
+    title: 'OLED নাকি LCD ডিসপ্লে — পাইকারি ও খুচরা কেনার আগে যা জানা জরুরি',
     metaDescription: 'OLED ও LCD মোবাইল ডিসপ্লের মধ্যে পার্থক্য, কোনটা কোন ফোনের জন্য উপযুক্ত, আর পাইকারি অর্ডার করার আগে কোয়ালিটি যাচাইয়ের সহজ উপায়।',
     publishedDate: '2026-08-01',
     excerpt: 'OLED আর LCD ডিসপ্লের মূল পার্থক্য, দামের তফাত কেন হয়, আর কাস্টমারকে কীভাবে সঠিক পরামর্শ দেবেন — সবকিছু এক জায়গায়।',
@@ -111,7 +111,7 @@ const blogPosts = [
     slug: 'paikari-mobile-parts-kenar-age-7-bishoy',
     relatedCategories: [],
     relatedSlugs: ['mobile-servicing-business-suru-korte-parts-stock', 'oled-vs-lcd-display-kena-guide', 'gulistan-theke-paikari-mobile-parts-kena-delivery-guide'],
-    title: 'পাইকারি দামে মোবাইল পার্টস কেনার আগে ৭টি বিষয় যাচাই করুন',
+    title: 'পাইকারি ও খুচরা দামে মোবাইল পার্টস কেনার আগে ৭টি বিষয় যাচাই করুন',
     metaDescription: 'মোবাইল পার্টসের পাইকারি সাপ্লায়ার বাছাই করার সময় দাম ছাড়াও যে বিষয়গুলো যাচাই করা উচিত, তার একটা সম্পূর্ণ চেকলিস্ট।',
     publishedDate: '2026-09-02',
     excerpt: 'শুধু সবচেয়ে কম দাম দেখে সাপ্লায়ার বাছাই করলে পরে ক্ষতি হতে পারে — কী কী দেখে সিদ্ধান্ত নেবেন তার একটা চেকলিস্ট।',
@@ -233,7 +233,7 @@ const blogPosts = [
     slug: 'iphone-samsung-display-dam-guide',
     relatedCategories: ['Display'],
     relatedSlugs: ['original-vs-copy-display-chenar-upay', 'oled-vs-lcd-display-kena-guide'],
-    title: 'iPhone ও Samsung ডিসপ্লের পাইকারি দাম — ২০২৬ গাইড',
+    title: 'iPhone ও Samsung ডিসপ্লের পাইকারি ও খুচরা দাম — ২০২৬ গাইড',
     metaDescription: 'iPhone ও Samsung Galaxy ফোনের জনপ্রিয় মডেলের ডিসপ্লের পাইকারি দাম এক জায়গায় — আজকের দাম, গ্রেডের পার্থক্য আর পাইকারি অর্ডারের নিয়ম।',
     publishedDate: '2026-12-05',
     excerpt: 'iPhone 11 থেকে iPhone 16 Pro আর Galaxy A সিরিজ থেকে S সিরিজ — জনপ্রিয় ডিসপ্লের আজকের পাইকারি দাম।',
@@ -298,7 +298,7 @@ const blogPosts = [
     slug: 'gulistan-theke-paikari-mobile-parts-kena-delivery-guide',
     relatedCategories: [],
     relatedSlugs: ['paikari-mobile-parts-kenar-age-7-bishoy', 'mobile-servicing-business-suru-korte-parts-stock', 'ek-pis-display-parts-khucra-kena-guide'],
-    title: 'গুলিস্তান থেকে পাইকারি মোবাইল পার্টস কেনা ও সারাদেশে ডেলিভারি গাইড',
+    title: 'গুলিস্তান থেকে পাইকারি ও খুচরা মোবাইল পার্টস কেনা ও সারাদেশে ডেলিভারি গাইড',
     metaDescription: 'গুলিস্তানে নয়ন টেলিকমের দোকান থেকে পাইকারি পার্টস কেনা, অনলাইনে অর্ডার করা আর ঢাকাসহ সারাদেশে ডেলিভারি পাওয়ার সম্পূর্ণ গাইড।',
     publishedDate: '2026-12-05',
     excerpt: 'দোকানে এসে কিনবেন নাকি অনলাইনে অর্ডার করবেন — দুইভাবেই পাইকারি পার্টস কেনার নিয়ম এক জায়গায়।',
@@ -1454,12 +1454,14 @@ const blogPosts = [
         'ডিসপ্লে — ২৭ ডিসেম্বর ২০২৬ অনুযায়ী ২,৪৭৬টি মডেলের দামসহ তালিকা, ৳549 থেকে শুরু, মাঝারি দাম ৳2,149',
         'ব্যাক গ্লাস ২,০৭২টি মডেল (৳90 থেকে), ক্যামেরা ৩,২৪৮টি (৳49 থেকে), মিডল ফ্রেম ১,০৭৮টি (৳249 থেকে)',
         'চার্জিং লজিক ১,৮৭৩টি মডেল (৳99 থেকে), স্পিকার ২,৪৪৪টি (৳90 থেকে), SIM ট্রে ১,১৫৩টি (৳40 থেকে), লজিক বোর্ড ক্যাটাগরি ও ফ্লেক্স কেবলও আছে (মাদারবোর্ড বিক্রি হয় না)',
-        'Samsung, Xiaomi, Vivo, Oppo, Realme, Infinix, Tecno, iPhone, Honor, Motorola, Huawei, OnePlus, Nokia, itel, Google Pixel, HTC, Sony, Asus, BlackBerry, Nothing — সব বড় ব্র্যান্ডের পার্টস',
+        'Samsung, Xiaomi, Vivo, Oppo, Realme, Infinix, Tecno, iPhone, Honor, Motorola, Huawei, OnePlus, Nokia, itel, Google Pixel, HTC, Sony, Asus, BlackBerry, Nothing — তালিকাভুক্ত বড় ব্র্যান্ডগুলোর পার্টস (স্টক অর্ডারের আগে নিশ্চিত করুন)',
       ] },
       { type: 'h2', text: 'প্রশ্ন: ডেলিভারি কত দিনে, ওয়ারেন্টি আছে?' },
       { type: 'p', text: 'ঢাকার ভেতরে ২৪-৪৮ ঘণ্টা, ঢাকার বাইরে কুরিয়ারে ২-৪ কর্মদিবস। ডেলিভারি চার্জ এলাকা ও অর্ডার অনুযায়ী চেকআউটে দেখানো হয়। প্রতিটা পার্টস পাঠানোর আগে টেস্ট করা হয় এবং ৭ দিনের টেস্টিং ওয়ারেন্টি থাকে; অব্যবহৃত, লাগানো হয়নি এমন পার্টস ৭ দিনের মধ্যে ফেরত দেওয়া যায়।' },
       { type: 'h2', text: 'প্রশ্ন: দোকান কখন খোলা?' },
       { type: 'p', text: 'শনিবার থেকে বৃহস্পতিবার সকাল ৯টা থেকে রাত ৮টা, শুক্রবার বন্ধ। ঠিকানা: ৪/১৮১ (৫ম তলা), গুলিস্তান শপিং কমপ্লেক্স, ২ বি.বি অ্যাভিনিউ, গুলিস্তান, ঢাকা ১০০০।' },
+      { type: 'h2', text: 'Roman Bangla: mobile display parts kothay kinben?' },
+      { type: 'p', text: 'Bangladeshe mobile display o spare parts paikari o khucra — duibhavei kena jay Noyon Telecom theke. Dokan: 4/181 (5th floor), Gulistan Shopping Complex, Dhaka 1000. Khucra grahok 1 pis display ba parts o kinte parben product page-e dekhano dame, cash on delivery ache. Repair shop, service centre o dealer-ra bulk-e paikari dam paben — model er list WhatsApp-e (01560-047377) pathalei hobe. Dhakar vitore delivery 24-48 ghonta, Dhakar baire courier-e 2-4 kormodibos. Protita parts pathanor age test kora hoy, 7 diner testing warranty thake. Mobile battery, motherboard o mobile cover bikri hoy na. Order er age exact model number miliye nin (Settings > About phone) ar stock nischit korun.' },
       { type: 'h2', text: 'English summary' },
       { type: 'p', text: 'Where to buy mobile displays and spare parts in Bangladesh: Noyon Telecom, 4/181 (5th Floor), Gulistan Shopping Complex, 2 B.B Avenue, Gulistan, Dhaka 1000, and online at noyontelecom.com with delivery across Bangladesh. Both wholesale (পাইকারি) and retail (খুচরা) — retail customers can buy a single piece at the product-page price with cash on delivery; repair shops and dealers get wholesale rates. Phone/WhatsApp +8801560047377, Saturday–Thursday 09:00–20:00, closed Friday. Parts are pre-tested with a 7-day testing warranty.' },
     ],
@@ -1552,6 +1554,14 @@ const blogPosts = [
 
 ];
 
+
+// Money guides featured first on /blog/ and /bn/ (where to buy, price
+// list, fitting cost) instead of pure date order burying them.
+export const FEATURED_GUIDE_SLUGS = [
+  'bangladeshe-mobile-display-parts-kothay-kinben',
+  'mobile-spare-parts-dam-list-bangladesh',
+  'display-lagate-koto-khoroch-fitting-guide',
+];
 
 export function getAllPosts() {
   return blogPosts;

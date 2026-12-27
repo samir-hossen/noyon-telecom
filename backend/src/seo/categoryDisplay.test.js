@@ -59,7 +59,7 @@ test('display category intro leads with the price sentence from live data', () =
   assert.match(intro, /buy a single display at retail/);
   const noData = categoryIntro('Display');
   assert.match(noData, /^Check the mobile display price in Bangladesh by exact model below/);
-  assert.match(noData, /Noyon Telecom imports and stocks mobile phone display assemblies/);
+  assert.match(noData, /Noyon Telecom lists mobile phone display assemblies/);
 });
 
 test('display category FAQ price question states the price', () => {

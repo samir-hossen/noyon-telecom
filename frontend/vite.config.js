@@ -57,8 +57,8 @@ export default defineConfig({
       // file for why (the injected one never reloads the page when a new
       // worker takes over, so visitors kept seeing the previous deploy).
       injectRegister: null,
-      // Matches the <link rel="manifest" href="/site.webmanifest"> already
-      // in index.html, so nothing else needs to change.
+      // The single manifest: the plugin injects its link into index.html
+      // at build (no hand-written manifest link, no second manifest URL).
       manifestFilename: 'site.webmanifest',
       includeAssets: ['favicon.svg', 'favicon-32x32.png', 'apple-touch-icon.png', 'robots.txt'],
       manifest: {

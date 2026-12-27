@@ -41,26 +41,26 @@ export default function HomeSeoContent() {
           <h3>Parts for leading phone brands</h3>
           <p>Use a brand page to reach its available models and every compatible part faster.</p>
           <nav aria-label="Popular mobile phone brands">
-            <Link to="/brand/apple">iPhone parts</Link>
-            <Link to="/brand/samsung">Samsung parts</Link>
-            <Link to="/brand/xiaomi">Xiaomi parts</Link>
-            <Link to="/brand/oppo">Oppo parts</Link>
-            <Link to="/brand/vivo">Vivo parts</Link>
-            <Link to="/brand/realme">Realme parts</Link>
-            <Link to="/brand/infinix">Infinix parts</Link>
-            <Link to="/brand/honor">Honor parts</Link>
-            <Link to="/brand/tecno">Tecno parts</Link>
-            <Link to="/brand/motorola">Motorola parts</Link>
-            <Link to="/brand/oneplus">OnePlus parts</Link>
-            <Link to="/brand/huawei">Huawei parts</Link>
-            <Link to="/brand/nokia">Nokia parts</Link>
-            <Link to="/brand/itel">itel parts</Link>
-            <Link to="/brand/google-pixel">Google Pixel parts</Link>
-            <Link to="/brand/nothing">Nothing parts</Link>
-            <Link to="/brand/htc">HTC parts</Link>
-            <Link to="/brand/sony">Sony parts</Link>
-            <Link to="/brand/asus">Asus parts</Link>
-            <Link to="/brand/blackberry">BlackBerry parts</Link>
+            <Link to="/brand/apple">iPhone mobile parts price in Bangladesh</Link>
+            <Link to="/brand/samsung">Samsung mobile parts price in Bangladesh</Link>
+            <Link to="/brand/xiaomi">Xiaomi mobile parts price in Bangladesh</Link>
+            <Link to="/brand/oppo">Oppo mobile parts price in Bangladesh</Link>
+            <Link to="/brand/vivo">Vivo mobile parts price in Bangladesh</Link>
+            <Link to="/brand/realme">Realme mobile parts price in Bangladesh</Link>
+            <Link to="/brand/infinix">Infinix mobile parts price in Bangladesh</Link>
+            <Link to="/brand/honor">Honor mobile parts price in Bangladesh</Link>
+            <Link to="/brand/tecno">Tecno mobile parts price in Bangladesh</Link>
+            <Link to="/brand/motorola">Motorola mobile parts price in Bangladesh</Link>
+            <Link to="/brand/oneplus">OnePlus mobile parts price in Bangladesh</Link>
+            <Link to="/brand/huawei">Huawei mobile parts price in Bangladesh</Link>
+            <Link to="/brand/nokia">Nokia mobile parts price in Bangladesh</Link>
+            <Link to="/brand/itel">itel mobile parts price in Bangladesh</Link>
+            <Link to="/brand/google-pixel">Google Pixel mobile parts price in Bangladesh</Link>
+            <Link to="/brand/nothing">Nothing mobile parts price in Bangladesh</Link>
+            <Link to="/brand/htc">HTC mobile parts price in Bangladesh</Link>
+            <Link to="/brand/sony">Sony mobile parts price in Bangladesh</Link>
+            <Link to="/brand/asus">Asus mobile parts price in Bangladesh</Link>
+            <Link to="/brand/blackberry">BlackBerry mobile parts price in Bangladesh</Link>
           </nav>
         </div>
 
@@ -76,12 +76,33 @@ export default function HomeSeoContent() {
             <Link to="/delivery-policy/">Delivery information</Link>
             <Link to="/warranty-policy/">Warranty policy</Link>
             <Link to="/contact/">Contact Noyon Telecom</Link>
+            <Link to="/blog/bangladeshe-mobile-display-parts-kothay-kinben/">বাংলাদেশে মোবাইল ডিসপ্লে ও পার্টস কোথায় কিনবেন — পাইকারি ও খুচরা গাইড</Link>
+            <Link to="/blog/mobile-spare-parts-dam-list-bangladesh/">বাংলাদেশে মোবাইল স্পেয়ার পার্টসের দাম তালিকা — ২০২৬</Link>
+            <Link to="/blog/display-lagate-koto-khoroch-fitting-guide/">ডিসপ্লে লাগাতে কত খরচ — পার্টসের দাম আর ফিটিং খরচ আলাদা</Link>
             <Link to="/blog/">Buying guides</Link>
             <Link to="/blog/original-vs-copy-display-chenar-upay/">Original vs copy display guide</Link>
             <Link to="/blog/delivery-warranty-return-guide/">Delivery &amp; warranty guide</Link>
-            <Link to="/blog/gulistan-theke-paikari-mobile-parts-kena-delivery-guide/">Wholesale guide (Gulistan)</Link>
+            <Link to="/blog/gulistan-theke-paikari-mobile-parts-kena-delivery-guide/">Wholesale &amp; retail guide (Gulistan)</Link>
             <Link to="/blog/iphone-samsung-display-dam-guide/">iPhone &amp; Samsung display prices</Link>
           </nav>
+        </div>
+      </div>
+
+
+      <div className="home-seo-popular">
+        <h3>Retail vs wholesale — which price applies?</h3>
+        <div style={{ overflowX: 'auto' }}>
+          <table className="home-seo-table">
+            <thead>
+              <tr><th scope="col" aria-label="Comparison" /><th scope="col">Retail (খুচরা)</th><th scope="col">Wholesale (পাইকারি)</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Who</th><td>Individual customers</td><td>Repair shops, service centres and dealers</td></tr>
+              <tr><th scope="row">Quantity</th><td>From 1 piece on most parts</td><td>Bulk quantities</td></tr>
+              <tr><th scope="row">Price</th><td>The price shown on the product page</td><td>Wholesale/bulk rate via dealer account, quote request or WhatsApp</td></tr>
+              <tr><th scope="row">Order</th><td>Order online, cash on delivery available</td><td>Send your parts list for one combined quotation</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
 

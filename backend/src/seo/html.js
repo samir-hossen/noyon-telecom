@@ -92,7 +92,7 @@ function faqHtml(faq) {
     .join('')}</section>`;
 }
 
-function productListHtml(products) {
+function productListHtml(products, { priorityFirst = true } = {}) {
   // Thumbnail beside each listing link: Google Images and no-JS visitors
   // get the product photo, not just text. The src is the product's own
   // R2 URL unchanged (immutable-cached, ~13-100 KB JPEGs; Cloudflare
@@ -103,8 +103,9 @@ function productListHtml(products) {
   return `<ul class="ssr-product-list">${products
     .map((p, i) => {
       const img = p.img && !p.img.startsWith('/images/placeholders/') ? p.img : partPhotoPath(p.category, p.name);
-      const loading = i === 0 ? 'eager' : 'lazy';
-      return `<li><a href="${escapeHtml(p.path)}"><img src="${escapeHtml(img)}" alt="${escapeHtml(p.name)}" width="96" height="96" loading="${loading}" decoding="async" style="width:48px;height:48px;object-fit:cover;vertical-align:middle;border-radius:8px;margin-right:10px" />${escapeHtml(p.name)}</a>${p.price ? ` — ${formatTaka(p.price)}` : ''}</li>`;
+      const first = priorityFirst && i === 0;
+      const loading = first ? 'eager' : 'lazy';
+      return `<li><a href="${escapeHtml(p.path)}"><img src="${escapeHtml(img)}" alt="${escapeHtml(p.name)}" width="96" height="96" loading="${loading}"${first ? ' fetchpriority="high"' : ''} decoding="async" style="width:48px;height:48px;object-fit:cover;vertical-align:middle;border-radius:8px;margin-right:10px" />${escapeHtml(p.name)}</a>${p.price ? ` — ${formatTaka(p.price)}` : ''}</li>`;
     })
     .join('')}</ul>`;
 }
@@ -146,7 +147,7 @@ function productBody(model, whatsappNumber = WHATSAPP_NUMBER) {
     ? `<p class="pd-quality-notice">কয়েকটা quality-তে পাওয়া যায় (${noticeLabels.map(escapeHtml).join(', ')}) — বাকি quality-র দাম <a href="${escapeHtml(wa)}">WhatsApp-এ জানুন</a>. Available in several qualities — ask on WhatsApp for the other quality prices.</p>`
     : '';
   const related = model.related?.length
-    ? `<section class="section"><h2>${escapeHtml(model.relatedHeading || `Other parts for ${model.model?.name || 'this model'}`)}</h2>${productListHtml(model.related)}${model.model && !model.relatedHeading ? `<p><a href="${escapeHtml(model.model.path)}">All ${escapeHtml(model.model.name)} parts →</a></p>` : ''}</section>`
+    ? `<section class="section"><h2>${escapeHtml(model.relatedHeading || `Other parts for ${model.model?.name || 'this model'}`)}</h2>${productListHtml(model.related, { priorityFirst: false })}${model.model && !model.relatedHeading ? `<p><a href="${escapeHtml(model.model.path)}">All ${escapeHtml(model.model.name)} parts →</a></p>` : ''}</section>`
     : '';
   // Buying guides for this product's category (AI visibility) + a quotable
   // "where to buy in Dhaka" line — both render-time, no DB change.
@@ -230,6 +231,7 @@ ${model.popular?.length ? `<section><h2>Popular display prices in Bangladesh</h2
 <section><h2>Parts by type</h2><ul class="ssr-link-list">${categoryLinks}</ul></section>
 <section><h2>Parts for leading phone brands</h2><p>Use a brand page to reach its available models and every compatible part faster.</p><ul class="ssr-link-list">${brandLinks}</ul></section>
 ${model.guides?.length ? `<section><h2>Buying guides</h2><ul class="ssr-link-list">${model.guides.map((g) => `<li><a href="${escapeHtml(g.path)}">${escapeHtml(g.title)}</a></li>`).join('')}</ul><p><a href="/blog/">সব গাইড দেখুন →</a></p></section>` : ''}
+<section><h2>Retail vs wholesale — which price applies?</h2><table style="width:100%;border-collapse:collapse;line-height:1.6"><thead><tr><th scope="col" style="text-align:left;border-bottom:1px solid #e5ddd8;padding:6px 8px"></th><th scope="col" style="text-align:left;border-bottom:1px solid #e5ddd8;padding:6px 8px">Retail (খুচরা)</th><th scope="col" style="text-align:left;border-bottom:1px solid #e5ddd8;padding:6px 8px">Wholesale (পাইকারি)</th></tr></thead><tbody><tr><th scope="row" style="text-align:left;border-bottom:1px solid #e5ddd8;padding:6px 8px">Who</th><td style="border-bottom:1px solid #e5ddd8;padding:6px 8px">Individual customers</td><td style="border-bottom:1px solid #e5ddd8;padding:6px 8px">Repair shops, service centres and dealers</td></tr><tr><th scope="row" style="text-align:left;border-bottom:1px solid #e5ddd8;padding:6px 8px">Quantity</th><td style="border-bottom:1px solid #e5ddd8;padding:6px 8px">From 1 piece on most parts</td><td style="border-bottom:1px solid #e5ddd8;padding:6px 8px">Bulk quantities</td></tr><tr><th scope="row" style="text-align:left;border-bottom:1px solid #e5ddd8;padding:6px 8px">Price</th><td style="border-bottom:1px solid #e5ddd8;padding:6px 8px">The price shown on the product page</td><td style="border-bottom:1px solid #e5ddd8;padding:6px 8px">Wholesale/bulk rate via dealer account, quote request or WhatsApp</td></tr><tr><th scope="row" style="text-align:left;padding:6px 8px">Order</th><td style="padding:6px 8px">Order online, cash on delivery available</td><td style="padding:6px 8px">Send your parts list for one combined quotation</td></tr></tbody></table></section>
 <section><h2>Built for repair businesses</h2><p>Products are checked before dispatch, with delivery across Bangladesh and support for bulk requirements. New dealers can create an account or contact us before ordering.</p><ul class="ssr-link-list"><li><a href="/register">Become a dealer</a></li><li><a href="/delivery-policy/">Delivery information</a></li><li><a href="/warranty-policy/">Warranty policy</a></li><li><a href="/contact/">Contact Noyon Telecom</a></li></ul></section>
 </div>`;
 }
