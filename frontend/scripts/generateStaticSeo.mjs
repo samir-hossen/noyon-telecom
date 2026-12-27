@@ -52,8 +52,8 @@ function stripHomepageCollectionJsonLd(html) {
   return html.replace(/<script\s+type="application\/ld\+json"\s+id="ld-json-homepage-(?:collection|faq)"[^>]*>[\s\S]*?<\/script>\s*/gi, '');
 }
 
-function buildHead(base, { title, description, canonical, type = 'article', noindex = false, jsonLd = [] }) {
-  let html = stripHomepageCollectionJsonLd(base).replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
+function buildHead(base, { title, description, canonical, type = 'article', noindex = false, jsonLd = [], lang = 'en', article = null }) {
+  let html = stripHomepageCollectionJsonLd(base).replace(/<html lang="[^"]*">/i, `<html lang="${lang}">`).replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
   // These routes never render the home hero; don't download its image here.
   html = html.replace(/<link\b(?=[^>]*rel="preload")(?=[^>]*as="image")[^>]*>\s*/gi, '');
   html = setMeta(html, 'name', 'description', description);
@@ -64,6 +64,13 @@ function buildHead(base, { title, description, canonical, type = 'article', noin
   html = setMeta(html, 'property', 'og:url', canonical);
   html = setMeta(html, 'name', 'twitter:title', title);
   html = setMeta(html, 'name', 'twitter:description', description);
+  html = setMeta(html, 'property', 'og:locale', lang === 'bn' ? 'bn_BD' : 'en_US');
+  html = setMeta(html, 'property', 'og:locale:alternate', lang === 'bn' ? 'en_US' : 'bn_BD');
+  if (article) {
+    html = setMeta(html, 'property', 'article:published_time', article.publishedDate);
+    html = setMeta(html, 'property', 'article:modified_time', article.updatedDate || article.publishedDate);
+    if (article.relatedCategories?.[0]) html = setMeta(html, 'property', 'article:section', article.relatedCategories[0]);
+  }
   html = html.replace(/<link\s+rel="canonical"[^>]*>\s*/i, '');
   const extra = [
     `<link rel="canonical" href="${escapeHtml(canonical)}" />`,
@@ -217,7 +224,7 @@ for (const post of blogPosts) {
     title: `${post.title} — Noyon Telecom`,
     description: post.metaDescription,
     canonical,
-    noindex: isPostDisabled(post),
+    noindex: isPostDisabled(post), lang: 'bn', article: post,
     jsonLd: [articleLd(post), ...(postFaqLd ? [postFaqLd] : []), breadcrumbLd(post)],
   });
   html = setRoot(html, articleBody(post));
@@ -235,7 +242,7 @@ writeRoute('/blog', blogHtml);
 // RSS gives search/answer engines and legitimate aggregators a lightweight,
 // chronological discovery source. It can also be submitted to publisher and
 // feed directories without exposing private catalog or account data.
-const rssItems = activePosts.map((post) => {
+const rssItems = sortedPosts.map((post) => {
   const url = `${SITE_URL}/blog/${post.slug}/`;
   const plainText = post.content.map((block) => block.text || block.items?.map((item) => (typeof item === 'string' ? item : `${item.name} ${item.price}`)).join(' ') || '').join(' ');
   return `    <item>
@@ -243,17 +250,19 @@ const rssItems = activePosts.map((post) => {
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
       <description>${escapeXml(post.metaDescription)}</description>
+      <dc:creator>Noyon Telecom</dc:creator>${(post.relatedCategories || []).map((c) => `\n      <category>${escapeXml(c)}</category>`).join('')}
       <content:encoded><![CDATA[${escapeHtml(plainText)}]]></content:encoded>
       <pubDate>${new Date(post.publishedDate).toUTCString()}</pubDate>
     </item>`;
 }).join('\n');
 const rss = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>Noyon Telecom Mobile Parts Guides</title>
     <link>${SITE_URL}/blog/</link>
     <description>${escapeXml(blogDescription)}</description>
     <language>bn-BD</language>
+    <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>${new Date(Math.max(...blogPosts.map((post) => Date.parse(post.updatedDate || post.publishedDate)))).toUTCString()}</lastBuildDate>
 ${rssItems}
   </channel>
@@ -261,6 +270,8 @@ ${rssItems}
 fs.mkdirSync(path.join(DIST, 'blog'), { recursive: true });
 fs.writeFileSync(path.join(DIST, 'blog', 'feed.xml'), rss);
 fs.writeFileSync(path.join(DIST, 'feed.xml'), rss);
+fs.mkdirSync(path.join(DIST, '.well-known'), { recursive: true });
+fs.writeFileSync(path.join(DIST, '.well-known', 'security.txt'), `Contact: ${SITE_URL}/contact/\nExpires: 2027-12-27T00:00:00.000Z\nPreferred-Languages: bn, en\nCanonical: ${SITE_URL}/.well-known/security.txt\n`);
 fs.writeFileSync(path.join(DIST, 'opensearch.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">\n  <ShortName>Noyon Telecom</ShortName>\n  <Description>Search wholesale and retail mobile phone spare parts in Bangladesh</Description>\n  <InputEncoding>UTF-8</InputEncoding>\n  <Image width="32" height="32" type="image/png">${SITE_URL}/favicon-32x32.png</Image>\n  <Url type="text/html" template="${SITE_URL}/shop?search={searchTerms}"/>\n</OpenSearchDescription>\n`);
 fs.writeFileSync(path.join(DIST, 'manifest.webmanifest'), JSON.stringify({ name: 'Noyon Telecom', short_name: 'Noyon Telecom', description: 'Wholesale and retail mobile phone spare parts in Bangladesh', lang: 'bn-BD', start_url: '/', scope: '/', display: 'standalone', background_color: '#ffffff', theme_color: '#e60023', icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }, null, 2));
 

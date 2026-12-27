@@ -384,3 +384,21 @@ services:
       - key: VITE_SENTRY_DSN
         sync: false
 
+      - path: /*
+        name: Permissions-Policy
+        value: 'camera=(), microphone=(), geolocation=(), payment=(self)'
+      - path: /feed.xml
+        name: Content-Type
+        value: 'application/rss+xml; charset=utf-8'
+      - path: /blog/feed.xml
+        name: Content-Type
+        value: 'application/rss+xml; charset=utf-8'
+      - path: /site.webmanifest
+        name: Content-Type
+        value: 'application/manifest+json'
+      - path: /manifest.webmanifest
+        name: Content-Type
+        value: 'application/manifest+json'
+      - path: /opensearch.xml
+        name: Content-Type
+        value: 'application/opensearchdescription+xml; charset=utf-8'
