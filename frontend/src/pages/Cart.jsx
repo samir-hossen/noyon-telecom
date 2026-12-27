@@ -12,7 +12,7 @@ import { useLanguage } from '../context/LanguageContext';
 // instead of only clicking +/-. Keeps its own text while typing so the
 // field can be briefly empty/mid-edit, and commits the final value to the
 // cart on blur (or Enter).
-function QtyInput({ qty, onChange }) {
+function QtyInput({ qty, onChange, label }) {
   const [text, setText] = useState(String(qty));
 
   useEffect(() => {
@@ -31,6 +31,7 @@ function QtyInput({ qty, onChange }) {
 
   return (
     <input
+      aria-label={label}
       type="number"
       min="1"
       inputMode="numeric"
@@ -124,9 +125,9 @@ export default function Cart() {
                 <button className="remove-link" onClick={() => removeItem(item.productId)}>{t('cart.remove')}</button>
               </div>
               <div className="qty-control">
-                <button onClick={() => updateQty(item.productId, item.qty - 1)}>−</button>
-                <QtyInput qty={item.qty} onChange={(n) => updateQty(item.productId, n)} />
-                <button onClick={() => updateQty(item.productId, item.qty + 1)}>+</button>
+                <button type="button" aria-label={t('cart.decreaseQuantityFor', null, { name: item.product.name })} onClick={() => updateQty(item.productId, item.qty - 1)}>−</button>
+                <QtyInput qty={item.qty} label={t('cart.quantityFor', null, { name: item.product.name })} onChange={(n) => updateQty(item.productId, n)} />
+                <button type="button" aria-label={t('cart.increaseQuantityFor', null, { name: item.product.name })} onClick={() => updateQty(item.productId, item.qty + 1)}>+</button>
               </div>
               <div style={{ fontWeight: 700 }}>{item.product.price > 0 ? formatPrice(item.product.price * item.qty) : '—'}</div>
             </div>

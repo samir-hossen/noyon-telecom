@@ -146,7 +146,7 @@ export default function Checkout() {
         </h1>
       </div>
 
-      {error && <div className="form-error" style={{ maxWidth: 700 }}>{error}</div>}
+      {error && <div className="form-error" role="alert" style={{ maxWidth: 700 }}>{error}</div>}
 
       <form onSubmit={onSubmit} className="checkout-grid">
         <div>
@@ -236,7 +236,7 @@ export default function Checkout() {
                 </button>
               )}
             </div>
-            {couponError && <div style={{ color: '#b3261e', fontSize: '0.78rem', marginTop: 6 }}>{couponError}</div>}
+            {couponError && <div role="alert" style={{ color: '#b3261e', fontSize: '0.78rem', marginTop: 6 }}>{couponError}</div>}
             {coupon && <div style={{ color: '#2e7d32', fontSize: '0.78rem', marginTop: 6 }}>{t('checkout.couponApplied', null, { code: coupon.code })}</div>}
           </div>
 

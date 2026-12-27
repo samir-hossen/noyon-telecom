@@ -11,7 +11,7 @@ import { detectPanelType, augmentProductDescription, fixWholesaleOnlyBangla } fr
 import { upload, storeUploadedFile } from '../utils/upload.js';
 import { buildProductWhere, buildProductOrderBy, parsePagination, getActiveCategories, getActiveBrands, storefrontWhere } from '../utils/productQuery.js';
 import { ALL_CATEGORIES, ALL_BRANDS, DISABLED_CATEGORIES_LOWER, findDisabledCategory } from '../config/catalog.js';
-import { setProductCacheControl } from '../utils/cacheControl.js';
+import { setProductCacheControl, setPublicJsonCacheControl } from '../utils/cacheControl.js';
 import { getOrSet, invalidateProductCache } from '../utils/cache.js';
 import { searchProductIds, searchProductIdsPostgres, normalizeSearchQuery, isSearchEngineEnabled } from '../utils/search.js';
 import { productSeo } from '../seo/pages.js';
@@ -28,7 +28,7 @@ export { ALL_CATEGORIES, ALL_BRANDS };
 // The homepage finder needs taxonomy only, without product rows or counts.
 router.get('/filters', async (req, res, next) => {
   try {
-    res.set('Cache-Control', 'public, max-age=60, s-maxage=300');
+    setPublicJsonCacheControl(req, res, 'public, max-age=60, s-maxage=300, stale-while-revalidate=600, stale-if-error=86400');
     const [categories, brands] = await Promise.all([
       getOrSet('products:active-categories', 3600, () => getActiveCategories(prisma, ALL_CATEGORIES)),
       getOrSet('products:active-brands', 3600, () => getActiveBrands(prisma, ALL_BRANDS)),

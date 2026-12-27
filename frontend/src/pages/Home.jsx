@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api';
 import { useCart } from '../context/CartContext';
@@ -15,7 +15,10 @@ import BrandStrip from '../components/BrandStrip.jsx';
 import FlashSale from '../components/FlashSale.jsx';
 import FeatureStrip from '../components/FeatureStrip.jsx';
 import FAQAccordion, { FAQS } from '../components/FAQAccordion.jsx';
-import HomeSeoContent from '../components/HomeSeoContent.jsx';
+// Below every product rail; its copy/links are already in the SSR homepage
+// HTML for crawlers, so the React copy does not need to be in the initial
+// bundle. Same markup once the chunk loads.
+const HomeSeoContent = lazy(() => import('../components/HomeSeoContent.jsx'));
 
 export default function Home() {
   const [sections, setSections] = useState({ featured: [], newArrivals: [], bestSellers: [], deals: [], brandRails: [] });
@@ -258,7 +261,9 @@ export default function Home() {
       {/* One clean page: no second trust bar (FeatureStrip above says it),
           no "Latest Imported" rail (same products as New Arrivals), and no
           testimonials until the owner sends real dealer reviews. */}
-      <HomeSeoContent />
+      <Suspense fallback={null}>
+        <HomeSeoContent />
+      </Suspense>
       <FAQAccordion />
     </div>
   );
