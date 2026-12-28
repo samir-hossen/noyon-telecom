@@ -8,7 +8,7 @@ import { ALL_CATEGORIES, ALL_BRANDS, isDisabledCategory, findDisabledCategory, D
 import { slugify, productPath } from '../utils/slug.js';
 import { buildProductWhere, buildProductOrderBy, storefrontWhere } from '../utils/productQuery.js';
 import { isPricePublished } from '../utils/serialize.js';
-import { buildProductTitle, buildProductMetaDescription, buildProductH1, PART_TYPES, detectPanelType, augmentProductDescription, buildSchemaDescription, partOfProduct, fixWholesaleOnlyBangla } from '../utils/productContent.js';
+import { buildProductTitle, buildProductMetaDescription, buildProductH1, PART_TYPES, detectPanelType, augmentProductDescription, buildSchemaDescription, partOfProduct } from '../utils/productContent.js';
 import { normalizeQualityOptions } from '../utils/qualityOptions.js';
 import { modelSlugsFor, cleanModelName, normalizeModelHubSlug } from '../utils/modelSlugs.js';
 import { getOrSet } from '../utils/cache.js';
@@ -192,6 +192,16 @@ export function spaRouteResolution(path) {
   // The shell file itself is not a page: /index.html (and /index) served a
   // duplicate homepage with 200. 301 to the canonical root.
   if (clean === '/index.html' || clean === '/index') return { status: 301, location: '/' };
+  // Uppercase catalog/BN prefixes (/PRODUCT/…, /CATEGORY/…, /BN) never
+  // match Render's lowercase rewrite rules, so they land here and 404ed
+  // (audit 2026-12-28). 301 to the lowercase form resolvePage serves;
+  // catalog trailing slashes drop to the no-slash canonical in one hop,
+  // /BN keeps its slash form (/bn/ is canonical).
+  const firstSegment = path.split('/')[1] || '';
+  if (['product', 'category', 'brand', 'model', 'bn'].includes(firstSegment.toLowerCase()) && path !== path.toLowerCase()) {
+    const lowerPath = path.toLowerCase();
+    return { status: 301, location: firstSegment.toLowerCase() === 'bn' ? lowerPath : lowerPath.replace(/\/+$/, '') };
+  }
   // Uppercase variants of known routes 404ed (/SHOP, /Blog/...) while the
   // catalog routes already 301 to lowercase; do the same here, but only
   // when the lowercase form is a real route (unknown stays a real 404).
@@ -282,9 +292,7 @@ async function productPage(slug) {
   // paragraph, so crawlers and the visible page agree.
   const panel = detectPanelType({ name: row.name, categories: row.categories, qualityOptions: row.qualityOptions });
   const originalGrade = grades.find((g) => g.label === 'Original') || null;
-  const desc = slugify(row.category) === 'display'
-    ? augmentProductDescription(row.desc, { name: row.name, panel, lowestPrice: published ? (grades[0]?.price ?? row.price) : null, originalPrice: originalGrade?.price ?? null, multiGrade: grades.length > 1, cheapestLabel: grades[0]?.label ?? null })
-    : fixWholesaleOnlyBangla(row.desc);
+  const desc = augmentProductDescription(row.desc, { name: row.name, category: row.category, panel, lowestPrice: published ? (grades[0]?.price ?? row.price) : null, originalPrice: originalGrade?.price ?? null, multiGrade: grades.length > 1, cheapestLabel: grades[0]?.label ?? null });
   const rawModelSlug = (row.modelSlugs || [])[0] || null;
   const modelSlug = rawModelSlug ? normalizeModelHubSlug(rawModelSlug) : null;
   const modelLookupSlugs = [...new Set([...(row.modelSlugs || []), ...(modelSlug ? [modelSlug, `${modelSlug}-front`, `${modelSlug}-back`] : [])])];
@@ -370,7 +378,21 @@ async function productPage(slug) {
       ? {
         offers: {
           ...(grades.length > 1
-            ? { '@type': 'AggregateOffer', lowPrice: grades[0].price, highPrice: grades[grades.length - 1].price, offerCount: grades.length }
+            ? {
+              '@type': 'AggregateOffer', lowPrice: grades[0].price, highPrice: grades[grades.length - 1].price, offerCount: grades.length,
+              // Per-grade Offers so each quality's own price is machine-
+              // readable, not just the range (audit 2026-12-28).
+              offers: grades.map((g) => ({
+                '@type': 'Offer',
+                name: `${row.name} — ${g.label}`,
+                price: g.price,
+                priceCurrency: 'BDT',
+                url: absoluteUrl(path),
+                availability: 'https://schema.org/InStock',
+                itemCondition: 'https://schema.org/NewCondition',
+                priceValidUntil: new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10),
+              })),
+            }
             : { '@type': 'Offer', price: grades[0]?.price ?? row.price }),
           url: absoluteUrl(path),
           priceCurrency: 'BDT',
@@ -384,7 +406,8 @@ async function productPage(slug) {
           // feed (backend/src/routes/feed.routes.js) — Google flagged
           // the contradiction the last time they disagreed (see 93f5630).
           availability: 'https://schema.org/InStock',
-          validFrom: new Date().toISOString().slice(0, 10),
+          // No rolling validFrom (it reset to "today" on every crawl,
+          // audit 2026-12-28); priceValidUntil stays.
           priceValidUntil: new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10),
           itemCondition: 'https://schema.org/NewCondition',
           eligibleQuantity: { '@type': 'QuantitativeValue', minValue: row.moq || 1 },
@@ -896,7 +919,7 @@ async function shopPageModel(page) {
   return {
     status: 200,
     kind: 'shop',
-    head: { title: page > 1 ? `Mobile Spare Parts Price in Bangladesh — Page ${page} — Noyon Telecom` : 'Mobile Spare Parts Price in Bangladesh — Noyon Telecom', description: 'Mobile spare parts price in Bangladesh — displays, back glass, cameras & charging logic at Noyon Telecom, Gulistan, Dhaka. Wholesale & retail.', canonical: withPage(path, page) },
+    head: { title: page > 1 ? `Mobile Spare Parts Price in Bangladesh — Page ${page} — Noyon Telecom` : 'Mobile Spare Parts Price in Bangladesh — Noyon Telecom', description: `${page > 1 ? `Page ${page}: ` : ''}Mobile spare parts price in Bangladesh — displays, back glass, cameras & charging logic at Noyon Telecom, Gulistan, Dhaka. Wholesale & retail.`, canonical: withPage(path, page) },
     h1: 'Mobile Phone Spare Parts Price — Wholesale & Retail in Bangladesh',
     intro: 'Wholesale & retail mobile phone spare parts for retail customers, repair shops and dealers across Bangladesh — displays for many listed models (confirm stock before ordering), back glass, cameras, charging logic, SIM trays, speakers and frames, pre-tested before dispatch with a 7-day testing warranty.',
     breadcrumb: crumbs,

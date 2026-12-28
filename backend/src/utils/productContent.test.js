@@ -109,9 +109,14 @@ test('OLED models: no LCD anywhere in the served description', () => {
 });
 
 test('augmentation never invents a price and never doubles up', () => {
-  // No published price: description untouched.
-  assert.equal(augmentProductDescription(M12.desc, { name: M12.name, panel: 'unknown', lowestPrice: null }), M12.desc);
-  assert.equal(augmentProductDescription(M12.desc, { name: M12.name, panel: 'unknown', lowestPrice: 0 }), M12.desc);
+  // No published price: no price sentence — but the wholesale-only
+  // English template sentence is still swapped to wholesale & retail.
+  for (const lowestPrice of [null, 0]) {
+    const out = augmentProductDescription(M12.desc, { name: M12.name, panel: 'unknown', lowestPrice });
+    assert.doesNotMatch(out, /at wholesale rates to repair shops/);
+    assert.match(out, /We supply it wholesale & retail \(পাইকারি ও খুচরা\) to retail customers, repair shops, service centers and dealers/);
+    assert.doesNotMatch(out, /display price in Bangladesh/);
+  }
   // Already carries the phrase (e.g. baked in by a later import): untouched.
   const once = augmentProductDescription(M12.desc, { name: M12.name, panel: 'unknown', lowestPrice: 999 });
   assert.equal(augmentProductDescription(once, { name: M12.name, panel: 'unknown', lowestPrice: 999 }), once);
@@ -138,6 +143,19 @@ test('schema description is price-aware when a price is published', () => {
   assert.equal(buildSchemaDescription(display, { name: 'Samsung Galaxy M12 Display', price: 999 }), display);
   // Empty description falls back to the name plus the price sentence.
   assert.match(buildSchemaDescription('', { name: 'Vivo Y21 Ear Speaker', price: 289 }), /price in Bangladesh ৳289/);
+});
+
+test('non-display priced product gets exact phrase + price in first paragraph', () => {
+  const desc = 'Vivo Y21 Back Glass — replacement back glass for Vivo Y21. Pre-tested before dispatch, 7-day testing warranty.\n\nWe supply it at wholesale rates to repair shops, service centers and dealers across Bangladesh.';
+  const out = augmentProductDescription(desc, { name: 'Vivo Y21 Back Glass', category: 'Back Glass', lowestPrice: 299 });
+  assert.match(out.split('\n\n')[0], /The Vivo Y21 Back Glass price in Bangladesh is ৳299 \(wholesale & retail\) at Noyon Telecom/);
+  assert.doesNotMatch(out, /at wholesale rates to repair shops/);
+  // Unpriced non-display: wholesale swap only, no invented price sentence.
+  const unpriced = augmentProductDescription(desc, { name: 'Vivo Y21 Back Glass', category: 'Back Glass', lowestPrice: null });
+  assert.doesNotMatch(unpriced, /price in Bangladesh is ৳/);
+  assert.match(unpriced, /wholesale & retail \(পাইকারি ও খুচরা\)/);
+  // Never doubles up.
+  assert.equal(augmentProductDescription(out, { name: 'Vivo Y21 Back Glass', category: 'Back Glass', lowestPrice: 299 }), out);
 });
 
 test('stored wholesale-only Bangla template is fixed at serve time', () => {

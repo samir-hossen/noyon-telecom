@@ -384,14 +384,17 @@ export function brandCategoryIntro(brand, category, count = 0, sampleModels = []
 // ---------- model hub pages (/model/<slug>) ----------
 export function modelHead(model, parts = [], stats = []) {
   const displayStat = stats.find((x) => x.category === 'Display' && x.minPrice > 0);
+  const otherParts = parts.filter((x) => x !== 'Display').slice(0, 3).map(inSentence);
   return {
-    title: pageTitle(`${model} Parts Price in Bangladesh — Wholesale & Retail`),
+    // Priced display on the hub: lead title + meta with the exact query
+    // phrase and the model's own cheapest published display price
+    // (audit 2026-12-28); no priced display, keep the parts title.
+    title: displayStat
+      ? pageTitle(`${model} Display Price in Bangladesh from ${formatTaka(displayStat.minPrice)}`)
+      : pageTitle(`${model} Parts Price in Bangladesh — Wholesale & Retail`),
     description: fitDescription([
-      // The exact query phrase + the model's own cheapest published display
-      // price first: model hubs rank for "<model> display price in
-      // Bangladesh" (e.g. Infinix Hot 50 Pro Plus, Tecno Camon 40 Pro) but
-      // the meta never stated a price (2026-12-26 audit).
-      displayStat ? `Listed ${model} parts in Bangladesh — display from ${formatTaka(displayStat.minPrice)}, ${listText(parts.filter((x)=>x!=='Display').slice(0,3).map(inSentence))}, wholesale & retail. Pre-tested, 7-day testing warranty.` : null,
+      displayStat ? `${model} display price in Bangladesh starts at ${formatTaka(displayStat.minPrice)} at Noyon Telecom — wholesale & retail${otherParts.length ? `, plus ${listText(otherParts)}` : ''}. Pre-tested, 7-day testing warranty.` : null,
+      displayStat ? `${model} display price in Bangladesh starts at ${formatTaka(displayStat.minPrice)} — wholesale & retail. Pre-tested, 7-day testing warranty.` : null,
       parts.length ? `Listed ${model} spare parts, wholesale & retail — ${listText(parts.slice(0, 5).map(inSentence))}. Pre-tested, 7-day testing warranty, Bangladesh.` : null,
       parts.length > 3 ? `Listed ${model} spare parts, wholesale & retail — ${listText(parts.slice(0, 3).map(inSentence))} and more. Pre-tested, 7-day warranty.` : null,
       `Listed ${model} spare parts, wholesale & retail in Bangladesh — confirm stock before ordering. Pre-tested, 7-day testing warranty, fast delivery.`,

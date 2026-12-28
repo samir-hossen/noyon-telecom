@@ -354,18 +354,37 @@ export function buildProductDescription({ name, partKey, modelLabel, models = []
 // `cheapestLabel` is the cheapest grade's label ("IPS" adds the "(IPS LCD)"
 // qualifier, so the LCD claim stays scoped to the grade that really is one).
 // Stored descriptions written by the older template say "পাইকারি দামে"
-// (wholesale price) with no retail mention, which taught AIs the shop is
-// wholesale-only. Fix at serve time (never stored): the adjacent-words
-// form only, so "পাইকারি ও খুচরা দামে" is untouched. Same swap the
-// Merchant feed already makes.
+// (wholesale price) and "We supply it at wholesale rates to repair shops…"
+// with no retail mention, which taught AIs the shop is wholesale-only.
+// Fix both at serve time (never stored): the adjacent-words Bangla form
+// only, so "পাইকারি ও খুচরা দামে" is untouched, and the exact English
+// template sentence the Merchant feed already swaps (feed.routes.js).
+export function fixWholesaleOnly(text) {
+  return String(text || '')
+    .replace(/We supply it at wholesale rates to repair shops, service cent(?:er|re)s and dealers/g,
+      'We supply it wholesale & retail (পাইকারি ও খুচরা) to retail customers, repair shops, service centers and dealers')
+    .replace(/পাইকারি দামে/g, 'পাইকারি ও খুচরা দামে');
+}
+// Back-compat name: it now fixes the English sentence too.
 export function fixWholesaleOnlyBangla(text) {
-  return String(text || '').replace(/পাইকারি দামে/g, 'পাইকারি ও খুচরা দামে');
+  return fixWholesaleOnly(text);
 }
 
-export function augmentProductDescription(desc, { name = '', panel = 'unknown', lowestPrice = null, originalPrice = null, multiGrade = false, cheapestLabel = null } = {}) {
-  const text = fixWholesaleOnlyBangla(desc);
+export function augmentProductDescription(desc, { name = '', category = 'Display', panel = 'unknown', lowestPrice = null, originalPrice = null, multiGrade = false, cheapestLabel = null } = {}) {
+  const text = fixWholesaleOnly(desc);
   if (!lowestPrice || lowestPrice <= 0) return text;
   if (!text.trim()) return text;
+  const isDisplay = String(category || '').trim().toLowerCase() === 'display';
+  if (!isDisplay) {
+    // Non-display parts get the same first-paragraph treatment as displays:
+    // the exact "<product> price in Bangladesh" phrase with the product's
+    // own published price (priced products only — the guard above).
+    if (text.toLowerCase().includes(`${name.toLowerCase()} price in bangladesh`)) return text;
+    const lead = `The ${name} price in Bangladesh ${multiGrade ? 'starts at' : 'is'} ${formatTaka(lowestPrice)} (wholesale & retail) at Noyon Telecom — pre-tested, with a 7-day testing warranty.`;
+    const parts = text.split(/\n\s*\n/);
+    parts[0] = `${parts[0].trim()} ${lead}`;
+    return parts.join('\n\n');
+  }
   if (text.includes('display price in Bangladesh')) return text;
   const model = displayModelLabel(name) || name;
   const pricePart = multiGrade
@@ -400,7 +419,7 @@ export function augmentProductDescription(desc, { name = '', panel = 'unknown', 
 // Merchant feed makes) and state the price unless the paragraph already
 // does. No published price: text passes through untouched.
 export function buildSchemaDescription(desc, { name = '', price = null, from = false } = {}) {
-  const first = fixWholesaleOnlyBangla(desc).split(/\n\s*\n/)[0].trim();
+  const first = fixWholesaleOnly(desc).split(/\n\s*\n/)[0].trim();
   if (!(price > 0)) return first || name;
   const clean = (first || name)
     .replace(/Ask on WhatsApp for today's price and stock/g, 'Confirm stock and order on WhatsApp')

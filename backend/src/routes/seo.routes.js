@@ -1,5 +1,6 @@
 import { Router } from 'express';
-import { resolvePage, shopPage, contactPage, homePage, requestQuotePage, utilityPage, notFoundPage, spaRouteResolution, spaShellPage } from '../seo/pages.js';
+import { resolvePage, shopPage, contactPage, homePage, requestQuotePage, utilityPage, notFoundPage, spaRouteResolution, spaShellPage, categoryFromSlug, brandFromSlug } from '../seo/pages.js';
+import { slugify } from '../utils/slug.js';
 import { getShell, renderPage } from '../seo/html.js';
 import { STOREFRONT_HEADERS } from '../config/storefront.js';
 import { getWhatsappNumber } from '../utils/settings.js';
@@ -90,13 +91,51 @@ seoHtmlRouter.get(['/product/:a', '/category/:a', '/category/:a/:b', '/brand/:a'
   }
 });
 
+// Deep catalog paths (/product/<slug>/extra, /brand/<b>/<c>/extra) matched
+// no route above and fell through to the API's JSON 404 (audit
+// 2026-12-28). They are page URLs, so answer with the HTML 404 page.
+seoHtmlRouter.get(['/product/*', '/category/*', '/brand/*', '/model/*'], async (req, res, next) => {
+  try {
+    const model = notFoundPage();
+    res.removeHeader('Content-Security-Policy');
+    res.removeHeader('Cross-Origin-Embedder-Policy');
+    res.set(STOREFRONT_HEADERS);
+    res.set('X-Robots-Tag', 'noindex');
+    const html = renderPage(await getShell(), model, { whatsappNumber: await getWhatsappNumber() });
+    res.set('Cache-Control', 'no-store');
+    res.status(404).type('html').send(html);
+  } catch (err) {
+    next(err);
+  }
+});
+
 // /shop, /contact and /home were served as the empty SPA shell (no H1, no
 // content for Google). Server-render them here; the Render rewrite rules
 // for /shop, /contact and / (documented in render.yaml) proxy these paths to
 // /seo/shop, /seo/contact and /seo/home on this backend.
 seoHtmlRouter.get(['/shop', '/contact', '/home', '/request-quote', '/cart', '/checkout', '/login', '/search'], async (req, res, next) => {
   try {
-    const page = Number(req.query.page) || 1;
+    // Legacy query-string catalog URLs (/shop?category=display,
+    // /shop?brand=samsung, both together) 301 to the clean path form
+    // (audit 2026-12-28). Only when nothing else is in the query — a
+    // search/sort view keeps its parameters and the noindex header.
+    if (req.path === '/shop' && (req.query.category || req.query.brand)
+      && Object.keys(req.query).every((k) => ['category', 'brand', 'page'].includes(k))) {
+      const category = req.query.category ? categoryFromSlug(slugify(String(req.query.category))) : null;
+      const brand = req.query.brand ? brandFromSlug(slugify(String(req.query.brand))) : null;
+      const target = category && brand ? `/brand/${slugify(brand)}/${slugify(category)}`
+        : category ? `/category/${slugify(category)}`
+          : brand ? `/brand/${slugify(brand)}` : null;
+      if (target) {
+        const page = /^[1-9]\d*$/.test(String(req.query.page || '')) && Number(req.query.page) > 1 ? `?page=${Number(req.query.page)}` : '';
+        res.set('Cache-Control', 'public, max-age=3600');
+        return res.redirect(301, `${target}${page}`);
+      }
+    }
+    // Raw page value: shopPage validates it the same way category/brand
+    // pagination does (malformed ?page=abc/0/-1/2.5 is a 404 everywhere,
+    // not a duplicate page 1 — audit 2026-12-28).
+    const page = req.query.page;
     const quoteHasQuery = req.path === '/request-quote' && Object.keys(req.query).length > 0;
     const filtered = applyFilterNoindex(req, res);
     const model = req.path === '/shop' ? await shopPage(page) : req.path === '/contact' ? contactPage() : req.path === '/request-quote' ? requestQuotePage({ noindex: quoteHasQuery }) : utilityPage(req.path) || await homePage();

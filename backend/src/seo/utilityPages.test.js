@@ -68,4 +68,12 @@ test('index duplicates and uppercase known routes 301 to canonical; unknown stay
   assert.deepEqual(spaRouteResolution('/About'), { status: 301, location: '/about/' });
   assert.deepEqual(spaRouteResolution('/BLOG/samsung-display-dam-guide/'), { status: 301, location: '/blog/samsung-display-dam-guide/' });
   assert.deepEqual(spaRouteResolution('/NOPE-XYZ'), { status: 404 });
+  // Uppercase catalog/BN prefixes 301 to lowercase (they never match
+  // Render's lowercase rewrites, so they land in the SPA catch-all).
+  assert.deepEqual(spaRouteResolution('/PRODUCT/vivo-y21-display'), { status: 301, location: '/product/vivo-y21-display' });
+  assert.deepEqual(spaRouteResolution('/CATEGORY/display'), { status: 301, location: '/category/display' });
+  assert.deepEqual(spaRouteResolution('/Brand/Samsung/Display'), { status: 301, location: '/brand/samsung/display' });
+  assert.deepEqual(spaRouteResolution('/MODEL/infinix-hot-50-pro-plus/'), { status: 301, location: '/model/infinix-hot-50-pro-plus' });
+  assert.deepEqual(spaRouteResolution('/BN'), { status: 301, location: '/bn' });
+  assert.deepEqual(spaRouteResolution('/BN/'), { status: 301, location: '/bn/' });
 });
