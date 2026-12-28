@@ -211,6 +211,10 @@ export function spaRouteResolution(path) {
     if (!BLOG_SLUGS.includes(slug)) return { status: 404 };
     return path === clean ? { status: 301, location: `${clean}/` } : { status: 200 };
   }
+  // No-slash-canonical SPA routes (/shop, /request-quote, /cart...):
+  // the trailing-slash form served a duplicate 200 shell (audit
+  // 2026-12-28: /shop/ and /request-quote/ both 200). 301 to canonical.
+  if (path !== clean && isSpaRoute(clean)) return { status: 301, location: clean };
   return isSpaRoute(path) ? { status: 200 } : { status: 404 };
 }
 export function isSpaRoute(path) {

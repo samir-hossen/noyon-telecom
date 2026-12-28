@@ -54,6 +54,10 @@ test('no-slash blog/policy URLs 301 to the slash form; unknown blog slug is a re
   assert.deepEqual(spaRouteResolution('/blog/nonexistent-xyz'), { status: 404 });
   assert.deepEqual(spaRouteResolution('/blog/nonexistent-xyz/'), { status: 404 });
   assert.deepEqual(spaRouteResolution('/wishlist'), { status: 200 });
+  // Trailing-slash duplicates of no-slash-canonical routes 301 to canonical.
+  for (const p of ['/shop', '/request-quote', '/cart', '/wishlist']) {
+    assert.deepEqual(spaRouteResolution(`${p}/`), { status: 301, location: p }, `${p}/`);
+  }
   assert.deepEqual(spaRouteResolution('/this-page-does-not-exist-xyz'), { status: 404 });
 });
 
