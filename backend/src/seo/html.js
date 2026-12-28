@@ -105,7 +105,10 @@ function productListHtml(products, { priorityFirst = true } = {}) {
       const img = p.img && !p.img.startsWith('/images/placeholders/') ? p.img : partPhotoPath(p.category, p.name);
       const first = priorityFirst && i === 0;
       const loading = first ? 'eager' : 'lazy';
-      return `<li><a href="${escapeHtml(p.path)}"><img src="${escapeHtml(img)}" alt="${escapeHtml(p.name)}" width="96" height="96" loading="${loading}"${first ? ' fetchpriority="high"' : ''} decoding="async" style="width:48px;height:48px;object-fit:cover;vertical-align:middle;border-radius:8px;margin-right:10px" />${escapeHtml(p.name)}</a>${p.price ? ` — ${formatTaka(p.price)}` : ''}</li>`;
+      // No fetchpriority="high" on a 48px listing thumb (audit
+      // 2026-12-28): it competed with the real LCP element. First thumb
+      // stays eager, the rest lazy.
+      return `<li><a href="${escapeHtml(p.path)}"><img src="${escapeHtml(img)}" alt="${escapeHtml(p.name)}" width="96" height="96" loading="${loading}" decoding="async" style="width:48px;height:48px;object-fit:cover;vertical-align:middle;border-radius:8px;margin-right:10px" />${escapeHtml(p.name)}</a>${p.price ? ` — ${formatTaka(p.price)}` : ''}</li>`;
     })
     .join('')}</ul>`;
 }
@@ -337,7 +340,11 @@ export function renderPage(shell, model, { whatsappNumber = WHATSAPP_NUMBER } = 
   for (const block of model.jsonLd || []) extra.push(jsonLdTag(block));
   html = html.replace(/<meta name="robots" content="[^"]*" \/>\n?/i, ''); // the page's own robots tag (if any) replaces the default
   html = html.replace('</head>', () => `    ${extra.join('\n    ')}\n  </head>`);
-  const body = model.kind === 'product' ? productBody(model, whatsappNumber) : model.kind === 'home' ? homeBody(model) : model.kind === 'contact' ? contactBody() : model.kind === 'request-quote' ? requestQuoteBody(model) : model.kind === 'not-found' ? notFoundBody() : model.kind === 'utility' ? utilityBody(model) : listingBody(model);
+  const inner = model.kind === 'product' ? productBody(model, whatsappNumber) : model.kind === 'home' ? homeBody(model) : model.kind === 'contact' ? contactBody() : model.kind === 'request-quote' ? requestQuoteBody(model) : model.kind === 'not-found' ? notFoundBody() : model.kind === 'utility' ? utilityBody(model) : listingBody(model);
+  // Landmarks + skip link for the no-JS/crawler render (audit
+  // 2026-12-28): the React app renders its own header/main/footer with
+  // the same skip-link target when it mounts and replaces #root.
+  const body = `<a class="skip-link" href="#main-content">Skip to content</a><header class="ssr-topbar"><a href="/">Noyon Telecom</a><nav aria-label="Main navigation"><a href="/shop">Shop</a> · <a href="/category/display">Displays</a> · <a href="/blog/">Guides</a> · <a href="/contact/">Contact</a></nav><a class="ssr-phone" href="tel:+8801560047377">01560-047377</a></header><main id="main-content">${inner}</main><footer class="container"><p>Noyon Telecom — wholesale &amp; retail (পাইকারি ও খুচরা) mobile phone spare parts, 4/181 (5th Floor), Gulistan Shopping Complex, 2 B.B Avenue, Gulistan, Dhaka 1000 · <a href="tel:+8801560047377">01560-047377</a> · Sat–Thu 09:00–20:00</p><p><a href="/shop">Shop all parts</a> · <a href="/request-quote">Request a quote</a> · <a href="/delivery-policy/">Delivery</a> · <a href="/warranty-policy/">Warranty</a> · <a href="/contact/">Contact</a></p></footer>`;
   // The shell's #root now carries the static homepage SEO content between
   // <!--ssr-root--> markers (frontend/index.html) instead of being empty,
   // because Render's static hosting never applies a "/" rewrite, so the

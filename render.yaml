@@ -146,7 +146,7 @@ services:
     #   7. rewrite /sitemap-pages.xml    -> https://noyon-telecom-api.onrender.com/api/sitemap-pages.xml
     #   8. rewrite /sitemap-products.xml -> https://noyon-telecom-api.onrender.com/api/sitemap-products.xml
     #   9. rewrite /sitemap-models.xml   -> https://noyon-telecom-api.onrender.com/api/sitemap-models.xml
-    #  10. redirect /google-merchant.xml -> https://noyon-telecom-api.onrender.com/api/google-merchant.xml (unchanged)
+    #  10. rewrite /google-merchant.xml -> https://noyon-telecom-api.onrender.com/api/google-merchant.xml (was a redirect; Dec 28 audit)
     #  11. redirect /display -> https://noyontelecom.com/category/display (301 — /display was never a route, it served the empty SPA shell)
     #  12. rewrite /shop    -> https://noyon-telecom-api.onrender.com/seo/shop (server-rendered, backend seo.routes.js)
     #  13. rewrite /contact -> https://noyon-telecom-api.onrender.com/seo/contact (server-rendered, backend seo.routes.js)
@@ -159,6 +159,30 @@ services:
     #      points at dist/app.html (the bare shell, no canonical) instead.
     #  15. rewrite /* -> /app.html (catch-all, last)
     routes:
+      # Dec 28 2026 audit: trailing-slash duplicates of no-slash routes.
+      # These MUST stay above the /shop, /request-quote, /cart, /checkout,
+      # /login and /search rewrites below — Render matches /shop/ against
+      # the /shop rewrite and the backend never sees the slash, so only a
+      # redirect rule here can 301 it. Applied live via the Render API
+      # (this file is documentation, not a synced Blueprint).
+      - type: redirect
+        source: /shop/
+        destination: https://noyontelecom.com/shop
+      - type: redirect
+        source: /request-quote/
+        destination: https://noyontelecom.com/request-quote
+      - type: redirect
+        source: /cart/
+        destination: https://noyontelecom.com/cart
+      - type: redirect
+        source: /login/
+        destination: https://noyontelecom.com/login
+      - type: redirect
+        source: /checkout/
+        destination: https://noyontelecom.com/checkout
+      - type: redirect
+        source: /search/
+        destination: https://noyontelecom.com/search
       # Dec 2026: dead-URL 301s (Search Console 404s). Exact-path redirects
       # must stay ABOVE the /product/* and /category/* rewrites below or
       # the wildcards swallow them. Applied live via the Render API.
@@ -201,7 +225,9 @@ services:
       - type: rewrite
         source: /sitemap-models.xml
         destination: https://noyon-telecom-api.onrender.com/api/sitemap-models.xml
-      - type: redirect
+      # Rewrite (not redirect), same pattern as the sitemaps above, so
+      # the feed is served on noyontelecom.com itself (Dec 28 audit).
+      - type: rewrite
         source: /google-merchant.xml
         destination: https://noyon-telecom-api.onrender.com/api/google-merchant.xml
       - type: redirect
@@ -276,6 +302,15 @@ services:
       - path: /app.html
         name: Cache-Control
         value: 'no-cache, must-revalidate'
+      # The shell files themselves are not pages (Dec 28 audit): keep
+      # /app.html and /index.html out of the index. Exact paths only —
+      # "/" (the real homepage, served from index.html) is unaffected.
+      - path: /app.html
+        name: X-Robots-Tag
+        value: noindex
+      - path: /index.html
+        name: X-Robots-Tag
+        value: noindex
       # Utility/account routes: keep them out of the index. Their raw HTML
       # is the SPA shell (index,follow), so the header is the signal that
       # works before JS runs. Applied live via the Render API Dec 2026.

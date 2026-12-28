@@ -291,7 +291,20 @@ export default function ProductDetail() {
                   offers: {
                     // Several grades = one AggregateOffer from the cheapest to the dearest.
                     ...(priceRange(product)
-                      ? { '@type': 'AggregateOffer', lowPrice: priceRange(product).min, highPrice: priceRange(product).max, offerCount: qualityOptions(product).length }
+                      ? {
+                          '@type': 'AggregateOffer', lowPrice: priceRange(product).min, highPrice: priceRange(product).max, offerCount: qualityOptions(product).length,
+                          // Per-grade Offers, same as the SSR schema.
+                          offers: qualityOptions(product).map((g) => ({
+                            '@type': 'Offer',
+                            name: `${product.name} — ${g.label}`,
+                            price: g.price,
+                            priceCurrency: 'BDT',
+                            url: `${window.location.origin}/product/${product.slug || product.id}`,
+                            availability: 'https://schema.org/InStock',
+                            itemCondition: 'https://schema.org/NewCondition',
+                            priceValidUntil: new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10),
+                          })),
+                        }
                       : { '@type': 'Offer', price: product.price }),
                     priceCurrency: 'BDT',
                     // Stock 0 = "ask us", not sold out: the part is available
@@ -304,7 +317,7 @@ export default function ProductDetail() {
                     // availability kept failing validation even though the
                     // SSR markup had them.
                     availability: 'https://schema.org/InStock',
-                    validFrom: new Date().toISOString().slice(0, 10),
+                    // No rolling validFrom (audit 2026-12-28).
                     priceValidUntil: new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10),
                     itemCondition: 'https://schema.org/NewCondition',
                     eligibleQuantity: {

@@ -140,9 +140,12 @@ test('model hub guides and meta lead with the model own brand and price', () => 
   assert.equal(mixed[0], '/blog/oneplus-display-dam-guide/');
   assert.ok(mixed.includes('/blog/mobile-back-glass-dam-guide/'));
   const head = modelHead('Infinix Hot 50 Pro Plus', ['Display'], [{ category: 'Display', part: 'display', count: 1, minPrice: 3499 }]);
-  assert.match(head.description, /^Listed Infinix Hot 50 Pro Plus parts in Bangladesh — display from ৳3,499/);
+  // Title + meta lead with the exact display phrase and price.
+  assert.match(head.title, /^Infinix Hot 50 Pro Plus Display Price in Bangladesh from ৳3,499/);
+  assert.match(head.description, /^Infinix Hot 50 Pro Plus display price in Bangladesh starts at ৳3,499 at Noyon Telecom — wholesale & retail/);
   const noPrice = modelHead('Infinix Hot 50 Pro Plus', ['Display'], []);
   assert.doesNotMatch(noPrice.description, /starts at ৳/);
+  assert.match(noPrice.title, /Parts Price in Bangladesh/);
 });
 
 test('popularForBrand returns only that brand opportunity displays', () => {

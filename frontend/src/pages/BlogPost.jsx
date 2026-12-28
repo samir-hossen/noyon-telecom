@@ -118,7 +118,10 @@ export default function BlogPost() {
         </div>
       </div>
 
-      <div className="form-panel wide" style={{ maxWidth: 760 }}>
+      {/* <article> so the BlogPosting speakable selector
+          'article p:first-of-type' matches the rendered page too,
+          not just the static pre-render (audit 2026-12-28). */}
+      <article className="form-panel wide" style={{ maxWidth: 760 }}>
         {post.excerpt && !post.content[0]?.text?.startsWith('সংক্ষিপ্ত উত্তর') && (
           <aside aria-label="সংক্ষেপে" style={{ background: 'var(--surface, #faf7f5)', borderLeft: '4px solid #c4001f', padding: '12px 16px', marginBottom: 18, lineHeight: 1.8 }}>
             <strong>সংক্ষেপে:</strong> {post.excerpt}
@@ -159,7 +162,7 @@ export default function BlogPost() {
             </div>
           </div>
         )}
-      </div>
+      </article>
 
       {relatedBrands.length === 1 && popularForBrand(relatedBrands[0]).length > 0 && (
         <div className="form-panel wide" style={{ maxWidth: 760, marginTop: 20 }}>
