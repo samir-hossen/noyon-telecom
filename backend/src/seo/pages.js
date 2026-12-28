@@ -664,7 +664,10 @@ async function categoryPage(slug, page) {
     isDisplay ? getOrSet('seo:display-for:category', 900, () => categoryDisplayInfo()) : null,
     isDisplay ? null : getOrSet(`seo:stats:${category}`, 900, () => priceStats(category)),
   ]);
-  if (list.total === 0 || page > list.totalPages) return notFoundPage();
+  // Accessories sells (owner 2026-12-28) but its old listings are not in
+  // the rescue catalog yet — keep the landing page live (ask on WhatsApp)
+  // instead of 404ing the category every menu/schema links to.
+  if ((list.total === 0 && category !== 'Accessories') || page > list.totalPages) return notFoundPage();
   const head = content.categoryHead(category, page, display, stats);
   const faq = content.categoryFaq(category, brands, display, null, stats);
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }, { name: category, path }];
