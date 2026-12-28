@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { api, productImg } from '../api';
+import { productImg } from '../api';
 import { productUrl } from '../utils/slug';
 import { FALLBACK_IMG } from '../utils/fallbackImage';
 import { formatPrice } from '../utils/currency';
@@ -49,10 +49,6 @@ export default function Cart() {
   const { items, subtotal, updateQty, removeItem } = useCart();
   const navigate = useNavigate();
   const { t } = useLanguage();
-  // 150 matches the backend's DEFAULT_DELIVERY_FEE (see utils/settings.js)
-  // — used only until the real value loads, and as a fallback if the
-  // request fails, so the estimate is never wildly wrong either way.
-  const [deliveryFee, setDeliveryFee] = useState(150);
 
   usePageMeta(t('cart.pageTitle'), t('cart.pageMeta'), undefined, undefined, undefined, true);
 
@@ -68,13 +64,6 @@ export default function Cart() {
     return () => io.disconnect();
   }, [items.length]);
 
-  useEffect(() => {
-    api
-      .get('/settings/public')
-      .then((d) => setDeliveryFee(d.deliveryFee))
-      .catch(() => {});
-  }, []);
-
   if (items.length === 0) {
     return (
       <div className="container">
@@ -88,11 +77,9 @@ export default function Cart() {
     );
   }
 
-  // Flat delivery charge on every order — admin-editable from the Admin
-  // panel's Settings tab, not a hardcoded number (see utils/settings.js
-  // on the backend, which is the source of truth actually charged at
-  // checkout; this is only the pre-checkout estimate shown here).
-  const shipping = deliveryFee;
+  // Delivery is ৳100 inside Dhaka / ৳120 outside (exact fee at checkout
+  // by city); the cart total uses the higher ৳120 as the estimate.
+  const shipping = 120;
   const tax = 0; // Tax disabled — no tax is added anywhere.
   const total = +(subtotal + shipping + tax).toFixed(2);
   // "Price on request" items (price 0) can't be ordered — the server
@@ -142,7 +129,7 @@ export default function Cart() {
           </div>
           <div className="summary-row">
             <span>{t('cart.shipping')}</span>
-            <span>{formatPrice(shipping)}</span>
+            <span>৳100–120</span>
           </div>
           {tax > 0 && (
             <div className="summary-row">

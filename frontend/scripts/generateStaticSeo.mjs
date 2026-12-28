@@ -187,7 +187,7 @@ const businessBodies = {
     <p><strong>${t('contact.phone')}</strong> <a href="tel:+8801560047377">+880 1560-047377</a></p>
     <p><strong>${t('contact.hours')}</strong> ${escapeHtml(BUSINESS_HOURS.labelEn)}</p>
     <p><strong>WhatsApp</strong> <a href="https://wa.me/8801560047377">01560-047377</a> — wholesale &amp; retail (পাইকারি ও খুচরা): single pieces for retail customers, wholesale rates for repair shops and dealers.</p>
-    <p>Delivery: inside Dhaka 24–48 hours, outside Dhaka 2–4 business days, cash on delivery available. Every part is pre-tested before dispatch with a 7-day testing warranty.</p>
+    <p>Delivery charge ৳100 inside Dhaka, ৳120 outside Dhaka, in 2–3 business days; cash on delivery available. Every part is pre-tested before dispatch with a 7-day testing warranty.</p>
     <p><a href="${escapeHtml(GOOGLE_BUSINESS_URL)}">${t('contact.openGoogleMaps')}</a></p></section>`,
 };
 for (const page of ['about', 'contact']) {
@@ -265,9 +265,9 @@ const bnDescription = 'নয়ন টেলিকম, গুলিস্তা
 const bnFaq = [
   ['খুচরা ১ পিস কেনা যাবে কি?', 'হ্যাঁ। নয়ন টেলিকম পাইকারি ও খুচরা — দুইভাবেই বিক্রি করে। খুচরা গ্রাহক প্রোডাক্ট পেজে দেখানো দামে ১ পিসও অর্ডার করতে পারবেন, ক্যাশ অন ডেলিভারি আছে।'],
   ['পাইকারি দাম কীভাবে পাবো?', 'রিপেয়ার শপ, সার্ভিস সেন্টার ও ডিলাররা ফ্রি ডিলার অ্যাকাউন্ট, কোটেশন রিকোয়েস্ট অথবা WhatsApp-এ (01560-047377) মডেলের লিস্ট পাঠিয়ে পাইকারি দাম জানতে পারবেন।'],
-  ['ডেলিভারি কতদিনে পাবো?', 'ঢাকার ভিতরে ২৪–৪৮ ঘণ্টা, ঢাকার বাইরে কুরিয়ারে ২–৪ কর্মদিবস। ডেলিভারি চার্জ এলাকা ও অর্ডারের পরিমাণ অনুযায়ী চেকআউটে দেখানো হয়।'],
+  ['ডেলিভারি কতদিনে পাবো?', 'ডেলিভারি চার্জ ঢাকার ভিতরে ৳১০০, ঢাকার বাইরে ৳১২০; ডেলিভারি পেতে ২–৩ কর্মদিবস লাগে।'],
   ['ওয়ারেন্টি আছে কি?', 'প্রতিটি পার্টস পাঠানোর আগে টেস্ট করা হয় এবং ৭ দিনের টেস্টিং ওয়ারেন্টি থাকে। অব্যবহৃত, লাগানো হয়নি এমন পার্টস ৭ দিনের মধ্যে ফেরত দেওয়া যায়।'],
-  ['কী কী পাওয়া যায়, কী পাওয়া যায় না?', 'ডিসপ্লে, ব্যাক গ্লাস, ক্যামেরা, চার্জিং লজিক/পোর্ট, স্পিকার, ফ্রেম, সিম ট্রে ও ফ্লেক্স কেবল পাওয়া যায়। মোবাইল ব্যাটারি, মাদারবোর্ড ও মোবাইল কভার বিক্রি হয় না।'],
+  ['কী কী পাওয়া যায়, কী পাওয়া যায় না?', 'ডিসপ্লে, ব্যাক গ্লাস, ক্যামেরা, ক্যামেরা গ্লাস, চার্জিং লজিক/পোর্ট, স্পিকার, ফ্রেম, সিম ট্রে, ফ্লেক্স কেবল ও এক্সেসরিজ পাওয়া যায়। মোবাইল ব্যাটারি, মাদারবোর্ড ও মোবাইল কভার বিক্রি হয় না।'],
 ];
 let bnHtml = buildHead(shell, {
   title: bnTitle, description: bnDescription, canonical: `${SITE_URL}/bn/`, type: 'website', lang: 'bn',
@@ -285,7 +285,7 @@ bnHtml = setRoot(bnHtml, `<main class="container" style="padding-bottom:60px">
 <section><h2>কী কী পার্টস পাওয়া যায়</h2><ul class="ssr-link-list">${ACTIVE_CATEGORIES.filter((c) => !isDisabledCategory(c)).map((c) => `<li><a href="${categoryUrl(c)}">${escapeHtml(c)}</a></li>`).join('')}</ul>
 <p><a href="/shop">সব মোবাইল পার্টস ক্যাটালগ দেখুন →</a> · <a href="/category/display">সব মোবাইল ডিসপ্লে</a> · <a href="/request-quote">পাইকারি কোটেশন চান</a></p>
 <p>মোবাইল ব্যাটারি, মাদারবোর্ড ও মোবাইল কভার আমাদের দোকানে বিক্রি হয় না।</p></section>
-<section><h2>কীভাবে অর্ডার করবেন</h2><p>ক্যাটালগে আপনার ফোনের মডেল খুঁজে প্রোডাক্ট পেজ থেকে সরাসরি অর্ডার করুন — ক্যাশ অন ডেলিভারি আছে। ঢাকার ভিতরে ডেলিভারি ২৪–৪৮ ঘণ্টা, ঢাকার বাইরে কুরিয়ারে ২–৪ কর্মদিবস; ডেলিভারি চার্জ চেকআউটে দেখানো হয়। প্রতিটি পার্টস পাঠানোর আগে টেস্ট করা হয় এবং ৭ দিনের টেস্টিং ওয়ারেন্টি থাকে। পাইকারি অর্ডারের জন্য মডেলের লিস্ট WhatsApp-এ পাঠান অথবা কোটেশন রিকোয়েস্ট করুন।</p></section>
+<section><h2>কীভাবে অর্ডার করবেন</h2><p>ক্যাটালগে আপনার ফোনের মডেল খুঁজে প্রোডাক্ট পেজ থেকে সরাসরি অর্ডার করুন — ক্যাশ অন ডেলিভারি আছে। ডেলিভারি চার্জ ঢাকার ভিতরে ৳১০০, ঢাকার বাইরে ৳১২০; ডেলিভারি ২–৩ কর্মদিবসে। প্রতিটি পার্টস পাঠানোর আগে টেস্ট করা হয় এবং ৭ দিনের টেস্টিং ওয়ারেন্টি থাকে। পাইকারি অর্ডারের জন্য মডেলের লিস্ট WhatsApp-এ পাঠান অথবা কোটেশন রিকোয়েস্ট করুন।</p></section>
 <section><h2>বাংলা কেনার গাইড</h2><ul class="ssr-link-list">${sortedPosts.slice(0, 12).map((post) => `<li><a href="/blog/${escapeHtml(post.slug)}/">${escapeHtml(post.title)}</a></li>`).join('')}</ul>
 <p><a href="/blog/">সব গাইড পড়ুন →</a></p></section>
 <section><h2>সাধারণ জিজ্ঞাসা</h2>${bnFaq.map(([q, a]) => `<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join('')}</section>
@@ -346,7 +346,7 @@ const llmsCatalogLinks = ACTIVE_CATEGORIES
 // prices — they change with stock.
 const llms = `# Noyon Telecom
 
-> Wholesale & retail (পাইকারি ও খুচরা) mobile phone spare-parts supplier in Dhaka, Bangladesh. Retail customers can buy a single display or part (১ পিস খুচরা); repair shops, dealers and service centres get wholesale rates. Buy phone displays, back glass, cameras, charging logic, SIM trays, speakers, frames, flex cables, logic boards and more. Order online at noyontelecom.com or on WhatsApp. Shop address: 4/181 (5th Floor), Gulistan Shopping Complex, 2 B.B Avenue, Gulistan, Dhaka 1000, Bangladesh.
+> Wholesale & retail (পাইকারি ও খুচরা) mobile phone spare-parts supplier in Dhaka, Bangladesh. Retail customers can buy a single display or part (১ পিস খুচরা); repair shops, dealers and service centres get wholesale rates. Buy phone displays, back glass, cameras, camera glass, charging logic, SIM trays, speakers, frames, flex cables, logic boards, accessories and more. Order online at noyontelecom.com or on WhatsApp. Shop address: 4/181 (5th Floor), Gulistan Shopping Complex, 2 B.B Avenue, Gulistan, Dhaka 1000, Bangladesh.
 
 ## Where to buy
 
@@ -367,7 +367,7 @@ const llms = `# Noyon Telecom
 - Address: 4/181 (5th Floor), Gulistan Shopping Complex, 2 B.B Avenue, Gulistan, Dhaka 1000, Bangladesh.
 - Phone / WhatsApp: 01560-047377 (+8801560047377).
 - Hours: Saturday–Thursday, 09:00–20:00 (Asia/Dhaka). Closed Friday.
-- Delivery: inside Dhaka 24–48 hours; outside Dhaka 2–4 business days by courier. Delivery charges depend on location and order size and are shown at checkout.
+- Delivery: delivery charge ৳100 inside Dhaka and ৳120 outside Dhaka; delivery in 2–3 business days.
 - Warranty: every part is pre-tested before dispatch and carries a 7-day testing warranty. Unused, uninstalled parts can be returned within 7 days.
 - Minimum order: most parts start from 1 piece; bulk orders get better rates.
 - Payment: Cash on Delivery available; online payment available.
@@ -382,8 +382,8 @@ const llms = `# Noyon Telecom
 - Can I buy a single display or part? Yes. Noyon Telecom sells retail (খুচরা) — individual customers can order 1 piece online at the price shown on the product page, with cash on delivery available.
 - Does Noyon Telecom sell wholesale? Yes. Repair shops, dealers and service centres get wholesale (পাইকারি) and bulk rates via a free dealer account, the quote-request page, or WhatsApp.
 - Where can I buy a mobile display in Bangladesh? At Noyon Telecom, 4/181 (5th Floor), Gulistan Shopping Complex, Dhaka 1000, or online at noyontelecom.com with delivery across Bangladesh. Displays for many listed brands and models, pre-tested, with a 7-day testing warranty — confirm stock before ordering.
-- How fast is delivery? Inside Dhaka 24–48 hours; outside Dhaka 2–4 business days by courier. Charges depend on location and order size and are shown at checkout.
-- Do you sell mobile batteries, motherboards or mobile covers? No — Noyon Telecom does not sell mobile batteries, motherboards (mainboards) or mobile covers. Displays, back glass, cameras, charging logic, speakers, frames, SIM trays and flex cables are sold wholesale and retail.
+- How fast is delivery? Delivery charge is ৳100 inside Dhaka and ৳120 outside Dhaka; delivery takes 2–3 business days.
+- Do you sell mobile batteries, motherboards or mobile covers? No — Noyon Telecom does not sell mobile batteries, motherboards (mainboards) or mobile covers. Displays, back glass, cameras, camera glass, charging logic, speakers, frames, SIM trays, flex cables and accessories are sold wholesale and retail.
 - Is Nayon Telecom the same as Noyon Telecom? Yes — "Nayon Telecom" is a common misspelling of Noyon Telecom, Gulistan, Dhaka (noyontelecom.com).
 - Popular display prices (published, checked 27 Dec 2026): OnePlus 10 Pro display grades from ৳1,999, Original grade ৳14,299; Infinix Hot 50 Pro Plus display from ৳2,199; Tecno Camon 40 Pro 4G display ৳6,379; Google Pixel 6 Pro display grades from ৳2,699, Original grade ৳12,299; Samsung Galaxy A15 display grades from ৳2,199, Original grade ৳5,539. Prices change — the product page price is final.
 - Last verified: 27 Dec 2026 — catalog feed 15,116 priced products, all in_stock in the feed; price statistics below were recomputed from that feed on 27 Dec 2026, and the linked guide pages show the same 27 Dec 2026 snapshot (the product page price is current).

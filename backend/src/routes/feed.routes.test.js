@@ -78,7 +78,7 @@ test('buildMerchantFeedXml', async (t) => {
   });
 
   await t.test('old wholesale-only descriptions are normalized to wholesale & retail (পাইকারি ও খুচরা)', () => {
-    const old = "The Samsung Galaxy M12 Display is a complete replacement display (screen).\n\nWe supply it at wholesale rates to repair shops, service centers and dealers across Bangladesh — orders from 1 piece, with better rates for bulk quantities. Pre-tested before dispatch and covered by a 7-day testing warranty. Delivery within 24–48 hours in Dhaka and by courier across Bangladesh. Ask on WhatsApp for today's price and stock.\n\nSamsung Galaxy M12 এর ডিসপ্লে পাইকারি দামে — টেস্ট করা, ৭ দিনের ওয়ারেন্টি; দাম জানতে WhatsApp করুন।";
+    const old = "The Samsung Galaxy M12 Display is a complete replacement display (screen).\n\nWe supply it at wholesale rates to repair shops, service centers and dealers across Bangladesh — orders from 1 piece, with better rates for bulk quantities. Pre-tested before dispatch and covered by a 7-day testing warranty. Delivery in 2–3 business days across Bangladesh (৳100 inside Dhaka, ৳120 outside). Ask on WhatsApp for today's price and stock.\n\nSamsung Galaxy M12 এর ডিসপ্লে পাইকারি দামে — টেস্ট করা, ৭ দিনের ওয়ারেন্টি; দাম জানতে WhatsApp করুন।";
     const xml = buildMerchantFeedXml({ products: [product({ desc: old })], siteUrl: 'https://example.com' });
     assert.match(xml, /wholesale &amp; retail \(পাইকারি ও খুচরা\)/);
     assert.match(xml, /ডিসপ্লে পাইকারি ও খুচরা দামে/);

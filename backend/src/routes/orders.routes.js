@@ -10,7 +10,7 @@ import { sendWhatsApp, buildOrderWhatsAppMessage } from '../utils/whatsapp.js';
 import { sendMetaPurchaseEvent } from '../utils/metaCapi.js';
 import { computeOrderTotals, isCouponExpired, isWithinUsageLimit } from '../utils/pricing.js';
 import { canViewOrder } from '../utils/orderAccess.js';
-import { getDeliveryFee } from '../utils/settings.js';
+import { deliveryFeeForCity } from '../utils/delivery.js';
 
 const router = Router();
 
@@ -44,10 +44,8 @@ router.post('/checkout', optionalAuth, requireCsrf, async (req, res, next) => {
     if (lines.length === 0) return res.status(400).json({ error: 'Your cart is empty.' });
 
     const lowStockAlerts = [];
-    // Admin-editable (see utils/settings.js / Admin panel Settings tab),
-    // not a hardcoded constant — read once here rather than inside the
-    // transaction below since it's a cached, non-order-specific value.
-    const deliveryFee = await getDeliveryFee();
+    // Site/Merchant policy: ৳100 inside Dhaka, ৳120 outside (2026-12-28).
+    const deliveryFee = deliveryFeeForCity(shipping.city);
 
     // Serializable isolation (Prisma/Postgres's default is Read
     // Committed): two near-simultaneous checkout requests from the same
@@ -138,7 +136,7 @@ router.post('/checkout', optionalAuth, requireCsrf, async (req, res, next) => {
       }
 
       // freeShippingThreshold: Infinity — no order currently qualifies for
-      // free shipping, every order is charged the flat deliveryFee. If
+      // free shipping, every order is charged the city deliveryFee. If
       // that policy changes later, set this back to a real BDT threshold.
       const { shippingFee, tax, total } = computeOrderTotals(subtotal, discount, {
         freeShippingThreshold: Infinity,

@@ -14,7 +14,7 @@ import {
 // names, categories, grades and prices — no price invented here.
 const M12 = {
   name: 'Samsung Galaxy M12 Display', categories: ['Display'], qualityOptions: [],
-  desc: 'The Samsung Galaxy M12 Display is a complete replacement display (screen).\n\nSimilar-looking models often use different panels, so check the model number in Settings → About phone before a bulk order.\n\nWe supply it at wholesale rates to repair shops, service centers and dealers across Bangladesh — orders from 1 piece, with better rates for bulk quantities. Pre-tested before dispatch and covered by a 7-day testing warranty. Delivery within 24–48 hours in Dhaka and by courier across Bangladesh. Ask on WhatsApp for today\'s price and stock.',
+  desc: 'The Samsung Galaxy M12 Display is a complete replacement display (screen).\n\nSimilar-looking models often use different panels, so check the model number in Settings → About phone before a bulk order.\n\nWe supply it at wholesale rates to repair shops, service centers and dealers across Bangladesh — orders from 1 piece, with better rates for bulk quantities. Pre-tested before dispatch and covered by a 7-day testing warranty. Delivery in 2–3 business days across Bangladesh (৳100 inside Dhaka, ৳120 outside). Ask on WhatsApp for today\'s price and stock.',
 };
 const PIXEL_7_PRO = {
   name: 'Google Pixel 7 Pro Display', categories: ['Display'],
@@ -60,11 +60,11 @@ test('title adds (LCD) only where an LCD variant is proven', () => {
 test('meta states the price and the exact query phrases, (LCD) only for LCD panels', () => {
   assert.equal(
     buildProductMetaDescription('Samsung Galaxy M12 Display', 999, { panel: 'unknown', isDisplay: true }),
-    'Samsung Galaxy M12 display price in Bangladesh ৳999 — wholesale & retail, single piece available. Pre-tested, 7-day testing warranty, delivery in 24–48h in Dhaka.',
+    'Samsung Galaxy M12 display price in Bangladesh ৳999 — wholesale & retail, single piece available. Pre-tested, 7-day testing warranty, delivery in 2–3 business days (৳100 in Dhaka, ৳120 outside).',
   );
   assert.equal(
     buildProductMetaDescription('Google Pixel 7 Pro Display', 2399, { from: true, panel: 'lcd', originalPrice: 17099, isDisplay: true }),
-    'Google Pixel 7 Pro display (LCD) price in Bangladesh grades from ৳2,399, Original grade ৳17,099 — wholesale & retail, single piece available. Pre-tested, 7-day testing warranty, delivery in 24–48h in Dhaka.',
+    'Google Pixel 7 Pro display (LCD) price in Bangladesh grades from ৳2,399, Original grade ৳17,099 — wholesale & retail, single piece available. Pre-tested, 7-day testing warranty, delivery in 2–3 business days (৳100 in Dhaka, ৳120 outside).',
   );
   const iphoneMeta = buildProductMetaDescription('iPhone 17 Pro Max Display', 16299, { from: true, panel: 'oled', originalPrice: 39299, isDisplay: true });
   assert.doesNotMatch(iphoneMeta, /LCD/);

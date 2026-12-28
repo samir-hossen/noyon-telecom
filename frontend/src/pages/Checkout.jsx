@@ -26,9 +26,6 @@ export default function Checkout() {
   const [applyingCoupon, setApplyingCoupon] = useState(false);
 
   const discount = coupon?.discount || 0;
-  // 150 matches the backend's DEFAULT_DELIVERY_FEE (see utils/settings.js)
-  // — used only until the real value loads below.
-  const [deliveryFee, setDeliveryFee] = useState(150);
   // Whether the "Online Payment" option shows at all — admin-controlled
   // (Admin > Settings), defaults to hidden (false) until that loads, so a
   // slow/failed fetch never briefly shows a payment method that isn't
@@ -38,12 +35,12 @@ export default function Checkout() {
     api
       .get('/settings/public')
       .then((d) => {
-        setDeliveryFee(d.deliveryFee);
         setOnlinePaymentEnabled(!!d.onlinePaymentEnabled);
       })
       .catch(() => {});
   }, []);
-  const shipping = deliveryFee;
+  // Site/Merchant policy: ৳100 inside Dhaka, ৳120 outside, 2–3 business days.
+  const shipping = /(^|\b)(dhaka|ঢাকা)(\b|$)/i.test(form.city.trim()) ? 100 : 120;
   const tax = 0; // Tax disabled — no tax is added anywhere.
   const total = +(subtotal - discount + shipping + tax).toFixed(2);
 

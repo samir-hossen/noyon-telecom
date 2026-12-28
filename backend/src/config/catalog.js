@@ -24,7 +24,7 @@ export const ALL_BRANDS = [
 // customer-facing page, list, feed and sitemap, can't be created or edited
 // into them, and /category/<slug> redirects to /shop. Remove a name here
 // (and in the frontend mirror) to switch a category back on.
-export const DISABLED_CATEGORIES = ['Battery', 'Upper Glass', 'Accessories', 'Buttons', 'CPU', 'Face ID', 'Fingerprint', 'Housing', 'IC', 'LCD', 'Microphone', 'Motherboard', 'OLED', 'Repair Tools', 'Touch'];
+export const DISABLED_CATEGORIES = ['Battery', 'Upper Glass', 'Buttons', 'CPU', 'Face ID', 'Fingerprint', 'Housing', 'IC', 'LCD', 'Microphone', 'Motherboard', 'OLED', 'Repair Tools', 'Touch'];
 
 const disabledLower = new Set(DISABLED_CATEGORIES.map((c) => c.toLowerCase()));
 
@@ -95,7 +95,7 @@ export const DISABLED_CATEGORIES_LOWER = [...disabledLower];
 // Part types the shop doesn't sell inside a category it does sell (owner,
 // 12 Oct 2026: "we don't sell glass" — camera glass, under Camera). The
 // import doesn't add them and switches existing ones off.
-export const DISABLED_PART_LABELS = ['Camera Glass'];
+export const DISABLED_PART_LABELS = []; // Owner 2026-12-28: everything listed on the site sells, incl. camera glass.
 
 export function isDisabledPartName(name) {
   const n = String(name || '').trim().toLowerCase();

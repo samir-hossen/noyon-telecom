@@ -247,7 +247,7 @@ ${breadcrumbHtml([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contac
 <div><span>Address</span><strong>4/181 (5th Floor), Gulistan Shopping Complex, 2 B.B Avenue, Gulistan, Dhaka 1000, Bangladesh</strong></div>
 <div><span>Phone / Hotline</span><strong><a href="tel:+8801560047377">01560-047377</a></strong></div>
 <div><span>WhatsApp</span><strong><a href="https://wa.me/8801560047377">Chat on WhatsApp — 01560-047377</a></strong></div>
-<div><span>Delivery</span><strong>Inside Dhaka 24–48 hours; outside Dhaka 2–4 business days by courier. Cash on delivery available.</strong></div>
+<div><span>Delivery</span><strong>Delivery ৳100 inside Dhaka, ৳120 outside Dhaka, in 2–3 business days. Cash on delivery available.</strong></div>
 <div><span>Warranty</span><strong>Every part pre-tested before dispatch, 7-day testing warranty.</strong></div>
 <div><span>Hours</span><strong>Saturday – Thursday, 09:00 – 20:00 (Friday closed)</strong></div>
 <div><span>Website</span><strong><a href="https://noyontelecom.com/">noyontelecom.com</a></strong></div>
@@ -260,7 +260,7 @@ function requestQuoteBody(model) {
   return `<div class="container">
 ${breadcrumbHtml(model.breadcrumb)}
 <div class="page-header"><h1 class="page-title">${escapeHtml(model.h1)}</h1><p>${escapeHtml(model.intro)}</p></div>
-<section><h2>Wholesale & bulk quotation</h2><p>Repair shops, dealers and service centres: send your parts list with models and quantities using the form below, or message it on <a href="https://wa.me/8801560047377">WhatsApp (01560-047377)</a> for today's wholesale price. Retail customers can order a single piece directly from any product page at the price shown — cash on delivery available, delivery inside Dhaka in 24–48 hours and across Bangladesh in 2–4 business days, every part pre-tested with a 7-day testing warranty.</p>
+<section><h2>Wholesale & bulk quotation</h2><p>Repair shops, dealers and service centres: send your parts list with models and quantities using the form below, or message it on <a href="https://wa.me/8801560047377">WhatsApp (01560-047377)</a> for today's wholesale price. Retail customers can order a single piece directly from any product page at the price shown — cash on delivery available, delivery across Bangladesh in 2–3 business days (৳100 inside Dhaka, ৳120 outside), every part pre-tested with a 7-day testing warranty.</p>
 <p><a class="btn" href="https://wa.me/8801560047377">💬 WhatsApp us your list</a> <a class="btn btn-outline" href="/shop">Browse parts</a> <a class="btn btn-outline" href="/contact/">Contact & address</a></p></section>
 ${faqHtml(model.faq)}
 </div>`;

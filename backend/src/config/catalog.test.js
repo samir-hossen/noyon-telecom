@@ -5,7 +5,7 @@ import { buildProductWhere } from '../utils/productQuery.js';
 
 test('battery section is OFF', async (t) => {
   await t.test('Battery and Upper Glass are switched off and not active', () => {
-    assert.deepEqual(DISABLED_CATEGORIES, ['Battery', 'Upper Glass', 'Accessories', 'Buttons', 'CPU', 'Face ID', 'Fingerprint', 'Housing', 'IC', 'LCD', 'Microphone', 'Motherboard', 'OLED', 'Repair Tools', 'Touch']);
+    assert.deepEqual(DISABLED_CATEGORIES, ['Battery', 'Upper Glass', 'Buttons', 'CPU', 'Face ID', 'Fingerprint', 'Housing', 'IC', 'LCD', 'Microphone', 'Motherboard', 'OLED', 'Repair Tools', 'Touch']);
     assert.equal(ACTIVE_CATEGORIES.includes('Battery'), false);
     assert.equal(ACTIVE_CATEGORIES.includes('Upper Glass'), false);
     assert.equal(ACTIVE_CATEGORIES.includes('Back Glass'), true);
@@ -42,7 +42,7 @@ test('battery section is OFF', async (t) => {
 });
 
 test('glass the shop does not sell: camera glass parts', () => {
-  assert.equal(isDisabledPartName('Vivo Y21 Camera Glass'), true);
+  assert.equal(isDisabledPartName('Vivo Y21 Camera Glass'), false); // owner 2026-12-28: everything listed sells
   assert.equal(isDisabledPartName('Vivo Y21 Back Camera'), false);
   assert.equal(isDisabledPartName('Vivo Y21 Back Glass'), false);
 });

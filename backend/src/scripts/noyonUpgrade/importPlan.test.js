@@ -188,7 +188,7 @@ test('corrections apply only while the product is still as imported', () => {
   assert.deepEqual(planCorrections(corrections, [{ ...db[0], published: false }]), []);
 });
 
-test('products the shop does not sell are switched off (Upper Glass, Camera Glass, Battery)', () => {
+test('products the shop does not sell are switched off (Upper Glass, Battery); camera glass sells (owner 2026-12-28)', () => {
   const db = [
     { id: 'u', name: 'Vivo Y21 Display Upper Glass', categories: ['Upper Glass'], published: true },
     { id: 'c', name: 'Vivo Y21 Camera Glass', categories: ['Camera'], published: true },
@@ -196,7 +196,7 @@ test('products the shop does not sell are switched off (Upper Glass, Camera Glas
     { id: 'k', name: 'Vivo Y21 Back Camera', categories: ['Camera'], published: true },
     { id: 'x', name: 'Old Camera Glass', categories: ['Camera'], published: false },
   ];
-  assert.deepEqual(planSwitchedOff(db).map((p) => p.id), ['u', 'c']);
+  assert.deepEqual(planSwitchedOff(db).map((p) => p.id), ['u']);
 });
 
 test('cheapPartPrice: market − 20%, ending in 9 (same as pricing_rule.py)', () => {
@@ -221,7 +221,7 @@ test('planHiddenPrices: cheap parts, owner prices and close market prices go liv
     { ...base, name: 'Already Shown', priceStatus: 'published', price: 500 },
   ];
   const plan = planHiddenPrices(rows);
-  assert.deepEqual(plan.cheap.map((x) => [x.p.name, x.price]), [['Vivo Y72 Ear Speaker', 159]]);
+  assert.deepEqual(plan.cheap.map((x) => [x.p.name, x.price]), [['Vivo Y72 Ear Speaker', 159], ['Oppo A57s Camera Glass', 159]]);
   assert.match(plan.cheap[0].note, /→ cheap part −20%: 159/);
   assert.deepEqual(plan.ownerKept.map((x) => x.p.name), ['A15 Display']);
   assert.deepEqual(plan.suggested.map((x) => x.p.name), ['Huawei Y7 (2019) Display', 'Samsung Galaxy J7 Duo (J720) Display']);

@@ -62,7 +62,7 @@ it('builds readable canonical policy pages and guide links without a catalog ser
     const llms = readFileSync(join(directory, 'dist/llms.txt'), 'utf8');
     expect(llms).toContain('/category/display');
     expect(llms).not.toContain('original-vs-copy-battery-chenar-upay');
-    for (const slug of ['accessories', 'buttons', 'cpu', 'face-id', 'fingerprint', 'housing', 'ic', 'lcd', 'microphone', 'motherboard', 'oled', 'repair-tools', 'touch']) {
+    for (const slug of ['buttons', 'cpu', 'face-id', 'fingerprint', 'housing', 'ic', 'lcd', 'microphone', 'motherboard', 'oled', 'repair-tools', 'touch']) {
       expect(llms).not.toContain(`/category/${slug}`);
     }
     const batteryGuide = readFileSync(join(directory, 'dist/blog/original-vs-copy-battery-chenar-upay/index.html'), 'utf8');
