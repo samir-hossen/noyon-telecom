@@ -163,25 +163,29 @@ services:
       # These MUST stay above the /shop, /request-quote, /cart, /checkout,
       # /login and /search rewrites below — Render matches /shop/ against
       # the /shop rewrite and the backend never sees the slash, so only a
-      # redirect rule here can 301 it. Applied live via the Render API
-      # (this file is documentation, not a synced Blueprint).
+      # redirect rule here can 301 it. Source is /shop/* not /shop/:
+      # Render matches a /shop/ source against /shop too, which 301s
+      # the canonical URL onto itself (verified live Dec 28); the
+      # wildcard form matches only the slash form. Applied live via
+      # the Render API (this file is documentation, not a synced
+      # Blueprint).
       - type: redirect
-        source: /shop/
+        source: /shop/*
         destination: https://noyontelecom.com/shop
       - type: redirect
-        source: /request-quote/
+        source: /request-quote/*
         destination: https://noyontelecom.com/request-quote
       - type: redirect
-        source: /cart/
+        source: /cart/*
         destination: https://noyontelecom.com/cart
       - type: redirect
-        source: /login/
+        source: /login/*
         destination: https://noyontelecom.com/login
       - type: redirect
-        source: /checkout/
+        source: /checkout/*
         destination: https://noyontelecom.com/checkout
       - type: redirect
-        source: /search/
+        source: /search/*
         destination: https://noyontelecom.com/search
       # Dec 2026: dead-URL 301s (Search Console 404s). Exact-path redirects
       # must stay ABOVE the /product/* and /category/* rewrites below or
