@@ -137,7 +137,7 @@ export function notFoundPage() {
 // app mounts on top and replaces the body.
 const UTILITY_PAGES = {
   '/cart': { title: 'Your Cart | Noyon Telecom', h1: 'Your Cart', description: 'Your Noyon Telecom cart — wholesale & retail mobile phone spare parts, cash on delivery across Bangladesh.', intro: 'Review the parts in your cart and check out. Retail single pieces and wholesale orders both welcome — cash on delivery available.' },
-  '/checkout': { title: 'Checkout | Noyon Telecom', h1: 'Checkout', description: 'Checkout at Noyon Telecom — wholesale & retail mobile phone spare parts with delivery across Bangladesh.', intro: 'Complete your order. Inside Dhaka delivery 24–48 hours, outside Dhaka 2–4 business days by courier.' },
+  '/checkout': { title: 'Checkout | Noyon Telecom', h1: 'Checkout', description: 'Checkout at Noyon Telecom — wholesale & retail mobile phone spare parts with delivery across Bangladesh.', intro: 'Complete your order. Delivery charge ৳100 inside Dhaka, ৳120 outside Dhaka; delivery in 2–3 business days.' },
   '/login': { title: 'Login | Noyon Telecom', h1: 'Login', description: 'Log in to your Noyon Telecom account for orders and wholesale dealer pricing.', intro: 'Log in to track orders and see wholesale dealer pricing. New dealer? Create a free account.' },
   '/search': { title: 'Search Parts | Noyon Telecom', h1: 'Search mobile phone spare parts', description: 'Search wholesale & retail mobile phone spare parts at Noyon Telecom — displays, back glass, cameras, charging logic and more.', intro: 'Search by phone model or part name in the shop catalog — single pieces at retail, wholesale rates for repair shops and dealers.' },
 };
@@ -932,7 +932,7 @@ async function shopPageModel(page) {
       { q: 'Can I buy a single piece (retail)?', a: 'Yes. Noyon Telecom sells wholesale and retail (পাইকারি ও খুচরা) — retail customers can order 1 piece at the price shown on the product page, with cash on delivery across Bangladesh.' },
       { q: 'How do repair shops get wholesale prices?', a: 'Repair shops, dealers and service centres get wholesale and bulk rates via a free dealer account, the quote-request page, or WhatsApp at 01560-047377.' },
       { q: 'Is there a warranty on parts?', a: 'Every part is pre-tested before dispatch and carries a 7-day testing warranty. Unused, uninstalled parts can be returned within 7 days.' },
-      { q: 'How fast is delivery?', a: 'Inside Dhaka 24–48 hours; outside Dhaka 2–4 business days by courier. Delivery charges are shown at checkout.' },
+      { q: 'How fast is delivery?', a: 'Delivery charge is ৳100 inside Dhaka and ৳120 outside Dhaka; delivery takes 2–3 business days.' },
     ] } : {}),
     ...list,
     page,
@@ -941,7 +941,7 @@ async function shopPageModel(page) {
       { q: 'Can I buy a single piece (retail)?', a: 'Yes. Noyon Telecom sells wholesale and retail (পাইকারি ও খুচরা) — retail customers can order 1 piece at the price shown on the product page, with cash on delivery across Bangladesh.' },
       { q: 'How do repair shops get wholesale prices?', a: 'Repair shops, dealers and service centres get wholesale and bulk rates via a free dealer account, the quote-request page, or WhatsApp at 01560-047377.' },
       { q: 'Is there a warranty on parts?', a: 'Every part is pre-tested before dispatch and carries a 7-day testing warranty. Unused, uninstalled parts can be returned within 7 days.' },
-      { q: 'How fast is delivery?', a: 'Inside Dhaka 24–48 hours; outside Dhaka 2–4 business days by courier. Delivery charges are shown at checkout.' },
+      { q: 'How fast is delivery?', a: 'Delivery charge is ৳100 inside Dhaka and ৳120 outside Dhaka; delivery takes 2–3 business days.' },
     ])] : [])],
   };
 }
@@ -996,7 +996,7 @@ export function requestQuotePage({ noindex = false } = {}) {
   const faq = [
     { q: 'Who can request a quote?', a: 'Repair shops, dealers and service centres can request wholesale and bulk pricing. Retail customers can buy a single piece directly at the price shown on the product page — no quote needed.' },
     { q: 'How fast will I get the quotation?', a: 'Send your parts list with models and quantities and we reply with today\'s wholesale price. For the fastest reply, message the same list on WhatsApp at 01560-047377.' },
-    { q: 'Do you deliver outside Dhaka?', a: 'Yes. Inside Dhaka delivery is 24–48 hours; outside Dhaka 2–4 business days by courier. Cash on delivery is available.' },
+    { q: 'Do you deliver outside Dhaka?', a: 'Yes. Delivery charge is ৳100 inside Dhaka and ৳120 outside Dhaka; delivery takes 2–3 business days. Cash on delivery is available.' },
   ];
   return {
     status: 200,

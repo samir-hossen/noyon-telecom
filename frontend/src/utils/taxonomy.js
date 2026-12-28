@@ -32,7 +32,7 @@ export const MENU_BRANDS = [
 // linking to empty /category/<slug> pages that 404). They're left out of
 // every menu, list and filter, and /category/<slug> redirects to /shop.
 // Remove a name here (and in the backend) to switch it back on.
-export const DISABLED_CATEGORIES = ['Battery', 'Upper Glass', 'Accessories', 'Buttons', 'CPU', 'Face ID', 'Fingerprint', 'Housing', 'IC', 'LCD', 'Microphone', 'Motherboard', 'OLED', 'Repair Tools', 'Touch'];
+export const DISABLED_CATEGORIES = ['Battery', 'Upper Glass', 'Buttons', 'CPU', 'Face ID', 'Fingerprint', 'Housing', 'IC', 'LCD', 'Microphone', 'Motherboard', 'OLED', 'Repair Tools', 'Touch'];
 
 export function isDisabledCategory(name) {
   return DISABLED_CATEGORIES.some((c) => c.toLowerCase() === String(name || '').trim().toLowerCase());

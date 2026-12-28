@@ -127,7 +127,7 @@ export function buildProductMetaDescription(name, publicPrice, { from = false, p
   if (publicPrice > 0) {
     const original = originalPrice > 0 ? `, Original grade ${formatTaka(originalPrice)}` : '';
     const gradeWord = originalPrice > 0 && from ? 'grades ' : '';
-    return `${displayName} price in Bangladesh ${gradeWord}${from ? 'from ' : ''}${formatTaka(publicPrice)}${original} — wholesale & retail, single piece available. Pre-tested, 7-day testing warranty, delivery in 24–48h in Dhaka.`;
+    return `${displayName} price in Bangladesh ${gradeWord}${from ? 'from ' : ''}${formatTaka(publicPrice)}${original} — wholesale & retail, single piece available. Pre-tested, 7-day testing warranty, delivery in 2–3 business days (৳100 in Dhaka, ৳120 outside).`;
   }
   return `Buy the ${displayName} in Bangladesh — wholesale & retail, single piece available. Ask for today's price on WhatsApp. Pre-tested, 7-day testing warranty.`;
 }
@@ -335,7 +335,7 @@ export function buildProductDescription({ name, partKey, modelLabel, models = []
   const paragraphs = [
     part.intro(name),
     part.detail(grades).join(' '),
-    `We supply it wholesale & retail to retail customers, repair shops, service centers and dealers across Bangladesh — orders from ${moq} ${pieces}, with better rates for bulk quantities. Pre-tested before dispatch and covered by a 7-day testing warranty. Delivery within 24–48 hours in Dhaka and by courier across Bangladesh. Ask on WhatsApp for today's price and stock.`,
+    `We supply it wholesale & retail to retail customers, repair shops, service centers and dealers across Bangladesh — orders from ${moq} ${pieces}, with better rates for bulk quantities. Pre-tested before dispatch and covered by a 7-day testing warranty. Delivery in 2–3 business days across Bangladesh (৳100 inside Dhaka, ৳120 outside). Ask on WhatsApp for today's price and stock.`,
   ];
   if (models.length > 1) paragraphs.push(`Fits: ${models.join(', ')}.`);
   paragraphs.push(`${modelLabel} এর ${part.bn} পাইকারি ও খুচরা দামে — টেস্ট করা, ৭ দিনের ওয়ারেন্টি; দাম জানতে WhatsApp করুন।`);

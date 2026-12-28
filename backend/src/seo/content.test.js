@@ -77,7 +77,7 @@ test('brand intro gains a display paragraph from the brand data (Oppo, live)', (
     sampleModels: ['Oppo Reno 4', 'Oppo A16', 'Oppo A3s'],
   });
   assert.match(intro, /^The Oppo display price in Bangladesh starts at ৳949 at Noyon Telecom \(wholesale & retail, Gulistan, Dhaka\) — LCD and original displays including the Oppo Reno 4 display, Oppo A16 display and Oppo A3s display\./);
-  assert.match(intro, /Every Oppo display is pre-tested with a 7-day testing warranty, with delivery in 24–48 hours in Dhaka and by courier across Bangladesh\./);
+  assert.match(intro, /Every Oppo display is pre-tested with a 7-day testing warranty, with delivery in 2–3 business days across Bangladesh \(৳100 inside Dhaka, ৳120 outside\)\./);
   // The old intro text is still there, after the new paragraph.
   assert.match(intro, /Noyon Telecom supplies Oppo spare parts wholesale & retail/);
 });

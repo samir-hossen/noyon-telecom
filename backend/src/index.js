@@ -112,6 +112,13 @@ import('./importCatalogRescue.js')
   })
   .catch((err) => console.error('Boot: importCatalogRescue failed (non-fatal):', err.message));
 
+// Owner 2026-12-28: everything listed sells — republish accessories and
+// camera-glass rows that were switched off. Idempotent.
+import('./publishEverythingListed.js')
+  .then(({ publishEverythingListed }) => publishEverythingListed())
+  .then((count) => { if (count > 0) console.log(`Boot: republished ${count} accessories/camera-glass product(s).`); })
+  .catch((err) => console.error('Boot: publishEverythingListed failed (non-fatal):', err.message));
+
 // Bulk draft pricing 2026-12-19 (owner rule, Nur Telecom matched prices).
 // Only updates rows still in draft price status; no-op once applied.
 import('./importBulkPrices.js')

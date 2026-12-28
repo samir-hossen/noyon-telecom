@@ -45,7 +45,7 @@ test('brand intro leads with the price sentence from live data', () => {
   assert.match(intro, /^The Xiaomi display price in Bangladesh starts at ৳799 at Noyon Telecom \(wholesale & retail, Gulistan, Dhaka\) — LCD and original displays including the Xiaomi Redmi K90 display and Xiaomi Poco X3 Pro display\./);
   assert.match(intro, /Noyon Telecom supplies Xiaomi spare parts wholesale & retail/);
   const noData = brandIntro('Xiaomi', XIAOMI_CATS, 357);
-  assert.doesNotMatch(noData, /display price in Bangladesh|৳/);
+  assert.doesNotMatch(noData, /display price in Bangladesh/); // delivery ৳100/120 is policy, not a product price
 });
 
 test('brand FAQ price question states the price; retail question present', () => {
@@ -56,7 +56,7 @@ test('brand FAQ price question states the price; retail question present', () =>
   assert.ok(faq.find((f) => f.q === 'Can I buy a single Xiaomi part at retail?'));
   const noData = brandFaq('Xiaomi', XIAOMI_CATS);
   assert.ok(noData.find((f) => f.q === 'What is the wholesale & retail price of Xiaomi parts?'));
-  assert.equal(noData.some((f) => /৳/.test(f.a)), false);
+  assert.equal(noData.some((f) => /৳(?!100 inside|120 outside)/.test(f.a)), false);
 });
 
 test('brand + display page gets the same price-led meta, intro and FAQ', () => {

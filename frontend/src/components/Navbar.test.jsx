@@ -45,7 +45,7 @@ describe('Navbar mega menu — crawlability', () => {
     expect(logicBoardLink).toHaveAttribute('href', '/category/logic-board');
     // Empty categories (no products) must not be linked at all — their
     // /category/<slug> pages 404'd while the mega menu linked to them.
-    for (const slug of ['accessories', 'buttons', 'cpu', 'face-id', 'fingerprint', 'housing', 'ic', 'lcd', 'microphone', 'motherboard', 'oled', 'repair-tools', 'touch']) {
+    for (const slug of ['buttons', 'cpu', 'face-id', 'fingerprint', 'housing', 'ic', 'lcd', 'microphone', 'motherboard', 'oled', 'repair-tools', 'touch']) {
       expect(document.querySelectorAll(`a[href="/category/${slug}"]`).length).toBe(0);
     }
 

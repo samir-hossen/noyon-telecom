@@ -31,7 +31,7 @@ function fitDescription(candidates, page = 1) {
 
 // Category intros (one per category, keyed by the lower-case name).
 export const CATEGORY_INTRO = {
-  display: "Noyon Telecom lists mobile phone display assemblies for retail and wholesale customers across Bangladesh — buy a single display at retail (খুচরা ১ পিস), or wholesale prices for repair shops, service centers, and dealers. Our display range covers OLED, LCD, and Incell panels for popular Samsung, Vivo, Oppo, Xiaomi, and other brand models — each listing names the exact compatible model (and the quality grades where we have them) so you order the right part the first time. OLED panels generally offer better color and battery efficiency, while LCD and Incell options give a lower-cost alternative for budget repairs; our team can help you choose based on your customer's needs and budget over WhatsApp. Every display is pre-tested before dispatch and carries a 7-day testing warranty, so you can confirm functionality before permanent installation. We deliver inside Dhaka within 24-48 hours and nationwide via courier, with bulk pricing available for repair shops ordering multiple units.",
+  display: "Noyon Telecom lists mobile phone display assemblies for retail and wholesale customers across Bangladesh — buy a single display at retail (খুচরা ১ পিস), or wholesale prices for repair shops, service centers, and dealers. Our display range covers OLED, LCD, and Incell panels for popular Samsung, Vivo, Oppo, Xiaomi, and other brand models — each listing names the exact compatible model (and the quality grades where we have them) so you order the right part the first time. OLED panels generally offer better color and battery efficiency, while LCD and Incell options give a lower-cost alternative for budget repairs; our team can help you choose based on your customer's needs and budget over WhatsApp. Every display is pre-tested before dispatch and carries a 7-day testing warranty, so you can confirm functionality before permanent installation. We deliver nationwide in 2–3 business days (delivery charge ৳100 inside Dhaka, ৳120 outside), with bulk pricing available for repair shops ordering multiple units.",
   "upper glass": "A display upper glass is the front glass layer that sits over the panel. When only the glass is cracked and the screen underneath still works, replacing just this glass (with a separator or laminating machine and OCA glue) costs far less than a full display. Noyon Telecom supplies upper glass for a wide range of Samsung, Vivo, Oppo, Xiaomi, iPhone and other models at wholesale rates, each listed with its exact compatible model so you order the right size and shape. This part suits workshops that already do glass-only screen refurbishing. Every piece is checked before dispatch and covered by our 7-day testing warranty, with fast delivery inside Dhaka and courier delivery across Bangladesh.",
   "charging logic": "Charging logic failures are among the most frequent repair jobs mobile technicians handle, usually caused by dust buildup, physical wear, or liquid damage. Noyon Telecom lists wholesale & retail charging logic boards and flex cables compatible with a wide range of Samsung, Vivo, Oppo, Xiaomi, and other smartphone models, each listed with its exact compatible models so you can match the right part quickly. Using the correct charging logic variant for the exact model is essential to avoid a poor charging connection. Every part is pre-tested before dispatch and comes with a 7-day testing warranty. We deliver across Bangladesh with fast turnaround inside Dhaka, and offer wholesale pricing for repair shops ordering in bulk.",
   "back glass": "Back glass panels are a common casualty of drops, and replacing a cracked one is one of the more visually impactful repairs a shop can offer. Noyon Telecom imports back glass and body housing parts for wholesale & retail for a wide range of smartphone models, with each listing specifying the exact compatible model so you avoid a color or fit mismatch. We also list camera lens glass and full housing kits for models where the back glass and frame are sold together. All parts are quality-checked before dispatch and backed by our 7-day testing warranty for manufacturing defects. Wholesale pricing applies for bulk orders, and we deliver nationwide across Bangladesh with fast delivery inside Dhaka — ideal for repair shops that need to keep back glass stock on hand for popular models.",
@@ -71,7 +71,7 @@ export const CATEGORY_SEO = {
   speaker: {"title": "Mobile Speaker & Ringer Wholesale & Retail in Bangladesh", "h1": "Mobile Speaker Wholesale & Retail in Bangladesh", "desc": "Wholesale & retail loudspeaker and ringer replacement parts for smartphones, wholesale & retail in Bangladesh."},
   microphone: {"title": "Mobile Microphone Wholesale & Retail in Bangladesh", "h1": "Mobile Microphone Wholesale & Retail in Bangladesh", "desc": "Wholesale & retail microphone replacement parts for smartphones, for repair shops and service centers in Bangladesh."},
   flex: {"title": "Mobile Flex Cable Wholesale & Retail in Bangladesh", "h1": "Mobile Flex Cable Wholesale & Retail in Bangladesh", "desc": "Wholesale & retail flex cables and ribbon connectors for smartphones, wholesale & retail for repair shops in Bangladesh."},
-  "logic board": {"title": "Mobile Logic Board Wholesale & Retail in Bangladesh", "h1": "Mobile Logic Board Wholesale & Retail in Bangladesh", "desc": "Wholesale & retail logic board and small board replacement parts for smartphones, for technicians and repair shops in Bangladesh."},
+  "logic board": {"title": "Mobile Logic Board & Motherboard Flex Cable Wholesale & Retail in Bangladesh", "h1": "Mobile Logic Board & Motherboard Flex Cable Wholesale & Retail in Bangladesh", "desc": "Wholesale & retail motherboard flex cables and small logic boards for smartphones in Bangladesh. Motherboards (mainboards) themselves are not sold."},
   motherboard: {"title": "Mobile Motherboards Not Sold — Logic Boards in Bangladesh", "h1": "Mobile Motherboards Are Not Sold at Noyon Telecom", "desc": "Noyon Telecom does not sell motherboards, batteries or mobile covers. Shop logic boards, charging logic, displays and other spare parts wholesale & retail in Bangladesh."},
   ic: {"title": "Mobile IC Chip Wholesale & Retail in Bangladesh", "h1": "Mobile IC Wholesale & Retail in Bangladesh", "desc": "Wholesale & retail power IC, charging IC, and other smartphone repair chips, for technicians and repair shops in Bangladesh."},
   cpu: {"title": "Mobile CPU Wholesale & Retail in Bangladesh", "h1": "Mobile CPU Wholesale & Retail in Bangladesh", "desc": "Wholesale & retail CPU/processor replacement chips for smartphone repair, for technicians and service centers in Bangladesh."},
@@ -197,7 +197,7 @@ export function categoryHead(category, page = 1, display = null, stats = null) {
 
 export function categoryIntro(category, display = null, stats = null) {
   if (key(category) === 'motherboard') return CATEGORY_INTRO.motherboard;
-  const base = CATEGORY_INTRO[key(category)] || `Noyon Telecom supplies ${pluralCategory(category)} wholesale & retail to retail customers, repair shops, service centers and dealers across Bangladesh. Every listing names the exact phone model it fits. Parts are pre-tested before dispatch, carry a 7-day testing warranty and are delivered within 24–48 hours inside Dhaka and by courier across Bangladesh.`;
+  const base = CATEGORY_INTRO[key(category)] || `Noyon Telecom supplies ${pluralCategory(category)} wholesale & retail to retail customers, repair shops, service centers and dealers across Bangladesh. Every listing names the exact phone model it fits. Parts are pre-tested before dispatch, carry a 7-day testing warranty and are delivered in 2–3 business days across Bangladesh (৳100 inside Dhaka, ৳120 outside).`;
   // Display category: lead with the price sentence buyers search for, with
   // the cheapest published Display price from the live range data.
   if (key(category) === 'display' && display?.cheapestPrice > 0) {
@@ -242,7 +242,7 @@ export function categoryFaq(category, brands = [], display = null, brand = null,
     },
     {
       q: 'Do you deliver outside Dhaka?',
-      a: 'Yes. We deliver within 24–48 hours inside Dhaka and by courier to every district of Bangladesh, usually in 2–4 days.',
+      a: 'Yes. We deliver to every district of Bangladesh in 2–3 business days; delivery charge is ৳100 inside Dhaka and ৳120 outside Dhaka.',
     },
   ];
 }
@@ -293,14 +293,14 @@ export function brandIntro(brand, categories = [], modelCount = 0, display = nul
   // grade / an Original grade); a brand with neither just says "displays".
   const grades = brandDisplayGrades(display);
   const displayLine = display && display.cheapestPrice > 0
-    ? `The ${brand} display price in Bangladesh starts at ${formatTaka(display.cheapestPrice)} at Noyon Telecom (wholesale & retail, Gulistan, Dhaka) — ${grades ? `${grades} ` : ''}displays${display.sampleModels?.length ? ` including the ${listText(display.sampleModels.map((m) => `${m} display`))}` : ''}. Every ${brand} display is pre-tested with a 7-day testing warranty, with delivery in 24–48 hours in Dhaka and by courier across Bangladesh.`
+    ? `The ${brand} display price in Bangladesh starts at ${formatTaka(display.cheapestPrice)} at Noyon Telecom (wholesale & retail, Gulistan, Dhaka) — ${grades ? `${grades} ` : ''}displays${display.sampleModels?.length ? ` including the ${listText(display.sampleModels.map((m) => `${m} display`))}` : ''}. Every ${brand} display is pre-tested with a 7-day testing warranty, with delivery in 2–3 business days across Bangladesh (৳100 inside Dhaka, ৳120 outside).`
     : '';
   return [
     displayLine,
     `Noyon Telecom supplies ${brand} spare parts wholesale & retail to retail customers, mobile repair shops, service centers and dealers across Bangladesh.`,
     range.length ? `Our ${brand} range covers ${modelCount ? `${modelCount} phone models, with ` : ''}${listText(range)}.` : '',
     'Every listing names the exact model it fits, so you can order the right part the first time.',
-    'Parts are pre-tested before dispatch and carry a 7-day testing warranty, with delivery within 24–48 hours inside Dhaka and by courier to every district.',
+    'Parts are pre-tested before dispatch and carry a 7-day testing warranty, with delivery in 2–3 business days to every district (৳100 inside Dhaka, ৳120 outside).',
     'Prices change with stock and quality grade — message us on WhatsApp for today\'s wholesale & retail price, or send your list for a bulk quotation.',
   ].filter(Boolean).join(' ');
 }
@@ -335,7 +335,7 @@ export function brandFaq(brand, categories = [], display = null) {
     },
     {
       q: 'Is there a warranty, and do you deliver outside Dhaka?',
-      a: 'Every part has a 7-day testing warranty. We deliver within 24–48 hours inside Dhaka and by courier to every district of Bangladesh.',
+      a: 'Every part has a 7-day testing warranty. We deliver to every district of Bangladesh in 2–3 business days (৳100 inside Dhaka, ৳120 outside).',
     },
   ];
 }
@@ -376,7 +376,7 @@ export function brandCategoryIntro(brand, category, count = 0, sampleModels = []
     `Noyon Telecom lists ${count ? `${count} ` : ''}${brand} ${parts} wholesale & retail${sampleModels.length ? `, including ${listText(sampleModels.slice(0, 4))}` : ''}.`,
     'Each product page names the exact model it fits.',
     CATEGORY_TIP[key(category)] || '',
-    'Every part is pre-tested before dispatch and has a 7-day testing warranty; we deliver within 24–48 hours inside Dhaka and by courier across Bangladesh.',
+    'Every part is pre-tested before dispatch and has a 7-day testing warranty; we deliver across Bangladesh in 2–3 business days (৳100 inside Dhaka, ৳120 outside).',
     'Ask on WhatsApp for today\'s price.',
   ].filter(Boolean).join(' ');
 }
@@ -420,7 +420,7 @@ export function modelIntro(model, parts = [], stats = []) {
     'Noyon Telecom serves retail customers, repair shops, service centers and dealers across Bangladesh, and orders start from one piece.',
     'Each part is pre-tested before dispatch and covered by a 7-day testing warranty.',
     `Before ordering, confirm the exact model on the phone (Settings → About phone) — versions of the ${model} with a different model code can need different parts.`,
-    'Message us on WhatsApp with your list for one combined quotation; we deliver within 24–48 hours inside Dhaka and by courier anywhere in Bangladesh.',
+    'Message us on WhatsApp with your list for one combined quotation; we deliver anywhere in Bangladesh in 2–3 business days (৳100 inside Dhaka, ৳120 outside Dhaka).',
   ].filter(Boolean).join(' ');
 }
 
@@ -449,7 +449,7 @@ export function modelFaq(model, parts = [], stats = []) {
     },
     {
       q: 'Is there a warranty, and do you deliver outside Dhaka?',
-      a: 'Every part has a 7-day testing warranty. We deliver within 24–48 hours inside Dhaka and by courier to every district of Bangladesh.',
+      a: 'Every part has a 7-day testing warranty. We deliver to every district of Bangladesh in 2–3 business days (৳100 inside Dhaka, ৳120 outside).',
     },
   ];
 }
@@ -535,7 +535,7 @@ export function productFaq(row) {
     },
     {
       q: 'How fast is delivery?',
-      a: 'We deliver within 24–48 hours inside Dhaka and by courier to every district of Bangladesh, usually in 2–4 days.',
+      a: 'We deliver to every district of Bangladesh in 2–3 business days; delivery charge is ৳100 inside Dhaka and ৳120 outside Dhaka.',
     },
   ];
 }
