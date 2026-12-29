@@ -46,7 +46,7 @@ export default function Register() {
 
   if (dealerSuccess) {
     return (
-      <div className="container" style={{ padding: '60px 28px 100px' }}>
+      <div className="container auth-wrap" style={{ padding: '60px 28px 100px' }}>
         <div className="form-panel" style={{ textAlign: 'center' }}>
           <div style={{ fontSize: '2.4rem', marginBottom: 10 }}>✅</div>
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.6rem', marginBottom: 10 }}>
@@ -63,7 +63,7 @@ export default function Register() {
   }
 
   return (
-    <div className="container" style={{ padding: '60px 28px 100px' }}>
+    <div className="container auth-wrap" style={{ padding: '60px 28px 100px' }}>
       <div className="form-panel">
         <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', marginBottom: 6 }}>
           {accountType === 'dealer' ? t('dealer.registerTitle') : t('register.createAccountTitle')}

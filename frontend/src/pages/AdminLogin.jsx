@@ -73,7 +73,7 @@ export default function AdminLogin() {
 
   if (pendingId) {
     return (
-      <div className="container" style={{ padding: '60px 28px 100px' }}>
+      <div className="container auth-wrap" style={{ padding: '60px 28px 100px' }}>
         <div className="form-panel" style={{ borderColor: 'var(--ink)' }}>
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', marginBottom: 6 }}>Two-factor code</h2>
           <p style={{ color: 'var(--muted)', marginBottom: 26, fontSize: '0.9rem' }}>
@@ -103,7 +103,7 @@ export default function AdminLogin() {
   }
 
   return (
-    <div className="container" style={{ padding: '60px 28px 100px' }}>
+    <div className="container auth-wrap" style={{ padding: '60px 28px 100px' }}>
       <div className="form-panel" style={{ borderColor: 'var(--ink)' }}>
         <span className="eyebrow">Staff access</span>
         <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', margin: '8px 0 6px' }}>Admin sign in</h2>

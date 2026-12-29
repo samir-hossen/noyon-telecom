@@ -47,7 +47,7 @@ export default function BlogTopic() {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: 20 }}>
         {posts.map((post) => (
           <Link key={post.slug} to={`/blog/${post.slug}/`} className="form-panel" style={{ display: 'block', textDecoration: 'none', color: 'inherit' }}>
             <h2 style={{ marginBottom: 8, lineHeight: 1.4, fontSize: '1.15rem' }}>{post.title}</h2>
