@@ -3463,3 +3463,52 @@ html { font-size: 93.75%; }
   .part-finder-form { grid-template-columns: 1fr; }
   .part-finder-form button { grid-column: auto; }
 }
+
+/* ---------- Mobile maximum polish (2026-12-30) ----------
+   Remaining mobile issues: hero controls too small to tap, bottom-nav
+   labels tiny, long words/prices overflowing narrow screens.
+   Banner/hero visual unchanged — hit areas grow invisibly. */
+.hero-arrow, .hero-dot { position: relative; }
+.hero-arrow::after { content: ''; position: absolute; inset: -9px; }
+.hero-dot::after { content: ''; position: absolute; inset: -14px -6px; }
+@media (max-width: 900px) {
+  .mbn-item { font-size: 0.72rem; min-height: 48px; }
+  .mbn-badge { font-size: 0.64rem; }
+  img, video, iframe { max-width: 100%; }
+  .card-name, .pd-title, .section-title, .blog-card h3 { overflow-wrap: anywhere; }
+  .price, .card-price, .sticky-buy-bar-price strong { white-space: nowrap; }
+  .btn { min-height: 44px; }
+  .tabs a, .tabs button { min-height: 44px; display: inline-flex; align-items: center; }
+}
+@media (max-width: 380px) {
+  .grid.grid-six { grid-auto-columns: 47%; }
+  .hero-controls { right: 8px; bottom: 8px; }
+}
+
+/* Mobile polish round 2: overlaps, tap targets, tiny text, overflow */
+body:has(.mobile-menu.open) .sticky-buy-bar,
+body:has(.mobile-menu.open) .toast-stack { display: none !important; }
+@media (max-width: 900px) {
+  body:has(.sticky-buy-bar.visible) .toast-stack { bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
+  .support-menu { max-height: calc(100dvh - 150px); overflow-y: auto; }
+  .card-quote-link { padding: 12px 0; margin-top: -4px; display: inline-block; }
+  .section-link { padding: 14px 0; margin: -4px 0; display: inline-block; }
+  .home-seo-grid a, .home-seo-popular a { min-height: 44px; }
+  .home-brand-tab { min-height: 44px; }
+  .page-btn { min-width: 44px; min-height: 44px; }
+  .part-finder-form select, .part-finder-form button { height: 44px; min-height: 44px; }
+  .remove-link { padding: 12px 4px; margin: -4px; }
+  .footer-grid a { padding: 9px 0; }
+  .mbn-item { font-size: 0.76rem; }
+  .review-lightbox img { max-width: 100%; }
+  .pd-specs { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .pd-specs strong { overflow-wrap: anywhere; }
+  .toast { min-width: min(220px, 100%); }
+}
+@media (max-width: 640px) {
+  html { scroll-padding-top: 116px; }
+  .invoice-sheet { padding: 18px 14px; }
+  .invoice-table { display: block; overflow-x: auto; }
+  .hero-copy { padding-bottom: 50px !important; }
+}
+.hero-dot::after { inset: -14px -9px; }
