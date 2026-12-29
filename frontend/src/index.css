@@ -3512,3 +3512,24 @@ body:has(.mobile-menu.open) .toast-stack { display: none !important; }
   .hero-copy { padding-bottom: 50px !important; }
 }
 .hero-dot::after { inset: -14px -9px; }
+
+/* Sticky bar small-screen + tablet product polish */
+@media (max-width: 380px) {
+  .sticky-buy-bar { padding: 10px 12px; gap: 8px; }
+  .sticky-buy-bar .btn { padding: 10px 14px; }
+  .sticky-buy-bar-price strong { font-size: 0.92rem; white-space: normal; }
+}
+@media (min-width: 641px) and (max-width: 860px) {
+  .pd-img { aspect-ratio: 1 / 0.68; max-height: 540px; }
+  .pd-buybox .pd-title { font-size: 1.6rem; }
+  .pd-price .now { font-size: 1.6rem; }
+}
+@media (max-width: 860px) { .pd-grid { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 900px) {
+  .pd-desc, .review-item p, .pd-quality-notice, .breadcrumb-trail { overflow-wrap: anywhere; }
+  .pd-compat-tag { max-width: 100%; overflow-wrap: anywhere; }
+  .pd-fit-help > div { min-width: 0; }
+  .pd-action-row .btn { white-space: normal; text-align: center; overflow-wrap: anywhere; }
+  .pd-bulk-pricing { overflow-x: auto; }
+}
+@media (max-width: 640px) { .pd-fit-help { align-items: flex-start; flex-direction: column; } }

@@ -112,10 +112,10 @@ export default function ProductDetail() {
   useEffect(() => {
     const el = mainAddRef.current;
     if (!el || typeof window.IntersectionObserver === 'undefined') {
-      setShowBuyBar(false);
+      setShowBuyBar(true);
       return undefined;
     }
-    const io = new window.IntersectionObserver(([entry]) => setShowBuyBar(!entry.isIntersecting));
+    const io = new window.IntersectionObserver(([entry]) => setShowBuyBar(!entry.isIntersecting), { rootMargin: '0px 0px -136px 0px' });
     io.observe(el);
     return () => io.disconnect();
   }, [product]);
@@ -682,6 +682,7 @@ export default function ProductDetail() {
               </label>
               <div className="pd-action-row">
                 <a
+                  ref={mainAddRef}
                   className="btn pd-whatsapp-btn pd-whatsapp-primary"
                   href={orderRequestLink(product, selectedGrade, whatsappNumber)}
                   target="_blank"
@@ -764,6 +765,7 @@ export default function ProductDetail() {
 
               <div className="pd-action-row">
                 <a
+                  ref={priceUnavailable || product.stock === 0 ? mainAddRef : undefined}
                   className={`btn pd-whatsapp-btn ${priceUnavailable ? 'pd-whatsapp-primary' : 'btn-outline'}`}
                   href={priceUnavailable
                     ? priceRequestLink(product, whatsappNumber)
