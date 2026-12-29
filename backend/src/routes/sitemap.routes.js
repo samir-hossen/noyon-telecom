@@ -6,7 +6,7 @@ import { getActiveCategories, getActiveBrands, getActiveBrandCategoryPairs, stor
 import { ALL_CATEGORIES, ALL_BRANDS } from './products.routes.js';
 import { productPath, slugify } from '../utils/slug.js';
 import { isDisabledCategory, DISABLED_CATEGORIES_LOWER, canonicalBrandName } from '../config/catalog.js';
-import { BLOG_SLUGS } from '../config/blogSlugs.js';
+import { BLOG_SLUGS, BLOG_TOPIC_SLUGS } from '../config/blogSlugs.js';
 
 const router = Router();
 
@@ -74,7 +74,7 @@ ${maps.map((m) => `  <sitemap>
 // Pure and DB-free (categories/brands passed in) so it's unit-testable
 // without a database — see sitemap.routes.test.js.
 // Bump when static pages/guides/templates change so crawlers recrawl them.
-const STATIC_CONTENT_LASTMOD = '2026-12-27T00:00:00.000Z';
+const STATIC_CONTENT_LASTMOD = '2026-12-29T00:00:00.000Z';
 
 export function buildPagesSitemapXml({ siteUrl, categories: allCategories, brands, brandCategoryPairs: allPairs = [], lastmod = {} }) {
   // Switched-off categories (Battery) never go in, whatever the caller passes.
@@ -100,6 +100,7 @@ export function buildPagesSitemapXml({ siteUrl, categories: allCategories, brand
     { loc: `${siteUrl}/bn/`, priority: '0.8', changefreq: 'weekly', lastmod: staticAt },
     { loc: `${siteUrl}/about/`, priority: '0.6', lastmod: staticAt },
     { loc: `${siteUrl}/blog/`, priority: '0.7', changefreq: 'weekly', lastmod: staticAt },
+    ...BLOG_TOPIC_SLUGS.map((slug) => ({ loc: `${siteUrl}/blog/topic/${slug}/`, priority: '0.75', changefreq: 'weekly', lastmod: staticAt })),
     ...BLOG_SLUGS.map((slug) => ({ loc: `${siteUrl}/blog/${slug}/`, priority: '0.8', lastmod: staticAt })),
     { loc: `${siteUrl}/request-quote`, priority: '0.6', lastmod: staticAt },
     // NOT /register: it is an auth/signup utility page, not a search landing

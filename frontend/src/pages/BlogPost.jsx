@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { getPostBySlug, getAllPosts, isPostDisabled, postFaq } from '../content/blogPosts';
+import { getPostBySlug, getAllPosts, isPostDisabled, postFaq, topicsForPost } from '../content/blogPosts';
 import { usePageMeta } from '../hooks/usePageTitle';
 import { categoryUrl, brandUrl, brandCategoryUrl, isDisabledCategory, relatedBrandsForPost } from '../utils/taxonomy';
 import { popularForBrand } from '../content/popularDisplays';
@@ -55,6 +55,7 @@ export default function BlogPost() {
               description: post.metaDescription,
               abstract: post.excerpt,
               articleSection: post.relatedCategories?.[0],
+              keywords: topicsForPost(post).map((t) => t.title).join(', '),
               wordCount: post.content.map((b) => b.text || (b.items || []).map((x) => x.name || x).join(' ')).join(' ').split(/\s+/).filter(Boolean).length,
               image: post.image || `${origin}/logo-full.png`,
               inLanguage: 'bn-BD',
@@ -131,6 +132,17 @@ export default function BlogPost() {
         <aside aria-label="তথ্যের উৎস" style={{ marginTop: 24, paddingTop: 16, borderTop: '1px solid var(--line)', lineHeight: 1.8, fontSize: '0.9rem' }}>
           <strong>তথ্যের উৎস:</strong> Noyon Telecom, গুলিস্তান, ঢাকা — ২০১৬ সাল থেকে পাইকারি ও খুচরা মোবাইল পার্টস। গাইডের দাম লাইভ প্রোডাক্ট পেজ থেকে নেওয়া; প্রোডাক্ট পেজের দামই চূড়ান্ত। পার্টস pre-tested, ৭ দিনের testing warranty প্রযোজ্য।
         </aside>
+
+        {topicsForPost(post).length > 0 && (
+          <nav aria-label="টপিক" style={{ marginTop: 24, paddingTop: 20, borderTop: '1px solid var(--line)' }}>
+            <strong style={{ fontSize: '0.9rem' }}>টপিক:</strong>
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 10 }}>
+              {topicsForPost(post).map((topic) => (
+                <Link key={topic.slug} to={`/blog/topic/${topic.slug}/`} className="btn btn-outline btn-sm">{topic.title}</Link>
+              ))}
+            </div>
+          </nav>
+        )}
 
         {post.relatedCategories?.some((cat) => !isDisabledCategory(cat)) && (
           <div style={{ marginTop: 24, paddingTop: 20, borderTop: '1px solid var(--line)' }}>

@@ -12,7 +12,7 @@ import { buildProductTitle, buildProductMetaDescription, buildProductH1, PART_TY
 import { normalizeQualityOptions } from '../utils/qualityOptions.js';
 import { modelSlugsFor, cleanModelName, normalizeModelHubSlug } from '../utils/modelSlugs.js';
 import { getOrSet } from '../utils/cache.js';
-import { BLOG_SLUGS } from '../config/blogSlugs.js';
+import { BLOG_SLUGS, BLOG_TOPIC_SLUGS } from '../config/blogSlugs.js';
 import * as content from './content.js';
 import { partPreviewPath } from './partPhotos.js';
 import { LEGACY_PRODUCT_SLUG_MAP, LEGACY_MODEL_REDIRECTS } from './legacyRedirects.js';
@@ -220,6 +220,11 @@ export function spaRouteResolution(path) {
   if (SLASH_CANONICAL.has(clean)) {
     return path === clean ? { status: 301, location: `${clean}/` } : { status: 200 };
   }
+  if (clean.startsWith('/blog/topic/')) {
+    const slug = clean.slice('/blog/topic/'.length);
+    if (!BLOG_TOPIC_SLUGS.includes(slug)) return { status: 404 };
+    return path === clean ? { status: 301, location: `${clean}/` } : { status: 200 };
+  }
   if (clean.startsWith('/blog/')) {
     const slug = clean.slice('/blog/'.length);
     if (!BLOG_SLUGS.includes(slug)) return { status: 404 };
@@ -233,6 +238,7 @@ export function spaRouteResolution(path) {
 }
 export function isSpaRoute(path) {
   const clean = path.length > 1 ? path.replace(/\/+$/, '') : path;
+  if (clean.startsWith('/blog/topic/')) return BLOG_TOPIC_SLUGS.includes(clean.slice('/blog/topic/'.length));
   if (clean.startsWith('/blog/')) return BLOG_SLUGS.includes(clean.slice('/blog/'.length));
   return SPA_ROUTES.has(clean) || SPA_PREFIXES.some((p) => clean.startsWith(p) && clean.length > p.length);
 }

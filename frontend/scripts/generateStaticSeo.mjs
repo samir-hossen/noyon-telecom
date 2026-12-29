@@ -5,7 +5,7 @@
 // article text and BlogPosting schema with zero runtime/server cost.
 import fs from 'node:fs';
 import path from 'node:path';
-import blogPosts, { BLOG_PAGE, blogIndexJsonLd, isPostDisabled, postFaq, FEATURED_GUIDE_SLUGS } from '../src/content/blogPosts.js';
+import blogPosts, { BLOG_PAGE, blogIndexJsonLd, isPostDisabled, postFaq, FEATURED_GUIDE_SLUGS, BLOG_TOPICS, postsForTopic, topicsForPost, topicJsonLd } from '../src/content/blogPosts.js';
 import { GOOGLE_BUSINESS_URL, BUSINESS_ADDRESS_EN, businessPageJsonLd } from '../src/content/businessInfo.js';
 import { BUSINESS_HOURS } from '../src/content/businessHours.js';
 import translations from '../src/i18n/translations.js';
@@ -113,6 +113,7 @@ function articleLd(post) {
     description: post.metaDescription,
     abstract: post.excerpt,
     articleSection: post.relatedCategories?.[0],
+    keywords: topicsForPost(post).map((t) => t.title).join(', '),
     wordCount: post.content.map((b) => b.text || (b.items || []).map((x) => x.name || x).join(' ')).join(' ').split(/\s+/).filter(Boolean).length,
     image: post.image || `${SITE_URL}/logo-full.png`,
     inLanguage: 'bn-BD',
@@ -149,6 +150,7 @@ function articleBody(post) {
     <nav class="breadcrumb-trail" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/blog/">গাইড ও টিপস</a> <span>/</span> <span aria-current="page">${escapeHtml(post.title)}</span></nav>
     <header class="page-header"><span class="eyebrow">গাইড ও টিপস</span><h1 class="page-title">${escapeHtml(post.title)}</h1><p>লেখা: <a href="/about/">Noyon Telecom</a> · প্রকাশিত: <time datetime="${escapeHtml(post.publishedDate)}">${escapeHtml(post.publishedDate)}</time>${post.updatedDate && post.updatedDate !== post.publishedDate ? ` · হালনাগাদ: <time datetime="${escapeHtml(post.updatedDate)}">${escapeHtml(post.updatedDate)}</time>` : ''}</p></header>
     <article class="form-panel wide" style="max-width:760px">${post.excerpt && !post.content[0]?.text?.startsWith('সংক্ষিপ্ত উত্তর') ? `<aside aria-label="সংক্ষেপে" style="background:#faf7f5;border-left:4px solid #c4001f;padding:12px 16px;margin-bottom:18px;line-height:1.8"><strong>সংক্ষেপে:</strong> ${escapeHtml(post.excerpt)}</aside>` : ''}${post.content.map(blockHtml).join('\n')}<aside aria-label="তথ্যের উৎস" style="margin-top:24px;padding-top:16px;border-top:1px solid #e5ddd8;line-height:1.8;font-size:0.9rem"><strong>তথ্যের উৎস:</strong> Noyon Telecom, গুলিস্তান, ঢাকা — ২০১৬ সাল থেকে পাইকারি ও খুচরা মোবাইল পার্টস। গাইডের দাম লাইভ প্রোডাক্ট পেজ থেকে নেওয়া; প্রোডাক্ট পেজের দামই চূড়ান্ত। পার্টস pre-tested, ৭ দিনের testing warranty প্রযোজ্য।</aside>
+    ${topicsForPost(post).length ? `<nav aria-label="টপিক"><h2>টপিক</h2><ul>${topicsForPost(post).map((t) => `<li><a href="/blog/topic/${escapeHtml(t.slug)}/">${escapeHtml(t.title)}</a></li>`).join('')}</ul></nav>` : ''}
     ${categories.length ? `<nav aria-label="Related categories"><h2>সংশ্লিষ্ট ক্যাটাগরি</h2><ul>${categories.map((name) => `<li><a href="${escapeHtml(categoryUrl(name))}">${escapeHtml(name)}</a></li>`).join('')}</ul></nav>` : ''}
     ${brands.length ? `<nav aria-label="Related brands"><h2>সংশ্লিষ্ট ব্র্যান্ড ও পার্টস</h2><ul>${brands.map((brand) => `<li><a href="${escapeHtml(brandUrl(brand))}">${escapeHtml(brand === 'Apple' ? 'iPhone / Apple' : brand)} parts</a> · <a href="${escapeHtml(brandCategoryUrl(brand, 'Display'))}">${escapeHtml(brand)} displays</a></li>`).join('')}</ul></nav>` : ''}
     ${brands.length === 1 && popularForBrand(brands[0]).length ? `<nav aria-label="Popular displays"><h2>Popular ${escapeHtml(brands[0])} display prices in Bangladesh</h2><ul>${popularForBrand(brands[0]).map((m) => `<li><a href="${escapeHtml(m.path)}">${escapeHtml(m.name)}</a></li>`).join('')}</ul></nav>` : ''}</article>
@@ -245,8 +247,19 @@ const sortedPosts = [...chronologicalPosts].sort((a, b) => {
   return 0;
 });
 let blogHtml = buildHead(shell, { title: `${BLOG_PAGE.title} — Noyon Telecom`, description: blogDescription, canonical: blogUrl, type: 'website', lang: 'bn', jsonLd: [blogIndexJsonLd(sortedPosts)] });
-blogHtml = setRoot(blogHtml, `<main class="container" style="padding-bottom:60px"><header class="page-header"><h1 class="page-title">${escapeHtml(BLOG_PAGE.title)}</h1><p>${escapeHtml(blogDescription)}</p></header><ul class="ssr-product-list">${sortedPosts.map((post) => `<li><h2><a href="/blog/${escapeHtml(post.slug)}/">${escapeHtml(post.title)}</a></h2><p>${escapeHtml(post.excerpt)}</p></li>`).join('')}</ul><p><a href="/shop">সব মোবাইল পার্টস ক্যাটালগ</a> · <a href="/category/display">সব মোবাইল ডিসপ্লে</a> · <a href="/blog/feed.xml">RSS ফিড</a></p></main>`);
+blogHtml = setRoot(blogHtml, `<main class="container" style="padding-bottom:60px"><header class="page-header"><h1 class="page-title">${escapeHtml(BLOG_PAGE.title)}</h1><p>${escapeHtml(blogDescription)}</p></header><nav aria-label="টপিক অনুযায়ী গাইড"><h2>টপিক অনুযায়ী গাইড</h2><ul>${BLOG_TOPICS.map((t) => `<li><a href="/blog/topic/${escapeHtml(t.slug)}/">${escapeHtml(t.title)}</a> — ${postsForTopic(t).length}টি গাইড। ${escapeHtml(t.description)}</li>`).join('')}</ul></nav><ul class="ssr-product-list">${sortedPosts.map((post) => `<li><h2><a href="/blog/${escapeHtml(post.slug)}/">${escapeHtml(post.title)}</a></h2><p>${escapeHtml(post.excerpt)}</p></li>`).join('')}</ul><p><a href="/shop">সব মোবাইল পার্টস ক্যাটালগ</a> · <a href="/category/display">সব মোবাইল ডিসপ্লে</a> · <a href="/blog/feed.xml">RSS ফিড</a></p></main>`);
 writeRoute('/blog', blogHtml);
+
+// Topic hubs (/blog/topic/<slug>/): indexable collection pages grouping
+// guides by search intent, with FAQ + catalog/product links. Static HTML
+// here, React twin in pages/BlogTopic.jsx.
+for (const topic of BLOG_TOPICS) {
+  const posts = postsForTopic(topic);
+  const canonical = `${SITE_URL}/blog/topic/${topic.slug}/`;
+  let html = buildHead(shell, { title: `${topic.title} — Noyon Telecom`, description: topic.description, canonical, type: 'website', lang: 'bn', jsonLd: topicJsonLd(topic, posts) });
+  html = setRoot(html, `<main class="container" style="padding-bottom:60px"><nav aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/blog/">গাইড ও টিপস</a> <span>/</span> <span aria-current="page">${escapeHtml(topic.title)}</span></nav><header class="page-header"><span class="eyebrow">টপিক গাইড</span><h1 class="page-title">${escapeHtml(topic.title)}</h1><p>${escapeHtml(topic.intro)}</p></header><nav aria-label="ক্যাটালগ ও জনপ্রিয় পেজ"><h2>সরাসরি ক্যাটালগ ও জনপ্রিয় পেজ</h2><ul>${topic.links.map(([href, label]) => `<li><a href="${escapeHtml(href)}">${escapeHtml(label)}</a></li>`).join('')}</ul></nav><ul class="ssr-product-list">${posts.map((post) => `<li><h2><a href="/blog/${escapeHtml(post.slug)}/">${escapeHtml(post.title)}</a></h2><p>${escapeHtml(post.excerpt)}</p></li>`).join('')}</ul><section><h2>সাধারণ প্রশ্ন</h2>${topic.faq.map(([q, a]) => `<h3>${escapeHtml(q)}</h3><p>${escapeHtml(a)}</p>`).join('')}</section><nav aria-label="অন্য টপিক"><h2>অন্য টপিক</h2><ul>${BLOG_TOPICS.filter((t) => t.slug !== topic.slug).map((t) => `<li><a href="/blog/topic/${escapeHtml(t.slug)}/">${escapeHtml(t.title)}</a></li>`).join('')}</ul></nav></main>`);
+  writeRoute(`/blog/topic/${topic.slug}`, html);
+}
 
 // Bangla landing page (/bn/). Deliberately ONE page, not a /bn/ copy of
 // the 17k-product catalog: duplicated product pages in a second language
@@ -305,7 +318,7 @@ const rssItems = chronologicalPosts.map((post) => {
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
       <description>${escapeXml(post.metaDescription)}</description>
-      <dc:creator>Noyon Telecom</dc:creator>${(post.relatedCategories || []).map((c) => `\n      <category>${escapeXml(c)}</category>`).join('')}
+      <dc:creator>Noyon Telecom</dc:creator>${[...(post.relatedCategories || []), ...topicsForPost(post).map((t) => t.title)].map((c) => `\n      <category>${escapeXml(c)}</category>`).join('')}
       <content:encoded><![CDATA[${escapeHtml(plainText)}]]></content:encoded>
       <pubDate>${new Date(post.publishedDate).toUTCString()}</pubDate>
     </item>`;
@@ -474,6 +487,10 @@ ${llmsCatalogLinks}
 - [Honor X9c Display](${SITE_URL}/product/honor-x9c-display)
 - [Infinix Zero Ultra Display](${SITE_URL}/product/infinix-zero-ultra-display)
 - [Honor Magic 6 Pro Charging Logic](${SITE_URL}/product/honor-magic-6-pro-charging-port)
+
+## Guide topics
+
+${BLOG_TOPICS.map((t) => `- [${t.title}](${SITE_URL}/blog/topic/${t.slug}/): ${t.description}`).join('\n')}
 
 ## Guides
 

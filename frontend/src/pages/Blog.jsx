@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { usePageMeta } from '../hooks/usePageTitle';
-import { getAllPosts, isPostDisabled, BLOG_PAGE, blogIndexJsonLd, FEATURED_GUIDE_SLUGS } from '../content/blogPosts';
+import { getAllPosts, isPostDisabled, BLOG_PAGE, blogIndexJsonLd, FEATURED_GUIDE_SLUGS, BLOG_TOPICS, postsForTopic } from '../content/blogPosts';
 
 export default function Blog() {
   const posts = [...getAllPosts()]
@@ -31,6 +31,18 @@ export default function Blog() {
           মোবাইল স্পেয়ার পার্টস চেনা, পাইকারি ও খুচরা কেনা, আর সার্ভিসিং ব্যবসা চালানো নিয়ে ব্যবহারিক লেখা — খুচরা গ্রাহক, ডিলার, দোকান মালিক ও সার্ভিস সেন্টারের জন্য।
         </p>
       </div>
+
+      <nav aria-label="টপিক অনুযায়ী গাইড" style={{ marginBottom: 28 }}>
+        <h2 style={{ fontSize: '1.15rem' }}>টপিক অনুযায়ী গাইড</h2>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 14 }}>
+          {BLOG_TOPICS.map((topic) => (
+            <Link key={topic.slug} to={`/blog/topic/${topic.slug}/`} className="form-panel" style={{ display: 'block', textDecoration: 'none', color: 'inherit' }}>
+              <strong>{topic.title}</strong>
+              <p style={{ color: '#6b5f59', lineHeight: 1.6 }}>{postsForTopic(topic).length}টি গাইড — {topic.description}</p>
+            </Link>
+          ))}
+        </div>
+      </nav>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20, paddingBottom: 60 }}>
         {posts.map((post) => (

@@ -1597,6 +1597,86 @@ const blogPosts = [
     ],
   },
 
+  {
+    slug: 'crown-lcd-mane-ki-display-kena-guide',
+    relatedCategories: ['Display'],
+    relatedSlugs: ['display-grade-dam-parthokko-original-copy-guide', 'original-vs-copy-display-chenar-upay', 'mobile-spare-parts-dam-list-bangladesh'],
+    title: 'Crown LCD মানে কী — ক্রাউন ডিসপ্লে কেনার আগে যা জানবেন',
+    metaDescription: 'বাংলাদেশের মার্কেটে Crown LCD বা ক্রাউন ডিসপ্লে বলতে কী বোঝায়, অরিজিনালের সঙ্গে পার্থক্য, আর মডেল অনুযায়ী আসল দাম যাচাইয়ের উপায়।',
+    publishedDate: '2026-12-29',
+    updatedDate: '2026-12-29',
+    excerpt: 'Crown LCD কোনো ফোন ব্র্যান্ড না — মার্কেটে ব্যবহৃত ডিসপ্লে গ্রেডের নাম। কেনার আগে গ্রেড, টাচ আর ফিঙ্গারপ্রিন্ট যাচাই করুন।',
+    content: [
+      { type: 'p', text: 'সংক্ষিপ্ত উত্তর: বাংলাদেশের মোবাইল পার্টস মার্কেটে “Crown LCD” বা “ক্রাউন ডিসপ্লে” বলতে সাধারণত একটি মার্কেট-গ্রেডের ডিসপ্লে বোঝানো হয়, কোনো ফোন কোম্পানির অরিজিনাল পার্টস নয়। তাই শুধু Crown নাম শুনে দাম ঠিক করবেন না — মডেল, গ্রেড, টাচ রেসপন্স, উজ্জ্বলতা আর ফিঙ্গারপ্রিন্ট কাজ করবে কিনা জেনে নিন। Noyon Telecom পাইকারি ও খুচরা দুটোই বিক্রি করে, ১ পিসও কেনা যায়।' },
+      { type: 'h2', text: 'প্রশ্ন: Crown LCD আর অরিজিনাল ডিসপ্লে কি একই?' },
+      { type: 'p', text: 'না। অরিজিনাল বা OEM গ্রেডের ছবি, উজ্জ্বলতা ও টাচ সাধারণত ফোনের আগের ডিসপ্লের কাছাকাছি থাকে। Crown/মার্কেট গ্রেডে দাম কম হতে পারে, কিন্তু ছবি বা টাচে পার্থক্য থাকতে পারে। একই মডেলের দাম তুলনা করার সময় একই গ্রেডের দাম তুলনা করুন।' },
+      { type: 'h2', text: 'কেনার আগে ৫টি যাচাই' },
+      { type: 'ul', items: ['ফোনের exact মডেল ও ভ্যারিয়েন্ট মিলান', 'ডিসপ্লের গ্রেড লিখিতভাবে জেনে নিন', 'লাগানোর আগে টাচের চার কোণা ও মাঝখান টেস্ট করুন', 'ইন-ডিসপ্লে ফিঙ্গারপ্রিন্ট থাকলে সেটি কাজ করবে কিনা জিজ্ঞেস করুন', '৭ দিনের testing warranty-র শর্ত জেনে নিন'] },
+      { type: 'h2', text: 'জনপ্রিয় মডেলের ডিসপ্লে দাম' },
+      { type: 'p', text: 'নিচের দাম ২৯ ডিসেম্বর ২০২৬-এ Noyon Telecom-এর লাইভ ক্যাটালগ থেকে নেওয়া। দাম বদলাতে পারে; প্রোডাক্ট পেজের দামই চূড়ান্ত এবং গ্রেড পেজে/WhatsApp-এ নিশ্চিত করুন।' },
+      { type: 'products', items: [
+        { slug: 'vivo-y21-display', name: 'Vivo Y21 Display Price in Bangladesh', price: '৳1,199' },
+        { slug: 'samsung-galaxy-a15-display', name: 'Samsung Galaxy A15 Display Price in Bangladesh', price: '৳2,199' },
+        { slug: 'infinix-hot-50-pro-plus-display', name: 'Infinix Hot 50 Pro Plus Display Price in Bangladesh', price: '৳2,199' },
+        { slug: 'infinix-hot-60-pro-plus-display', name: 'Infinix Hot 60 Pro Plus Display Price in Bangladesh', price: '৳4,089' },
+        { slug: 'tecno-camon-40-pro-display', name: 'Tecno Camon 40 Pro Display Price in Bangladesh', price: '৳4,489' },
+      ] },
+      { type: 'h2', text: 'প্রশ্ন: এক পিস Crown LCD খুচরা কেনা যাবে?' },
+      { type: 'p', text: 'হ্যাঁ, Noyon Telecom থেকে ১ পিসও খুচরা কেনা যায়; রিপেয়ার শপ ও ডিলারদের জন্য পাইকারি দামও আছে। ঢাকার ভিতরে ডেলিভারি ৳100, বাইরে ৳120, সাধারণত ২–৩ কর্মদিবস।' },
+    ],
+  },
+  {
+    slug: 'mobile-camera-glass-dam-kena-guide',
+    relatedCategories: ['Camera'],
+    relatedSlugs: ['mobile-camera-dam-guide', 'mobile-back-glass-dam-guide', 'mobile-spare-parts-dam-list-bangladesh'],
+    title: 'মোবাইল ক্যামেরা গ্লাসের দাম — লেন্স গ্লাস কেনার গাইড ২০২৬',
+    metaDescription: 'মোবাইল ক্যামেরা গ্লাস বা লেন্স গ্লাস কখন বদলাবেন, ক্যামেরা মডিউলের সঙ্গে পার্থক্য, মডেল অনুযায়ী আসল দাম ও কেনার আগে যাচাই।',
+    publishedDate: '2026-12-29',
+    updatedDate: '2026-12-29',
+    excerpt: 'ক্যামেরা গ্লাস ভাঙলে ছবি ঝাপসা হতে পারে, কিন্তু পুরো ক্যামেরা মডিউল সবসময় বদলাতে হয় না। মডেল মিলিয়ে গ্লাস কিনুন।',
+    content: [
+      { type: 'p', text: 'সংক্ষিপ্ত উত্তর: ক্যামেরার উপরের কাচ ভাঙা বা স্ক্র্যাচ থাকলে আগে ক্যামেরা গ্লাস বদলানোই যথেষ্ট হতে পারে; পুরো ক্যামেরা মডিউল বদলানোর দরকার হয় যখন ক্যামেরা চালু হয় না, ফোকাস করে না বা ভেতরের লেন্স নষ্ট। Noyon Telecom-এ ক্যামেরা গ্লাস পাইকারি ও খুচরা পাওয়া যায়, ১ পিসও কেনা যায়।' },
+      { type: 'h2', text: 'প্রশ্ন: ক্যামেরা গ্লাস আর ক্যামেরা মডিউল কি একই?' },
+      { type: 'p', text: 'না। ক্যামেরা গ্লাস হলো লেন্সের উপরের সুরক্ষা কাচ। ক্যামেরা মডিউল হলো সেন্সর ও লেন্সসহ পুরো ইউনিট। গ্লাস ভাঙা থাকলে ছবিতে দাগ বা ঝাপসা ভাব আসতে পারে, কিন্তু সেন্সর ঠিক থাকলে শুধু গ্লাস বদলালেই চলতে পারে।' },
+      { type: 'h2', text: 'কেনার আগে যা মিলাবেন' },
+      { type: 'ul', items: ['exact মডেল ও ভ্যারিয়েন্ট', 'কয়টি ক্যামেরা কাটআউট আছে', 'গ্লাসের আকার ও আঠার ধরন', 'ক্যামেরা রিংসহ নাকি শুধু গ্লাস', 'লাগানোর পর ধুলা ঢুকেছে কিনা'] },
+      { type: 'h2', text: 'মডেল অনুযায়ী ক্যামেরা গ্লাসের দাম' },
+      { type: 'p', text: 'নিচের দাম ২৯ ডিসেম্বর ২০২৬-এর লাইভ ক্যাটালগ থেকে নেওয়া; প্রোডাক্ট পেজের দামই চূড়ান্ত।' },
+      { type: 'products', items: [
+        { slug: 'vivo-y20-camera-glass', name: 'Vivo Y20 Camera Glass Price in Bangladesh', price: '৳199' },
+        { slug: 'iphone-13-camera-glass', name: 'iPhone 13 Camera Glass Price in Bangladesh', price: '৳199' },
+      ] },
+      { type: 'h2', text: 'প্রশ্ন: গ্লাস বদলালেই ছবি ঠিক হবে?' },
+      { type: 'p', text: 'ভাঙা গ্লাসের কারণে ঝাপসা হলে ঠিক হতে পারে। ভেতরে ধুলা, লেন্স স্ক্র্যাচ বা সেন্সর সমস্যা থাকলে টেকনিশিয়ান দিয়ে পরীক্ষা করুন। পার্টস pre-tested এবং ৭ দিনের testing warranty প্রযোজ্য।' },
+    ],
+  },
+  {
+    slug: 'backshell-vs-back-glass-parthokko-guide',
+    relatedCategories: ['Back Glass', 'Frame'],
+    relatedSlugs: ['mobile-back-glass-dam-guide', 'mobile-back-glass-model-color-guide', 'mobile-middle-frame-dam-guide'],
+    title: 'Backshell vs Back Glass — ব্যাকশেল আর ব্যাক গ্লাসের পার্থক্য',
+    metaDescription: 'মোবাইলের backshell (ব্যাকশেল) আর back glass একই কিনা, কোন মডেলে কোনটা লাগে, রঙ ও ক্যামেরা কাটআউট মিলিয়ে কেনার গাইড ও আসল দাম।',
+    publishedDate: '2026-12-29',
+    updatedDate: '2026-12-29',
+    excerpt: 'Backshell বলতে অনেকেই পেছনের পুরো কভার বোঝেন, back glass শুধু কাচের অংশ। ভুল পার্টস এড়াতে মডেল ও ছবি মিলান।',
+    content: [
+      { type: 'p', text: 'সংক্ষিপ্ত উত্তর: back glass হলো ফোনের পেছনের কাচের প্যানেল। Backshell বা ব্যাকশেল বলতে বাজারে অনেক সময় পেছনের পুরো কভার/হাউজিং অংশ বোঝানো হয়। তাই অর্ডারের আগে মডেল, রঙ, ক্যামেরা কাটআউট আর পার্টসের ছবি মিলিয়ে নিন। Noyon Telecom পাইকারি ও খুচরা বিক্রি করে, ১ পিসও কেনা যায়।' },
+      { type: 'h2', text: 'প্রশ্ন: আমার ফোনে কোনটা লাগবে?' },
+      { type: 'p', text: 'পেছনের কাচ ভাঙলে সাধারণত back glass লাগে। প্লাস্টিক বডি ফাটলে বা কভারসহ অংশ নষ্ট হলে backshell/housing লাগতে পারে। মিডল ফ্রেম বাঁকা থাকলে শুধু গ্লাস বসালে ফাঁক থাকতে পারে, তাই ফ্রেমও পরীক্ষা করুন।' },
+      { type: 'h2', text: 'অর্ডারের আগে যাচাই' },
+      { type: 'ul', items: ['exact মডেল ও ভ্যারিয়েন্ট', 'রঙ ও ক্যামেরা কাটআউট', 'ফিঙ্গারপ্রিন্ট বা লোগোর জায়গা', 'আঠা/টেপসহ আসে কিনা', 'ফ্রেম বাঁকা কিনা'] },
+      { type: 'h2', text: 'জনপ্রিয় মডেলের back glass দাম' },
+      { type: 'p', text: 'নিচের দাম ২৯ ডিসেম্বর ২০২৬-এর লাইভ ক্যাটালগ থেকে নেওয়া; প্রোডাক্ট পেজের দামই চূড়ান্ত।' },
+      { type: 'products', items: [
+        { slug: 'vivo-y20-back-glass', name: 'Vivo Y20 Back Glass Price in Bangladesh', price: '৳249' },
+        { slug: 'samsung-galaxy-a15-back-glass', name: 'Samsung Galaxy A15 Back Glass Price in Bangladesh', price: '৳499' },
+        { slug: 'iphone-13-back-glass', name: 'iPhone 13 Back Glass Price in Bangladesh', price: '৳1,599' },
+      ] },
+      { type: 'h2', text: 'প্রশ্ন: মোবাইল কভার কি পাওয়া যায়?' },
+      { type: 'p', text: 'না, Noyon Telecom মোবাইল কভার বিক্রি করে না। এখানে back glass, frameসহ মোবাইল স্পেয়ার পার্টস পাইকারি ও খুচরা পাওয়া যায়।' },
+    ],
+  },
+
 ];
 
 
@@ -1607,6 +1687,104 @@ export const FEATURED_GUIDE_SLUGS = [
   'mobile-spare-parts-dam-list-bangladesh',
   'display-lagate-koto-khoroch-fitting-guide',
 ];
+
+
+// Topic hubs: one indexable landing page per search intent, grouping the
+// existing guides instead of spawning thin tag pages per keyword. Every
+// active guide belongs to at least one topic; hubs link guides, categories
+// and money product/model pages, and every guide links back to its topics.
+export const BLOG_TOPICS = [
+  {
+    slug: 'display-dam',
+    title: 'মোবাইল ডিসপ্লের দাম — ব্র্যান্ড ও মডেল অনুযায়ী গাইড',
+    description: 'বাংলাদেশে Samsung, Xiaomi, Vivo, Oppo, iPhoneসহ সব ব্র্যান্ডের মোবাইল ডিসপ্লের দাম, গ্রেড অনুযায়ী পার্থক্য আর পাইকারি ও খুচরা কেনার গাইড।',
+    intro: 'ডিসপ্লের দাম মডেল ও গ্রেড অনুযায়ী অনেক বদলায়। এই পেজে ব্র্যান্ড অনুযায়ী দামের গাইড, জনপ্রিয় মডেলের আসল প্রোডাক্ট পেজ এবং গ্রেড বোঝার লেখা এক জায়গায় পাবেন। Noyon Telecom গুলিস্তান থেকে পাইকারি ও খুচরা বিক্রি করে, ১ পিসও কেনা যায়, পার্টসে ৭ দিনের testing warranty থাকে।',
+    links: [['/category/display','সব মোবাইল ডিসপ্লে'],['/product/samsung-galaxy-a15-display','Samsung Galaxy A15 Display Price in Bangladesh'],['/product/infinix-hot-50-pro-plus-display','Infinix Hot 50 Pro Plus Display Price in Bangladesh'],['/product/tecno-camon-40-pro-display','Tecno Camon 40 Pro Display Price in Bangladesh'],['/model/samsung-galaxy-a15','Samsung Galaxy A15 parts']],
+    faq: [['মোবাইল ডিসপ্লের দাম কত?','মডেল ও গ্রেড অনুযায়ী দাম বদলায়। ব্র্যান্ড গাইডে পরিসর ও জনপ্রিয় মডেলের দাম আছে; প্রোডাক্ট পেজের দামই চূড়ান্ত।'],['এক পিস ডিসপ্লে খুচরা কেনা যাবে?','হ্যাঁ, ১ পিসও খুচরা কেনা যায়। রিপেয়ার শপ ও ডিলারদের জন্য পাইকারি দামও আছে।']],
+    guideSlugs: ['brand-onujayi-mobile-display-dam-guide','samsung-display-dam-guide','xiaomi-display-dam-guide','vivo-display-dam-guide','oppo-display-dam-guide','realme-display-dam-guide','infinix-display-dam-guide','tecno-display-dam-guide','iphone-display-dam-guide','honor-display-dam-guide','motorola-display-dam-guide','huawei-display-dam-guide','oneplus-display-dam-guide','nokia-display-dam-guide','itel-display-dam-guide','google-pixel-display-dam-guide','htc-display-dam-guide','sony-display-dam-guide','asus-display-dam-guide','blackberry-display-dam-guide','nothing-display-dam-guide','iphone-samsung-display-dam-guide','display-grade-dam-parthokko-original-copy-guide','crown-lcd-mane-ki-display-kena-guide','mobile-spare-parts-dam-list-bangladesh'],
+  },
+  {
+    slug: 'display-kena-somossha',
+    title: 'ডিসপ্লে কেনা ও সমস্যা — OLED, LCD, টাচ ও ফিটিং গাইড',
+    description: 'OLED নাকি LCD, অরিজিনাল বনাম কপি ডিসপ্লে, Crown LCD, ডিসপ্লে লাগানোর খরচ আর টাচ/আলো সমস্যার সমাধান নিয়ে বাংলা গাইড।',
+    intro: 'ডিসপ্লে বদলানোর আগে গ্রেড, টাচ, ফিঙ্গারপ্রিন্ট আর ফিটিং খরচ বোঝা জরুরি। এই টপিকে OLED/LCD পার্থক্য, অরিজিনাল-কপি চেনা, Crown LCD-এর মানে এবং লাগানোর পর সমস্যা হলে করণীয় একসাথে আছে।',
+    links: [['/category/display','মোবাইল ডিসপ্লে ক্যাটালগ'],['/shop','সব স্পেয়ার পার্টস'],['/product/vivo-y21-display','Vivo Y21 Display Price in Bangladesh']],
+    faq: [['ডিসপ্লে লাগাতে মোট কত খরচ?','পার্টসের দাম আর টেকনিশিয়ানের ফিটিং খরচ আলাদা। মডেলের প্রোডাক্ট পেজে পার্টসের দাম দেখুন।'],['Crown LCD কি অরিজিনাল?','না, Crown মার্কেট-গ্রেডের নাম। কেনার আগে গ্রেড ও টাচ যাচাই করুন।']],
+    guideSlugs: ['oled-vs-lcd-display-kena-guide','original-vs-copy-display-chenar-upay','crown-lcd-mane-ki-display-kena-guide','display-laganor-por-touch-alo-somossha','display-lagate-koto-khoroch-fitting-guide','display-grade-dam-parthokko-original-copy-guide','ek-pis-display-parts-khucra-kena-guide'],
+  },
+  {
+    slug: 'charging-parts',
+    title: 'চার্জিং পোর্ট ও Charging Logic — দাম ও সমস্যার গাইড',
+    description: 'মোবাইল চার্জিং পোর্ট নষ্ট হওয়ার কারণ, charging logic বোর্ড কেনার আগে ভ্যারিয়েন্ট যাচাই আর বাংলাদেশে দামের গাইড।',
+    intro: 'চার্জ না হলে সবসময় পুরো বোর্ড বদলাতে হয় না — পোর্ট, ফ্লেক্স আর charging logic আলাদা পার্টস। এই টপিকে সমস্যা চেনা, সঠিক ভ্যারিয়েন্ট বাছা আর দামের গাইড আছে। মাদারবোর্ড নিজে বিক্রি হয় না।',
+    links: [['/category/charging-logic','Charging Logic ক্যাটালগ'],['/category/flex','Flex Cable ক্যাটালগ'],['/shop','সব পার্টস']],
+    faq: [['চার্জিং পোর্ট আর charging logic কি একই?','না। পোর্ট হলো কেবল লাগানোর অংশ, charging logic-এ পোর্টসহ ছোট বোর্ড/ফ্লেক্স থাকে। মডেল মিলিয়ে কিনুন।'],['মাদারবোর্ড পাওয়া যায়?','না, মাদারবোর্ড বিক্রি হয় না। Charging logic ও motherboard flex cable পাওয়া যায়।']],
+    guideSlugs: ['charging-logic-charging-port-dam-guide','charging-logic-board-kenar-guide','charging-port-noshto-hoyar-karon','mobile-speaker-flex-dam-guide'],
+  },
+  {
+    slug: 'camera-back-glass-frame',
+    title: 'ক্যামেরা, Back Glass ও ফ্রেম — দাম ও কেনার গাইড',
+    description: 'মোবাইল ফ্রন্ট/ব্যাক ক্যামেরা, ক্যামেরা গ্লাস, back glass/backshell আর মিডল ফ্রেমের দাম ও মডেল-রঙ মিলিয়ে কেনার বাংলা গাইড।',
+    intro: 'ক্যামেরা গ্লাস ভাঙা, back glass ফাটা আর ফ্রেম বাঁকা — তিনটি আলাদা সমস্যা, পার্টসও আলাদা। এই টপিকে কোনটা কখন লাগবে, রঙ ও ক্যামেরা কাটআউট যাচাই এবং মডেল অনুযায়ী দামের গাইড পাবেন। মোবাইল কভার বিক্রি হয় না।',
+    links: [['/category/camera','মোবাইল ক্যামেরা'],['/category/back-glass','Back Glass ক্যাটালগ'],['/category/frame','Middle Frame ক্যাটালগ'],['/product/iphone-13-camera-glass','iPhone 13 Camera Glass Price in Bangladesh'],['/product/vivo-y20-back-glass','Vivo Y20 Back Glass Price in Bangladesh']],
+    faq: [['ক্যামেরা গ্লাস বদলালেই ছবি ঠিক হবে?','গ্লাস ভাঙার কারণে ঝাপসা হলে হতে পারে; সেন্সর নষ্ট হলে মডিউল লাগতে পারে।'],['Backshell আর back glass কি একই?','সবসময় নয়। Back glass কাচের প্যানেল, backshell বলতে অনেক সময় পুরো পেছনের কভার বোঝায়। ছবি মিলিয়ে অর্ডার করুন।']],
+    guideSlugs: ['mobile-camera-dam-guide','mobile-camera-glass-dam-kena-guide','mobile-back-glass-dam-guide','mobile-back-glass-model-color-guide','backshell-vs-back-glass-parthokko-guide','mobile-middle-frame-dam-guide'],
+  },
+  {
+    slug: 'speaker-flex-sim-parts',
+    title: 'স্পিকার, ফ্লেক্স, SIM ট্রে ও ছোট পার্টসের গাইড',
+    description: 'Loudspeaker বনাম ear speaker, motherboard flex cable, SIM ট্রে ও logic board পার্টসের দাম আর সঠিক পার্টস চেনার গাইড।',
+    intro: 'ছোট পার্টস ভুল কিনলে আবার খুলতে হয়। এই টপিকে loudspeaker/ear speaker পার্থক্য, flex cable, SIM ট্রে আর ছোট logic পার্টসের দাম ও যাচাইয়ের নিয়ম আছে। মাদারবোর্ড নিজে বিক্রি হয় না, motherboard flex cable পাওয়া যায়।',
+    links: [['/category/speaker','Speaker ক্যাটালগ'],['/category/flex','Flex Cable ক্যাটালগ'],['/category/sim-tray','SIM Tray ক্যাটালগ'],['/category/logic-board','Logic Board পার্টস']],
+    faq: [['Loudspeaker আর ear speaker কি একই?','না। Loudspeaker রিংটোন/মিডিয়ার শব্দ দেয়, ear speaker কানে ধরে কথা শোনার জন্য।'],['SIM ট্রে হারালে মডেল মিলাতে হবে?','হ্যাঁ, SIM ট্রের আকার মডেলভেদে আলাদা। exact মডেল জানিয়ে অর্ডার করুন।']],
+    guideSlugs: ['mobile-speaker-flex-dam-guide','loudspeaker-vs-ear-speaker-difference','mobile-sim-tray-logic-board-dam-guide','charging-port-noshto-hoyar-karon'],
+  },
+  {
+    slug: 'paikari-khucra-kena',
+    title: 'পাইকারি ও খুচরা মোবাইল পার্টস কেনা — দাম, ডেলিভারি, ওয়ারেন্টি',
+    description: 'বাংলাদেশে মোবাইল ডিসপ্লে ও স্পেয়ার পার্টস কোথায় কিনবেন, এক পিস খুচরা, পাইকারি অর্ডার, গুলিস্তান থেকে ডেলিভারি, ওয়ারেন্টি ও দাম তালিকা।',
+    intro: 'Noyon Telecom গুলিস্তান, ঢাকা থেকে সারাদেশে পাইকারি ও খুচরা মোবাইল পার্টস বিক্রি করে — খুচরা গ্রাহক ১ পিসও কিনতে পারেন, রিপেয়ার শপ ও ডিলাররা পান পাইকারি দাম। ঢাকার ভিতরে ডেলিভারি ৳100, বাইরে ৳120, ২–৩ কর্মদিবস; পার্টস pre-tested, ৭ দিনের testing warranty।',
+    links: [['/shop','সব পার্টস ক্যাটালগ'],['/category/display','মোবাইল ডিসপ্লে'],['/request-quote','পাইকারি কোটেশন'],['/contact/','দোকানের ঠিকানা ও যোগাযোগ']],
+    faq: [['সর্বনিম্ন কয় পিস অর্ডার করতে হবে?','১ পিসও কেনা যায়। পাইকারি অর্ডারে পরিমাণ অনুযায়ী দাম জানতে কোটেশন নিন।'],['ডেলিভারি চার্জ কত?','ঢাকার ভিতরে ৳100, ঢাকার বাইরে ৳120, সাধারণত ২–৩ কর্মদিবস।']],
+    guideSlugs: ['bangladeshe-mobile-display-parts-kothay-kinben','mobile-spare-parts-dam-list-bangladesh','ek-pis-display-parts-khucra-kena-guide','paikari-mobile-parts-kenar-age-7-bishoy','gulistan-theke-paikari-mobile-parts-kena-delivery-guide','delivery-warranty-return-guide','mobile-servicing-business-suru-korte-parts-stock','display-lagate-koto-khoroch-fitting-guide'],
+  },
+];
+
+export function getBlogTopic(slug) {
+  return BLOG_TOPICS.find((t) => t.slug === slug) || null;
+}
+
+export function postsForTopic(topic) {
+  return (topic?.guideSlugs || []).map((slug) => blogPosts.find((p) => p.slug === slug)).filter((p) => p && !isPostDisabled(p));
+}
+
+export function topicsForPost(post) {
+  return BLOG_TOPICS.filter((t) => t.guideSlugs.includes(post?.slug));
+}
+
+export function topicJsonLd(topic, posts) {
+  const url = `https://noyontelecom.com/blog/topic/${topic.slug}/`;
+  return [
+    {
+      '@context': 'https://schema.org', '@type': 'CollectionPage',
+      '@id': url, url, name: topic.title, description: topic.description, inLanguage: 'bn-BD',
+      isPartOf: { '@id': 'https://noyontelecom.com/#website' },
+      mainEntity: { '@type': 'ItemList', itemListElement: posts.map((post, index) => ({ '@type': 'ListItem', position: index + 1, url: `https://noyontelecom.com/blog/${post.slug}/`, name: post.title })) },
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://noyontelecom.com' },
+        { '@type': 'ListItem', position: 2, name: 'গাইড ও টিপস', item: 'https://noyontelecom.com/blog/' },
+        { '@type': 'ListItem', position: 3, name: topic.title, item: url },
+      ],
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: topic.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    },
+  ];
+}
 
 export function getAllPosts() {
   return blogPosts;
