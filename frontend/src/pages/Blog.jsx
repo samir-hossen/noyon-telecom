@@ -34,7 +34,7 @@ export default function Blog() {
 
       <nav aria-label="টপিক অনুযায়ী গাইড" style={{ marginBottom: 28 }}>
         <h2 style={{ fontSize: '1.15rem' }}>টপিক অনুযায়ী গাইড</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 14 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))', gap: 14 }}>
           {BLOG_TOPICS.map((topic) => (
             <Link key={topic.slug} to={`/blog/topic/${topic.slug}/`} className="form-panel" style={{ display: 'block', textDecoration: 'none', color: 'inherit' }}>
               <strong>{topic.title}</strong>
@@ -44,7 +44,7 @@ export default function Blog() {
         </div>
       </nav>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20, paddingBottom: 60 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: 20, paddingBottom: 60 }}>
         {posts.map((post) => (
           <Link
             key={post.slug}

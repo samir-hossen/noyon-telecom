@@ -3242,3 +3242,37 @@ html { font-size: 93.75%; }
 .btn-sm::after { content: ''; position: absolute; inset: -4px 0; }
 .star-picker button { position: relative; }
 .star-picker button::after { content: ''; position: absolute; inset: -6px -2px; }
+
+/* ---------- Mobile audit fixes 2026-12-30 ---------- */
+@media (max-width: 900px) {
+  /* iOS auto-zoom: specific selectors beat the general 16px rule */
+  .field input, .field select, .field textarea,
+  .shop-search-input input, .shop-toolbar-controls .select,
+  .part-finder-form select, .newsletter-form input,
+  .pd-quality-select select, .qty-control input,
+  .admin-banner-fields .field input { font-size: 16px; }
+  /* Shop toolbar sticks below the sticky navbar (~110px mobile) */
+  .sticky-search-bar { top: 108px; }
+  /* Search suggestions scroll instead of running off-screen */
+  .nav-suggest { max-height: min(60vh, 430px); overflow-y: auto; }
+  /* Toast above bottom nav / sticky buy bar, taps pass through gaps */
+  .toast-stack { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
+  .toast { pointer-events: auto; }
+  /* Closed drawer: hidden from keyboard/SR too */
+  .mobile-menu:not(.open) { visibility: hidden; }
+  .mobile-menu { transition: transform 0.28s ease, visibility 0.28s; }
+  /* Tap targets: invisible hit areas, painted size unchanged */
+  .nav-icon-btn::after { inset: -3px; }
+  .wishlist-heart::after { inset: -7px; }
+  .cat-pill { min-height: 44px; display: inline-flex; align-items: center; }
+  .card-cta { min-height: 44px; }
+  .hero-actions .btn { min-height: 44px; }
+  .section-link { padding: 10px 0; }
+  /* Small-phone overflow guards */
+  .card-price { flex-wrap: wrap; }
+  article { overflow-wrap: break-word; }
+}
+@media (max-width: 640px) {
+  .cat-strip { margin: 0 -14px; padding-left: 14px; padding-right: 14px; }
+  .sticky-search-bar { top: 104px; }
+}

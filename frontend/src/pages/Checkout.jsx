@@ -45,6 +45,8 @@ export default function Checkout() {
   const total = +(subtotal - discount + shipping + tax).toFixed(2);
 
   const trackedCheckoutRef = useRef(false);
+  const errorRef = useRef(null);
+  useEffect(() => { if (error) errorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, [error]);
   useEffect(() => {
     if (items.length > 0 && !trackedCheckoutRef.current) {
       trackedCheckoutRef.current = true;
@@ -143,7 +145,7 @@ export default function Checkout() {
         </h1>
       </div>
 
-      {error && <div className="form-error" role="alert" style={{ maxWidth: 700 }}>{error}</div>}
+      {error && <div ref={errorRef} className="form-error" role="alert" tabIndex={-1} style={{ maxWidth: 700 }}>{error}</div>}
 
       <form onSubmit={onSubmit} className="checkout-grid">
         <div>
@@ -204,7 +206,7 @@ export default function Checkout() {
           {items.map((i) => (
             <div className="mini-item" key={i.productId}>
               <img src={resolveImg(i.product.img)} alt={i.product.name} loading="lazy" decoding="async" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = FALLBACK_IMG; }} />
-              <div style={{ flex: 1 }}>
+              <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontWeight: 600 }}>{i.product.name}</div>
                 <div style={{ color: 'var(--muted)' }}>{t('checkout.qty')} {i.qty}</div>
               </div>
@@ -217,7 +219,7 @@ export default function Checkout() {
             <div style={{ display: 'flex', gap: 8 }}>
               <input
                 id="co-coupon"
-                style={{ flex: 1 }}
+                style={{ flex: 1, minWidth: 0 }}
                 value={couponInput}
                 onChange={(e) => setCouponInput(e.target.value)}
                 placeholder={t('checkout.couponPlaceholder')}
