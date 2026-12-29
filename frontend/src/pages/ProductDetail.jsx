@@ -1024,19 +1024,19 @@ export default function ProductDetail() {
           </div>
         </section>
       )}
-      {!priceUnavailable && product.stock > 0 && (
-        <div className={`sticky-buy-bar ${showBuyBar ? 'visible' : ''}`} aria-hidden={!showBuyBar}>
-          <div className="sticky-buy-bar-price">
-            <span>{product.name}</span>
-            <strong>{formatPrice(product.price)}</strong>
-          </div>
-          {added ? (
-            <Link to="/cart" className="btn btn-berry" tabIndex={showBuyBar ? 0 : -1}>{t('pd.viewCart')}</Link>
-          ) : (
-            <button type="button" className="btn btn-berry" onClick={handleAdd} tabIndex={showBuyBar ? 0 : -1}>{t('product.addToCart')}</button>
-          )}
+      <div className={`sticky-buy-bar ${showBuyBar ? 'visible' : ''}`} aria-hidden={!showBuyBar}>
+        <div className="sticky-buy-bar-price">
+          <span>{product.name}</span>
+          <strong>{priceUnavailable ? t('card.askPrice') : formatPrice(selectedGrade ? selectedGrade.price : product.price)}</strong>
         </div>
-      )}
+        {priceUnavailable || graded || product.stock === 0 ? (
+          <a className="btn btn-berry" href={priceUnavailable ? priceRequestLink(product, whatsappNumber) : graded ? orderRequestLink(product, selectedGrade, whatsappNumber) : stockRequestLink(product, whatsappNumber)} target="_blank" rel="noreferrer" tabIndex={showBuyBar ? 0 : -1} onClick={() => trackWhatsappClick('product_detail_sticky')}>WhatsApp</a>
+        ) : added ? (
+          <Link to="/cart" className="btn btn-berry" tabIndex={showBuyBar ? 0 : -1}>{t('pd.viewCart')}</Link>
+        ) : (
+          <button type="button" className="btn btn-berry" onClick={handleAdd} tabIndex={showBuyBar ? 0 : -1}>{t('product.addToCart')}</button>
+        )}
+      </div>
     </div>
   );
 }
