@@ -199,7 +199,7 @@ export default function Home() {
 
       {!loading && deals.length > 0 && <FlashSale products={deals} onAdd={handleAdd} />}
 
-      <section className="section container defer-section">
+      <section className="section container defer-section home-brands-section">
         <div className="section-head">
           <h2 className="section-title">{t('home.brands')}</h2>
           <Link to="/shop" className="section-link">{t('home.viewAll')} →</Link>
@@ -207,7 +207,7 @@ export default function Home() {
         <BrandStrip limit={12} />
       </section>
 
-      <div className="container">
+      <div className="container home-promo-wrap">
         <div className="promo-banner">
           <div>
             <strong>{t('nav.becomeDealer')}</strong>
