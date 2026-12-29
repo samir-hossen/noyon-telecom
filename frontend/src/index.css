@@ -104,27 +104,11 @@ button { font-family: inherit; cursor: pointer; border: 0; background-color: tra
   html { scroll-behavior: auto; }
   * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 
-  /* Exceptions: a scrolling notice and a decorative footer animation that
-     are meant to always move regardless of this device setting — this is
-     the actual reason those two kept looking completely frozen even after
-     fixing their animation code and testing in a fresh Incognito tab
-     (which doesn't reset OS-level Reduce Motion, since it isn't cached
-     data). The hero slider's transition is restored too, so slides still
-     animate between each other instead of hard-cutting. A class selector's
-     specificity beats the `*` rule above even with matching !important, so
-     no extra specificity tricks are needed here. */
-  .announcement-track { animation-duration: 30s !important; }
-  .cityscape-car-lane { animation-duration: 12s !important; }
-  .cityscape-cyclist-lane { animation-duration: 22s !important; }
-  /* The bike keeps travelling above, so its wheels have to keep turning
-     with it — a vehicle sliding along on frozen wheels reads as a broken
-     animation, not as a calmer one. The vehicles' decorative bob is
-     deliberately NOT listed here: it's pure ornament, so the blanket rule
-     above is allowed to still it. */
-  .cityscape-wheel-roll { animation-duration: 1s !important; }
-  .cityscape-thigh, .cityscape-shin { animation-duration: 1.4s !important; }
-  .cityscape-crank { animation-duration: 1.4s !important; }
-  .hero-track { transition-duration: 0.55s !important; }
+  /* No exceptions: the announcement marquee, footer cityscape and hero
+     slider used to keep animating here, which is exactly the motion
+     this OS setting asks to stop (WCAG 2.2.2 / 2.3.3). The marquee text
+     stays readable standing still, and it also pauses on hover/focus
+     for everyone else (see .announcement-bar below). */
 }
 
 .skip-link {
@@ -799,6 +783,7 @@ button { font-family: inherit; cursor: pointer; border: 0; background-color: tra
   position: relative;
   background: var(--paper-dim);
 }
+.card-img > a { display: block; height: 100%; }
 .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease); }
 .card:hover .card-img img { transform: scale(1.06); }
 .card-tag {
@@ -818,8 +803,10 @@ button { font-family: inherit; cursor: pointer; border: 0; background-color: tra
 }
 .card-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .card-cat { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); font-weight: 700; }
-.card-rating { font-size: 0.78rem; color: var(--sunshine); font-weight: 600; }
-.card-rating span { color: #9a8f8a; font-weight: 400; }
+/* Dark amber, not --sunshine (#ffb400 is 1.78:1 on white): the rating
+   number is text, so it needs 4.5:1. #946200 is 5.24:1. */
+.card-rating { font-size: 0.78rem; color: #946200; font-weight: 600; }
+.card-rating span { color: #6b5f59; font-weight: 400; }
 .wishlist-heart {
   position: absolute;
   top: 10px;
@@ -872,7 +859,7 @@ button { font-family: inherit; cursor: pointer; border: 0; background-color: tra
 .review-item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
 .review-stars { color: var(--gold); font-size: 0.9rem; }
 .review-item p { margin: 0 0 6px; color: #4a3f3a; line-height: 1.6; }
-.review-date { font-size: 0.76rem; color: #9a8f8a; }
+.review-date { font-size: 0.76rem; color: #6b5f59; }
 
 .review-photo-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 .review-photo-thumb { position: relative; width: 64px; height: 64px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
@@ -933,7 +920,7 @@ button { font-family: inherit; cursor: pointer; border: 0; background-color: tra
 .card-name { font-family: var(--font-display); font-size: 1.06rem; font-weight: 600; line-height: 1.32; }
 .card-price { display: flex; align-items: baseline; gap: 8px; margin-top: auto; }
 .card-price .now { font-family: var(--font-price); font-weight: 700; font-size: 1.18rem; color: var(--ink); }
-.card-price .was { text-decoration: line-through; color: #9ba0a8; font-size: 0.86rem; }
+.card-price .was { text-decoration: line-through; color: #6b7078; /* 4.98:1; was #9ba0a8 at 2.63:1 */ font-size: 0.86rem; }
 .card-cta {
   margin-top: 12px;
   width: 100%;
@@ -955,11 +942,11 @@ button { font-family: inherit; cursor: pointer; border: 0; background-color: tra
   justify-content: center;
   gap: 7px;
   background: #fff;
-  color: #128c4b;
+  color: #0e7a3d; /* 5.43:1 on white; #128c4b was 4.30:1 */
   border-color: #25d366;
   text-align: center;
 }
-@media (hover: hover) { .card-cta-whatsapp:hover { background: #25d366; border-color: #25d366; color: #fff; } }
+@media (hover: hover) { .card-cta-whatsapp:hover { background: #0e7a3d; border-color: #0e7a3d; color: #fff; } /* white on #25d366 was 1.98:1 */ }
 /* No published price: the WhatsApp button sits at the bottom of the card
    (there's no price row to push it down), with "কোটেশন চান" under it. */
 .card-cta-push { margin-top: auto; }
@@ -1224,7 +1211,7 @@ button { font-family: inherit; cursor: pointer; border: 0; background-color: tra
 .pd-title { font-family: var(--font-display); font-size: 2.3rem; line-height: 1.15; margin-bottom: 14px; }
 .pd-price { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
 .pd-price .now { font-family: var(--font-price); font-size: 1.9rem; font-weight: 700; color: var(--berry-text); }
-.pd-price .was { text-decoration: line-through; color: #9a8f8a; }
+.pd-price .was { text-decoration: line-through; color: #6b5f59; }
 .pd-saving { padding: 4px 9px; border-radius: 999px; background: #e7f6ed; color: #08783b; font-size: 0.76rem; font-weight: 800; }
 .pd-dealer-badge {
   background: var(--success);
@@ -1295,8 +1282,8 @@ button { font-family: inherit; cursor: pointer; border: 0; background-color: tra
 .pd-stock-low { color: #b24a00; font-weight: 700; }
 .pd-action-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
 .pd-action-row .btn { flex: 1; min-width: 160px; }
-.pd-whatsapp-btn { border-color: #25D366; color: #1a9e4f; }
-.pd-whatsapp-btn:hover { background: #25D366; color: #fff; }
+.pd-whatsapp-btn { border-color: #25D366; color: #0e7a3d; } /* #1a9e4f was 3.47:1 */
+.pd-whatsapp-btn:hover { background: #0e7a3d; color: #fff; }
 .pd-meta { border-top: 1px solid var(--line); margin-top: 30px; padding-top: 20px; font-size: 0.85rem; color: #6b5f59; line-height: 1.9; }
 
 @media (max-width: 860px) { .pd-grid { grid-template-columns: 1fr; gap: 30px; } }
@@ -1823,6 +1810,7 @@ button { font-family: inherit; cursor: pointer; border: 0; background-color: tra
   scroll-snap-type: x mandatory;
 }
 .deal-card {
+  position: relative;
   flex: 0 0 220px;
   scroll-snap-align: start;
   background: #fff;
@@ -1975,14 +1963,14 @@ button { font-family: inherit; cursor: pointer; border: 0; background-color: tra
 .stat-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 18px 20px; box-shadow: var(--shadow-sm); }
 .stat-card .stat-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b5f59; margin-bottom: 8px; }
 .stat-card .stat-value { font-family: var(--font-display); font-size: 1.7rem; }
-.stat-card .stat-sub { font-size: 0.76rem; color: #9a8f8a; margin-top: 4px; }
+.stat-card .stat-sub { font-size: 0.76rem; color: #6b5f59; margin-top: 4px; }
 .analytics-panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 24px; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
 .analytics-panel h3 { font-family: var(--font-display); font-size: 1.15rem; margin: 0 0 18px; }
 .bar-chart { display: flex; align-items: flex-end; gap: 6px; height: 140px; }
 .bar-chart .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
 .bar-chart .bar { width: 100%; background: var(--berry); border-radius: 2px 2px 0 0; min-height: 2px; transition: background 0.15s; }
 .bar-chart .bar-col:hover .bar { background: var(--berry-dark); }
-.bar-chart .bar-label { font-size: 0.64rem; color: #9a8f8a; margin-top: 6px; white-space: nowrap; }
+.bar-chart .bar-label { font-size: 0.64rem; color: #6b5f59; margin-top: 6px; white-space: nowrap; }
 .status-bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 0.85rem; }
 .status-bar-row .status-name { width: 110px; text-transform: capitalize; flex-shrink: 0; }
 .status-bar-row .status-track { flex: 1; background: var(--paper-dim); height: 10px; border-radius: 6px; overflow: hidden; }
@@ -1990,7 +1978,7 @@ button { font-family: inherit; cursor: pointer; border: 0; background-color: tra
 .status-bar-row .status-count { width: 34px; text-align: right; font-weight: 700; flex-shrink: 0; }
 .top-product-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.86rem; }
 .top-product-row:last-child { border-bottom: none; }
-.top-product-row .rank { width: 22px; color: #9a8f8a; font-weight: 700; flex-shrink: 0; }
+.top-product-row .rank { width: 22px; color: #6b5f59; font-weight: 700; flex-shrink: 0; }
 .top-product-row .tp-name { flex: 1; }
 .top-product-row .tp-qty { color: #6b5f59; }
 
@@ -2502,6 +2490,9 @@ button { font-family: inherit; cursor: pointer; border: 0; background-color: tra
 @media (max-width: 900px) {
   .announcement-bar { border-radius: var(--radius-md); }
 }
+/* WCAG 2.2.2: moving text that runs >5s needs a pause mechanism. */
+.announcement-bar:hover .announcement-track,
+.announcement-bar:focus-within .announcement-track { animation-play-state: paused; }
 .announcement-track {
   display: inline-flex;
   width: max-content;
@@ -2877,10 +2868,10 @@ button { font-family: inherit; cursor: pointer; border: 0; background-color: tra
 
 /* ---------- Product page price on request + mobile sticky buy bar (product page and cart) ---------- */
 .pd-price .pd-price-request { font-size: 1.35rem; color: var(--muted); }
-.pd-price .pd-price-ask { color: #128c4b; text-decoration: underline; text-underline-offset: 4px; }
+.pd-price .pd-price-ask { color: #0e7a3d; /* 5.43:1 on white; #128c4b was 4.30:1 */ text-decoration: underline; text-underline-offset: 4px; }
 @media (hover: hover) { .pd-price .pd-price-ask:hover { color: #0b6b38; } }
-.pd-whatsapp-primary { background: #25d366; border: 1px solid #25d366; color: #fff; flex-basis: 100% !important; }
-@media (hover: hover) { .pd-whatsapp-primary:hover { background: #1ebe5a; border-color: #1ebe5a; color: #fff; } }
+.pd-whatsapp-primary { background: #0e7a3d; border: 1px solid #0e7a3d; color: #fff; /* white on #25d366 was 1.98:1 */ flex-basis: 100% !important; }
+@media (hover: hover) { .pd-whatsapp-primary:hover { background: #0b6b38; border-color: #0b6b38; color: #fff; } }
 .sticky-buy-bar { display: none; }
 @media (max-width: 900px) {
   .sticky-buy-bar {
@@ -2917,7 +2908,7 @@ button { font-family: inherit; cursor: pointer; border: 0; background-color: tra
 
 /* Admin: hidden draft price hints, badges and bulk actions */
 .admin-price-hint { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-top: 6px; font-size: 0.78rem; color: #6b5f59; }
-.admin-price-note { flex-basis: 100%; font-size: 0.72rem; color: #9a8f8a; word-break: break-word; }
+.admin-price-note { flex-basis: 100%; font-size: 0.72rem; color: #6b5f59; word-break: break-word; }
 .admin-price-badge { display: inline-block; font-size: 0.7rem; font-weight: 600; padding: 2px 7px; border-radius: 4px; }
 .admin-price-badge.live { background: #e3f6ea; color: #157a3d; }
 .admin-price-badge.hidden { background: #fff1e3; color: #a35a00; }
@@ -3011,7 +3002,7 @@ a.card-cta { display: block; text-align: center; text-decoration: none; }
 .card-img .part-tile-photo { width: 82%; height: 82%; object-fit: contain; }
 .part-tile-lg .part-tile-photo { width: 66%; height: auto; aspect-ratio: 1; object-fit: contain; margin-bottom: 10px; }
 .part-tile-lg::after { content: ''; position: absolute; left: 50%; bottom: 26px; width: 40px; height: 3px; border-radius: 3px; background: var(--berry); transform: translateX(-50%); opacity: 0.85; }
-.part-tile-brand { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8a8e97; }
+.part-tile-brand { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #6b7078; }
 .part-tile-model { font-family: var(--font-display); font-weight: 700; font-size: 2rem; line-height: 1.2; color: var(--ink); max-width: 92%; overflow-wrap: anywhere; }
 .part-tile-part { font-size: 1rem; color: #6b7078; margin-top: 6px; }
 @media (max-width: 600px) {
@@ -3229,3 +3220,25 @@ html { font-size: 93.75%; }
   .store-address-panel { padding: 28px 0; }
   .footer-main-container { padding-top: 28px; }
 }
+
+/* ---------- Touch targets (WCAG 2.5.8 / Apple 44pt) ----------
+   Several icon buttons render at 30-40px. Growing the visible circles
+   would redesign cards/nav the owner approved, so each gets an
+   invisible ::after hit area that brings the tappable box to at least
+   44x44px while the painted size stays pixel-identical. */
+.wishlist-heart::after,
+.mobile-menu-close::after,
+.review-lightbox-close::after { content: ''; position: absolute; inset: -4px; }
+.mobile-menu-close, .review-lightbox-close { position: relative; }
+.review-lightbox-close { position: absolute; }
+.deal-heart::after { content: ''; position: absolute; inset: -7px; }
+.deal-cta { position: relative; }
+.deal-cta::after { content: ''; position: absolute; inset: -3px; }
+.nav-icon-btn::after { content: ''; position: absolute; inset: -2px; }
+.hamburger::after { content: ''; position: absolute; inset: -11px -7px; }
+.lang-switch:not(.lang-switch-mobile) { position: relative; }
+.lang-switch:not(.lang-switch-mobile)::after { content: ''; position: absolute; inset: -9px 0; }
+.btn-sm { position: relative; }
+.btn-sm::after { content: ''; position: absolute; inset: -4px 0; }
+.star-picker button { position: relative; }
+.star-picker button::after { content: ''; position: absolute; inset: -6px -2px; }

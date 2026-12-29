@@ -65,3 +65,14 @@ describe('ProductCard — several grades with their own price', async () => {
     expect(screen.queryByRole('button', { name: 'কার্টে যোগ করুন' })).toBeNull();
   });
 });
+
+describe('ProductCard — accessibility structure', async () => {
+  it('wishlist button is not nested inside the product link, and the card image is low priority', async () => {
+    const { container } = renderCard({ ...base, price: 1150, retailPrice: 1150, stock: 5, img: 'https://img.noyontelecom.com/x.jpg' });
+    const wishlist = await screen.findByRole('button', { name: /উইশলিস্ট|wishlist/i });
+    expect(wishlist.closest('a')).toBeNull();
+    const img = container.querySelector('.card-img img');
+    expect(img.getAttribute('fetchpriority')).toBe('low');
+    expect(img.closest('a').getAttribute('href')).toBe('/product/vivo-y21-display');
+  });
+});

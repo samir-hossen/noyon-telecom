@@ -157,8 +157,17 @@ export default function Shop() {
       : t('shop.pageMetaDefault'),
     undefined,
     seoForThisPage?.head.canonical || paginatedCanonicalPath,
-    [breadcrumbJsonLd, collectionJsonLd, faqJsonLd].filter(Boolean),
-    isFilteredQueryView || invalidSlug,
+    // The backend page model's own JSON-LD once it loads — same blocks
+    // (and ids) as the SSR HTML, so the rendered view never contradicts
+    // it. The locally built blocks are only the pre-fetch fallback; their
+    // breadcrumb was wrong on brand+category pages (Home > Shop >
+    // <Category>, missing the brand) and their CollectionPage lacked
+    // isPartOf/about (audit 2026-12-29).
+    seoForThisPage?.jsonLd?.length ? seoForThisPage.jsonLd : [breadcrumbJsonLd, collectionJsonLd, faqJsonLd].filter(Boolean),
+    // head.robots carries the empty-landing noindex (Accessories until
+    // its listings restore) — honour it in the rendered view too, or
+    // usePageMeta would strip the SSR noindex on mount.
+    isFilteredQueryView || invalidSlug || /noindex/.test(seoForThisPage?.head?.robots || ''),
     { exactTitle: Boolean(seoForThisPage && !search) }
   );
 
@@ -463,7 +472,7 @@ export default function Shop() {
               <h2 style={{ fontSize: '1.1rem', marginBottom: 10 }}>{t('shop.partsByType')}</h2>
               <div className="cat-strip" style={{ marginBottom: 16 }}>
                 {seoForThisPage.categories.map((c) => (
-                  <Link key={c.path} className="cat-pill" to={c.path}>{c.name} ({c.count})</Link>
+                  <Link key={c.path} className="cat-pill" to={c.path}>{c.name}{c.count ? ` (${c.count})` : ''}</Link>
                 ))}
               </div>
             </>

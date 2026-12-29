@@ -81,6 +81,10 @@ export function buildProductTitle(name, panel = 'unknown', { price = null, from 
   const priceSuffix = price > 0 ? ` — ${from ? 'from ' : ''}${formatTaka(price)}` : '';
   const candidates = [
     ...(priceSuffix ? [`${displayName} Price in Bangladesh${priceSuffix}`] : []),
+    // No published price (draft): the title must not promise a price the
+    // page does not show — say how to get it instead (audit 2026-12-29;
+    // 1,774 no-price products carried a bare "Price in Bangladesh" title).
+    ...(priceSuffix ? [] : [`${displayName} Price in Bangladesh — Ask Price on WhatsApp`]),
     `${displayName} Price in Bangladesh — Wholesale & Retail | ${SITE_NAME}`,
     `${displayName} Price in Bangladesh — Wholesale & Retail`,
     // Exact query phrase beats the wholesale wording when both cannot fit:
@@ -113,11 +117,21 @@ export function buildProductH1(name) {
 // never for panels whose type the data does not distinguish.
 export function buildProductMetaDescription(name, publicPrice, { from = false, panel = 'unknown', originalPrice = null, isDisplay = null, hasOriginal = false } = {}) {
   const display = isDisplay ?? / display(\s+assembly)?$/i.test(name);
+  // Meta candidates, longest first: Google truncates around 160 chars, so
+  // a long model name drops the delivery-charge tail before it can push
+  // the price / wholesale & retail / warranty wording out of the snippet
+  // (CTR audit 2026-12-29: multi-grade display metas ran past 190 chars).
+  const fitMeta = (candidates) => candidates.find((c) => c.length <= 160) || candidates[candidates.length - 1];
   if (!display) {
     if (publicPrice > 0) {
-      return `${name} price in Bangladesh ${from ? 'from' : 'at'} ${formatTaka(publicPrice)} — wholesale & retail, single piece available. Pre-tested, 7-day testing warranty, fast delivery.`;
+      const lead = `${name} price in Bangladesh ${from ? 'from' : 'at'} ${formatTaka(publicPrice)}`;
+      return fitMeta([
+        `${lead} — wholesale & retail, 1pc available. Pre-tested, 7-day warranty, delivery 2–3 days (৳100 Dhaka, ৳120 outside).`,
+        `${lead} — wholesale & retail, 1pc. 7-day testing warranty, Gulistan, Dhaka.`,
+        `${lead} — wholesale & retail, 1pc. Pre-tested, 7-day warranty.`,
+      ]);
     }
-    return `Wholesale & retail ${name} in Bangladesh — single piece available. Pre-tested, 7-day testing warranty, fast delivery. Ask price on WhatsApp.`;
+    return `Wholesale & retail ${name} in Bangladesh — single piece available. Pre-tested, 7-day testing warranty, Gulistan, Dhaka. Ask price on WhatsApp.`;
   }
   const model = displayModelLabel(name);
   const hasDisplaySuffix = model !== name;
@@ -125,9 +139,13 @@ export function buildProductMetaDescription(name, publicPrice, { from = false, p
     ? (panel === 'lcd' && !hasOriginal ? `${model} display (LCD)` : `${model} display`)
     : (panel === 'lcd' && !hasOriginal ? `${name} (LCD)` : name);
   if (publicPrice > 0) {
-    const original = originalPrice > 0 ? `, Original grade ${formatTaka(originalPrice)}` : '';
-    const gradeWord = originalPrice > 0 && from ? 'grades ' : '';
-    return `${displayName} price in Bangladesh ${gradeWord}${from ? 'from ' : ''}${formatTaka(publicPrice)}${original} — wholesale & retail, single piece available. Pre-tested, 7-day testing warranty, delivery in 2–3 business days (৳100 in Dhaka, ৳120 outside).`;
+    const original = originalPrice > 0 ? `, Original ${formatTaka(originalPrice)}` : '';
+    const lead = `${displayName} price in Bangladesh ${from ? 'from ' : 'at '}${formatTaka(publicPrice)}${original}`;
+    return fitMeta([
+      `${lead} — wholesale & retail, 1pc available. Pre-tested, 7-day warranty, delivery 2–3 days (৳100 Dhaka, ৳120 outside).`,
+      `${lead} — wholesale & retail, 1pc. 7-day testing warranty, Gulistan, Dhaka.`,
+      `${lead} — wholesale & retail, 1pc. Pre-tested, 7-day warranty.`,
+    ]);
   }
   return `Buy the ${displayName} in Bangladesh — wholesale & retail, single piece available. Ask for today's price on WhatsApp. Pre-tested, 7-day testing warranty.`;
 }
@@ -175,7 +193,7 @@ export const PART_TYPES = {
     intro: (n) => `The ${n} is a complete replacement display (screen).`,
     detail: (grades) => [
       grades.length > 1
-        ? `It is available in ${grades.length} grades — ${listText(grades)} — which differ in brightness, colour and price. Tell us which grade your customer needs and we will confirm today's stock.`
+        ? `It is available in ${grades.length} grades — ${listText(grades)} — which differ in brightness, colour and price. Tell us which grade you need and we will confirm today's stock.`
         : 'Similar-looking models often use different panels, so check the model number in Settings → About phone before a bulk order.',
     ],
   },
@@ -363,7 +381,16 @@ export function fixWholesaleOnly(text) {
   return String(text || '')
     .replace(/We supply it at wholesale rates to repair shops, service cent(?:er|re)s and dealers/g,
       'We supply it wholesale & retail (পাইকারি ও খুচরা) to retail customers, repair shops, service centers and dealers')
-    .replace(/পাইকারি দামে/g, 'পাইকারি ও খুচরা দামে');
+    .replace(/পাইকারি দামে/g, 'পাইকারি ও খুচরা দামে')
+    // Stored descriptions still promise the old delivery terms, which
+    // contradict the unified terms in the FAQ/meta/checkout (2–3 business
+    // days, ৳100 inside Dhaka / ৳120 outside — PR #133). One serve-time
+    // swap keeps every product page saying the same thing.
+    .replace(/Delivery within 24–48 hours in Dhaka and by courier across Bangladesh\./g,
+      'Delivery in 2–3 business days across Bangladesh (৳100 inside Dhaka, ৳120 outside).')
+    // Retail buyers are not buying for "your customer" — the grade
+    // sentence must address wholesale and retail readers alike.
+    .replace(/which grade your customer needs/g, 'which grade you need');
 }
 // Back-compat name: it now fixes the English sentence too.
 export function fixWholesaleOnlyBangla(text) {
@@ -371,7 +398,19 @@ export function fixWholesaleOnlyBangla(text) {
 }
 
 export function augmentProductDescription(desc, { name = '', category = 'Display', panel = 'unknown', lowestPrice = null, originalPrice = null, multiGrade = false, cheapestLabel = null } = {}) {
-  const text = fixWholesaleOnly(desc);
+  let text = fixWholesaleOnly(desc);
+  if (lowestPrice > 0) {
+    // A published price is on the page, so the stored "ask for today's
+    // price" tail (English + Bangla) contradicts it in the snippet/body —
+    // the same swap buildSchemaDescription already makes, now for the
+    // visible description too. Unpriced products keep the ask wording.
+    text = text
+      .replace(/Ask on WhatsApp for today's price and stock/g, 'Confirm stock and order on WhatsApp')
+      .replace(/ask on WhatsApp for today's price and stock/g, 'confirm stock and order on WhatsApp')
+      .replace(/Ask on WhatsApp for today's price/g, 'Confirm stock and order on WhatsApp')
+      .replace(/ask on WhatsApp for today's price/g, 'confirm stock and order on WhatsApp')
+      .replace(/দাম জানতে WhatsApp করুন/g, 'WhatsApp-এ অর্ডার করুন');
+  }
   if (!lowestPrice || lowestPrice <= 0) return text;
   if (!text.trim()) return text;
   const isDisplay = String(category || '').trim().toLowerCase() === 'display';

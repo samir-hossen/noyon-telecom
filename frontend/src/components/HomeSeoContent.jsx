@@ -34,6 +34,7 @@ export default function HomeSeoContent() {
             <Link to="/category/frame">Middle frames</Link>
             <Link to="/category/flex">Flex cables</Link>
             <Link to="/category/logic-board">Logic boards</Link>
+            <Link to="/category/accessories">Mobile accessories</Link>
           </nav>
         </div>
 

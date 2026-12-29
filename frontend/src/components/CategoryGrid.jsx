@@ -43,6 +43,7 @@ export default function CategoryGrid() {
               width="160"
               height="160"
               loading="lazy"
+              fetchPriority="low"
               decoding="async"
             />
           </span>

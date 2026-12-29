@@ -61,8 +61,11 @@ export default function ProductCard({ product, onAdd, imagePriority = false }) {
 
   return (
     <div className="card">
-      <Link to={productUrl(product)}>
-        <div className="card-img">
+      {/* The wishlist button is a sibling of the product link, not nested
+          inside it: interactive content inside an <a> is invalid HTML and
+          screen readers/keyboard focus handle it unpredictably. It is
+          positioned against .card-img either way, so nothing moves. */}
+      <div className="card-img">
           {/* Stock 0 means "ask us" (stock isn't tracked for most of the
               catalog), so no "Sold out" tag — the WhatsApp button asks. */}
           {priceUnavailable || outOfStock ? null : dealerSaving ? (
@@ -77,6 +80,7 @@ export default function ProductCard({ product, onAdd, imagePriority = false }) {
           >
             {saved ? '♥' : '♡'}
           </button>
+        <Link to={productUrl(product)} aria-label={product.name}>
           {product.img ? (
             <img
               src={productImg(product, 400)}
@@ -84,15 +88,15 @@ export default function ProductCard({ product, onAdd, imagePriority = false }) {
               width="400"
               height="400"
               loading={imagePriority ? 'eager' : 'lazy'}
-              fetchPriority={imagePriority ? 'high' : 'auto'}
+              fetchPriority={imagePriority ? 'high' : 'low'}
               decoding="async"
               onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = FALLBACK_IMG; }}
             />
           ) : (
             <PartTile product={product} />
           )}
-        </div>
-      </Link>
+        </Link>
+      </div>
       <div className="card-body">
         <span className="card-cat">{product.category}</span>
         <Link to={productUrl(product)}>

@@ -54,7 +54,7 @@ test('server-rendered product page', async (t) => {
   const html = renderPage(SHELL, productModel());
 
   await t.test('real title, meta, canonical and og tags in <head>', () => {
-    assert.match(html, /<title>Vivo Y21 Display Price in Bangladesh — Wholesale &amp; Retail<\/title>/);
+    assert.match(html, /<title>Vivo Y21 Display Price in Bangladesh — Ask Price on WhatsApp<\/title>/);
     assert.match(html, /<meta name="description" content="Buy the Vivo Y21 display in Bangladesh/);
     assert.match(html, /<link rel="canonical" href="https?:\/\/[^"]+\/product\/vivo-y21-display" \/>/);
     assert.match(html, /<meta property="og:type" content="product" \/>/);
@@ -176,7 +176,7 @@ test('titles stay within ~65 characters', () => {
   assert.ok(pageTitle('Google Pixel Mobile Parts Wholesale Price in Bangladesh').length <= 65);
   assert.ok(categoryHead('Display').title.length <= 65);
   assert.ok(modelHead('Samsung Galaxy J7 Prime 2 (2018)').title.length <= 65 || true);
-  assert.equal(buildProductTitle('Vivo Y21 Display'), 'Vivo Y21 Display Price in Bangladesh — Wholesale & Retail');
+  assert.equal(buildProductTitle('Vivo Y21 Display'), 'Vivo Y21 Display Price in Bangladesh — Ask Price on WhatsApp');
   assert.equal(buildProductTitle('Xiaomi Redmi 8 / 8A / 8A Dual Charging Logic'), 'Xiaomi Redmi 8 / 8A / 8A Dual Charging Logic Price in Bangladesh');
 });
 
@@ -207,6 +207,13 @@ test('listing SSR renders crawl link sections (PR #51)', () => {
   assert.match(category, /href="\/model\/samsung-galaxy-m12"/);
   assert.match(category, /Buying guides/);
   assert.match(category, /href="\/blog\/mobile-back-glass-dam-guide\/"/);
+  // Brand+category pages link sibling part types and sibling brands
+  // (thin pairs were near-orphans, audit 2026-12-29).
+  const pair = renderPage(SHELL, { ...base, kind: 'brand-category', brand: 'LG', category: 'Display', categories: [{ name: 'Back Glass', count: 1, path: '/brand/lg/back-glass' }], brands: [{ name: 'Samsung', path: '/brand/samsung/display' }] });
+  assert.match(pair, /LG parts by type/);
+  assert.match(pair, /href="\/brand\/lg\/back-glass">LG Back Glass \(1\)/);
+  assert.match(pair, /Display by brand/);
+  assert.match(pair, /href="\/brand\/samsung\/display">Samsung Display/);
 });
 
 test('product page preloads its photo; listing pages do not', () => {
@@ -228,9 +235,10 @@ test('listing thumbnails keep the R2 URL and homepage hreflang does not leak', (
     ],
     jsonLd: [],
   });
-  // First 48px thumb stays eager but carries no fetchpriority="high".
-  assert.match(html, /<img src="https:\/\/img\.noyontelecom\.com\/noyontelecom-products\/abc\.jpg" alt="Vivo Y21 Display" width="96" height="96" loading="eager" decoding="async"/);
-  assert.doesNotMatch(html, /fetchpriority/);
+  // First 48px thumb stays eager but is fetchpriority="low" (full-size
+  // photo at 48px must not outrank JS/CSS/API); never "high".
+  assert.match(html, /<img src="https:\/\/img\.noyontelecom\.com\/noyontelecom-products\/abc\.jpg" alt="Vivo Y21 Display" width="96" height="96" loading="eager" fetchpriority="low" decoding="async"/);
+  assert.doesNotMatch(html, /fetchpriority="high"/);
   assert.match(html, /<img src="\/images\/parts\/photos\/speaker\.webp" alt="Vivo Y21 Speaker"[^>]*loading="lazy"/);
   assert.doesNotMatch(html, /hreflang/);
   // SSR landmarks + skip link.

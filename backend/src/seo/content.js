@@ -31,7 +31,7 @@ function fitDescription(candidates, page = 1) {
 
 // Category intros (one per category, keyed by the lower-case name).
 export const CATEGORY_INTRO = {
-  display: "Noyon Telecom lists mobile phone display assemblies for retail and wholesale customers across Bangladesh — buy a single display at retail (খুচরা ১ পিস), or wholesale prices for repair shops, service centers, and dealers. Our display range covers OLED, LCD, and Incell panels for popular Samsung, Vivo, Oppo, Xiaomi, and other brand models — each listing names the exact compatible model (and the quality grades where we have them) so you order the right part the first time. OLED panels generally offer better color and battery efficiency, while LCD and Incell options give a lower-cost alternative for budget repairs; our team can help you choose based on your customer's needs and budget over WhatsApp. Every display is pre-tested before dispatch and carries a 7-day testing warranty, so you can confirm functionality before permanent installation. We deliver nationwide in 2–3 business days (delivery charge ৳100 inside Dhaka, ৳120 outside), with bulk pricing available for repair shops ordering multiple units.",
+  display: "Noyon Telecom lists mobile phone display assemblies for retail and wholesale customers across Bangladesh — buy a single display at retail (খুচরা ১ পিস), or wholesale prices for repair shops, service centers, and dealers. Our display range covers OLED, LCD, and Incell panels for popular Samsung, Vivo, Oppo, Xiaomi, and other brand models — each listing names the exact compatible model (and the quality grades where we have them) so you order the right part the first time. OLED panels generally offer better color and battery efficiency, while LCD and Incell options give a lower-cost alternative for budget repairs; our team can help you choose based on your needs and budget over WhatsApp. Every display is pre-tested before dispatch and carries a 7-day testing warranty, so you can confirm functionality before permanent installation. We deliver nationwide in 2–3 business days (delivery charge ৳100 inside Dhaka, ৳120 outside), with bulk pricing available for repair shops ordering multiple units.",
   "upper glass": "A display upper glass is the front glass layer that sits over the panel. When only the glass is cracked and the screen underneath still works, replacing just this glass (with a separator or laminating machine and OCA glue) costs far less than a full display. Noyon Telecom supplies upper glass for a wide range of Samsung, Vivo, Oppo, Xiaomi, iPhone and other models at wholesale rates, each listed with its exact compatible model so you order the right size and shape. This part suits workshops that already do glass-only screen refurbishing. Every piece is checked before dispatch and covered by our 7-day testing warranty, with fast delivery inside Dhaka and courier delivery across Bangladesh.",
   "charging logic": "Charging logic failures are among the most frequent repair jobs mobile technicians handle, usually caused by dust buildup, physical wear, or liquid damage. Noyon Telecom lists wholesale & retail charging logic boards and flex cables compatible with a wide range of Samsung, Vivo, Oppo, Xiaomi, and other smartphone models, each listed with its exact compatible models so you can match the right part quickly. Using the correct charging logic variant for the exact model is essential to avoid a poor charging connection. Every part is pre-tested before dispatch and comes with a 7-day testing warranty. We deliver across Bangladesh with fast turnaround inside Dhaka, and offer wholesale pricing for repair shops ordering in bulk.",
   "back glass": "Back glass panels are a common casualty of drops, and replacing a cracked one is one of the more visually impactful repairs a shop can offer. Noyon Telecom imports back glass and body housing parts for wholesale & retail for a wide range of smartphone models, with each listing specifying the exact compatible model so you avoid a color or fit mismatch. We also list camera lens glass and full housing kits for models where the back glass and frame are sold together. All parts are quality-checked before dispatch and backed by our 7-day testing warranty for manufacturing defects. Wholesale pricing applies for bulk orders, and we deliver nationwide across Bangladesh with fast delivery inside Dhaka — ideal for repair shops that need to keep back glass stock on hand for popular models.",
@@ -53,7 +53,7 @@ export const CATEGORY_INTRO = {
   fingerprint: "Fingerprint sensor issues — slow recognition, failure to register a fingerprint, or a sensor that stops working entirely — are a common repair request on devices with a physical or in-display fingerprint sensor. Noyon Telecom lists wholesale & retail fingerprint sensor replacement parts for a range of smartphone models, with each listing specifying exact compatible models. All fingerprint sensors are quality-checked before dispatch and carry our 7-day testing warranty. We supply repair shops and technicians across Bangladesh with wholesale pricing and reliable delivery.",
   "face id": "Face ID / dot projector module failures affect facial recognition unlock on supported devices, and are a more specialized repair than most touch/display work. Noyon Telecom lists wholesale & retail Face ID module replacement parts for supported smartphone models, with each listing specifying exact compatible models. This repair typically requires careful handling of calibration data — our team can advise over WhatsApp. All modules are quality-checked before dispatch and carry our 7-day testing warranty. We supply experienced repair shops and technicians across Bangladesh with wholesale pricing and reliable delivery.",
   "repair tools": "Beyond replacement parts, Noyon Telecom also lists wholesale & retail mobile phone repair tools and equipment for technicians and repair shops across Bangladesh — the everyday essentials that keep a repair bench running smoothly. Each listing specifies the tool type and any relevant specifications. All tools are quality-checked before dispatch, and we offer wholesale pricing for shops equipping a new bench or restocking consumables, with reliable delivery nationwide.",
-  accessories: "Alongside spare parts, Noyon Telecom lists wholesale & retail mobile phone accessories for dealers and shops across Bangladesh, at competitive rates suited to resale. Each listing specifies the exact product and compatible models where relevant. We offer wholesale pricing for bulk orders and reliable delivery nationwide, with fast turnaround inside Dhaka — a convenient one-stop order alongside your spare parts purchase.",
+  accessories: "Alongside spare parts, Noyon Telecom lists mobile phone accessories wholesale & retail (পাইকারি ও খুচরা) across Bangladesh — single pieces for retail customers, wholesale rates for repair shops, service centers and dealers. Each listing specifies the exact product and compatible models where relevant, so you can order it together with your spare parts. We deliver in 2–3 business days across Bangladesh (delivery charge ৳100 inside Dhaka, ৳120 outside).",
 };
 
 // Category <title>/H1/meta.
@@ -80,7 +80,7 @@ export const CATEGORY_SEO = {
   fingerprint: {"title": "Mobile Fingerprint Sensor Wholesale & Retail BD", "h1": "Mobile Fingerprint Sensor Wholesale & Retail in Bangladesh", "desc": "Wholesale & retail fingerprint sensor replacement parts for smartphones, for repair shops and technicians in Bangladesh."},
   "face id": {"title": "Mobile Face ID Module Wholesale & Retail in Bangladesh", "h1": "Mobile Face ID Module Wholesale & Retail in Bangladesh", "desc": "Wholesale & retail Face ID / dot projector module replacement parts for smartphones, for repair shops in Bangladesh."},
   "repair tools": {"title": "Mobile Repair Tools Wholesale & Retail in Bangladesh", "h1": "Mobile Repair Tools Wholesale & Retail in Bangladesh", "desc": "Wholesale & retail mobile phone repair tools and equipment for technicians and repair shops in Bangladesh."},
-  accessories: {"title": "Mobile Accessories Wholesale & Retail in Bangladesh", "h1": "Mobile Accessories Wholesale & Retail in Bangladesh", "desc": "Wholesale & retail mobile phone accessories for dealers and shops across Bangladesh, at competitive rates."},
+  accessories: {"title": "Mobile Accessories Wholesale & Retail in Bangladesh", "h1": "Mobile Accessories Wholesale & Retail in Bangladesh", "desc": "Mobile accessories price in Bangladesh — wholesale & retail, single pieces for retail customers and dealer rates, Gulistan, Dhaka."},
 };
 
 // How a category reads inside a sentence ("cheap displays", "SIM trays").
@@ -95,7 +95,7 @@ const PLURAL = {
 
 // One practical line per part type for the brand + category pages.
 const CATEGORY_TIP = {
-  display: 'Displays come in different grades — budget LCD/Incell, high copy and original/OEM — so tell us which grade your customer needs.',
+  display: 'Displays come in different grades — budget LCD/Incell, high copy and original/OEM — so tell us which grade you need.',
   'upper glass': 'Upper glass is for glass-only screen repairs and needs a separator or laminating machine and OCA glue.',
   'back glass': 'Colours depend on stock, so mention the colour you need when you order.',
   camera: 'Rear, front and lens-glass parts are listed separately, so check which one your repair needs.',
@@ -167,7 +167,14 @@ export function categoryHead(category, page = 1, display = null, stats = null) {
   // price. Other categories keep their existing title/meta.
   if (key(category) === 'display' && display?.cheapestPrice > 0) {
     return {
-      title: pageTitle('Mobile Display Price in Bangladesh — Wholesale & Retail', page),
+      // Page 1 title carries the cheapest published price ("from ৳X") —
+      // the price was only in the meta/FAQ, so the title gave searchers
+      // no figure to click on (CTR audit 2026-12-29). Page 2+ keeps the
+      // wholesale & retail title + page marker.
+      title: page > 1
+        ? pageTitle('Mobile Display Price in Bangladesh — Wholesale & Retail', page)
+        : pageTitle(`Mobile Display Price in Bangladesh — from ${formatTaka(display.cheapestPrice)}`),
+
       description: fitDescription([
         `Mobile display price in Bangladesh — wholesale & retail ${displayGrades(display)} displays from ${formatTaka(display.cheapestPrice)}. Pre-tested, 7-day testing warranty, Gulistan, Dhaka.`,
         `Mobile display price in Bangladesh — wholesale & retail ${displayGrades(display)} displays from ${formatTaka(display.cheapestPrice)}. Pre-tested, 7-day testing warranty.`,
@@ -184,9 +191,21 @@ export function categoryHead(category, page = 1, display = null, stats = null) {
   }
   const phrase = pricePhrase(category);
   return {
-    title: pageTitle(`${phrase} Price in Bangladesh — Wholesale & Retail`, page),
+    // Same from-price title as Display, from the category's own cheapest
+    // published price; no priced listings (e.g. Accessories while its
+    // listings restore) keeps the wholesale & retail title, no figure.
+    title: page === 1 && stats?.cheapestPrice > 0
+      ? pageTitle(`${phrase} Price in Bangladesh — from ${formatTaka(stats.cheapestPrice)}`)
+      : pageTitle(`${phrase} Price in Bangladesh — Wholesale & Retail`, page),
     description: fitDescription([
-      stats?.cheapestPrice > 0 ? `${phrase} price in Bangladesh from ${formatTaka(stats.cheapestPrice)} — wholesale & retail${stats.pricedCount ? `, ${stats.pricedCount} priced models` : ''}. Pre-tested, 7-day testing warranty, Gulistan, Dhaka.` : null,
+      // Accessories: no pre-tested/testing-warranty claim and no
+      // exact-model promise while listings restore (see categoryFaq).
+      key(category) === 'accessories' && !(stats?.cheapestPrice > 0)
+        ? 'Mobile accessories price in Bangladesh — wholesale & retail, single pieces for retail customers and dealer rates, Gulistan, Dhaka. Ask on WhatsApp.'
+        : null,
+      stats?.cheapestPrice > 0 ? (key(category) === 'accessories'
+        ? `${phrase} price in Bangladesh from ${formatTaka(stats.cheapestPrice)} — wholesale & retail, single pieces for retail customers and dealer rates, Gulistan, Dhaka.`
+        : `${phrase} price in Bangladesh from ${formatTaka(stats.cheapestPrice)} — wholesale & retail${stats.pricedCount ? `, ${stats.pricedCount} priced models` : ''}. Pre-tested, 7-day testing warranty, Gulistan, Dhaka.`) : null,
       `${phrase} price in Bangladesh — wholesale & retail ${pluralCategory(category)} by exact model, Gulistan, Dhaka. Pre-tested, 7-day testing warranty.`,
       `${phrase} price in Bangladesh — wholesale & retail, pre-tested, 7-day testing warranty.`,
       seo?.desc,
@@ -205,7 +224,11 @@ export function categoryIntro(category, display = null, stats = null) {
   }
   const lead = stats?.cheapestPrice > 0
     ? `The ${pricePhrase(category).toLowerCase()} price in Bangladesh starts at ${formatTaka(stats.cheapestPrice)} at Noyon Telecom${stats.pricedCount ? ` across ${stats.pricedCount} priced models` : ''} (wholesale & retail, Gulistan, Dhaka) — single pieces at retail, wholesale rates for repair shops and dealers.`
-    : `Check the ${pricePhrase(category).toLowerCase()} price in Bangladesh by exact model below at Noyon Telecom (wholesale & retail, Gulistan, Dhaka) — single pieces at retail, wholesale rates for repair shops and dealers.`;
+    : key(category) === 'accessories'
+      // Accessories listings are restoring: don't promise models/prices
+      // "below" that aren't there yet, and don't name absent products.
+      ? 'Mobile accessories price in Bangladesh — wholesale & retail (পাইকারি ও খুচরা) at Noyon Telecom, Gulistan, Dhaka: single pieces for retail customers, wholesale rates for repair shops and dealers. Message us on WhatsApp with the accessory you need for today\'s price and stock.'
+      : `Check the ${pricePhrase(category).toLowerCase()} price in Bangladesh by exact model below at Noyon Telecom (wholesale & retail, Gulistan, Dhaka) — single pieces at retail, wholesale rates for repair shops and dealers.`;
   return `${lead} ${base}`;
 }
 
@@ -215,11 +238,21 @@ export function categoryFaq(category, brands = [], display = null, brand = null,
   // query phrase and the cheapest published Display price from live data.
   // Other categories keep the generic wholesale-price question.
   const isDisplayPriced = key(category) === 'display' && display?.cheapestPrice > 0;
+  // Accessories are not model spare parts: the generic "which phone
+  // models / pre-tested part" FAQ wording misleads accessory searchers
+  // (the top GSC queries) and claims a testing warranty we have not
+  // stated for accessories. Keep it honest until listings restore.
+  const isAccessories = key(category) === 'accessories';
   return [
-    {
-      q: `Which phone models do you have ${parts} for?`,
-      a: `${brands.length ? `We list ${parts} for ${listText(brands.slice(0, 8))}${brands.length > 8 ? ' and more brands' : ''}. ` : ''}Each product page names the exact model it fits. If you can't find your model, message us on WhatsApp with the model number.`,
-    },
+    isAccessories
+      ? {
+        q: 'Which mobile accessories do you sell?',
+        a: 'Each accessory listing names the exact product and compatible models where relevant. If you can\'t find the accessory you need, message us on WhatsApp and we will confirm today\'s stock.',
+      }
+      : {
+        q: `Which phone models do you have ${parts} for?`,
+        a: `${brands.length ? `We list ${parts} for ${listText(brands.slice(0, 8))}${brands.length > 8 ? ' and more brands' : ''}. ` : ''}Each product page names the exact model it fits. If you can't find your model, message us on WhatsApp with the model number.`,
+      },
     {
       q: isDisplayPriced ? `What is the ${brand ? `${brand} ` : 'mobile '}display price in Bangladesh?` : `What is the ${brand ? `${brand} ` : ''}${pricePhrase(category).toLowerCase()} price in Bangladesh?`,
       a: isDisplayPriced
@@ -236,10 +269,15 @@ export function categoryFaq(category, brands = [], display = null, brand = null,
       q: 'What is the minimum order quantity (MOQ)?',
       a: 'Most parts start from 1 piece — the MOQ is shown on every product page — and bulk orders get better rates.',
     },
-    {
-      q: 'Do these parts come with a warranty?',
-      a: 'Yes. Every part is pre-tested before dispatch and has a 7-day testing warranty from delivery — please test it before final fitting.',
-    },
+    isAccessories
+      ? {
+        q: 'Do accessories come with a warranty?',
+        a: 'Warranty terms vary by product — confirm the terms for the exact accessory on WhatsApp before ordering.',
+      }
+      : {
+        q: 'Do these parts come with a warranty?',
+        a: 'Yes. Every part is pre-tested before dispatch and has a 7-day testing warranty from delivery — please test it before final fitting.',
+      },
     {
       q: 'Do you deliver outside Dhaka?',
       a: 'Yes. We deliver to every district of Bangladesh in 2–3 business days; delivery charge is ৳100 inside Dhaka and ৳120 outside Dhaka.',

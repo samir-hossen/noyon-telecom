@@ -37,6 +37,14 @@ test('legacy phone-listing 404s redirect to closest live page', async () => {
     ['/product/a01core-sim-tray', '/product/samsung-galaxy-a01-core-sim-tray'],
     ['/product/a57-display', '/product/oppo-a57-display'],
     ['/model/iphone-12-pro-max-rear', '/model/iphone-12-pro-max'],
+    ['/model/apple-iphone-16e', '/model/iphone-16e'],
+    ['/model/galaxy-a36', '/model/samsung-galaxy-a36'],
+    ['/model/samsung-a36', '/model/samsung-galaxy-a36'],
+    ['/product/apple-iphone-16e-display', '/product/iphone-16e-display'],
+    ['/product/galaxy-a36-display', '/product/samsung-galaxy-a36-display'],
+    ['/product/samsung-a36-display', '/product/samsung-galaxy-a36-display'],
+    ['/category/camera-glass', '/category/camera'],
+    ['/brand/apple/camera-glass', '/brand/apple/camera'],
     ['/model/samsung-galaxy-a42-5g', '/product/samsung-galaxy-a42-5g-m42-5g-charging-port'],
   ]) {
     assert.deepEqual(await resolvePage(path), { status: 301, location });
@@ -48,6 +56,9 @@ test('contact store JSON-LD matches the GBP listing (NAP + pin + Maps link)', ()
   const store = page.jsonLd.find((b) => b.id === 'store');
   assert.ok(store, 'contact page carries the #store block');
   assert.equal(store.data.telephone, '+8801560047377');
+  // One #store entity everywhere: same @type/alternateName as the shell.
+  assert.deepEqual(store.data['@type'], ['Organization', 'MobilePhoneStore']);
+  assert.ok(store.data.alternateName.includes('Noyon Telecom Gulistan'));
   assert.equal(store.data.address.streetAddress, '4/181 (5th Floor), Gulistan Shopping Complex, 2 B.B Avenue, Gulistan');
   // GBP pin (place_id 2596205877564379, cid 13875304182215759800), verified
   // 2026-12-05 against the public Maps listing — same pin as the homepage
@@ -66,7 +77,7 @@ test('single-grade Original display meta does not repeat the same price twice', 
     price: 11799, priceStatus: 'published', qualityOptions: [{ label: 'Original', price: 11799 }],
   });
   assert.doesNotMatch(seo.description, /৳11,799, Original ৳11,799/);
-  assert.match(seo.description, /price in Bangladesh ৳11,799 — wholesale & retail/);
+  assert.match(seo.description, /price in Bangladesh at ৳11,799 — wholesale & retail/);
 });
 
 test('pagedModels rotates distinct slices across pages without leaving >120 models orphaned', () => {

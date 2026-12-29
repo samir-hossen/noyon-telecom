@@ -249,7 +249,13 @@ export default function ProductDetail() {
 
   // Title + meta come from the backend (same templates as the server-
   // rendered page — English, owner's language rule).
-  const productImages = product ? (Array.isArray(product.images) ? product.images : [product.img]).filter(Boolean) : [];
+  // Real photos only, same filter as the SSR schema (backend realImages):
+  // a placeholder/parts path here would put an SVG placeholder in the
+  // Product JSON-LD image instead of the part-preview JPG fallback
+  // (merchant-listing "missing image", audit 2026-12-29).
+  const productImages = product
+    ? (Array.isArray(product.images) ? product.images : [product.img]).filter((src) => src && !src.startsWith('/images/placeholders/') && !src.startsWith('/images/parts/'))
+    : [];
   usePageMeta(
     product ? product.seo?.title || `${product.name} Wholesale Price in Bangladesh` : undefined,
     product ? product.seo?.description || buildMetaDescription(product, t) : undefined,
@@ -336,7 +342,7 @@ export default function ProductDetail() {
                       merchantReturnDays: 7,
                       returnMethod: 'https://schema.org/ReturnByMail',
                       returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
-                      returnPolicyUrl: 'https://noyontelecom.com/refund-policy/',
+                      merchantReturnLink: 'https://noyontelecom.com/refund-policy/',
                     },
                     // Matches Merchant Center shipping (Inside Dhaka 100 BDT,
                     // Outside Dhaka 120 BDT, 2–3 business days, order cut-off

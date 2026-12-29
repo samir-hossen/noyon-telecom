@@ -80,11 +80,12 @@ seoHtmlRouter.get(['/product/:a', '/category/:a', '/category/:a/:b', '/brand/:a'
     const html = renderPage(await getShell(), model, { whatsappNumber: await getWhatsappNumber() });
     // s-maxage: Cloudflare's default (Standard) cache level does not cache
     // HTML, so without an explicit edge TTL every product/category page was
-    // cf-cache BYPASS and every visitor hit the free-tier API. s-maxage=3600
-    // matches the 15-minute in-process page-model cache; stale-while-revalidate
-    // and stale-if-error keep pages serving from the edge while the API
-    // re-renders or is briefly down (cold start / deploy).
-    res.set('Cache-Control', model.status === 200 && !filtered ? 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400' : 'no-store');
+    // cf-cache BYPASS and every visitor hit the free-tier API. s-maxage=900
+    // matches the 15-minute in-process page-model cache (it was 3600, so an
+    // admin price edit — which flushes only this origin — could leave the
+    // old price on the edge for an hour); stale-while-revalidate is one
+    // hour and stale-if-error still covers a cold start / deploy outage.
+    res.set('Cache-Control', model.status === 200 && !filtered ? 'public, max-age=300, s-maxage=900, stale-while-revalidate=3600, stale-if-error=86400' : 'no-store');
     res.status(model.status).type('html').send(html);
   } catch (err) {
     return dbDownFallback(req, res, err);
@@ -143,7 +144,7 @@ seoHtmlRouter.get(['/shop', '/contact', '/home', '/request-quote', '/cart', '/ch
     res.removeHeader('Cross-Origin-Embedder-Policy');
     res.set(STOREFRONT_HEADERS);
     const html = renderPage(await getShell(), model, { whatsappNumber: await getWhatsappNumber() });
-    res.set('Cache-Control', model.status === 200 && !quoteHasQuery && !filtered ? 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400' : 'no-store');
+    res.set('Cache-Control', model.status === 200 && !quoteHasQuery && !filtered ? 'public, max-age=300, s-maxage=900, stale-while-revalidate=3600, stale-if-error=86400' : 'no-store');
     res.status(model.status).type('html').send(html);
   } catch (err) {
     return dbDownFallback(req, res, err);
