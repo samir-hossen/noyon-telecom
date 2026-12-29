@@ -3424,3 +3424,42 @@ html { font-size: 93.75%; }
   .home-seo-grid a, .home-seo-popular a { min-height: 32px; padding: 5px 10px; font-size: 0.76rem; }
   .faq-question { padding: 13px 2px; }
 }
+
+/* ---------- Part Finder compact (owner 2026-12-30) ----------
+   Screenshot showed a huge full-width black bar. Back to a small, tidy
+   centred bar like before: narrower, shorter, smaller controls.
+   Banner/hero untouched. */
+.part-finder {
+  max-width: 980px;
+  margin: 14px auto 0;
+  padding: 14px 18px 16px;
+  border-radius: 14px;
+}
+.part-finder-title { font-size: 0.98rem; margin: 0 0 10px; }
+.part-finder-form { gap: 9px; align-items: stretch; }
+.part-finder-form select {
+  min-width: 0;
+  height: 42px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: 0.84rem;
+}
+.part-finder-form button {
+  height: 42px;
+  min-height: 42px;
+  padding: 8px 20px;
+  border-radius: 9px;
+  font-size: 0.86rem;
+}
+@media (max-width: 900px) {
+  .part-finder { margin-top: 10px; padding: 12px 14px 14px; border-radius: 12px; }
+  .part-finder-title { font-size: 0.9rem; margin-bottom: 8px; }
+  .part-finder-form { grid-template-columns: 1fr 1fr; gap: 8px; }
+  /* 16px keeps iOS from auto-zooming on tap */
+  .part-finder-form select { height: 42px; padding: 7px 9px; font-size: 16px; }
+  .part-finder-form button { grid-column: 1 / -1; height: 42px; padding: 8px 12px; }
+}
+@media (max-width: 380px) {
+  .part-finder-form { grid-template-columns: 1fr; }
+  .part-finder-form button { grid-column: auto; }
+}
