@@ -51,6 +51,7 @@ const RequestQuote = lazy(() => import('./pages/RequestQuote.jsx'));
 const Blog = lazy(() => import('./pages/Blog.jsx'));
 const BnHome = lazy(() => import('./pages/BnHome.jsx'));
 const BlogPost = lazy(() => import('./pages/BlogPost.jsx'));
+const BlogTopic = lazy(() => import('./pages/BlogTopic.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 
 function SearchRedirect() {
@@ -177,6 +178,7 @@ export default function App() {
           <Route path="/request-quote" element={<RequestQuote />} />
           <Route path="/bn" element={<BnHome />} />
           <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/topic/:slug" element={<BlogTopic />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
           {/* Checkout and order confirmation are open to guests too — cart items
               are either read from the server cart (logged in) or sent straight

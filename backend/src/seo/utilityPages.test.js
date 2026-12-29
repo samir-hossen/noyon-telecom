@@ -77,3 +77,10 @@ test('index duplicates and uppercase known routes 301 to canonical; unknown stay
   assert.deepEqual(spaRouteResolution('/BN'), { status: 301, location: '/bn' });
   assert.deepEqual(spaRouteResolution('/BN/'), { status: 301, location: '/bn/' });
 });
+
+test('blog topic hubs resolve slash-canonical, unknown topic 404s', () => {
+  assert.deepEqual(spaRouteResolution('/blog/topic/display-dam'), { status: 301, location: '/blog/topic/display-dam/' });
+  assert.deepEqual(spaRouteResolution('/blog/topic/display-dam/'), { status: 200 });
+  assert.deepEqual(spaRouteResolution('/blog/topic/nope/'), { status: 404 });
+  assert.deepEqual(spaRouteResolution('/blog/crown-lcd-mane-ki-display-kena-guide/'), { status: 200 });
+});

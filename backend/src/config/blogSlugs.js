@@ -51,4 +51,18 @@ export const BLOG_SLUGS = [
   'mobile-spare-parts-dam-list-bangladesh',
   'display-lagate-koto-khoroch-fitting-guide',
   'display-grade-dam-parthokko-original-copy-guide',
+  'crown-lcd-mane-ki-display-kena-guide',
+  'mobile-camera-glass-dam-kena-guide',
+  'backshell-vs-back-glass-parthokko-guide',
+];
+
+// Topic hub slugs (/blog/topic/<slug>/) — mirror of BLOG_TOPICS in
+// frontend/src/content/blogPosts.js, for sitemap + route resolution.
+export const BLOG_TOPIC_SLUGS = [
+  'display-dam',
+  'display-kena-somossha',
+  'charging-parts',
+  'camera-back-glass-frame',
+  'speaker-flex-sim-parts',
+  'paikari-khucra-kena',
 ];
