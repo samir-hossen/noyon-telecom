@@ -362,7 +362,7 @@ export default function Shop() {
                 <path d="m21 21-4.3-4.3" strokeLinecap="round" />
               </svg>
               <input
-                type="text"
+                type="search" enterKeyHint="search"
                 placeholder={t('shop.searchPlaceholder')}
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}

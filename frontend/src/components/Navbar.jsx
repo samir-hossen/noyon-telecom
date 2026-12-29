@@ -120,6 +120,8 @@ export default function Navbar() {
         <button
           className={`hamburger nav-hamburger ${menuOpen ? 'open' : ''}`}
           aria-label={t('nav.toggleMenu')}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
           onClick={() => setMenuOpen((o) => !o)}
         >
           <span></span>
@@ -137,7 +139,7 @@ export default function Navbar() {
             <form onSubmit={onSearch}>
               <span>⚲</span>
               <input
-                placeholder={t('nav.search')}
+                type="search" enterKeyHint="search" placeholder={t('nav.search')}
                 aria-label={t('nav.search')}
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
@@ -274,7 +276,7 @@ export default function Navbar() {
       </nav>
 
       <div className={`mobile-menu-backdrop ${menuOpen ? 'open' : ''}`} onClick={closeMenu} aria-hidden="true" />
-      <div className={`mobile-menu ${menuOpen ? 'open' : ''}`}>
+      <div id="mobile-menu" className={`mobile-menu ${menuOpen ? 'open' : ''}`} aria-hidden={!menuOpen}>
           <button type="button" className="mobile-menu-close" onClick={closeMenu} aria-label={t('nav.closeMenu')}>
             ✕
           </button>
