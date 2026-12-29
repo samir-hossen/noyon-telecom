@@ -52,7 +52,7 @@ export default function Login() {
 
   if (pendingId) {
     return (
-      <div className="container" style={{ padding: '60px 28px 100px' }}>
+      <div className="container auth-wrap" style={{ padding: '60px 28px 100px' }}>
         <div className="form-panel">
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', marginBottom: 6 }}>{t('auth.twoFATitle')}</h2>
           <p style={{ color: 'var(--muted)', marginBottom: 26, fontSize: '0.9rem' }}>
@@ -84,7 +84,7 @@ export default function Login() {
   }
 
   return (
-    <div className="container" style={{ padding: '60px 28px 100px' }}>
+    <div className="container auth-wrap" style={{ padding: '60px 28px 100px' }}>
       <div className="form-panel">
         <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', marginBottom: 6 }}>{t('auth.welcomeBack')}</h2>
         <p style={{ color: 'var(--muted)', marginBottom: 26, fontSize: '0.9rem' }}>{t('auth.signInSub')}</p>

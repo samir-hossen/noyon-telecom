@@ -112,7 +112,7 @@ export default function BlogPost() {
     <div className="container" style={{ paddingBottom: 60 }}>
       <div className="page-header">
         <span className="eyebrow">গাইড ও টিপস</span>
-        <h1 className="page-title" style={{ fontSize: '1.7rem' }}>{post.title}</h1>
+        <h1 className="page-title" style={{ fontSize: 'clamp(1.35rem, 6vw, 1.7rem)' }}>{post.title}</h1>
         <div style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>
           লেখা: <Link to="/about/">Noyon Telecom</Link> · প্রকাশিত: <time dateTime={post.publishedDate}>{new Date(post.publishedDate).toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
           {post.updatedDate && post.updatedDate !== post.publishedDate && <> · হালনাগাদ: <time dateTime={post.updatedDate}>{new Date(post.updatedDate).toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' })}</time></>}

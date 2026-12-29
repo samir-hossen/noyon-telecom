@@ -64,7 +64,7 @@ export default function OrderConfirmation() {
 
   if (error) {
     return (
-      <div className="container" style={{ padding: '60px 28px 100px' }}>
+      <div className="container auth-wrap" style={{ padding: '60px 28px 100px' }}>
         <div className="form-panel" style={{ maxWidth: 600, margin: '0 auto', textAlign: 'center' }}>
           <div style={{ fontSize: '2.4rem', marginBottom: 10 }}>🧾</div>
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.6rem', marginBottom: 10 }}>{t('orderConf.cantLoad')}</h2>
@@ -80,7 +80,7 @@ export default function OrderConfirmation() {
 
   if (!order) {
     return (
-      <div className="container" style={{ padding: '60px 28px 100px' }}>
+      <div className="container auth-wrap" style={{ padding: '60px 28px 100px' }}>
         <div className="form-panel" style={{ maxWidth: 600, margin: '0 auto' }}>
           <div className="skeleton-block" style={{ width: 56, height: 56, borderRadius: '50%', margin: '0 auto 16px' }} />
           <div className="skeleton-line" style={{ width: '60%', height: 24, margin: '0 auto 10px' }} />
@@ -119,7 +119,7 @@ export default function OrderConfirmation() {
   const whatsappOrderLink = whatsappLink(whatsappOrderText, whatsappNumber);
 
   return (
-    <div className="container" style={{ padding: '60px 28px 100px' }}>
+    <div className="container auth-wrap" style={{ padding: '60px 28px 100px' }}>
       <div className="form-panel" style={{ maxWidth: 600, textAlign: 'center' }}>
         {paymentIssue ? (
           <>

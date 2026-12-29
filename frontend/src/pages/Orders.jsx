@@ -22,7 +22,7 @@ export function OrderTracker({ status }) {
     <div className="order-tracker" style={{ display: 'flex', alignItems: 'center', margin: '14px 0 18px' }}>
       {TRACK_STEPS.map((step, i) => (
         <div key={step} style={{ display: 'flex', alignItems: 'center', flex: i < TRACK_STEPS.length - 1 ? 1 : 'initial' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', minWidth: 70 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', minWidth: 0, flex: 1 }}>
             <div
               style={{
                 width: 22,
@@ -102,7 +102,7 @@ export default function Orders() {
           </div>
         )}
       </div>
-      <div className="stat-grid" style={{ marginTop: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))' }}>
+      <div className="stat-grid" style={{ marginTop: 16, gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
         <div className="stat-card">
           <div className="stat-label">{t('orders.totalOrders')}</div>
           <div className="stat-value">{summary.count}</div>

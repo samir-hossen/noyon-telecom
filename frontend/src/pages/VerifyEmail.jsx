@@ -27,7 +27,7 @@ export default function VerifyEmail() {
   }, [token]);
 
   return (
-    <div className="container" style={{ padding: '60px 28px 100px' }}>
+    <div className="container auth-wrap" style={{ padding: '60px 28px 100px' }}>
       <div className="form-panel">
         {status === 'verifying' && (
           <>

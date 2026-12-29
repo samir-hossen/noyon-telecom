@@ -2490,8 +2490,13 @@ button { font-family: inherit; cursor: pointer; border: 0; background-color: tra
 @media (max-width: 900px) {
   .announcement-bar { border-radius: var(--radius-md); }
 }
-/* WCAG 2.2.2: moving text that runs >5s needs a pause mechanism. */
-.announcement-bar:hover .announcement-track,
+/* WCAG 2.2.2: moving text that runs >5s needs a pause mechanism.
+   Hover-pause only on hover-capable devices: on touch screens a tap
+   leaves :hover stuck on, which froze the headline marquee for good
+   (owner report 2026-12-30). Focus pause stays everywhere. */
+@media (hover: hover) {
+  .announcement-bar:hover .announcement-track { animation-play-state: paused; }
+}
 .announcement-bar:focus-within .announcement-track { animation-play-state: paused; }
 .announcement-track {
   display: inline-flex;
@@ -3275,4 +3280,108 @@ html { font-size: 93.75%; }
 @media (max-width: 640px) {
   .cat-strip { margin: 0 -14px; padding-left: 14px; padding-right: 14px; }
   .sticky-search-bar { top: 104px; }
+}
+
+/* ---------- Mobile homepage tidy 2026-12-30 (owner: lower page messy,
+   headline frozen) ---------- */
+/* The owner explicitly wants the headline moving. The global
+   reduced-motion kill-switch froze it on phones with that OS setting;
+   keep the marquee (slower) as the single exception, everything else
+   still stops. Focus-within pause above remains the stop mechanism. */
+@media (prefers-reduced-motion: reduce) {
+  .announcement-track { animation-duration: 40s !important; animation-iteration-count: infinite !important; }
+}
+@media (max-width: 640px) {
+  /* One rhythm for every homepage section */
+  .section { padding-top: 18px; padding-bottom: 18px; }
+  .section-head { margin-bottom: 12px; align-items: baseline; }
+  .section-title { min-width: 0; }
+  .section-link { flex: none; white-space: nowrap; }
+  .defer-section { contain-intrinsic-size: auto 440px; }
+
+  /* Rails: equal-height cards, price/CTA lines aligned across the row */
+  .grid.grid-six { align-items: stretch; }
+  .grid.grid-six > .card { height: 100%; }
+  .card-name { min-height: 2.6em; }
+  .card-price { min-height: 1.5em; }
+
+  /* Brand tabs align with the page edge, no stray offsets */
+  .home-brand-tabs { margin: 0 -14px 12px; padding: 2px 14px 6px; }
+  .home-brand-tab { min-height: 40px; padding: 8px 15px; font-size: 0.8rem; }
+
+  /* Flash sale head: title+timer on one tidy row */
+  .flash-sale { padding: 14px; border-radius: 14px; }
+  .flash-sale-head { margin-bottom: 14px; gap: 10px; flex-wrap: nowrap; align-items: flex-start; }
+  .flash-sale-sub { font-size: 0.76rem; }
+  .deals-row { margin: 0 -14px; padding-left: 14px; padding-right: 14px; scroll-padding-left: 14px; }
+
+  /* Promo banner: stacked, full-width button, no orphan text */
+  .promo-banner { flex-direction: column; align-items: stretch; text-align: left; margin-bottom: 0; }
+
+  /* SEO/link blocks below: smaller type, pill links in neat rows
+     instead of a ragged wall of underlined text */
+  .home-seo-copy h2 { font-size: 1.25rem; line-height: 1.3; }
+  .home-seo-copy p { font-size: 0.88rem; line-height: 1.65; }
+  .home-seo-grid { margin-top: 16px; gap: 10px; }
+  .home-seo-grid > div { padding: 14px; border-radius: 14px; }
+  .home-seo-grid h3 { font-size: 1rem; }
+  .home-seo-grid p { font-size: 0.84rem; margin-bottom: 10px; }
+  .home-seo-grid nav, .home-seo-popular nav { gap: 7px; }
+  .home-seo-grid a, .home-seo-popular a {
+    display: inline-flex; align-items: center; min-height: 34px;
+    padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px;
+    background: #fff; font-size: 0.78rem; text-decoration: none; line-height: 1.35;
+  }
+  .home-seo-popular { margin-top: 10px; padding: 14px; border-radius: 14px; }
+  .home-seo-popular h3 { font-size: 1rem; margin-bottom: 10px; }
+  .home-seo-table { font-size: 0.82rem; min-width: 480px; }
+
+  /* FAQ rows: comfortable tap height, aligned toggle */
+  .faq-question { padding: 15px 2px; font-size: 0.9rem; gap: 10px; }
+  .faq-answer { padding: 0 2px 15px; font-size: 0.86rem; }
+
+  /* Feature strip: 4 even columns, icons aligned */
+  .feature-strip { grid-template-columns: repeat(4, 1fr); }
+  .feature-strip-item { flex-direction: column; text-align: center; gap: 5px; }
+  .feature-strip-item > div { text-align: center; }
+  .feature-strip-item strong { font-size: 0.66rem; line-height: 1.3; }
+}
+
+/* ---------- All-mobile-pages tidy 2026-12-30 ---------- */
+@media (max-width: 900px) {
+  body:has(.mobile-menu.open) .mobile-bottom-nav,
+  body:has(.mobile-menu.open) .support-widget { display: none; }
+  .mobile-menu { padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+  .support-widget { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  .nav-topbar-hours { display: none; }
+  .footer { padding: 0 0 24px; }
+  .store-address-links a { padding: 8px 2px; }
+  .footer-grid a { display: inline-block; padding: 5px 0; }
+  .newsletter-form { align-items: stretch; }
+  .newsletter-form input { min-height: 48px; }
+  .cart-row img { width: 64px; height: 64px; }
+  .remove-link { padding: 8px 0; margin-top: 0; }
+  .review-photo-thumb button::after { content: ''; position: absolute; inset: -13px; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .sticky-search-bar { top: 162px; }
+}
+@media (max-width: 640px) {
+  .sticky-search-bar { top: 107px; padding: 8px 0; }
+  .shop-result-count { display: none; }
+  .shop-toolbar-controls .select { max-width: 38%; text-overflow: ellipsis; }
+  .pagination { gap: 6px; }
+  .page-btn { min-width: 40px; padding: 0 8px; }
+  .page-ellipsis { min-width: 16px; }
+  .pd-img { aspect-ratio: 1 / 0.82; }
+  .pd-qty { flex-wrap: wrap; gap: 8px 12px; }
+  .summary-card, .checkout-section, .form-panel { padding: 18px 16px; }
+  .mini-item > div:last-child { flex: none; white-space: nowrap; }
+  .empty-state { padding: 48px 18px; }
+  .empty-state .icon { width: 64px; height: 64px; font-size: 2.2rem; }
+  .auth-wrap { padding: 28px var(--gutter) 48px !important; }
+  td a { display: inline-block; padding: 6px 0; }
+}
+@media (max-width: 400px) {
+  .pd-quality-select { flex-direction: column; align-items: stretch; gap: 8px; }
 }
