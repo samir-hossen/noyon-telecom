@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildPagesSitemapXml, buildProductsSitemapXml, escapeXml } from './sitemap.routes.js';
+import { buildModelsSitemapXml, buildPagesSitemapXml, buildProductsSitemapXml, escapeXml } from './sitemap.routes.js';
 
 test('escapeXml', async (t) => {
   await t.test('escapes all five XML-special characters', () => {
@@ -104,4 +104,13 @@ test('buildPagesSitemapXml: every entry carries a lastmod (policy + alias brands
   for (const slug of ['delivery-policy', 'warranty-policy', 'refund-policy', 'privacy-policy', 'terms']) {
     assert.match(xml, new RegExp(`<loc>https://example\\.com/${slug}/</loc>\\s*<lastmod>`));
   }
+});
+
+test('buildModelsSitemapXml lists model hubs with priority by part count', () => {
+  const xml = buildModelsSitemapXml({ siteUrl: 'https://example.com', rows: [
+    { slug: 'samsung-a16', n: 12, at: '2026-12-29T00:00:00.000Z' },
+    { slug: 'vivo-y21', n: 3, at: '2026-12-29T00:00:00.000Z' },
+  ] });
+  assert.match(xml, /<loc>https:\/\/example\.com\/model\/samsung-a16<\/loc>[\s\S]*?<priority>0\.7<\/priority>/);
+  assert.match(xml, /<loc>https:\/\/example\.com\/model\/vivo-y21<\/loc>[\s\S]*?<priority>0\.5<\/priority>/);
 });

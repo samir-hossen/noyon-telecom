@@ -210,6 +210,20 @@ router.get('/sitemap-products.xml', async (req, res, next) => {
   }
 });
 
+export function buildModelsSitemapXml({ siteUrl, rows }) {
+  const urls = rows
+    .map(
+      (r) => `  <url>
+    <loc>${siteUrl}/model/${escapeXml(r.slug)}</loc>
+    <lastmod>${new Date(r.at).toISOString()}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>${r.n >= 10 ? '0.7' : '0.5'}</priority>
+  </url>`
+    )
+    .join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`;
+}
+
 // Model hub pages (/model/<slug>) with at least two parts — a hub with a
 // single part would just repeat that product page.
 router.get('/sitemap-models.xml', async (req, res, next) => {
@@ -222,17 +236,7 @@ router.get('/sitemap-models.xml', async (req, res, next) => {
         WHERE published = true
           AND NOT EXISTS (SELECT 1 FROM jsonb_array_elements_text(categories) c WHERE lower(c) = ANY(${DISABLED_CATEGORIES_LOWER}))
         GROUP BY 1 HAVING count(DISTINCT id) >= 2 ORDER BY 1`;
-      const urls = rows
-        .map(
-          (r) => `  <url>
-    <loc>${SITE_URL}/model/${escapeXml(r.slug)}</loc>
-    <lastmod>${new Date(r.at).toISOString()}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>${r.n >= 10 ? '0.7' : '0.5'}</priority>
-  </url>`
-        )
-        .join('\n');
-      return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`;
+      return buildCachedXml(buildModelsSitemapXml({ siteUrl: SITE_URL, rows }));
     });
     await sendCachedXml(req, res, payload);
   } catch (err) {
