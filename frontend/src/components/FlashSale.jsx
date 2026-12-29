@@ -104,6 +104,7 @@ export default function FlashSale({ products: allProducts, onAdd }) {
                     width="300"
                     height="300"
                     loading="lazy"
+                    fetchPriority="low"
                     decoding="async"
                     onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = FALLBACK_IMG; }}
                   />

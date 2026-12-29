@@ -113,10 +113,14 @@ function collectionLd(name, path, items) {
       url: absoluteUrl(path),
       isPartOf: { '@id': `${SITE_URL}/#website` },
       about: { '@id': `${SITE_URL}/#store` },
-      mainEntity: {
-        '@type': 'ItemList',
-        itemListElement: items.slice(0, 24).map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: absoluteUrl(p.path) })),
-      },
+      // An empty ItemList is invalid structured data — the Accessories
+      // landing (0 listings until they restore) shipped one (2026-12-29).
+      ...(items.length ? {
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: items.slice(0, 24).map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: absoluteUrl(p.path) })),
+        },
+      } : {}),
     },
   };
 }
@@ -422,7 +426,9 @@ async function productPage(slug) {
             merchantReturnDays: 7,
             returnMethod: 'https://schema.org/ReturnByMail',
             returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
-            returnPolicyUrl: absoluteUrl('/refund-policy/'),
+            // merchantReturnLink is the MerchantReturnPolicy property
+            // Google reads; returnPolicyUrl is not one (audit 2026-12-29).
+            merchantReturnLink: absoluteUrl('/refund-policy/'),
           },
           // Matches Merchant Center shipping (Inside Dhaka 100 BDT,
           // Outside Dhaka 120 BDT, 2–3 business days, order cut-off 2 PM).
@@ -456,7 +462,9 @@ async function productPage(slug) {
             },
           ],
           seller: {
-            '@type': 'MobilePhoneStore',
+            // Same @type as the canonical #store block in the shell
+            // (index.html) — one entity, one definition (2026-12-29).
+            '@type': ['Organization', 'MobilePhoneStore'],
             '@id': `${SITE_URL}/#store`,
             name: 'Noyon Telecom',
             url: SITE_URL,
@@ -674,7 +682,11 @@ async function categoryPage(slug, page) {
   return {
     status: 200,
     kind: 'category',
-    head: { title: head.title, description: head.description, canonical: withPage(path, page) },
+    // Empty landing (Accessories until its listings restore): keep it
+    // reachable and followed, but out of the index and the sitemap
+    // (getActiveCategories already excludes it there) until it has
+    // products — then this lifts itself (audit 2026-12-29).
+    head: { title: head.title, description: head.description, canonical: withPage(path, page), ...(list.total === 0 ? { robots: 'noindex, follow' } : {}) },
     h1: head.h1,
     intro: content.categoryIntro(category, display, stats),
     faq,
@@ -751,11 +763,17 @@ async function brandCategoryPage(brandSlug, categorySlug, page) {
   const path = `/brand/${slugify(brand)}/${categorySlug}`;
   const where = buildProductWhere({ brand, category, status: 'published', storefront: true });
   const isDisplay = slugify(category) === 'display';
-  const [list, models, display, stats] = await Promise.all([
+  const [list, models, display, stats, brandCategories, categoryBrands] = await Promise.all([
     listProducts(where, page),
     getOrSet(`seo:models-for:${brand}:${category}`, 900, () => modelsForBrand(brand, category)),
     isDisplay ? getOrSet(`seo:display-for:${brand}`, 900, () => brandDisplayInfo(brand)) : null,
     isDisplay ? null : getOrSet(`seo:stats:${brand}:${category}`, 900, () => priceStats(category, brand)),
+    // Sibling links: brand pages link their categories and category pages
+    // link their brands, but brand+category pages linked neither — the
+    // 14 thin pairs (<5 products, audit 2026-12-29) were near-orphans
+    // with only their own products/models to crawl onward from.
+    getOrSet(`seo:cats-for:${brand}`, 900, () => categoriesForBrand(brand)),
+    getOrSet(`seo:brands-in:${category}`, 900, () => brandsInCategory(category)),
   ]);
   if (list.total === 0 && page === 1) return { status: 301, location: `/brand/${slugify(brand)}` };
   if (list.total === 0 || page > list.totalPages) return notFoundPage();
@@ -770,6 +788,13 @@ async function brandCategoryPage(brandSlug, categorySlug, page) {
     intro: content.brandCategoryIntro(brand, category, list.total, models.slice(0, 4).map((m) => m.name), display, stats),
     faq,
     breadcrumb: crumbs,
+    brand,
+    category,
+    // Other part types for this brand + other brands for this part type
+    // (current pair excluded — no self-link), same shapes the brand and
+    // category pages already expose, so SSR and Shop.jsx render them alike.
+    categories: brandCategories.filter((c) => c.name !== category).map((c) => ({ ...c, path: `/brand/${slugify(brand)}/${slugify(c.name)}` })),
+    brands: [...new Set(categoryBrands.map(canonicalBrandName))].filter((b) => b !== brand).map((b) => ({ name: b, path: `/brand/${slugify(b)}/${categorySlug}` })),
     models: pagedModels(models, page),
     guides: isDisplay ? content.productGuides(categorySlug, brand) : content.productGuides(categorySlug),
     ...(page === 1
@@ -967,12 +992,23 @@ export function contactPage() {
         id: 'store',
         data: {
           '@context': 'https://schema.org',
-          '@type': 'MobilePhoneStore',
+          // Identical core identity to the canonical #store block in the
+          // shell (frontend/index.html) and the SPA contact page — same
+          // @id must never carry a different @type/alternateName/NAP
+          // (audit 2026-12-29).
+          '@type': ['Organization', 'MobilePhoneStore'],
           '@id': `${SITE_URL}/#store`,
           name: 'Noyon Telecom',
-          alternateName: ['Noyon Telecom BD', 'নয়ন টেলিকম', 'Noyon Telicom', 'Noyon Telecome', 'Nayon Telecom'],
+          alternateName: ['Noyon Telecom BD', 'নয়ন টেলিকম', 'Noyon Telicom', 'Noyon Telecome', 'Nayon Telecom', 'Noyon Telecom Gulistan'],
+          foundingDate: '2016',
+          founder: { '@type': 'Person', name: 'MD Noyon Mozumder' },
           url: SITE_URL,
+          logo: `${SITE_URL}/logo-full.png`,
+          image: `${SITE_URL}/logo-full.png`,
           telephone: '+8801560047377',
+          priceRange: '৳৳',
+          areaServed: { '@type': 'Country', name: 'Bangladesh' },
+          knowsLanguage: ['bn-BD', 'en'],
           currenciesAccepted: 'BDT',
           paymentAccepted: 'Cash on Delivery, Online Payment',
           address: { '@type': 'PostalAddress', streetAddress: '4/181 (5th Floor), Gulistan Shopping Complex, 2 B.B Avenue, Gulistan', addressLocality: 'Dhaka', postalCode: '1000', addressCountry: 'BD' },
@@ -981,7 +1017,7 @@ export function contactPage() {
           // same pin the homepage shell and SPA contact page now use.
           geo: { '@type': 'GeoCoordinates', latitude: 23.724682, longitude: 90.411516 },
           hasMap: 'https://www.google.com/maps?cid=13875304182215759800',
-          openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Saturday', 'Sunday'], opens: '09:00', closes: '20:00' },
+          openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '09:00', closes: '20:00' },
           sameAs: ['https://www.google.com/maps?cid=13875304182215759800', 'https://www.instagram.com/noyontelecom2.0'],
         },
       },
@@ -1059,7 +1095,7 @@ async function homePageModel() {
   return {
     status: 200,
     kind: 'home',
-    head: { title: 'Wholesale & Retail Mobile Spare Parts Bangladesh — Noyon Telecom', description: 'Noyon Telecom — wholesale & retail (পাইকারি ও খুচরা) mobile phone spare parts in Bangladesh. 1pc retail & bulk dealer rates, 7-day warranty, Gulistan Dhaka.', canonical: '/' },
+    head: { title: 'Mobile Spare Parts Price in Bangladesh — Noyon Telecom', description: 'Mobile display & spare parts price in Bangladesh — wholesale & retail (পাইকারি ও খুচরা), Gulistan, Dhaka. 1pc retail, dealer rates, COD, 7-day warranty.', canonical: '/' },
     h1: 'Noyon Telecom — Wholesale & Retail Mobile Phone Spare Parts in Bangladesh',
     intro: 'Noyon Telecom (নয়ন টেলিকম / Nayon Telecom) supplies wholesale & retail (পাইকারি ও খুচরা) mobile phone spare parts across Bangladesh — single pieces for retail customers, wholesale rates for repair shops, service centres and dealers — displays for many listed models (confirm stock before ordering), back glass, cameras, charging logic, SIM trays, speakers and frames from our shop at Gulistan Shopping Complex, Dhaka, pre-tested before dispatch with a 7-day testing warranty.',
     categories,
@@ -1118,6 +1154,16 @@ export async function resolvePage(pathname, { page } = {}) {
     if (kind === 'brand' && a && b === 'back-cover') {
       const brand = brandFromSlug(a);
       return { status: 301, location: `/brand/${brand ? slugify(brand) : a}/back-glass` };
+    }
+    // Camera glass sells under the Camera category (no camera-glass
+    // category exists) — the guessed category URL 404ed live
+    // (audit 2026-12-29); send it to where those products list.
+    if (kind === 'category' && a === 'camera-glass' && !b) {
+      return { status: 301, location: '/category/camera' };
+    }
+    if (kind === 'brand' && a && b === 'camera-glass') {
+      const brand = brandFromSlug(a);
+      return { status: 301, location: `/brand/${brand ? slugify(brand) : a}/camera` };
     }
     // Search Console 404s for phone (not spare-part) listings from an old
     // catalog: send each to the closest live brand/model/shop page instead

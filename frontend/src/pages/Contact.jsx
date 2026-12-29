@@ -9,29 +9,30 @@ import { usePublicSettings } from '../context/PublicSettingsContext.jsx';
 import { whatsappLink } from '../utils/whatsapp';
 import { BUSINESS_ADDRESS_EN, BUSINESS_ADDRESS_BN, GOOGLE_BUSINESS_URL, GOOGLE_BUSINESS_GEO, businessPageJsonLd } from '../content/businessInfo.js';
 
-// `facebookUrl` is null until the settings fetch below resolves (or stays
-// null forever if it's not configured) — sameAs is only included once it's
-// a real value, since an empty string there would be invalid structured data.
-function buildLocalBusinessJsonLd(facebookUrl, whatsappNumber) {
-  const sameAs = [GOOGLE_BUSINESS_URL, facebookUrl, 'https://www.instagram.com/noyontelecom2.0'].filter(Boolean);
+// Core identity fields mirror the canonical #store block in index.html
+// exactly (same @id); only the WhatsApp contactPoint is SPA-only.
+function buildLocalBusinessJsonLd(whatsappNumber) {
+  // Same sameAs as the canonical #store block in index.html and the SSR
+  // contact page — one entity, one definition (audit 2026-12-29).
+  const sameAs = [GOOGLE_BUSINESS_URL, 'https://www.instagram.com/noyontelecom2.0'];
   return {
     id: 'local-business',
     data: {
       '@context': 'https://schema.org',
-      '@type': 'MobilePhoneStore',
+      '@type': ['Organization', 'MobilePhoneStore'],
       '@id': 'https://noyontelecom.com/#store',
       name: 'Noyon Telecom',
-      alternateName: 'Noyon Telecom BD',
+      alternateName: ['Noyon Telecom BD', 'নয়ন টেলিকম', 'Noyon Telicom', 'Noyon Telecome', 'Nayon Telecom', 'Noyon Telecom Gulistan'],
       foundingDate: '2016',
       founder: { '@type': 'Person', name: 'MD Noyon Mozumder' },
       image: 'https://noyontelecom.com/logo-full.png',
       logo: 'https://noyontelecom.com/logo-full.png',
       url: 'https://noyontelecom.com',
-      telephone: '+880-1560-047377',
+      telephone: '+8801560047377',
       contactPoint: [
         {
           '@type': 'ContactPoint',
-          telephone: '+880-1560-047377',
+          telephone: '+8801560047377',
           contactType: 'customer service',
           areaServed: 'BD',
           availableLanguage: ['bn-BD', 'en'],
@@ -79,10 +80,10 @@ export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const { contactEmail, facebookUrl, whatsappNumber } = usePublicSettings();
+  const { contactEmail, whatsappNumber } = usePublicSettings();
 
   usePageMeta(t('contact.pageTitle'), t('contact.pageMeta'), null, '/contact/', [
-    buildLocalBusinessJsonLd(facebookUrl, whatsappNumber),
+    buildLocalBusinessJsonLd(whatsappNumber),
     { id: 'business-page', data: businessPageJsonLd('contact', t('contact.pageTitle'), t('contact.pageMeta')) },
   ]);
 

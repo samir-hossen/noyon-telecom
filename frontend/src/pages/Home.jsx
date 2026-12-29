@@ -36,15 +36,28 @@ export default function Home() {
   // once /products/home-sections resolves.
   const itemListJsonLd = sections.featured?.length
     ? {
-        id: 'itemlist',
+        // Same script id as the static homepage CollectionPage in
+        // index.html, so this REPLACES it once featured products load
+        // instead of shipping a second, different ItemList beside it
+        // (duplicate ItemList, audit 2026-12-29). Before the fetch
+        // resolves (and for no-JS crawlers) the static 24-item list stands.
+        id: 'homepage-collection',
         data: {
           '@context': 'https://schema.org',
-          '@type': 'ItemList',
-          itemListElement: sections.featured.slice(0, 10).map((p, i) => ({
-            '@type': 'ListItem',
-            position: i + 1,
-            url: `${window.location.origin}${productUrl(p)}`,
-          })),
+          '@type': 'CollectionPage',
+          name: 'Featured mobile phone spare parts',
+          url: `${window.location.origin}/`,
+          isPartOf: { '@id': `${window.location.origin}/#website` },
+          about: { '@id': `${window.location.origin}/#store` },
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: sections.featured.slice(0, 10).map((p, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              name: p.name,
+              url: `${window.location.origin}${productUrl(p)}`,
+            })),
+          },
         },
       }
     : null;
@@ -53,8 +66,8 @@ export default function Home() {
   // Bangla stays in the UI only. Kept in sync with the static tags in
   // index.html, which non-JS crawlers see first.
   usePageMeta(
-    'Wholesale & Retail Mobile Spare Parts Bangladesh',
-    'Noyon Telecom — wholesale & retail (পাইকারি ও খুচরা) mobile phone spare parts in Bangladesh. 1pc retail & bulk dealer rates, 7-day warranty, Gulistan Dhaka.',
+    'Mobile Spare Parts Price in Bangladesh',
+    'Mobile display & spare parts price in Bangladesh — wholesale & retail (পাইকারি ও খুচরা), Gulistan, Dhaka. 1pc retail, dealer rates, COD, 7-day warranty.',
     undefined,
     undefined,
     [
@@ -78,7 +91,7 @@ export default function Home() {
           '@id': `${window.location.origin}/#webpage`,
           url: `${window.location.origin}/`,
           name: 'Wholesale & Retail Mobile Spare Parts in Bangladesh',
-          description: 'Noyon Telecom — wholesale & retail (পাইকারি ও খুচরা) mobile phone spare parts in Bangladesh. 1pc retail & bulk dealer rates, 7-day warranty, Gulistan Dhaka.',
+          description: 'Mobile display & spare parts price in Bangladesh — wholesale & retail (পাইকারি ও খুচরা), Gulistan, Dhaka. 1pc retail, dealer rates, COD, 7-day warranty.',
           isPartOf: { '@id': `${window.location.origin}/#website` },
           about: { '@id': `${window.location.origin}/#store` },
           primaryImageOfPage: {

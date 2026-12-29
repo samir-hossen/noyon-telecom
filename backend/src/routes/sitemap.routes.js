@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import prisma from '../prismaClient.js';
 import { getOrSet } from '../utils/cache.js';
+import { buildCachedXml, sendCachedXml } from '../utils/cachedXml.js';
 import { getActiveCategories, getActiveBrands, getActiveBrandCategoryPairs, storefrontWhere } from '../utils/productQuery.js';
 import { ALL_CATEGORIES, ALL_BRANDS } from './products.routes.js';
 import { productPath, slugify } from '../utils/slug.js';
@@ -168,7 +169,7 @@ router.get('/sitemap-pages.xml', async (req, res, next) => {
     // below — invalidateProductCache() (admin product writes) clears this
     // too, so a newly active category/brand doesn't wait out the TTL.
     res.set('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400');
-    const xml = await getOrSet('sitemap:pages-xml', 3600, async () => {
+    const payload = await getOrSet('sitemap:pages-xml', 3600, async () => {
       const [categories, brands, brandCategoryPairs, lastmod] = await Promise.all([
         getActiveCategories(prisma, ALL_CATEGORIES),
         getActiveBrands(prisma, ALL_BRANDS),
@@ -176,10 +177,9 @@ router.get('/sitemap-pages.xml', async (req, res, next) => {
         pageLastmods(),
       ]);
       const pairs = brandCategoryPairs.map((p) => ({ ...p, lastmod: lastmod.pair.get(`${p.brand}|${p.category}`) }));
-      return buildPagesSitemapXml({ siteUrl: SITE_URL, categories, brands, brandCategoryPairs: pairs, lastmod: { ...lastmod, static: STATIC_CONTENT_LASTMOD } });
+      return buildCachedXml(buildPagesSitemapXml({ siteUrl: SITE_URL, categories, brands, brandCategoryPairs: pairs, lastmod: { ...lastmod, static: STATIC_CONTENT_LASTMOD } }));
     });
-    res.set('Content-Type', 'application/xml');
-    res.send(xml);
+    await sendCachedXml(req, res, payload);
   } catch (err) {
     next(err);
   }
@@ -198,13 +198,12 @@ router.get('/sitemap-products.xml', async (req, res, next) => {
     // used by admin product writes (see admin.routes.js) clears this too,
     // so a newly-added product's URL doesn't wait out the TTL to appear.
     res.set('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400');
-    const xml = await getOrSet('sitemap:products-xml', 3600, async () => {
+    const payload = await getOrSet('sitemap:products-xml', 3600, async () => {
       const products = await prisma.product.findMany({ where: storefrontWhere(), select: { id: true, slug: true, name: true, img: true, priceStatus: true, updatedAt: true, createdAt: true } });
-      return buildProductsSitemapXml({ siteUrl: SITE_URL, products });
+      return buildCachedXml(buildProductsSitemapXml({ siteUrl: SITE_URL, products }));
     });
 
-    res.set('Content-Type', 'application/xml');
-    res.send(xml);
+    await sendCachedXml(req, res, payload);
   } catch (err) {
     next(err);
   }
@@ -215,7 +214,7 @@ router.get('/sitemap-products.xml', async (req, res, next) => {
 router.get('/sitemap-models.xml', async (req, res, next) => {
   try {
     res.set('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400');
-    const xml = await getOrSet('sitemap:models-xml', 3600, async () => {
+    const payload = await getOrSet('sitemap:models-xml', 3600, async () => {
       const rows = await prisma.$queryRaw`
         SELECT regexp_replace(ms, '-(front|back)$', '') AS slug, count(DISTINCT id)::int AS n, max("updatedAt") AS at
         FROM "Product", unnest("modelSlugs") ms
@@ -234,8 +233,7 @@ router.get('/sitemap-models.xml', async (req, res, next) => {
         .join('\n');
       return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`;
     });
-    res.set('Content-Type', 'application/xml');
-    res.send(xml);
+    await sendCachedXml(req, res, payload);
   } catch (err) {
     next(err);
   }

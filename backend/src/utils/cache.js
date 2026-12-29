@@ -3,6 +3,33 @@
 // Bound both keys and serialized payload size on the free 512 MB backend.
 // Expired catalogue values can survive briefly for a database outage; they
 // are never used for authentication, checkout or settings.
+
+// Approximate retained size. Buffers count at their real length (the
+// precompressed feed/sitemap payloads in utils/cachedXml.js): measuring
+// them via JSON.stringify would inflate a 1.5 MB gzip buffer to ~6 MB of
+// decimal byte list and evict unrelated catalog entries. Plain objects
+// and arrays are walked with a per-node overhead allowance; anything
+// exotic falls back to its JSON length.
+export function estimateBytes(value, seen = new Set()) {
+  if (value == null) return 8;
+  if (Buffer.isBuffer(value)) return value.length;
+  if (typeof value === 'string') return Buffer.byteLength(value);
+  if (typeof value === 'number' || typeof value === 'boolean') return 8;
+  if (value instanceof Date) return 32;
+  if (typeof value !== 'object' || seen.has(value)) return 32;
+  seen.add(value);
+  let size = 64;
+  if (Array.isArray(value)) {
+    for (const item of value) size += estimateBytes(item, seen);
+  } else if (value instanceof Map || value instanceof Set) {
+    for (const item of value) size += estimateBytes(item, seen);
+  } else {
+    for (const [k, v] of Object.entries(value)) size += Buffer.byteLength(k) + estimateBytes(v, seen);
+  }
+  seen.delete(value);
+  return size;
+}
+
 export class BoundedCache {
   constructor({ maxKeys = 2000, maxBytes = 32 * 1024 * 1024, now = Date.now } = {}) {
     this.entries = new Map();
@@ -21,10 +48,7 @@ export class BoundedCache {
     return item.value;
   }
   set(key, value, ttlSeconds = 0, staleSeconds = 0) {
-    // Strings (feed/sitemap XML, ~25 MB) are measured as-is: JSON-escaping
-    // them inflates the estimate past maxBytes, so the Merchant feed was
-    // never cached and every crawl re-queried the whole catalog.
-    const size = (typeof value === 'string' ? Buffer.byteLength(value) : Buffer.byteLength(JSON.stringify(value) ?? '')) + Buffer.byteLength(key);
+    const size = estimateBytes(value) + Buffer.byteLength(key);
     this.del(key);
     if (size > this.maxBytes) return false;
     const freshUntil = ttlSeconds === 0 ? Infinity : this.now() + ttlSeconds * 1000;

@@ -2,6 +2,7 @@ import { Router } from 'express';
 import prisma from '../prismaClient.js';
 import { escapeXml, SITE_URL } from './sitemap.routes.js';
 import { getOrSet } from '../utils/cache.js';
+import { buildCachedXml, sendCachedXml } from '../utils/cachedXml.js';
 import { productPath } from '../utils/slug.js';
 import { storefrontWhere } from '../utils/productQuery.js';
 import { inferBrand } from '../config/catalog.js';
@@ -142,10 +143,12 @@ router.get('/google-merchant.xml', async (req, res, next) => {
     // cache spares a full-catalog query on repeat/overlapping crawl hits.
     // Caches the fully-rendered XML (no per-request variation), same
     // invalidateProductCache() as the storefront/sitemap caches.
-    // s-maxage=3600: same as the sitemaps — without an explicit edge TTL,
-    // Cloudflare does not cache the XML and every crawl hit re-queries.
-    res.set('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, stale-if-error=86400');
-    const xml = await getOrSet('feed:google-merchant-xml', 3600, async () => {
+    // s-maxage=900 (was 3600 + a day of stale-while-revalidate): an admin
+    // price edit flushes this origin cache but cannot purge the edge, so
+    // the edge TTL is how long Merchant Center could keep reading the old
+    // price. 15 minutes bounds that; stale-if-error still covers outages.
+    res.set('Cache-Control', 'public, max-age=300, s-maxage=900, stale-while-revalidate=3600, stale-if-error=86400');
+    const payload = await getOrSet('feed:google-merchant-xml', 3600, async () => {
       // Merchant Center needs a real price, so only products whose price the
       // owner has published go in — never a hidden draft or ৳0.
       const products = await prisma.product.findMany({
@@ -153,11 +156,13 @@ router.get('/google-merchant.xml', async (req, res, next) => {
         select: { id: true, slug: true, name: true, desc: true, img: true,
           stock: true, price: true, brand: true, sku: true, category: true },
       });
-      return buildMerchantFeedXml({ products, siteUrl: SITE_URL, generatedAt: new Date() });
+      // Cache the gzipped payload + ETag, not the ~26 MB XML string:
+      // the string pinned most of the bounded cache and was re-gzipped
+      // by the compression middleware on every crawl hit.
+      return buildCachedXml(buildMerchantFeedXml({ products, siteUrl: SITE_URL, generatedAt: new Date() }));
     });
 
-    res.set('Content-Type', 'application/xml');
-    res.send(xml);
+    await sendCachedXml(req, res, payload);
   } catch (err) {
     next(err);
   }

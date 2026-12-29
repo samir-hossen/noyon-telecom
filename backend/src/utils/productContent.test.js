@@ -52,30 +52,34 @@ test('title adds (LCD) only where an LCD variant is proven', () => {
   assert.equal(buildProductTitle('Samsung Galaxy M12 Display', 'unknown'), 'Samsung Galaxy M12 Display Price in Bangladesh');
   assert.equal(buildProductTitle('iPhone 17 Pro Max Display', 'oled'), 'iPhone 17 Pro Max Display Price in Bangladesh');
   // The 65-character ladder still applies (suffix dropped when it no longer fits).
-  assert.equal(buildProductTitle('Vivo Y21 Display'), 'Vivo Y21 Display Price in Bangladesh — Wholesale & Retail');
+  assert.equal(buildProductTitle('Vivo Y21 Display'), 'Vivo Y21 Display Price in Bangladesh — Ask Price on WhatsApp');
   assert.equal(buildProductTitle('Xiaomi Redmi 8 / 8A / 8A Dual Charging Logic'), 'Xiaomi Redmi 8 / 8A / 8A Dual Charging Logic Price in Bangladesh');
   assert.equal(buildProductTitle('OnePlus 10 Pro Display', 'lcd', { price: 1999, from: true, hasOriginal: true }), 'OnePlus 10 Pro Display Price in Bangladesh — from ৳1,999');
+  // No published price: title says how to get the price, never implies one
+  // is shown; a published price keeps the amount form above.
+  assert.equal(buildProductTitle('Vivo Y21 Display', 'unknown', { price: 1499 }), 'Vivo Y21 Display Price in Bangladesh — ৳1,499');
 });
 
 test('meta states the price and the exact query phrases, (LCD) only for LCD panels', () => {
   assert.equal(
     buildProductMetaDescription('Samsung Galaxy M12 Display', 999, { panel: 'unknown', isDisplay: true }),
-    'Samsung Galaxy M12 display price in Bangladesh ৳999 — wholesale & retail, single piece available. Pre-tested, 7-day testing warranty, delivery in 2–3 business days (৳100 in Dhaka, ৳120 outside).',
+    'Samsung Galaxy M12 display price in Bangladesh at ৳999 — wholesale & retail, 1pc. 7-day testing warranty, Gulistan, Dhaka.',
   );
   assert.equal(
     buildProductMetaDescription('Google Pixel 7 Pro Display', 2399, { from: true, panel: 'lcd', originalPrice: 17099, isDisplay: true }),
-    'Google Pixel 7 Pro display (LCD) price in Bangladesh grades from ৳2,399, Original grade ৳17,099 — wholesale & retail, single piece available. Pre-tested, 7-day testing warranty, delivery in 2–3 business days (৳100 in Dhaka, ৳120 outside).',
+    'Google Pixel 7 Pro display (LCD) price in Bangladesh from ৳2,399, Original ৳17,099 — wholesale & retail, 1pc. 7-day testing warranty, Gulistan, Dhaka.',
   );
   const iphoneMeta = buildProductMetaDescription('iPhone 17 Pro Max Display', 16299, { from: true, panel: 'oled', originalPrice: 39299, isDisplay: true });
   assert.doesNotMatch(iphoneMeta, /LCD/);
-  assert.match(iphoneMeta, /grades from ৳16,299, Original grade ৳39,299/);
+  assert.match(iphoneMeta, /from ৳16,299, Original ৳39,299/);
+  assert.ok(iphoneMeta.length <= 160, `meta ${iphoneMeta.length} chars must fit 160`);
   // No published price: no price stated, no ৳0.
   assert.match(buildProductMetaDescription('Vivo Y21 Display', null), /Ask for today's price on WhatsApp/);
   assert.doesNotMatch(buildProductMetaDescription('Vivo Y21 Display', null), /৳0/);
   // Non-display parts keep the older wholesale wording, unchanged.
   assert.equal(
     buildProductMetaDescription('Vivo Y21 Back Glass', 499),
-    'Vivo Y21 Back Glass price in Bangladesh at ৳499 — wholesale & retail, single piece available. Pre-tested, 7-day testing warranty, fast delivery.',
+    'Vivo Y21 Back Glass price in Bangladesh at ৳499 — wholesale & retail, 1pc available. Pre-tested, 7-day warranty, delivery 2–3 days (৳100 Dhaka, ৳120 outside).',
   );
 });
 
@@ -127,7 +131,7 @@ test('panel type is display-only: old-iPhone non-display parts never get (LCD)',
   assert.equal(detectPanelType({ name: 'iPhone 7 SIM Tray', categories: ['SIM Tray'], qualityOptions: [] }), 'unknown');
   assert.equal(detectPanelType({ name: 'iPhone 6 Back Camera', categories: ['Camera'], qualityOptions: [] }), 'unknown');
   assert.equal(detectPanelType({ name: 'iPhone 7 Display', categories: ['Display'], qualityOptions: [] }), 'lcd');
-  assert.equal(buildProductTitle('iPhone 7 SIM Tray', detectPanelType({ name: 'iPhone 7 SIM Tray', categories: ['SIM Tray'] })), 'iPhone 7 SIM Tray Price in Bangladesh — Wholesale & Retail');
+  assert.equal(buildProductTitle('iPhone 7 SIM Tray', detectPanelType({ name: 'iPhone 7 SIM Tray', categories: ['SIM Tray'] })), 'iPhone 7 SIM Tray Price in Bangladesh — Ask Price on WhatsApp');
 });
 
 test('schema description is price-aware when a price is published', () => {
@@ -163,4 +167,34 @@ test('stored wholesale-only Bangla template is fixed at serve time', () => {
   assert.equal(fixWholesaleOnlyBangla('পাইকারি ও খুচরা দামে'), 'পাইকারি ও খুচরা দামে');
   // Even with no published price, augment returns the fixed text.
   assert.match(augmentProductDescription('X পাইকারি দামে।', { name: 'X Display' }), /পাইকারি ও খুচরা দামে/);
+});
+
+test('CTR 2026-12-29: baseline display metas fit 160 chars with price + original', () => {
+  const cases = [
+    ['OnePlus 10 Pro Display', 1999, 14299],
+    ['Infinix Hot 50 Pro Plus Display', 2199, 5239],
+    ['Google Pixel 6 Pro Display', 2699, 12299],
+    ['Samsung Galaxy A15 Display', 2199, 5539],
+  ];
+  for (const [name, price, original] of cases) {
+    const meta = buildProductMetaDescription(name, price, { from: true, originalPrice: original, isDisplay: true });
+    assert.ok(meta.length <= 160, `${name} meta ${meta.length} chars: ${meta}`);
+    assert.doesNotMatch(meta, /grades from|fast delivery/);
+    assert.match(meta, /wholesale & retail/);
+  }
+  const single = buildProductMetaDescription('Tecno Camon 40 Pro 4G Display', 6379, { isDisplay: true });
+  assert.ok(single.length <= 160);
+  assert.match(single, /at ৳6,379/);
+});
+
+test('CTR 2026-12-29: priced description drops old delivery terms and ask-price tail', () => {
+  const stored = "The OnePlus 10 Pro Display is a complete replacement display (screen).\n\nIt is available in 3 grades — IPS LCD (budget), High copy and Original / OEM — which differ in brightness, colour and price. Tell us which grade your customer needs and we will confirm today's stock.\n\nWe supply it wholesale & retail to retail customers, repair shops, service centers and dealers across Bangladesh — orders from 1 piece, with better rates for bulk quantities. Pre-tested before dispatch and covered by a 7-day testing warranty. Delivery within 24–48 hours in Dhaka and by courier across Bangladesh. Ask on WhatsApp for today's price and stock.\n\nOnePlus 10 Pro এর ডিসপ্লে পাইকারি ও খুচরা দামে — টেস্ট করা, ৭ দিনের ওয়ারেন্টি; দাম জানতে WhatsApp করুন।";
+  const out = augmentProductDescription(stored, { name: 'OnePlus 10 Pro Display', panel: 'lcd', lowestPrice: 1999, originalPrice: 14299, multiGrade: true, cheapestLabel: 'IPS' });
+  assert.doesNotMatch(out, /24–48|your customer needs|Ask on WhatsApp for today's price|দাম জানতে/);
+  assert.match(out, /Delivery in 2–3 business days across Bangladesh \(৳100 inside Dhaka, ৳120 outside\)/);
+  assert.match(out, /Confirm stock and order on WhatsApp/);
+  assert.match(out, /which grade you need/);
+  // Unpriced: ask-price wording stays (no price to contradict).
+  const unpriced = augmentProductDescription(stored, { name: 'OnePlus 10 Pro Display', panel: 'lcd', lowestPrice: null });
+  assert.match(unpriced, /Ask on WhatsApp for today's price and stock/);
 });

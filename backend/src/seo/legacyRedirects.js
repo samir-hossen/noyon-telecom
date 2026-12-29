@@ -2,6 +2,11 @@
 // ProductSlugRedirect table (Nov 2026 backup) and Search Console 404 reports.
 // Every target slug was verified against the live published catalog.
 export const LEGACY_PRODUCT_SLUG_MAP = Object.freeze({
+  // Same 404 guesses as the model hubs below (audit 2026-12-29, targets
+  // verified live 200): Apple-prefixed iPhone and Galaxy-shortened Samsung.
+  "apple-iphone-16e-display": "iphone-16e-display",
+  "galaxy-a36-display": "samsung-galaxy-a36-display",
+  "samsung-a36-display": "samsung-galaxy-a36-display",
   "13-c-display": "xiaomi-redmi-13c-display",
   "8a-display": "xiaomi-redmi-8a-display",
   "a01core-sim-tray": "samsung-galaxy-a01-core-sim-tray",
@@ -343,6 +348,12 @@ export const LEGACY_PRODUCT_SLUG_MAP = Object.freeze({
 });
 
 export const LEGACY_MODEL_REDIRECTS = Object.freeze({
+  // Brand-prefixed / brand-shortened hub guesses that 404ed live
+  // (audit 2026-12-29); targets verified 200 the same day:
+  // /model/iphone-16e (9 parts), /model/samsung-galaxy-a36 (8 parts).
+  "apple-iphone-16e": "/model/iphone-16e",
+  "galaxy-a36": "/model/samsung-galaxy-a36",
+  "samsung-a36": "/model/samsung-galaxy-a36",
   "iphone-12-pro-max-rear": "/model/iphone-12-pro-max",
   "infinix-note-40-pro-5g": "/model/infinix-note-40-pro",
   "xiaomi-redmi-note-11-pro-5g": "/model/xiaomi-redmi-note-11-pro",

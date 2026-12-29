@@ -21,7 +21,7 @@ const SHELL = `<!doctype html><html lang="en"><head><title>Noyon Telecom</title>
 
 test('display category head with live range data: price phrase in title and meta', () => {
   const head = categoryHead('Display', 1, DISPLAY);
-  assert.equal(head.title, 'Mobile Display Price in Bangladesh — Wholesale & Retail');
+  assert.equal(head.title, 'Mobile Display Price in Bangladesh — from ৳549 | Noyon Telecom');
   assert.match(head.description, /Mobile display price in Bangladesh — wholesale & retail LCD, OLED and original displays from ৳549/);
   assert.match(head.description, /Pre-tested, 7-day testing warranty, Gulistan, Dhaka/);
   assert.ok(head.description.length <= 160, `meta ${head.description.length} chars must fit 160`);
@@ -88,8 +88,25 @@ test('rendered display category page carries the intro price sentence and the FA
     products: [], faq,
     jsonLd: [{ id: 'faq', data: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) } }],
   });
-  assert.match(html, /<title>Mobile Display Price in Bangladesh — Wholesale &amp; Retail<\/title>/);
+  assert.match(html, /<title>Mobile Display Price in Bangladesh — from ৳549 \| Noyon Telecom<\/title>/);
   assert.match(html, /The mobile display price in Bangladesh starts at ৳549/);
   assert.match(html, /What is the mobile display price in Bangladesh\?/);
   assert.match(html, /ld-json-faq/);
+});
+
+test('CTR 2026-12-29: priced category title carries from-price, unpriced accessories claims none', () => {
+  const camera = categoryHead('Camera', 1, null, { cheapestPrice: 279, pricedCount: 100 });
+  assert.match(camera.title, /Mobile Camera Price in Bangladesh — from ৳279/);
+  assert.ok(camera.title.length <= 65);
+  const acc = categoryHead('Accessories', 1, null, null);
+  assert.equal(acc.title, 'Mobile Accessories Price in Bangladesh — Wholesale & Retail');
+  assert.doesNotMatch(acc.title + acc.description, /৳|AirPods|JBL/);
+  assert.match(acc.description, /single pieces for retail customers/);
+  const intro = categoryIntro('Accessories');
+  assert.doesNotMatch(intro, /by exact model below|suited to resale|fast turnaround|AirPods|JBL/);
+  assert.match(intro, /single pieces for retail customers, wholesale rates/);
+  assert.match(intro, /2–3 business days/);
+  const faq = categoryFaq('Accessories');
+  assert.ok(faq.some((f) => f.q === 'Which mobile accessories do you sell?'));
+  assert.doesNotMatch(JSON.stringify(faq), /pre-tested|7-day testing warranty/);
 });

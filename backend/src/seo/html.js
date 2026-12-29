@@ -107,8 +107,13 @@ function productListHtml(products, { priorityFirst = true } = {}) {
       const loading = first ? 'eager' : 'lazy';
       // No fetchpriority="high" on a 48px listing thumb (audit
       // 2026-12-28): it competed with the real LCP element. First thumb
-      // stays eager, the rest lazy.
-      return `<li><a href="${escapeHtml(p.path)}"><img src="${escapeHtml(img)}" alt="${escapeHtml(p.name)}" width="96" height="96" loading="${loading}" decoding="async" style="width:48px;height:48px;object-fit:cover;vertical-align:middle;border-radius:8px;margin-right:10px" />${escapeHtml(p.name)}</a>${p.price ? ` — ${formatTaka(p.price)}` : ''}</li>`;
+      // stays eager, the rest lazy — and every thumb is explicitly
+      // fetchpriority="low": these are full-size product photos shown at
+      // 48px (24 of them on /shop measured ~850 KB), so they must never
+      // outrank the JS/CSS/API requests that make the page usable. The
+      // same URL is reused by the React card, so it is not downloaded
+      // twice; a resized variant would be.
+      return `<li><a href="${escapeHtml(p.path)}"><img src="${escapeHtml(img)}" alt="${escapeHtml(p.name)}" width="96" height="96" loading="${loading}" fetchpriority="low" decoding="async" style="width:48px;height:48px;object-fit:cover;vertical-align:middle;border-radius:8px;margin-right:10px" />${escapeHtml(p.name)}</a>${p.price ? ` — ${formatTaka(p.price)}` : ''}</li>`;
     })
     .join('')}</ul>`;
 }
@@ -200,6 +205,12 @@ function listingBody(model) {
   }
   if (model.kind === 'brand' && model.categories?.length) {
     links.push(`<section><h2>Parts by type</h2><ul class="ssr-link-list">${model.categories.map((c) => `<li><a href="${escapeHtml(c.path)}">${escapeHtml(c.name)} (${c.count})</a></li>`).join('')}</ul></section>`);
+  }
+  if (model.kind === 'brand-category' && model.categories?.length) {
+    links.push(`<section><h2>${escapeHtml(model.brand || '')} parts by type</h2><ul class="ssr-link-list">${model.categories.map((c) => `<li><a href="${escapeHtml(c.path)}">${escapeHtml(model.brand || '')} ${escapeHtml(c.name)} (${c.count})</a></li>`).join('')}</ul></section>`);
+  }
+  if (model.kind === 'brand-category' && model.brands?.length) {
+    links.push(`<section><h2>${escapeHtml(model.category || '')} by brand</h2><ul class="ssr-link-list">${model.brands.map((b) => `<li><a href="${escapeHtml(b.path)}">${escapeHtml(b.name)} ${escapeHtml(model.category || '')}</a></li>`).join('')}</ul></section>`);
   }
   if (model.sections?.length) {
     links.push(`<section><h2>${escapeHtml(model.model?.name || '')} parts by type — prices</h2><ul class="ssr-link-list">${model.sections.map((st) => `<li><a href="${escapeHtml(st.categoryPath)}">${escapeHtml(st.category)}</a> — ${st.count} listed${st.minPrice ? `, from ${formatTaka(st.minPrice)}${st.maxPrice > st.minPrice ? ` to ${formatTaka(st.maxPrice)}` : ''}` : ''}${st.brandCategoryPath ? ` · <a href="${escapeHtml(st.brandCategoryPath)}">all ${escapeHtml(model.model?.brand || '')} ${escapeHtml(st.category)}</a>` : ''}</li>`).join('')}</ul></section>`);
