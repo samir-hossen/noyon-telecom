@@ -104,7 +104,7 @@ export default function Admin() {
 
   const [auditLogs, setAuditLogs] = useState([]);
 
-  const [deliveryFeeInput, setDeliveryFeeInput] = useState('150');
+  const [deliveryFeeInput, setDeliveryFeeInput] = useState('120');
   const [savingDeliveryFee, setSavingDeliveryFee] = useState(false);
   const [onlinePaymentEnabled, setOnlinePaymentEnabled] = useState(false);
   const [sslcommerzConfigured, setSslcommerzConfigured] = useState(true); // avoid a false warning flash before load
@@ -2279,8 +2279,8 @@ export default function Admin() {
           <div className="form-panel wide" style={{ marginTop: 24 }}>
             <h3 style={{ marginBottom: 10 }}>Delivery charge</h3>
             <p style={{ color: 'var(--muted)', marginBottom: 16, fontSize: '0.85rem' }}>
-              Flat delivery fee charged on every order (shown as the shipping estimate in Cart/Checkout, and what's
-              actually charged at checkout). Change takes effect immediately for new orders.
+              Checkout charges by city: ৳100 inside Dhaka, ৳120 outside Dhaka (2–3 business days) — that is what
+              customers are charged, whatever this legacy flat fee says. It is kept only as a reference value.
             </p>
             <form onSubmit={onSaveDeliveryFee}>
               <div className="field">

@@ -86,6 +86,18 @@ test('buildMerchantFeedXml', async (t) => {
     assert.equal(xml.includes('at wholesale rates to repair shops'), false);
   });
 
+  await t.test('stored delivery/ask-price template is normalized to current terms (2–3 days, 100/120)', () => {
+    // 8,893 live feed items still carried this stored template on
+    // 2026-12-30, contradicting the policy/schema/feed shipping rates.
+    const old = "The Samsung Galaxy M12 Display is a complete replacement display (screen). It is available in grades — tell us which grade your customer needs.\n\nWe supply it wholesale & retail (পাইকারি ও খুচরা) to retail customers, repair shops, service centers and dealers across Bangladesh — orders from 1 piece. Pre-tested before dispatch and covered by a 7-day testing warranty. Delivery within 24–48 hours in Dhaka and by courier across Bangladesh. Confirm stock and order on WhatsApp.\n\nSamsung Galaxy M12 এর ডিসপ্লে পাইকারি ও খুচরা দামে — টেস্ট করা, ৭ দিনের ওয়ারেন্টি; দাম জানতে WhatsApp করুন।";
+    const xml = buildMerchantFeedXml({ products: [product({ desc: old })], siteUrl: 'https://example.com' });
+    assert.equal(xml.includes('24–48'), false);
+    assert.match(xml, /Delivery in 2–3 business days across Bangladesh \(৳100 inside Dhaka, ৳120 outside\)/);
+    assert.equal(xml.includes('your customer'), false);
+    assert.equal(xml.includes('দাম জানতে'), false);
+    assert.match(xml, /WhatsApp-এ অর্ডার করুন/);
+  });
+
   await t.test('every description mentions retail and খুচরা, even a bare one', () => {
     const xml = buildMerchantFeedXml({ products: [product({ desc: 'OLED display assembly' })], siteUrl: 'https://example.com' });
     const desc = xml.match(/<description>([^<]*)<\/description>/g).at(-1);
