@@ -6,6 +6,7 @@ import { buildCachedXml, sendCachedXml } from '../utils/cachedXml.js';
 import { productPath } from '../utils/slug.js';
 import { storefrontWhere } from '../utils/productQuery.js';
 import { inferBrand } from '../config/catalog.js';
+import { fixWholesaleOnly } from '../utils/productContent.js';
 
 const router = Router();
 
@@ -27,7 +28,7 @@ router.use((req, res, next) => { res.set('Vary', 'Accept-Encoding'); next(); });
 // `stock: { gt: 0 }` filter on the query below silently excluded
 // every zero-stock product before this code ever ran.
 // Stock 0 here means "ask us" (stock isn't tracked), never sold out —
-// the part is available to order, deliverable in 24–48h in Dhaka (the
+// the part is available to order, deliverable in 2–3 business days (the
 // product descriptions promise exactly that), so it is `in_stock`.
 // It used to be `preorder`, matching the PreOrder availability in the
 // product page JSON-LD — but Google requires <g:availability_date>
@@ -52,17 +53,19 @@ router.use((req, res, next) => { res.set('Vary', 'Accept-Encoding'); next(); });
 // sentence, the Bangla line, and the "ask for today's price" line (the
 // feed carries the price), then guarantee both words are present.
 export function feedDescription(product) {
-  let text = String(product.desc || product.name || '').trim();
+  // fixWholesaleOnly is the same serve-time normalization the product
+  // pages use: wholesale & retail wording, the current delivery terms
+  // (2–3 business days, ৳100/৳120 — the stored template still promises
+  // "24–48 hours in Dhaka" on 8,893 feed items, audit 2026-12-30) and
+  // "which grade you need" instead of "your customer".
+  let text = fixWholesaleOnly(String(product.desc || product.name || '').trim());
   text = text
-    .replace(
-      'We supply it at wholesale rates to repair shops, service centers and dealers',
-      'We supply it wholesale & retail (পাইকারি ও খুচরা) to retail customers, repair shops, service centers and dealers',
-    )
     .replace(/Ask on WhatsApp for today's price and stock/g, 'Confirm stock and order on WhatsApp')
     .replace(/ask on WhatsApp for today's price and stock/g, 'confirm stock and order on WhatsApp')
-    // Safe unconditionally: "পাইকারি ও খুচরা দামে" never matches, the
-    // words are not adjacent there.
-    .replace(/পাইকারি দামে/g, 'পাইকারি ও খুচরা দামে');
+    // The feed carries the price, so "ask the price on WhatsApp" (also on
+    // those 8,893 items) contradicts it — same swap the product page makes
+    // for priced products.
+    .replace(/দাম জানতে WhatsApp করুন/g, 'WhatsApp-এ অর্ডার করুন');
   if (!/retail/i.test(text) || !text.includes('খুচরা')) {
     text = `${text} Wholesale and retail (পাইকারি ও খুচরা) — single piece available for retail customers; wholesale rates for repair shops and dealers.`;
   }

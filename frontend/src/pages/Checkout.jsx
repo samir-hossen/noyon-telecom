@@ -40,7 +40,9 @@ export default function Checkout() {
       .catch(() => {});
   }, []);
   // Site/Merchant policy: ৳100 inside Dhaka, ৳120 outside, 2–3 business days.
-  const shipping = /(^|\b)(dhaka|ঢাকা)(\b|$)/i.test(form.city.trim()) ? 100 : 120;
+  // \b is ASCII-only: "মিরপুর, ঢাকা" must still count as inside Dhaka
+  // (mirrors backend/src/utils/delivery.js, which charges the order).
+  const shipping = /\bdhaka\b|ঢাকা/i.test(form.city.trim()) ? 100 : 120;
   const tax = 0; // Tax disabled — no tax is added anywhere.
   const total = +(subtotal - discount + shipping + tax).toFixed(2);
 

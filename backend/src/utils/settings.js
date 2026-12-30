@@ -6,7 +6,10 @@
 import prisma from '../prismaClient.js';
 import { getOrSet, cache } from './cache.js';
 
-export const DEFAULT_DELIVERY_FEE = 150;
+// Legacy flat-fee setting (admin panel only). Checkout actually charges
+// by city — ৳100 inside Dhaka / ৳120 outside (utils/delivery.js) — so the
+// fallback matches the outside-Dhaka rate, never the old flat ৳150.
+export const DEFAULT_DELIVERY_FEE = 120;
 export const DEFAULT_WHATSAPP_NUMBER = '8801560047377';
 
 // wa.me expects digits only, including the country code. Accept the common

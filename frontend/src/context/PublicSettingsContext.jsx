@@ -3,7 +3,10 @@ import { api } from '../api';
 import { WHATSAPP_NUMBER } from '../utils/whatsapp';
 
 const DEFAULTS = {
-  deliveryFee: 150,
+  // City-based delivery (৳100 inside Dhaka / ৳120 outside); deliveryFee is
+  // the outside-Dhaka estimate, matching /settings/public.
+  deliveryFee: 120,
+  deliveryFees: { insideDhaka: 100, outsideDhaka: 120 },
   onlinePaymentEnabled: false,
   announcement: null,
   whatsappNumber: WHATSAPP_NUMBER,
