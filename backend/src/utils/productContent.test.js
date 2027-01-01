@@ -48,12 +48,13 @@ test('panel detection uses only the product data — no guessing from the model 
 });
 
 test('title adds (LCD) only where an LCD variant is proven', () => {
-  assert.equal(buildProductTitle('Google Pixel 7 Pro Display', 'lcd'), 'Google Pixel 7 Pro Display (LCD) Price in Bangladesh');
-  assert.equal(buildProductTitle('Samsung Galaxy M12 Display', 'unknown'), 'Samsung Galaxy M12 Display Price in Bangladesh');
-  assert.equal(buildProductTitle('iPhone 17 Pro Max Display', 'oled'), 'iPhone 17 Pro Max Display Price in Bangladesh');
+  assert.equal(buildProductTitle('Google Pixel 7 Pro Display', 'lcd', { price: 2399 }), 'Google Pixel 7 Pro Display (LCD) Price in Bangladesh — ৳2,399');
+  assert.equal(buildProductTitle('Samsung Galaxy M12 Display', 'unknown', { price: 999 }), 'Samsung Galaxy M12 Display Price in Bangladesh — ৳999');
+  assert.equal(buildProductTitle('iPhone 17 Pro Max Display', 'oled', { price: 9999 }), 'iPhone 17 Pro Max Display Price in Bangladesh — ৳9,999');
   // The 65-character ladder still applies (suffix dropped when it no longer fits).
   assert.equal(buildProductTitle('Vivo Y21 Display'), 'Vivo Y21 Display Price in Bangladesh — Ask Price on WhatsApp');
-  assert.equal(buildProductTitle('Xiaomi Redmi 8 / 8A / 8A Dual Charging Logic'), 'Xiaomi Redmi 8 / 8A / 8A Dual Charging Logic Price in Bangladesh');
+  assert.equal(buildProductTitle('Xiaomi Redmi 8 / 8A / 8A Dual Charging Logic'), 'Xiaomi Redmi 8 / 8A / 8A Dual Charging Logic — Ask Price on WhatsApp');
+  assert.equal(buildProductTitle('Infinix Note 50 4G Back Camera'), 'Infinix Note 50 4G Back Camera — Ask Price on WhatsApp');
   assert.equal(buildProductTitle('OnePlus 10 Pro Display', 'lcd', { price: 1999, from: true, hasOriginal: true }), 'OnePlus 10 Pro Display Price in Bangladesh — from ৳1,999');
   // No published price: title says how to get the price, never implies one
   // is shown; a published price keeps the amount form above.

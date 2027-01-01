@@ -8,7 +8,7 @@ import { slugify } from './slug.js';
 
 export const ALL_CATEGORIES = [
   'Display', 'OLED', 'LCD', 'Touch', 'Upper Glass', 'Battery', 'Back Glass', 'Housing', 'Frame',
-  'Camera', 'Charging Logic', 'Speaker', 'Microphone', 'Flex', 'Logic Board',
+  'Camera', 'Camera Glass', 'Charging Logic', 'Speaker', 'Microphone', 'Flex', 'Logic Board',
   'Motherboard', 'IC', 'CPU', 'Buttons', 'SIM Tray', 'Fingerprint', 'Face ID',
   'Repair Tools', 'Accessories',
 ];

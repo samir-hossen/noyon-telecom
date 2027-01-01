@@ -35,6 +35,6 @@ describe('switched-off categories (battery section is OFF)', () => {
     expect(isDisabledCategory('Display')).toBe(false);
     expect(categoryFromSlug('battery')).toBe('Battery');
     expect(ACTIVE_CATEGORIES).not.toContain('Battery');
-    expect(ACTIVE_CATEGORIES).toEqual(['Display', 'Back Glass', 'Frame', 'Camera', 'Charging Logic', 'Speaker', 'Flex', 'Logic Board', 'SIM Tray', 'Accessories']);
+    expect(ACTIVE_CATEGORIES).toEqual(['Display', 'Back Glass', 'Frame', 'Camera', 'Camera Glass', 'Charging Logic', 'Speaker', 'Flex', 'Logic Board', 'SIM Tray', 'Accessories']);
   });
 });

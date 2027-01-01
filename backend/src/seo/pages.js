@@ -500,7 +500,7 @@ async function productPage(slug) {
       moq: row.moq || 1,
       stock: row.stock,
       warranty: row.warranty,
-      compatibleModels: row.compatibleModels || [],
+      compatibleModels: [...new Set((row.compatibleModels || []).map(cleanModelName).filter(Boolean))],
       price: published ? row.price : null,
       qualityOptions: grades,
     },
@@ -530,10 +530,15 @@ async function listProducts(where, page) {
 }
 
 async function brandsInCategory(category) {
-  const rows = await prisma.$queryRaw`
-    SELECT brand, count(*)::int AS n FROM "Product"
-    WHERE published = true AND brand IS NOT NULL AND categories @> ${JSON.stringify([category])}::jsonb
-    GROUP BY brand ORDER BY n DESC`;
+  const rows = category === 'Camera Glass'
+    ? await prisma.$queryRaw`
+      SELECT brand, count(*)::int AS n FROM "Product"
+      WHERE published = true AND brand IS NOT NULL AND name ILIKE '% Camera Glass'
+      GROUP BY brand ORDER BY n DESC`
+    : await prisma.$queryRaw`
+      SELECT brand, count(*)::int AS n FROM "Product"
+      WHERE published = true AND brand IS NOT NULL AND categories @> ${JSON.stringify([category])}::jsonb
+      GROUP BY brand ORDER BY n DESC`;
   return rows.map((r) => r.brand);
 }
 
@@ -544,7 +549,16 @@ async function categoriesForBrand(brand) {
     WHERE published = true AND brand = ANY(${brandDbValues(brand)})
       AND NOT EXISTS (SELECT 1 FROM jsonb_array_elements_text(categories) c WHERE lower(c) = ANY(${DISABLED_CATEGORIES_LOWER}))
     GROUP BY cat ORDER BY count DESC`;
-  return rows.filter((r) => ALL_CATEGORIES.includes(r.name) && !isDisabledCategory(r.name));
+  const cats = rows.filter((r) => ALL_CATEGORIES.includes(r.name) && !isDisabledCategory(r.name));
+  // Virtual Camera Glass category for this brand, when it has lens glass.
+  const glass = await prisma.$queryRaw`
+    SELECT count(*)::int AS count FROM "Product"
+    WHERE published = true AND brand = ANY(${brandDbValues(brand)}) AND name ILIKE '% Camera Glass'`;
+  if (glass[0]?.count > 0) {
+    const at = cats.findIndex((c) => c.name === 'Camera');
+    cats.splice(at >= 0 ? at + 1 : cats.length, 0, { name: 'Camera Glass', count: glass[0].count });
+  }
+  return cats;
 }
 
 // The three facts the brand intro states about the brand's Display range:
@@ -617,15 +631,23 @@ async function brandsAll() {
 // Category pages previously linked brands/products but no model hubs, so
 // model pages relied on brand pages alone for crawl discovery.
 async function modelsForCategory(category) {
-  const rows = await prisma.$queryRaw`
-    SELECT "modelSlugs", "compatibleModels" FROM "Product"
-    WHERE published = true AND categories @> ${JSON.stringify([category])}::jsonb`;
+  const rows = category === 'Camera Glass'
+    ? await prisma.$queryRaw`
+      SELECT "modelSlugs", "compatibleModels" FROM "Product"
+      WHERE published = true AND name ILIKE '% Camera Glass'`
+    : await prisma.$queryRaw`
+      SELECT "modelSlugs", "compatibleModels" FROM "Product"
+      WHERE published = true AND categories @> ${JSON.stringify([category])}::jsonb`;
   return aggregateModels(rows);
 }
 
 // Model hubs for one brand (optionally one category): slug, name, parts count.
 async function modelsForBrand(brand, category = null) {
-  const rows = category
+  const rows = category === 'Camera Glass'
+    ? await prisma.$queryRaw`
+      SELECT "modelSlugs", "compatibleModels" FROM "Product"
+      WHERE published = true AND brand = ANY(${brandDbValues(brand)}) AND name ILIKE '% Camera Glass'`
+    : category
     ? await prisma.$queryRaw`
       SELECT "modelSlugs", "compatibleModels" FROM "Product"
       WHERE published = true AND brand = ANY(${brandDbValues(brand)}) AND categories @> ${JSON.stringify([category])}::jsonb`
@@ -1161,16 +1183,10 @@ export async function resolvePage(pathname, { page } = {}) {
       const brand = brandFromSlug(a);
       return { status: 301, location: `/brand/${brand ? slugify(brand) : a}/back-glass` };
     }
-    // Camera glass sells under the Camera category (no camera-glass
-    // category exists) — the guessed category URL 404ed live
-    // (audit 2026-12-29); send it to where those products list.
-    if (kind === 'category' && a === 'camera-glass' && !b) {
-      return { status: 301, location: '/category/camera' };
-    }
-    if (kind === 'brand' && a && b === 'camera-glass') {
-      const brand = brandFromSlug(a);
-      return { status: 301, location: `/brand/${brand ? slugify(brand) : a}/camera` };
-    }
+    // Camera glass is its own virtual category (audit 2027-01-01):
+    // /category/camera-glass and /brand/<brand>/camera-glass list only
+    // lens glass (buildProductWhere), instead of redirecting into the
+    // mixed Camera page.
     // Search Console 404s for phone (not spare-part) listings from an old
     // catalog: send each to the closest live brand/model/shop page instead
     // of a dead end. Targets verified live 2026-12-19.

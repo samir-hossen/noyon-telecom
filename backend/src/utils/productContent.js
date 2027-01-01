@@ -84,16 +84,30 @@ export function buildProductTitle(name, panel = 'unknown', { price = null, from 
     // No published price (draft): the title must not promise a price the
     // page does not show — say how to get it instead (audit 2026-12-29;
     // 1,774 no-price products carried a bare "Price in Bangladesh" title).
-    ...(priceSuffix ? [] : [`${displayName} Price in Bangladesh — Ask Price on WhatsApp`]),
-    `${displayName} Price in Bangladesh — Wholesale & Retail | ${SITE_NAME}`,
-    `${displayName} Price in Bangladesh — Wholesale & Retail`,
-    // Exact query phrase beats the wholesale wording when both cannot fit:
-    // buyers search "<model> display price in bangladesh", not "in BD".
-    `${displayName} Price in Bangladesh`,
-    `${displayName} Wholesale & Retail Price in BD`,
-    `${displayName} Price in BD`,
+    ...(priceSuffix ? [] : [
+      `${displayName} Price in Bangladesh — Ask Price on WhatsApp`,
+      // Long names pushed the ask wording past TITLE_MAX and fell through
+      // to a bare "Price in Bangladesh" title with no price on the page
+      // (live audit 2027-01-01, Infinix Note 50 4G Back Camera).
+      `${displayName} — Ask Price on WhatsApp`,
+      `${displayName} Price in BD — Ask on WhatsApp`,
+    ]),
+    ...(priceSuffix ? [
+      `${displayName} Price in Bangladesh — Wholesale & Retail | ${SITE_NAME}`,
+      `${displayName} Price in Bangladesh — Wholesale & Retail`,
+      // Exact query phrase beats the wholesale wording when both cannot fit:
+      // buyers search "<model> display price in bangladesh", not "in BD".
+      `${displayName} Price in Bangladesh`,
+      `${displayName} Wholesale & Retail Price in BD`,
+      `${displayName} Price in BD`,
+    ] : [
+      // No-price fallback keeps the ask wording even if it runs long:
+      // a bare price title on a page with no price misleads searchers.
+      `${displayName} — Ask Price on WhatsApp`,
+    ]),
   ];
-  return candidates.find((c) => c.length <= TITLE_MAX) || name;
+  return candidates.find((c) => c.length <= TITLE_MAX)
+    || candidates.reduce((a, b) => (b.length < a.length ? b : a));
 }
 
 // `publicPrice` is the price customers can see — null while the owner
@@ -379,6 +393,10 @@ export function buildProductDescription({ name, partKey, modelLabel, models = []
 // template sentence the Merchant feed already swaps (feed.routes.js).
 export function fixWholesaleOnly(text) {
   return String(text || '')
+    // Stored camera descriptions name the model with its position
+    // ("replacement camera for Infinix Note 50 4G Back") — strip the
+    // trailing Front/Back before the sentence end (audit 2027-01-01).
+    .replace(/(replacement (?:front |back )?camera for .+?)\s+(?:Front|Back)(\.)/gi, '$1$2')
     .replace(/We supply it at wholesale rates to repair shops, service cent(?:er|re)s and dealers/g,
       'We supply it wholesale & retail (পাইকারি ও খুচরা) to retail customers, repair shops, service centers and dealers')
     .replace(/পাইকারি দামে/g, 'পাইকারি ও খুচরা দামে')

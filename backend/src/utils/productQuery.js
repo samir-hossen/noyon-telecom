@@ -26,10 +26,20 @@ export function buildProductWhere({ category, brand, search, status, priceStatus
 
   const cat = (category || '').toString();
   if (cat && cat !== 'All') {
-    // `categories` is a JSON array column; Prisma's `array_contains` compiles
-    // to Postgres `@>` (containment) — see the idx_product_categories_gin
-    // migration for the index that backs this.
-    where.categories = { array_contains: cat };
+    if (cat === 'Camera Glass') {
+      // Virtual category (audit 2027-01-01): camera-glass products live
+      // under the Camera category in the DB, but buyers search for the
+      // lens glass separately from camera modules — /category/camera-glass
+      // must list only the glass, not redirect into the mixed Camera page
+      // whose "from" price was a glass price under a camera-module title.
+      where.categories = { array_contains: 'Camera' };
+      and.push({ name: { endsWith: ' Camera Glass', mode: 'insensitive' } });
+    } else {
+      // `categories` is a JSON array column; Prisma's `array_contains` compiles
+      // to Postgres `@>` (containment) — see the idx_product_categories_gin
+      // migration for the index that backs this.
+      where.categories = { array_contains: cat };
+    }
   }
 
   const br = (brand || '').toString();
@@ -184,6 +194,14 @@ export async function getActiveCategories(prisma, allCategories) {
     WHERE published = true
   `;
   const active = new Set(rows.map((r) => r.cat));
+  // Virtual Camera Glass category: active when any published lens glass
+  // exists under Camera (see buildProductWhere).
+  if (allCategories.includes('Camera Glass') && active.has('Camera')) {
+    const glass = await prisma.$queryRaw`
+      SELECT 1 FROM "Product"
+      WHERE published = true AND name ILIKE '% Camera Glass' LIMIT 1`;
+    if (glass.length) active.add('Camera Glass');
+  }
   return allCategories.filter((c) => active.has(c) && !isDisabledCategory(c));
 }
 
@@ -213,6 +231,11 @@ export async function getActiveBrandCategoryPairs(prisma) {
     WHERE published = true AND brand IS NOT NULL
       AND NOT EXISTS (SELECT 1 FROM jsonb_array_elements_text(categories) c WHERE lower(c) = ANY(${DISABLED_CATEGORIES_LOWER}))
   `;
+  // Virtual Camera Glass pairs, same rule as getActiveCategories.
+  const glassRows = await prisma.$queryRaw`
+    SELECT DISTINCT brand FROM "Product"
+    WHERE published = true AND brand IS NOT NULL AND name ILIKE '% Camera Glass'`;
+  for (const r of glassRows) rows.push({ brand: r.brand, category: 'Camera Glass' });
   const seen = new Set();
   return rows
     .map((r) => ({ brand: canonicalBrandName(r.brand), category: r.category }))
