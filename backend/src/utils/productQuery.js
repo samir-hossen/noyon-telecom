@@ -157,8 +157,11 @@ export function buildProductOrderBy(sort) {
 // Prisma's `skip`/`take` (e.g. never allow "give me all 10,000 rows" via
 // ?limit=999999).
 export function parsePagination({ page, limit } = {}, { defaultLimit = 12 } = {}) {
-  const parsedPage = Math.max(1, parseInt(page, 10) || 1);
   const parsedLimit = Math.min(MAX_LIMIT, Math.max(1, parseInt(limit, 10) || defaultLimit));
+  // Cap skip too: ?page=99999 made Prisma scan ~20M rows and time out.
+  // Catalog is ~17k, so 25k skip headroom never hides a real page.
+  const maxPage = Math.max(1, Math.ceil(25000 / parsedLimit));
+  const parsedPage = Math.min(maxPage, Math.max(1, parseInt(page, 10) || 1));
   return {
     page: parsedPage,
     limit: parsedLimit,

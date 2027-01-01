@@ -9,6 +9,8 @@ test('delivery fee by city', () => {
   assert.equal(deliveryFeeForCity('মিরপুর, ঢাকা'), 100);
   assert.equal(deliveryFeeForCity('ঢাকায়'), 100);
   assert.equal(deliveryFeeForCity('Mirpur, Dhaka'), 100);
+  assert.equal(deliveryFeeForCity('Mirpur'), 100);
+  assert.equal(deliveryFeeForCity('উত্তরা'), 100);
   assert.equal(deliveryFeeForCity('Chattogram'), 120);
   assert.equal(deliveryFeeForCity(''), 120);
 });

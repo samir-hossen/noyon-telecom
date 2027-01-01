@@ -201,6 +201,8 @@ test('parsePagination', async (t) => {
   await t.test('never lets limit go below 1 for a genuinely invalid value', () => {
     assert.equal(parsePagination({ limit: '-10' }, { defaultLimit: 12 }).limit, 1);
     assert.equal(parsePagination({ limit: 'not-a-number' }, { defaultLimit: 12 }).limit, 12);
+    // Absurd page is capped so skip cannot time out the DB.
+    assert.ok(parsePagination({ page: '99999', limit: '200' }).skip <= 25000);
   });
 
   await t.test('limit=0 is treated as "not specified" and falls back to the default (0 is falsy in `parseInt(...) || default`)', () => {

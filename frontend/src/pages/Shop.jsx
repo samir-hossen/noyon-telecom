@@ -149,7 +149,7 @@ export default function Shop() {
       ? `${category} Price in Bangladesh — Wholesale & Retail`
       : brand !== 'All'
       ? `${brand} Mobile Parts Price in Bangladesh — Wholesale & Retail`
-      : 'Mobile Spare Parts Price in Bangladesh',
+      : 'Shop Mobile Spare Parts Price in Bangladesh — Noyon Telecom',
     seoForThisPage
       ? seoForThisPage.head.description
       : activeFilterName

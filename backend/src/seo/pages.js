@@ -953,7 +953,7 @@ async function shopPageModel(page) {
   return {
     status: 200,
     kind: 'shop',
-    head: { title: page > 1 ? `Mobile Spare Parts Price in Bangladesh — Page ${page} — Noyon Telecom` : 'Mobile Spare Parts Price in Bangladesh — Noyon Telecom', description: `${page > 1 ? `Page ${page}: ` : ''}Mobile spare parts price in Bangladesh — displays, back glass, cameras & charging logic at Noyon Telecom, Gulistan, Dhaka. Wholesale & retail.`, canonical: withPage(path, page) },
+    head: { title: page > 1 ? `Shop Mobile Spare Parts — Page ${page} — Noyon Telecom` : 'Shop Mobile Spare Parts Price in Bangladesh — Noyon Telecom', description: `${page > 1 ? `Page ${page}: ` : ''}Mobile spare parts price in Bangladesh — displays, back glass, cameras & charging logic at Noyon Telecom, Gulistan, Dhaka. Wholesale & retail.`, canonical: withPage(path, page) },
     h1: 'Mobile Phone Spare Parts Price — Wholesale & Retail in Bangladesh',
     intro: 'Wholesale & retail mobile phone spare parts for retail customers, repair shops and dealers across Bangladesh — displays for many listed models (confirm stock before ordering), back glass, cameras, charging logic, SIM trays, speakers and frames, pre-tested before dispatch with a 7-day testing warranty.',
     breadcrumb: crumbs,
