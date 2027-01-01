@@ -73,6 +73,13 @@ const SEARCH_WORD_ALIASES = new Map([
   ['মাদারবোর্ড', 'motherboard'], ['আইসি', 'ic'], ['সিপিইউ', 'cpu'], ['সিম', 'sim'], ['ট্রে', 'tray'],
   ['ফিঙ্গারপ্রিন্ট', 'fingerprint'], ['স্যামসাং', 'samsung'], ['আইফোন', 'iphone'], ['অ্যাপল', 'apple'],
   ['শাওমি', 'xiaomi'], ['জিয়াওমি', 'xiaomi'], ['ভিভো', 'vivo'], ['অপো', 'oppo'], ['রিয়েলমি', 'realme'], ['রিয়েলমি', 'realme'],
+  ['টেকনো', 'tecno'], ['ইনফিনিক্স', 'infinix'], ['ইনফিনিকস', 'infinix'], ['রেডমি', 'redmi'], ['অনার', 'honor'], ['নোকিয়া', 'nokia'], ['নোকিয়া', 'nokia'],
+  ['ওয়ানপ্লাস', 'oneplus'], ['ওয়ানপ্লাস', 'oneplus'], ['পিক্সেল', 'pixel'], ['মটোরোলা', 'motorola'], ['গুগল', 'google'], ['হুয়াওয়ে', 'huawei'], ['হুয়াওয়ে', 'huawei'],
+  ['আইটেল', 'itel'], ['ওয়ালটন', 'walton'], ['ওয়ালটন', 'walton'], ['পোকো', 'poco'], ['সনি', 'sony'], ['এক্সপেরিয়া', 'xperia'], ['এক্সপেরিয়া', 'xperia'],
+  ['গ্যালাক্সি', 'galaxy'], ['ক্যামন', 'camon'], ['হট', 'hot'], ['নোট', 'note'], ['প্রো', 'pro'], ['প্লাস', 'plus'], ['ম্যাক্স', 'max'], ['আল্ট্রা', 'ultra'], ['লাইট', 'lite'], ['মিনি', 'mini'],
+  ['ইয়ার', 'ear'], ['ইয়ার', 'ear'], ['মিডল', 'middle'], ['বাটন', 'button'], ['ভলিউম', 'volume'], ['পাওয়ার', 'power'], ['পাওয়ার', 'power'],
+  ['vivvo', 'vivo'], ['samsumg', 'samsung'], ['galxy', 'galaxy'], ['camn', 'camon'], ['caman', 'camon'], ['pixle', 'pixel'], ['onepluse', 'oneplus'], ['oneplsu', 'oneplus'],
+  ['earpiece', 'ear speaker'], ['receiver', 'ear speaker'], ['buzzer', 'loudspeaker'], ['ringer', 'loudspeaker'],
 ]);
 
 // Customers often paste a natural Google-style query into the store search
@@ -95,9 +102,9 @@ const SEARCH_FILLER_WORDS = new Set([
 // often valid words/codes that are absent from a normal dictionary.
 const SEARCH_AUTOCORRECT_VOCABULARY = [
   'apple', 'google', 'honor', 'huawei', 'infinix', 'iphone', 'itel', 'motorola', 'nokia', 'nothing', 'oneplus', 'oppo',
-  'pixel', 'realme', 'samsung', 'sony', 'tecno', 'vivo', 'xiaomi',
+  'pixel', 'realme', 'samsung', 'sony', 'tecno', 'vivo', 'xiaomi', 'camon', 'galaxy', 'redmi', 'poco', 'iqoo', 'xperia', 'walton', 'symphony',
   'back', 'camera', 'charging', 'display', 'fingerprint', 'flex', 'frame', 'glass', 'lcd', 'logic', 'loudspeaker',
-  'microphone', 'motherboard', 'oled', 'sim', 'speaker', 'tray',
+  'microphone', 'motherboard', 'oled', 'sim', 'speaker', 'tray', 'button', 'volume', 'power', 'antenna', 'vibrator', 'middle', 'ear',
 ];
 
 function damerauLevenshtein(a, b) {
@@ -142,15 +149,61 @@ function autocorrectSearchWord(word) {
   return bestDistance <= maxDistance ? (match || word) : word;
 }
 
+
+const JOINED_PREFIXES = ['oneplus', 'samsung', 'infinix', 'motorola', 'realme', 'xiaomi', 'iphone', 'tecno', 'honor', 'huawei', 'nokia', 'redmi', 'galaxy', 'camon', 'pixel', 'oppo', 'vivo', 'itel', 'poco', 'iqoo', 'sony', 'hot', 'note'];
+const JOINED_SUFFIXES = ['backshell', 'display', 'camera', 'speaker', 'charging', 'fingerprint', 'loudspeaker', 'glass', 'flex', 'frame', 'crown', 'logic', 'lcd', 'pro', 'plus', 'max', 'ultra', 'lite', 'mini'];
+
+// Customers often type without spaces: "a15display", "iphone13display",
+// "samsunga15", "hot50proplus", "y20lcd". Split only around known brand,
+// series and part words so model codes themselves stay intact.
+function splitJoinedWord(word) {
+  const lower = word.toLowerCase();
+  if (!/^[a-z0-9]+$/.test(lower) || lower.length < 5 || SEARCH_AUTOCORRECT_VOCABULARY.includes(lower)) return [word];
+  for (const prefix of JOINED_PREFIXES) {
+    if (lower.startsWith(prefix) && lower.length > prefix.length) {
+      return [prefix, ...splitJoinedWord(lower.slice(prefix.length))];
+    }
+  }
+  for (const suffix of JOINED_SUFFIXES) {
+    if (lower.endsWith(suffix) && lower.length > suffix.length + 1) {
+      return [...splitJoinedWord(lower.slice(0, -suffix.length)), suffix];
+    }
+  }
+  const series = lower.match(/^(hot|note|camon)(\d+)(.*)$/);
+  if (series) return [series[1], series[2], ...(series[3] ? splitJoinedWord(series[3]) : [])];
+  return [word];
+}
+
+export function relatedSearchQueries(value) {
+  const normalized = normalizeSearchQuery(value).toLowerCase();
+  const words = [...new Set(normalized.split(' ').filter(Boolean))];
+  const brands = new Set(['apple','google','honor','huawei','infinix','iphone','itel','motorola','nokia','nothing','oneplus','oppo','pixel','realme','samsung','sony','tecno','vivo','xiaomi','redmi','poco','iqoo','walton','symphony']);
+  const parts = new Set(['display','camera','glass','back','charging','logic','speaker','loudspeaker','sim','tray','flex','frame','fingerprint','microphone','button','volume','power','antenna','vibrator','middle','ear','oled','lcd']);
+  const brand = words.filter((w) => brands.has(w));
+  const part = words.filter((w) => parts.has(w));
+  const noModel = words.filter((w) => !/\d/.test(w));
+  const candidates = [
+    noModel.join(' '),
+    [...brand, ...part].join(' '),
+    part.join(' '),
+    brand.join(' '),
+    words.filter((w) => !/\d/.test(w) && !parts.has(w)).join(' '),
+    'display',
+  ];
+  return [...new Set(candidates.map((q) => q.trim()).filter((q) => q && q !== normalized))];
+}
+
 export function normalizeSearchQuery(value) {
   // Bound work per keystroke, normalize Bengali model digits and punctuation,
   // and preserve alphanumeric model codes (A15 must never become A16).
   let query = String(value || '').slice(0, 200).normalize('NFKC')
     .replace(/[০-৯]/g, (digit) => String(digit.charCodeAt(0) - 0x09e6))
     .replace(/([\p{L}\p{N}])\s*\+/gu, '$1 plus ')
-    .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim().replace(/\s+/g, ' ');
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ')
+    .replace(/([A-Za-z0-9])([\u0980-\u09FF])/g, '$1 $2').replace(/([\u0980-\u09FF])([A-Za-z0-9])/g, '$1 $2')
+    .trim().replace(/\s+/g, ' ');
   for (const [pattern, replacement] of SEARCH_PHRASE_ALIASES) query = query.replace(pattern, replacement);
-  let words = query.split(' ').map((word) => autocorrectSearchWord(SEARCH_WORD_ALIASES.get(word.toLowerCase()) || word));
+  let words = query.split(' ').flatMap((word) => splitJoinedWord(word)).map((word) => autocorrectSearchWord(SEARCH_WORD_ALIASES.get(word.toLowerCase()) || word));
   // A typo may have hidden a phrase alias during the first pass (for
   // example "charjing port"). Run the factual phrase map once more after
   // individual words have been corrected.
@@ -321,7 +374,7 @@ export async function searchProductIds({ query, category, brand, page = 1, limit
 // This only runs after the normal exact/index-backed query returns zero rows,
 // so correctly-spelled searches stay on the cheapest path. The returned ids
 // are re-fetched through Prisma by the route, exactly like Meilisearch ids.
-export async function searchProductIdsPostgres({ prisma, query, category, brand, page = 1, limit = 12 }) {
+export async function searchProductIdsPostgres({ prisma, query, category, brand, page = 1, limit = 12, allowRelated = true }) {
   const normalized = normalizeSearchQuery(query).toLowerCase();
   if (normalized.length < 3) return { ids: [], total: 0, normalizedQuery: normalized };
 
@@ -354,6 +407,7 @@ export async function searchProductIdsPostgres({ prisma, query, category, brand,
     }
   }
 
+  const exactMatches = Prisma.join(words.map((word) => Prisma.sql`CASE WHEN ${productWords} ~ ${`(^|[^[:alnum:]])${word}([^[:alnum:]]|$)`} THEN 1 ELSE 0 END`), ' + ');
   const score = Prisma.sql`GREATEST(
     similarity(lower(name), ${normalized}),
     word_similarity(${normalized}, lower(name)),
@@ -368,13 +422,28 @@ export async function searchProductIdsPostgres({ prisma, query, category, brand,
       SELECT id, ${score} AS score
       FROM "Product"
       WHERE ${where}
-      ORDER BY score DESC, "viewCount" DESC, "createdAt" DESC
+      ORDER BY (${exactMatches}) DESC, score DESC, length(name) ASC, "viewCount" DESC, "createdAt" DESC
       LIMIT ${limit} OFFSET ${offset}
     `),
     prisma.$queryRaw(Prisma.sql`SELECT count(*)::int AS total FROM "Product" WHERE ${where}`),
   ]);
 
-  return { ids: hits.map((row) => row.id), total: countRows[0]?.total || 0, normalizedQuery: normalized };
+  const total = countRows[0]?.total || 0;
+  if (total > 0 || !allowRelated) return { ids: hits.map((row) => row.id), total, normalizedQuery: normalized };
+  // Never leave a customer at a dead zero: broaden step by step
+  // (drop the wrong model number, then brand+part, part, brand, displays).
+  // The route labels these as similar/related so nobody mistakes a related
+  // part for the exact model they typed.
+  for (const relatedQuery of relatedSearchQueries(normalized)) {
+    const related = await searchProductIdsPostgres({ prisma, query: relatedQuery, category, brand, page, limit, allowRelated: false });
+    if (related.total > 0) return { ...related, related: true, normalizedQuery: relatedQuery };
+  }
+  const filterQuery = category && category !== 'All' ? String(category) : (brand && brand !== 'All' ? String(brand) : '');
+  if (filterQuery) {
+    const related = await searchProductIdsPostgres({ prisma, query: filterQuery, category, brand, page, limit, allowRelated: false });
+    if (related.total > 0) return { ...related, related: true, normalizedQuery: filterQuery.toLowerCase() };
+  }
+  return { ids: [], total: 0, normalizedQuery: normalized };
 }
 
 export { isConfigured as isSearchEngineEnabled };
