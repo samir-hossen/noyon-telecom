@@ -11,7 +11,6 @@
 // to the clean panel to drop a faint watermark).
 export const IMAGE_FIXES = [
   { slug: 'motorola-moto-g57-power-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/motorola-moto-g57-power-back-glass.jpg', newImg: 'https://noyontelecom.com/images/products/motorola-moto-g57-power-back-glass.jpg' },
-  { slug: 'vivo-x-fold3-pro-back-glass', wrongImg: 'https://noyontelecom.com/images/products/vivo-x-fold3-pro-back-glass.jpg', newImg: null }, // round4 audit sev1 visually_confirmed_watermark_promo_text (prior replacement itself confirmed wrong/watermark; cleared)
   { slug: 'vivo-y1s-motherboard-flex-cable', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/mzewsem3u4amjyvkqxn9.jpg', newImg: 'https://noyontelecom.com/images/products/vivo-y1s-motherboard-flex-cable.jpg' },
   { slug: 'tecno-camon-40-pro-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/bqhf6acj9gcekbmtiuvm.jpg', newImg: 'https://noyontelecom.com/images/products/tecno-camon-40-pro-back-glass.jpg' },
   { slug: 'oppo-reno-14-display', wrongImg: 'https://nurtelecom.com.bd/storage/wordpress-migration/Oppo-Reno-14-Display.png', newImg: 'https://noyontelecom.com/images/products/oppo-reno-14-display.jpg' },
@@ -540,7 +539,6 @@ export const IMAGE_FIXES = [
   { slug: 'honor-robot-phone-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/drktzipxeb9rbhhhdg28.jpg', newImg: 'https://noyontelecom.com/images/products/honor-robot-phone-back-glass.jpg' }, // round3 whole_phone_render/wrong part_only
   { slug: 'honor-tab-7-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/p4f7rzpfsbrofbhm7c2h.jpg', newImg: 'https://noyontelecom.com/images/products/honor-tab-7-back-glass.jpg' }, // round3 whole_phone_render/wrong part_only
   { slug: 'honor-turbo-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/u2ilc8sd5l5jzyyobgay.jpg', newImg: 'https://noyontelecom.com/images/products/honor-turbo-back-glass.jpg' }, // round3 whole_phone_render/wrong part_only
-  { slug: 'honor-v-purse-back-glass', wrongImg: 'https://noyontelecom.com/images/products/honor-v-purse-back-glass.jpg', newImg: null }, // round4 audit sev1 visually_confirmed_wrong_or_blank (prior replacement itself confirmed wrong/watermark; cleared)
   { slug: 'honor-v30-pro-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/rzccq4ylhqvn1rb9cw7n.jpg', newImg: 'https://noyontelecom.com/images/products/honor-v30-pro-back-glass.jpg' }, // round3 whole_phone_render/wrong part_only
   { slug: 'honor-v40-5g-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/gnwbskkjquolei7i9bvy.jpg', newImg: 'https://noyontelecom.com/images/products/honor-v40-5g-back-glass.jpg' }, // round3 whole_phone_render/wrong part_only
   { slug: 'honor-win-back-glass', wrongImg: 'https://img.noyontelecom.com/noyontelecom-products/u2ethe7pqtgdtxrircvo.jpg', newImg: 'https://noyontelecom.com/images/products/honor-win-back-glass.jpg' }, // round3 whole_phone_render/wrong part_only
