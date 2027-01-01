@@ -154,6 +154,34 @@ router.get('/', optionalAuth, async (req, res, next) => {
       }
     }
 
+    // Unsorted customer search is relevance-ranked by the scored Postgres
+    // search: exact model tokens first (Y20 before Y200), typo rescue, and
+    // a related-results fallback instead of a dead zero. Explicit sorts keep
+    // the exact listing path below.
+    if (searchTerm && normalizedSearchTerm && !sort) {
+      const scoredCacheKey = `products:scored:${JSON.stringify({ query: normalizedSearchTerm.toLowerCase(), category: req.query.category || '', brand: req.query.brand || '', page, limit })}`;
+      const scored = await getOrSet(scoredCacheKey, 300, () => searchProductIdsPostgres({
+        prisma, query: normalizedSearchTerm, category: req.query.category, brand: req.query.brand, page, limit,
+      }));
+      if (scored.total > 0) {
+        const scoredRowsById = new Map((await prisma.product.findMany({
+          where: storefrontWhere({ id: { in: scored.ids } }), ...projection,
+          ...(card ? { select: { ...PRODUCT_CARD_SELECT, categories: true, published: true } } : {}),
+        })).map((product) => [product.id, product]));
+        const scoredRows = scored.ids.map((id) => scoredRowsById.get(id)).filter((product) => product && !findDisabledCategory(product.categories));
+        return res.json({
+          products: scoredRows.map((product) => (card ? serializeProductCard(product, req.user) : withViewerPricing(serializeProduct(product), req.user))),
+          categories: await getOrSet('products:active-categories', 3600, () => getActiveCategories(prisma, ALL_CATEGORIES)),
+          brands: await getOrSet('products:active-brands', 3600, () => getActiveBrands(prisma, ALL_BRANDS)),
+          total: scored.total,
+          totalPages: Math.max(1, Math.ceil(scored.total / limit)),
+          correctedSearch: scored.related ? scored.normalizedQuery : correctedSearch,
+          fuzzy: scored.related ? true : undefined,
+          related: scored.related ? true : undefined,
+        });
+      }
+    }
+
     const where = buildProductWhere({
       category: req.query.category,
       brand: req.query.brand,
@@ -215,8 +243,9 @@ router.get('/', optionalAuth, async (req, res, next) => {
           brands: await getOrSet('products:active-brands', 3600, () => getActiveBrands(prisma, ALL_BRANDS)),
           total: fuzzy.total,
           totalPages: Math.max(1, Math.ceil(fuzzy.total / limit)),
-          correctedSearch,
+          correctedSearch: fuzzy.related ? fuzzy.normalizedQuery : correctedSearch,
           fuzzy: true,
+          related: Boolean(fuzzy.related),
         });
       }
     }

@@ -226,7 +226,7 @@ export default function Shop() {
         setBrands(d.brands || []);
         setTotal(d.total);
         setTotalPages(d.totalPages);
-        setSearchFeedback({ corrected: d.correctedSearch, fuzzy: d.fuzzy });
+        setSearchFeedback({ corrected: d.correctedSearch, fuzzy: d.fuzzy, related: d.related });
       })
       .catch((err) => { if (current) { setProducts([]); setTotal(0); setTotalPages(1); setLoadError(err.message); } })
       .finally(() => {

@@ -87,3 +87,20 @@ test('search.js with no MEILISEARCH_HOST configured', async (t) => {
     assert.equal(result, null);
   });
 });
+
+test('joined, Bangla brand/model and related fallback queries', async () => {
+  const { relatedSearchQueries } = await import('./search.js');
+  assert.equal(normalizeSearchQuery('a15display'), 'a15 display');
+  assert.equal(normalizeSearchQuery('iphone13display'), 'iphone 13 display');
+  assert.equal(normalizeSearchQuery('samsunga15'), 'samsung a15');
+  assert.equal(normalizeSearchQuery('vivoy20 lcd'), 'vivo y20 display');
+  assert.equal(normalizeSearchQuery('hot50proplus'), 'hot 50 pro plus');
+  assert.equal(normalizeSearchQuery('টেকনো ক্যামন ৪০ প্রো ডিসপ্লে'), 'tecno camon 40 pro display');
+  assert.equal(normalizeSearchQuery('ইনফিনিক্স হট ৫০ প্রো প্লাস'), 'infinix hot 50 pro plus');
+  assert.equal(normalizeSearchQuery('ওয়ানপ্লাস ১০ প্রো'), 'oneplus 10 pro');
+  assert.equal(normalizeSearchQuery('পিক্সেল ৬ প্রো ডিসপ্লে'), 'pixel 6 pro display');
+  assert.equal(normalizeSearchQuery('মটোরোলা g85 ডিসপ্লে'), 'motorola g85 display');
+  assert.equal(normalizeSearchQuery('রেডমি নোট ১০ ডিসপ্লে'), 'redmi note 10 display');
+  assert.ok(relatedSearchQueries('samsung a999 display').includes('samsung display'));
+  assert.ok(relatedSearchQueries('unknownxyz').includes('display'));
+});
