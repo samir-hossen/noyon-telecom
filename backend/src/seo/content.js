@@ -6,6 +6,7 @@
 import { isPricePublished } from '../utils/serialize.js';
 import { normalizeQualityOptions } from '../utils/qualityOptions.js';
 import { detectPanelType, partOfProduct, formatTaka } from '../utils/productContent.js';
+import { cleanModelName } from '../utils/modelSlugs.js';
 
 const SITE = 'Noyon Telecom';
 const TITLE_MAX = 65;
@@ -40,6 +41,7 @@ export const CATEGORY_INTRO = {
   touch: "A touch screen digitizer registers finger input on a smartphone's display and is a separate component from the display panel itself in many repair scenarios, particularly for combo assemblies where the two are fused. Noyon Telecom lists wholesale & retail touch screen digitizers compatible with a range of Samsung, Vivo, Oppo, Xiaomi, and other smartphone models, with each listing specifying compatible models to help you order the correct part. A malfunctioning touch response, unresponsive areas, or ghost touches are the typical symptoms that call for a digitizer replacement. All touch screen parts are quality-checked before dispatch and covered by our 7-day testing warranty. We offer wholesale pricing for repair shops and dealers, with fast delivery inside Dhaka and nationwide courier service across Bangladesh.",
   housing: "Housing and body replacement parts let a repair shop restore a smartphone's outer frame and structure after drop damage or heavy wear. Noyon Telecom lists wholesale & retail housing parts for a range of smartphone models, with each listing specifying exact compatible models and finish/color options where applicable. A full housing replacement is often paired with a back glass or middle frame swap depending on the extent of the damage — our team can advise on the right combination for a given repair job over WhatsApp. All housing parts are quality-checked before dispatch and backed by our 7-day testing warranty for manufacturing defects. We offer wholesale pricing for bulk orders and deliver nationwide across Bangladesh, with fast turnaround inside Dhaka.",
   frame: "The middle frame (chassis) is the structural backbone of a smartphone, holding the display and other internal components in place. Noyon Telecom lists wholesale & retail middle frame replacement parts for a range of smartphone models, each listing specifying exact compatible models to ensure a correct fit. A bent or cracked frame from a drop can affect how well other components seat, making a frame replacement necessary for a proper repair rather than a cosmetic one. All frame parts are quality-checked before dispatch and covered by our 7-day testing warranty. We offer wholesale pricing for repair shops and dealers ordering in bulk, with delivery available across Bangladesh and fast turnaround inside Dhaka.",
+  "camera glass": "A cracked or scratched camera lens glass blurs every photo even when the camera module itself is fine, and replacing just the glass costs far less than a whole camera. Noyon Telecom lists wholesale & retail camera glass (lens glass) for a range of Samsung, Vivo, Oppo, Xiaomi, iPhone and other smartphone models, each listing naming the exact model it fits so the cutout and size match. Camera glass is not the camera module — if photos are black, blurry from inside, or the camera app fails, you may need the front or back camera instead; ask us on WhatsApp if you are not sure. Every piece is checked before dispatch and carries our 7-day testing warranty, with delivery in 2–3 business days across Bangladesh (\u09f3100 inside Dhaka, \u09f3120 outside).",
   camera: "Camera module failures — blurry photos, a black screen in the camera app, or a cracked lens — are common repair requests, and Noyon Telecom lists wholesale & retail front and rear camera modules for a range of Samsung, Vivo, Oppo, Xiaomi, and other smartphone models. Each listing specifies the exact compatible models and camera position (front/rear, main/ultra-wide/macro where applicable), so you can order the precise part your repair needs. Camera modules are pre-tested before dispatch to confirm they function correctly, and every purchase carries our 7-day testing warranty. We offer wholesale pricing for repair shops and technicians ordering multiple units, with fast delivery inside Dhaka and nationwide courier service across Bangladesh.",
   speaker: "Loudspeaker and ringer issues — no sound, distorted audio, or a rattling noise — are a common and usually quick repair. Noyon Telecom lists wholesale & retail speaker replacement parts for a range of smartphone models, with each listing specifying exact compatible models. Speaker modules are quality-checked before dispatch to confirm sound output before they reach you, and every purchase carries our 7-day testing warranty. We supply repair shops and technicians across Bangladesh with wholesale pricing on bulk orders, and offer fast delivery inside Dhaka along with nationwide courier service for shops outside the capital.",
   microphone: "Microphone problems — the other party can't hear you clearly during calls, or voice recordings sound muffled — usually point to a faulty mic component rather than a software issue. Noyon Telecom lists wholesale & retail microphone replacement parts for a range of smartphone models, with each listing specifying exact compatible models. All microphone parts are quality-checked before dispatch and backed by our 7-day testing warranty. We serve repair shops, technicians, and service centers across Bangladesh with wholesale pricing and reliable delivery, including fast turnaround inside Dhaka.",
@@ -67,6 +69,7 @@ export const CATEGORY_SEO = {
   touch: {"title": "Mobile Touch Screen Digitizer Wholesale & Retail BD", "h1": "Mobile Touch Screen Wholesale & Retail in Bangladesh", "desc": "Wholesale & retail touch screen digitizers for smartphones, compatible with major brands, wholesale & retail in Bangladesh."},
   housing: {"title": "Mobile Housing & Body Wholesale & Retail in Bangladesh", "h1": "Mobile Housing Wholesale & Retail in Bangladesh", "desc": "Wholesale & retail smartphone housing and body replacement parts for repair shops and dealers in Bangladesh."},
   frame: {"title": "Mobile Middle Frame Wholesale & Retail in Bangladesh", "h1": "Mobile Frame Wholesale & Retail in Bangladesh", "desc": "Wholesale & retail middle frame and chassis replacement parts for smartphones, wholesale & retail in Bangladesh."},
+  "camera glass": {"title": "Mobile Camera Glass Wholesale & Retail in Bangladesh", "h1": "Mobile Camera Glass Wholesale & Retail in Bangladesh", "desc": "Wholesale & retail camera lens glass replacements for smartphones in Bangladesh — exact model fit, pre-tested, 7-day testing warranty, Gulistan, Dhaka."},
   camera: {"title": "Mobile Camera Module Wholesale & Retail in Bangladesh", "h1": "Mobile Camera Module Wholesale & Retail in Bangladesh", "desc": "Wholesale & retail front and rear camera module replacements for smartphones, for repair shops and technicians in Bangladesh."},
   speaker: {"title": "Mobile Speaker & Ringer Wholesale & Retail in Bangladesh", "h1": "Mobile Speaker Wholesale & Retail in Bangladesh", "desc": "Wholesale & retail loudspeaker and ringer replacement parts for smartphones, wholesale & retail in Bangladesh."},
   microphone: {"title": "Mobile Microphone Wholesale & Retail in Bangladesh", "h1": "Mobile Microphone Wholesale & Retail in Bangladesh", "desc": "Wholesale & retail microphone replacement parts for smartphones, for repair shops and service centers in Bangladesh."},
@@ -85,7 +88,7 @@ export const CATEGORY_SEO = {
 
 // How a category reads inside a sentence ("cheap displays", "SIM trays").
 const PLURAL = {
-  display: 'displays', 'upper glass': 'display upper glass', 'back glass': 'back glass', camera: 'cameras',
+  display: 'displays', 'upper glass': 'display upper glass', 'back glass': 'back glass', camera: 'cameras', 'camera glass': 'camera glass',
   'charging logic': 'charging logic boards', 'sim tray': 'SIM trays', speaker: 'speakers', flex: 'flex cables',
   frame: 'middle frames', 'logic board': 'logic boards', oled: 'OLED displays', lcd: 'LCD displays',
   touch: 'touch screens', housing: 'housings', microphone: 'microphones', motherboard: 'motherboards',
@@ -99,6 +102,7 @@ const CATEGORY_TIP = {
   'upper glass': 'Upper glass is for glass-only screen repairs and needs a separator or laminating machine and OCA glue.',
   'back glass': 'Colours depend on stock, so mention the colour you need when you order.',
   camera: 'Rear, front and lens-glass parts are listed separately, so check which one your repair needs.',
+  'camera glass': 'Camera glass is the lens cover only, not the camera module — match the exact model so the cutout fits.',
   'charging logic': 'On many models the charging board also carries the main microphone.',
   'sim tray': 'Colours depend on stock, so mention the colour you need when you order.',
   speaker: 'Loudspeakers and earpieces are listed separately — check which one has stopped working.',
@@ -146,7 +150,7 @@ const PRICE_PHRASE = {
   'charging logic': 'Mobile Charging Logic', 'back glass': 'Mobile Back Glass',
   oled: 'OLED Display', lcd: 'LCD Display', touch: 'Mobile Touch Screen',
   housing: 'Mobile Housing & Backshell', frame: 'Mobile Middle Frame',
-  camera: 'Mobile Camera', speaker: 'Mobile Speaker', microphone: 'Mobile Microphone',
+  camera: 'Mobile Camera', 'camera glass': 'Mobile Camera Glass', speaker: 'Mobile Speaker', microphone: 'Mobile Microphone',
   flex: 'Mobile Flex Cable', 'logic board': 'Mobile Logic Board',
   motherboard: 'Mobile Motherboard', ic: 'Mobile IC Chip', cpu: 'Mobile CPU',
   buttons: 'Mobile Button', 'sim tray': 'Mobile SIM Tray',
@@ -495,7 +499,10 @@ export function modelFaq(model, parts = [], stats = []) {
 // ---------- product pages ----------
 export function productFaq(row) {
   const part = (row.category || 'part').toLowerCase();
-  const models = (row.compatibleModels || []).filter(Boolean);
+  // Stored compatible labels for camera parts carry the position
+  // ("Infinix Note 50 4G Back") — the phone model has no "Back" in it
+  // (live audit 2027-01-01); cleanModelName already strips it for hubs.
+  const models = [...new Set((row.compatibleModels || []).filter(Boolean).map(cleanModelName).filter(Boolean))];
   const grades = normalizeQualityOptions(row.qualityOptions);
   const published = isPricePublished(row);
   const isDisplay = String(row.category || '').toLowerCase() === 'display';
@@ -588,7 +595,7 @@ export function productFaq(row) {
 // a new guide is linked from every relevant product page the day it ships.
 const GUIDE_OLED_VS_LCD = { path: '/blog/oled-vs-lcd-display-kena-guide/', title: 'OLED নাকি LCD ডিসপ্লে — পাইকারি ও খুচরা কেনার আগে যা জানা জরুরি' };
 const GUIDE_ORIGINAL_VS_COPY_DISPLAY = { path: '/blog/original-vs-copy-display-chenar-upay/', title: 'অরিজিনাল vs কপি মোবাইল ডিসপ্লে চেনার উপায়' };
-const GUIDE_IPHONE_SAMSUNG_PRICE = { path: '/blog/iphone-samsung-display-dam-guide/', title: 'iPhone ও Samsung ডিসপ্লের পাইকারি ও খুচরা দাম — ২০২৬ গাইড' };
+const GUIDE_IPHONE_SAMSUNG_PRICE = { path: '/blog/iphone-samsung-display-dam-guide/', title: 'iPhone ও Samsung ডিসপ্লের পাইকারি ও খুচরা দাম — ২০২৭ গাইড' };
 const GUIDE_DISPLAY_TROUBLESHOOT = { path: '/blog/display-laganor-por-touch-alo-somossha/', title: 'ডিসপ্লে লাগানোর পর টাচ কাজ না করলে বা আলো কমে গেলে যা করবেন' };
 const GUIDE_CHARGING_LOGIC = { path: '/blog/charging-logic-board-kenar-guide/', title: 'মোবাইল Charging Logic কেনার আগে মডেল ও ভ্যারিয়েন্ট মিলাবেন যেভাবে' };
 const GUIDE_CHARGING_PORT = { path: '/blog/charging-port-noshto-hoyar-karon/', title: 'চার্জিং পোর্ট নষ্ট হওয়ার প্রধান কারণ ও সমাধান' };
@@ -596,41 +603,41 @@ const GUIDE_BACK_GLASS = { path: '/blog/mobile-back-glass-model-color-guide/', t
 const GUIDE_SPEAKER = { path: '/blog/loudspeaker-vs-ear-speaker-difference/', title: 'Loudspeaker ও Ear Speaker-এর পার্থক্য এবং সঠিক পার্টস চেনার উপায়' };
 const GUIDE_WHOLESALE_7 = { path: '/blog/paikari-mobile-parts-kenar-age-7-bishoy/', title: 'পাইকারি ও খুচরা দামে মোবাইল পার্টস কেনার আগে ৭টি বিষয় যাচাই করুন' };
 const GUIDE_GULISTAN_DELIVERY = { path: '/blog/gulistan-theke-paikari-mobile-parts-kena-delivery-guide/', title: 'গুলিস্তান থেকে পাইকারি ও খুচরা মোবাইল পার্টস কেনা ও সারাদেশে ডেলিভারি গাইড' };
-const GUIDE_BRAND_DISPLAY_PRICE = { path: '/blog/brand-onujayi-mobile-display-dam-guide/', title: 'বাংলাদেশে ব্র্যান্ড অনুযায়ী মোবাইল ডিসপ্লের দাম — ২০২৬ গাইড' };
-const GUIDE_CHARGING_PRICE = { path: '/blog/charging-logic-charging-port-dam-guide/', title: 'বাংলাদেশে চার্জিং লজিক ও চার্জিং পোর্টের দাম — ২০২৬ গাইড' };
-const GUIDE_CAMERA_PRICE = { path: '/blog/mobile-camera-dam-guide/', title: 'বাংলাদেশে মোবাইল ক্যামেরার দাম — ফ্রন্ট, ব্যাক ও লেন্স গ্লাস গাইড ২০২৬' };
+const GUIDE_BRAND_DISPLAY_PRICE = { path: '/blog/brand-onujayi-mobile-display-dam-guide/', title: 'বাংলাদেশে ব্র্যান্ড অনুযায়ী মোবাইল ডিসপ্লের দাম — ২০২৭ গাইড' };
+const GUIDE_CHARGING_PRICE = { path: '/blog/charging-logic-charging-port-dam-guide/', title: 'বাংলাদেশে চার্জিং লজিক ও চার্জিং পোর্টের দাম — ২০২৭ গাইড' };
+const GUIDE_CAMERA_PRICE = { path: '/blog/mobile-camera-dam-guide/', title: 'বাংলাদেশে মোবাইল ক্যামেরার দাম — ফ্রন্ট, ব্যাক ও লেন্স গ্লাস গাইড ২০২৭' };
 const GUIDE_RETAIL = { path: '/blog/ek-pis-display-parts-khucra-kena-guide/', title: 'এক পিস ডিসপ্লে বা পার্টস খুচরা কোথায় কিনবেন — Noyon Telecom গাইড' };
-const GUIDE_BACK_GLASS_PRICE = { path: '/blog/mobile-back-glass-dam-guide/', title: 'বাংলাদেশে মোবাইল ব্যাক গ্লাসের দাম — ২০২৬ গাইড' };
-const GUIDE_SPEAKER_FLEX_PRICE = { path: '/blog/mobile-speaker-flex-dam-guide/', title: 'বাংলাদেশে মোবাইল স্পিকার ও ফ্লেক্স ক্যাবলের দাম — ২০২৬ গাইড' };
+const GUIDE_BACK_GLASS_PRICE = { path: '/blog/mobile-back-glass-dam-guide/', title: 'বাংলাদেশে মোবাইল ব্যাক গ্লাসের দাম — ২০২৭ গাইড' };
+const GUIDE_SPEAKER_FLEX_PRICE = { path: '/blog/mobile-speaker-flex-dam-guide/', title: 'বাংলাদেশে মোবাইল স্পিকার ও ফ্লেক্স ক্যাবলের দাম — ২০২৭ গাইড' };
 const GUIDE_DELIVERY_WARRANTY = { path: '/blog/delivery-warranty-return-guide/', title: 'ডেলিভারি, ওয়ারেন্টি ও রিটার্ন — Noyon Telecom থেকে কেনার আগে যা জানবেন' };
-const GUIDE_FRAME_PRICE = { path: '/blog/mobile-middle-frame-dam-guide/', title: 'বাংলাদেশে মোবাইল মিডল ফ্রেমের দাম — ২০২৬ গাইড' };
-const GUIDE_SIM_LOGIC_PRICE = { path: '/blog/mobile-sim-tray-logic-board-dam-guide/', title: 'বাংলাদেশে মোবাইল SIM ট্রে ও লজিক বোর্ডের দাম — ২০২৬ গাইড' };
-const GUIDE_SAMSUNG_DISPLAY_PRICE = { path: '/blog/samsung-display-dam-guide/', title: 'বাংলাদেশে Samsung ডিসপ্লের দাম — ২০২৬ গাইড' };
-const GUIDE_XIAOMI_DISPLAY_PRICE = { path: '/blog/xiaomi-display-dam-guide/', title: 'বাংলাদেশে Xiaomi ডিসপ্লের দাম — ২০২৬ গাইড' };
-const GUIDE_VIVO_DISPLAY_PRICE = { path: '/blog/vivo-display-dam-guide/', title: 'বাংলাদেশে Vivo ডিসপ্লের দাম — ২০২৬ গাইড' };
-const GUIDE_OPPO_DISPLAY_PRICE = { path: '/blog/oppo-display-dam-guide/', title: 'বাংলাদেশে Oppo ডিসপ্লের দাম — ২০২৬ গাইড' };
-const GUIDE_REALME_DISPLAY_PRICE = { path: '/blog/realme-display-dam-guide/', title: 'বাংলাদেশে Realme ডিসপ্লের দাম — ২০২৬ গাইড' };
-const GUIDE_INFINIX_DISPLAY_PRICE = { path: '/blog/infinix-display-dam-guide/', title: 'বাংলাদেশে Infinix ডিসপ্লের দাম — ২০২৬ গাইড' };
-const GUIDE_TECNO_DISPLAY_PRICE = { path: '/blog/tecno-display-dam-guide/', title: 'বাংলাদেশে Tecno ডিসপ্লের দাম — ২০২৬ গাইড' };
-const GUIDE_IPHONE_DISPLAY_PRICE = { path: '/blog/iphone-display-dam-guide/', title: 'বাংলাদেশে iPhone ডিসপ্লের দাম — ২০২৬ গাইড' };
-const GUIDE_HONOR_DISPLAY_PRICE = { path: '/blog/honor-display-dam-guide/', title: 'বাংলাদেশে Honor ডিসপ্লের দাম — ২০২৬ গাইড' };
-const GUIDE_MOTOROLA_DISPLAY_PRICE = { path: '/blog/motorola-display-dam-guide/', title: 'বাংলাদেশে Motorola ডিসপ্লের দাম — ২০২৬ গাইড' };
-const GUIDE_HUAWEI_DISPLAY_PRICE = { path: '/blog/huawei-display-dam-guide/', title: 'বাংলাদেশে Huawei ডিসপ্লের দাম — ২০২৬ গাইড' };
-const GUIDE_ONEPLUS_DISPLAY_PRICE = { path: '/blog/oneplus-display-dam-guide/', title: 'বাংলাদেশে OnePlus ডিসপ্লের দাম — ২০২৬ গাইড' };
-const GUIDE_NOKIA_DISPLAY_PRICE = { path: '/blog/nokia-display-dam-guide/', title: 'বাংলাদেশে Nokia ডিসপ্লের দাম — ২০২৬ গাইড' };
-const GUIDE_itel_DISPLAY_PRICE = { path: '/blog/itel-display-dam-guide/', title: 'বাংলাদেশে itel ডিসপ্লের দাম — ২০২৬ গাইড' };
-const GUIDE_PIXEL_DISPLAY_PRICE = { path: '/blog/google-pixel-display-dam-guide/', title: 'বাংলাদেশে Google Pixel ডিসপ্লের দাম — ২০২৬ গাইড' };
-const GUIDE_HTC_DISPLAY_PRICE = { path: '/blog/htc-display-dam-guide/', title: 'বাংলাদেশে HTC ডিসপ্লের দাম — ২০২৬ গাইড' };
-const GUIDE_SONY_DISPLAY_PRICE = { path: '/blog/sony-display-dam-guide/', title: 'বাংলাদেশে Sony ডিসপ্লের দাম — ২০২৬ গাইড' };
-const GUIDE_ASUS_DISPLAY_PRICE = { path: '/blog/asus-display-dam-guide/', title: 'বাংলাদেশে Asus ডিসপ্লের দাম — ২০২৬ গাইড' };
-const GUIDE_BLACKBERRY_DISPLAY_PRICE = { path: '/blog/blackberry-display-dam-guide/', title: 'বাংলাদেশে BlackBerry ডিসপ্লের দাম — ২০২৬ গাইড' };
-const GUIDE_NOTHING_DISPLAY_PRICE = { path: '/blog/nothing-display-dam-guide/', title: 'বাংলাদেশে Nothing ডিসপ্লের দাম — ২০২৬ গাইড' };
+const GUIDE_FRAME_PRICE = { path: '/blog/mobile-middle-frame-dam-guide/', title: 'বাংলাদেশে মোবাইল মিডল ফ্রেমের দাম — ২০২৭ গাইড' };
+const GUIDE_SIM_LOGIC_PRICE = { path: '/blog/mobile-sim-tray-logic-board-dam-guide/', title: 'বাংলাদেশে মোবাইল SIM ট্রে ও লজিক বোর্ডের দাম — ২০২৭ গাইড' };
+const GUIDE_SAMSUNG_DISPLAY_PRICE = { path: '/blog/samsung-display-dam-guide/', title: 'বাংলাদেশে Samsung ডিসপ্লের দাম — ২০২৭ গাইড' };
+const GUIDE_XIAOMI_DISPLAY_PRICE = { path: '/blog/xiaomi-display-dam-guide/', title: 'বাংলাদেশে Xiaomi ডিসপ্লের দাম — ২০২৭ গাইড' };
+const GUIDE_VIVO_DISPLAY_PRICE = { path: '/blog/vivo-display-dam-guide/', title: 'বাংলাদেশে Vivo ডিসপ্লের দাম — ২০২৭ গাইড' };
+const GUIDE_OPPO_DISPLAY_PRICE = { path: '/blog/oppo-display-dam-guide/', title: 'বাংলাদেশে Oppo ডিসপ্লের দাম — ২০২৭ গাইড' };
+const GUIDE_REALME_DISPLAY_PRICE = { path: '/blog/realme-display-dam-guide/', title: 'বাংলাদেশে Realme ডিসপ্লের দাম — ২০২৭ গাইড' };
+const GUIDE_INFINIX_DISPLAY_PRICE = { path: '/blog/infinix-display-dam-guide/', title: 'বাংলাদেশে Infinix ডিসপ্লের দাম — ২০২৭ গাইড' };
+const GUIDE_TECNO_DISPLAY_PRICE = { path: '/blog/tecno-display-dam-guide/', title: 'বাংলাদেশে Tecno ডিসপ্লের দাম — ২০২৭ গাইড' };
+const GUIDE_IPHONE_DISPLAY_PRICE = { path: '/blog/iphone-display-dam-guide/', title: 'বাংলাদেশে iPhone ডিসপ্লের দাম — ২০২৭ গাইড' };
+const GUIDE_HONOR_DISPLAY_PRICE = { path: '/blog/honor-display-dam-guide/', title: 'বাংলাদেশে Honor ডিসপ্লের দাম — ২০২৭ গাইড' };
+const GUIDE_MOTOROLA_DISPLAY_PRICE = { path: '/blog/motorola-display-dam-guide/', title: 'বাংলাদেশে Motorola ডিসপ্লের দাম — ২০২৭ গাইড' };
+const GUIDE_HUAWEI_DISPLAY_PRICE = { path: '/blog/huawei-display-dam-guide/', title: 'বাংলাদেশে Huawei ডিসপ্লের দাম — ২০২৭ গাইড' };
+const GUIDE_ONEPLUS_DISPLAY_PRICE = { path: '/blog/oneplus-display-dam-guide/', title: 'বাংলাদেশে OnePlus ডিসপ্লের দাম — ২০২৭ গাইড' };
+const GUIDE_NOKIA_DISPLAY_PRICE = { path: '/blog/nokia-display-dam-guide/', title: 'বাংলাদেশে Nokia ডিসপ্লের দাম — ২০২৭ গাইড' };
+const GUIDE_itel_DISPLAY_PRICE = { path: '/blog/itel-display-dam-guide/', title: 'বাংলাদেশে itel ডিসপ্লের দাম — ২০২৭ গাইড' };
+const GUIDE_PIXEL_DISPLAY_PRICE = { path: '/blog/google-pixel-display-dam-guide/', title: 'বাংলাদেশে Google Pixel ডিসপ্লের দাম — ২০২৭ গাইড' };
+const GUIDE_HTC_DISPLAY_PRICE = { path: '/blog/htc-display-dam-guide/', title: 'বাংলাদেশে HTC ডিসপ্লের দাম — ২০২৭ গাইড' };
+const GUIDE_SONY_DISPLAY_PRICE = { path: '/blog/sony-display-dam-guide/', title: 'বাংলাদেশে Sony ডিসপ্লের দাম — ২০২৭ গাইড' };
+const GUIDE_ASUS_DISPLAY_PRICE = { path: '/blog/asus-display-dam-guide/', title: 'বাংলাদেশে Asus ডিসপ্লের দাম — ২০২৭ গাইড' };
+const GUIDE_BLACKBERRY_DISPLAY_PRICE = { path: '/blog/blackberry-display-dam-guide/', title: 'বাংলাদেশে BlackBerry ডিসপ্লের দাম — ২০২৭ গাইড' };
+const GUIDE_NOTHING_DISPLAY_PRICE = { path: '/blog/nothing-display-dam-guide/', title: 'বাংলাদেশে Nothing ডিসপ্লের দাম — ২০২৭ গাইড' };
 const GUIDE_SERVICING_STOCK = { path: '/blog/mobile-servicing-business-suru-korte-parts-stock/', title: 'মোবাইল সার্ভিসিং ব্যবসা শুরু করতে কোন পার্টস স্টক রাখবেন' };
 const GUIDE_WHERE_TO_BUY = { path: '/blog/bangladeshe-mobile-display-parts-kothay-kinben/', title: 'বাংলাদেশে মোবাইল ডিসপ্লে ও পার্টস কোথায় কিনবেন — পাইকারি ও খুচরা গাইড' };
-const GUIDE_PRICE_LIST = { path: '/blog/mobile-spare-parts-dam-list-bangladesh/', title: 'বাংলাদেশে মোবাইল স্পেয়ার পার্টসের দাম তালিকা — ২০২৬' };
+const GUIDE_PRICE_LIST = { path: '/blog/mobile-spare-parts-dam-list-bangladesh/', title: 'বাংলাদেশে মোবাইল স্পেয়ার পার্টসের দাম তালিকা — ২০২৭' };
 const GUIDE_FITTING_COST = { path: '/blog/display-lagate-koto-khoroch-fitting-guide/', title: 'ডিসপ্লে লাগাতে কত খরচ — পার্টসের দাম আর ফিটিং খরচ আলাদা' };
 const GUIDE_CROWN_LCD = { path: '/blog/crown-lcd-mane-ki-display-kena-guide/', title: 'Crown LCD মানে কী — ক্রাউন ডিসপ্লে কেনার আগে যা জানবেন' };
-const GUIDE_CAMERA_GLASS = { path: '/blog/mobile-camera-glass-dam-kena-guide/', title: 'মোবাইল ক্যামেরা গ্লাসের দাম — লেন্স গ্লাস কেনার গাইড ২০২৬' };
+const GUIDE_CAMERA_GLASS = { path: '/blog/mobile-camera-glass-dam-kena-guide/', title: 'মোবাইল ক্যামেরা গ্লাসের দাম — লেন্স গ্লাস কেনার গাইড ২০২৭' };
 const GUIDE_BACKSHELL = { path: '/blog/backshell-vs-back-glass-parthokko-guide/', title: 'Backshell vs Back Glass — ব্যাকশেল আর ব্যাক গ্লাসের পার্থক্য' };
 const TOPIC_DISPLAY_DAM = { path: '/blog/topic/display-dam/', title: 'মোবাইল ডিসপ্লের দাম — ব্র্যান্ড ও মডেল অনুযায়ী গাইড' };
 const TOPIC_BUYING = { path: '/blog/topic/paikari-khucra-kena/', title: 'পাইকারি ও খুচরা মোবাইল পার্টস কেনা — দাম, ডেলিভারি, ওয়ারেন্টি' };
@@ -642,6 +649,7 @@ const GUIDES_BY_CATEGORY = {
   touch: [GUIDE_DISPLAY_TROUBLESHOOT, GUIDE_OLED_VS_LCD, GUIDE_ORIGINAL_VS_COPY_DISPLAY],
   'charging-logic': [GUIDE_CHARGING_PRICE, GUIDE_CHARGING_LOGIC, GUIDE_CHARGING_PORT, GUIDE_PRICE_LIST, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY],
   camera: [GUIDE_CAMERA_PRICE, GUIDE_CAMERA_GLASS, GUIDE_PRICE_LIST, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY],
+  'camera-glass': [GUIDE_CAMERA_GLASS, GUIDE_CAMERA_PRICE, GUIDE_PRICE_LIST, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY],
   'back-glass': [GUIDE_BACK_GLASS_PRICE, GUIDE_BACKSHELL, GUIDE_BACK_GLASS, GUIDE_PRICE_LIST, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY],
   speaker: [GUIDE_SPEAKER_FLEX_PRICE, GUIDE_SPEAKER, GUIDE_PRICE_LIST, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY],
   flex: [GUIDE_SPEAKER_FLEX_PRICE, GUIDE_PRICE_LIST, GUIDE_RETAIL, GUIDE_DELIVERY_WARRANTY],

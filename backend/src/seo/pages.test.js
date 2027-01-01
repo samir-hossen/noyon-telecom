@@ -43,8 +43,6 @@ test('legacy phone-listing 404s redirect to closest live page', async () => {
     ['/product/apple-iphone-16e-display', '/product/iphone-16e-display'],
     ['/product/galaxy-a36-display', '/product/samsung-galaxy-a36-display'],
     ['/product/samsung-a36-display', '/product/samsung-galaxy-a36-display'],
-    ['/category/camera-glass', '/category/camera'],
-    ['/brand/apple/camera-glass', '/brand/apple/camera'],
     ['/model/samsung-galaxy-a42-5g', '/product/samsung-galaxy-a42-5g-m42-5g-charging-port'],
   ]) {
     assert.deepEqual(await resolvePage(path), { status: 301, location });
