@@ -111,6 +111,11 @@ export default function App() {
     // Shop and Product are the two overwhelmingly common next pages. Fetch
     // their tiny route chunks only after the initial page is idle, so clicks
     // feel instant without competing with first paint.
+    // On slow mobile data (2G / Save-Data) the idle preload still competes
+    // with product photos and API calls the visitor actually asked for, so
+    // skip it there — the chunks load on click instead.
+    const connection = navigator.connection;
+    if (connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType || '')) return undefined;
     const preload = () => Promise.allSettled([loadShop(), loadProductDetail()]);
     let idleId;
     let timerId;
