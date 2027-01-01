@@ -42,7 +42,7 @@ export default function Checkout() {
   // Site/Merchant policy: ৳100 inside Dhaka, ৳120 outside, 2–3 business days.
   // \b is ASCII-only: "মিরপুর, ঢাকা" must still count as inside Dhaka
   // (mirrors backend/src/utils/delivery.js, which charges the order).
-  const shipping = /\bdhaka\b|ঢাকা/i.test(form.city.trim()) ? 100 : 120;
+  const shipping = /\b(dhaka|mirpur|uttara|mohammadpur|dhanmondi|gulshan|banani|badda|motijheel|gulistan|jatrabari|demra|keraniganj|khilgaon|bashundhara|baridhara|pallabi|tejgaon|farmgate|shahbagh|lalbagh|wari|sutrapur|hazaribagh|adabor|rupnagar|khilkhet|turag|mugda|rampura|banasree|aftabnagar|vatara|bhatara)\b|ঢাকা|মিরপুর|উত্তরা|মোহাম্মদপুর|ধানমন্ডি|গুলশান|বনানী|বাড্ডা|মতিঝিল|গুলিস্তান|যাত্রাবাড়ী|ডেমরা|কেরানীগঞ্জ|খিলগাঁও|বসুন্ধরা|বারিধারা|পল্লবী|তেজগাঁও|ফার্মগেট|শাহবাগ|লালবাগ|ওয়ারী|সূত্রাপুর|হাজারীবাগ|আদাবর|রূপনগর|খিলক্ষেত|তুরাগ|মুগদা|রামপুরা|বনশ্রী|আফতাবনগর|ভাটারা/i.test(form.city.trim()) ? 100 : 120;
   const tax = 0; // Tax disabled — no tax is added anywhere.
   const total = +(subtotal - discount + shipping + tax).toFixed(2);
 
