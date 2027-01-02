@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { resolvePage, contactPage, productSeo, pagedModels } from './pages.js';
+import { resolvePage, contactPage, productSeo, pagedModels, slugCandidates } from './pages.js';
 
 test('invalid crawl URLs return a noindex 404 before any database lookup', async () => {
   for (const [path, page] of [
@@ -102,4 +102,16 @@ test('back-cover and brand-alias URLs 301 to canonical pages without chains', as
   ]) {
     assert.deepEqual(await resolvePage(path), { status: 301, location }, path);
   }
+});
+
+test('slugCandidates covers brand-prefix/shortened dead guesses', () => {
+  assert.ok(slugCandidates('apple-iphone-15-display').includes('iphone-15-display'));
+  assert.ok(slugCandidates('galaxy-a55-display').includes('samsung-galaxy-a55-display'));
+  assert.ok(slugCandidates('samsung-a55-display').includes('samsung-galaxy-a55-display'));
+  assert.ok(slugCandidates('redmi-note-13-display').includes('xiaomi-redmi-note-13-display'));
+  assert.ok(slugCandidates('pixel-8-display').includes('google-pixel-8-display'));
+  assert.ok(slugCandidates('moto-g85-display').includes('motorola-moto-g85-display'));
+  assert.ok(slugCandidates('samsung-galaxy-a52-5g').includes('samsung-galaxy-a52'));
+  assert.ok(slugCandidates('oneplus-nord-ce4-8gb-128gb-unofficial').includes('oneplus-nord-ce4'));
+  assert.ok(!slugCandidates('vivo-y20-display').includes('vivo-y20-display'));
 });
