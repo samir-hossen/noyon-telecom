@@ -280,6 +280,60 @@ function withPage(path, page) {
 }
 
 // ---------- product ----------
+// Dead model/product slugs from Search Console 404s (51 on 2027-01-02):
+// buyers/Google guess brand-prefixed or brand-shortened forms. Generate
+// plausible canonical candidates and 301 only when the target VERIFIES
+// in the live catalog — never redirect to a guess that might 404 too.
+export function slugCandidates(slug) {
+  const out = new Set();
+  const add = (v) => { if (v && v !== slug) out.add(v); };
+  const swaps = [
+    [/^apple-/, ''], [/^iphone-/, 'apple-iphone-'],
+    [/^samsung-galaxy-/, 'galaxy-'], [/^samsung-galaxy-/, 'samsung-'],
+    [/^galaxy-/, 'samsung-galaxy-'], [/^samsung-(?!galaxy-)/, 'samsung-galaxy-'],
+    [/^xiaomi-redmi-/, 'redmi-'], [/^redmi-/, 'xiaomi-redmi-'],
+    [/^xiaomi-poco-/, 'poco-'], [/^poco-/, 'xiaomi-poco-'],
+    [/^google-pixel-/, 'pixel-'], [/^pixel-/, 'google-pixel-'],
+    [/^motorola-moto-/, 'moto-'], [/^moto-/, 'motorola-moto-'],
+    [/^infinix-/, 'inf-'], [/^inf-/, 'infinix-'],
+    [/^oppo-/, 'op-'], [/^op-/, 'oppo-'],
+    [/^realme-/, 'rea-'], [/^rea-/, 'realme-'],
+    [/^vivo-/, 'vv-'], [/^vv-/, 'vivo-'],
+    [/^tecno-/, 'tec-'], [/^tec-/, 'tecno-'],
+  ];
+  for (const [re, rep] of swaps) if (re.test(slug)) add(slug.replace(re, rep));
+  // Trailing variant noise: -5g/-4g/-rear/-front/-back/-version, and
+  // phone-listing tails (-8gb-256gb-unofficial etc.) on model guesses.
+  add(slug.replace(/-(5g|4g|rear|front|back|version)$/, ''));
+  add(slug.replace(/-\d+gb-\d+gb(-unofficial)?(-smartphone)?$/, ''));
+  add(slug.replace(/-unofficial(-smartphone)?$/, ''));
+  // One more swap pass on the stripped forms (apple-iphone-16e-5g etc.)
+  for (const c of [...out]) for (const [re, rep] of swaps) if (re.test(c)) add(c.replace(re, rep));
+  return [...out];
+}
+
+async function deadProductRedirect(slug) {
+  for (const c of slugCandidates(slug)) {
+    const target = LEGACY_PRODUCT_SLUG_MAP[c] || c;
+    const row = await prisma.product.findFirst({ where: { slug: target }, select: { slug: true, published: true, categories: true } });
+    if (row?.published && !findDisabledCategory(row.categories)) return { status: 301, location: `/product/${row.slug}` };
+  }
+  return null;
+}
+
+async function deadModelRedirect(slug) {
+  for (const c of slugCandidates(slug)) {
+    if (LEGACY_MODEL_REDIRECTS[c]) return { status: 301, location: LEGACY_MODEL_REDIRECTS[c] };
+    const base = normalizeModelHubSlug(c);
+    const row = await prisma.product.findFirst({
+      where: storefrontWhere({ modelSlugs: { hasSome: [base, `${base}-front`, `${base}-back`] } }),
+      select: { id: true },
+    });
+    if (row) return { status: 301, location: `/model/${base}` };
+  }
+  return null;
+}
+
 async function productPage(slug) {
   let row = await prisma.product.findFirst({ where: { OR: [{ id: slug }, { slug }] } });
   if (!row) {
@@ -287,7 +341,7 @@ async function productPage(slug) {
     if (redirect?.product?.published && !findDisabledCategory(redirect.product.categories)) {
       return { status: 301, location: productPath(redirect.product) };
     }
-    return notFoundPage();
+    return (await deadProductRedirect(slug)) || notFoundPage();
   }
   if (!row.published || findDisabledCategory(row.categories)) return notFoundPage();
   if (row.slug && slug !== row.slug) return { status: 301, location: productPath(row) };
@@ -628,6 +682,10 @@ async function brandsAll() {
 }
 
 // Model hubs for one category across brands: slug, name, parts count.
+// minCount 1 here: a model usually has ONE display, so the >=2 filter
+// (right for brand hubs / sitemap) emptied every category/shop model
+// link list live (0 model links on /category/display, 2027-01-02 GSC
+// discovered-not-indexed) — the hub itself still has >=2 parts total.
 // Category pages previously linked brands/products but no model hubs, so
 // model pages relied on brand pages alone for crawl discovery.
 async function modelsForCategory(category) {
@@ -638,7 +696,7 @@ async function modelsForCategory(category) {
     : await prisma.$queryRaw`
       SELECT "modelSlugs", "compatibleModels" FROM "Product"
       WHERE published = true AND categories @> ${JSON.stringify([category])}::jsonb`;
-  return aggregateModels(rows);
+  return aggregateModels(rows, 1);
 }
 
 // Model hubs for one brand (optionally one category): slug, name, parts count.
@@ -654,10 +712,10 @@ async function modelsForBrand(brand, category = null) {
     : await prisma.$queryRaw`
       SELECT "modelSlugs", "compatibleModels" FROM "Product"
       WHERE published = true AND brand = ANY(${brandDbValues(brand)})`;
-  return aggregateModels(rows);
+  return aggregateModels(rows, category ? 1 : 2);
 }
 
-function aggregateModels(rows) {
+function aggregateModels(rows, minCount = 2) {
   const bySlug = new Map();
   for (const r of rows) {
     for (const rawName of r.compatibleModels || []) {
@@ -671,7 +729,7 @@ function aggregateModels(rows) {
       bySlug.set(slug, e);
     }
   }
-  return [...bySlug.values()].filter((m) => m.count >= 2).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'en', { numeric: true }));
+  return [...bySlug.values()].filter((m) => m.count >= minCount).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'en', { numeric: true }));
 }
 
 // Rotates slices of up to 120 model hubs across paginated Brand / Category
@@ -846,7 +904,7 @@ async function modelPage(slug) {
     take: 200,
     select: { ...LIST_SELECT, brand: true, compatibleModels: true, qualityOptions: true },
   });
-  if (rows.length === 0) return notFoundPage();
+  if (rows.length === 0) return (await deadModelRedirect(slug)) || notFoundPage();
   if (baseSlug !== slug) return { status: 301, location: `/model/${baseSlug}` };
   const names = new Map();
   const brands = new Map();

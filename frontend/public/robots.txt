@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
+# Prefilled quote URLs (?productId=&name=) are per-product duplicates of
+# /request-quote (canonical + noindex there) — crawling thousands of
+# them wastes crawl budget needed for discovered product/model pages.
+Disallow: /request-quote?
 # These utility/account routes carry a page-level noindex tag. They remain
 # crawlable so search engines can actually see that directive; blocking them
 # here would create the contradictory "indexed, though blocked by robots.txt"
@@ -12,51 +16,68 @@ Sitemap: https://noyontelecom.com/sitemap.xml
 # allows them, so this does not weaken any private/admin protection.
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /request-quote?
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /request-quote?
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /request-quote?
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /request-quote?
 
 User-agent: Meta-ExternalAgent
 Allow: /
+Disallow: /request-quote?
 
 User-agent: Applebot
 Allow: /
+Disallow: /request-quote?
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /request-quote?
 
 User-agent: Claude-Web
 Allow: /
+Disallow: /request-quote?
 
 User-agent: CCBot
 Allow: /
+Disallow: /request-quote?
 
 User-agent: Bingbot
 Allow: /
+Disallow: /request-quote?
 
 User-agent: GPTBot
 Allow: /
+Disallow: /request-quote?
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /request-quote?
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /request-quote?
 
 User-agent: DuckDuckBot
 Allow: /
+Disallow: /request-quote?
 
 User-agent: YandexBot
 Allow: /
+Disallow: /request-quote?
 
 User-agent: Amazonbot
 Allow: /
+Disallow: /request-quote?
 
 User-agent: cohere-ai
 Allow: /
+Disallow: /request-quote?
